@@ -19,7 +19,9 @@ nav{align-self:stretch;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:
 h1{font:400 clamp(84px,15vw,190px)/.82 "Jacquard 24",serif;margin:2vh 0 0;color:#ff5a56;text-shadow:0 5px #3a060c,0 0 50px #000}#top .sub{font:400 clamp(30px,4.6vw,54px)/1 "Jacquard 24",serif;margin:12px auto 0;color:#e8cf9c;text-shadow:0 3px #000}
 .call{background:#17080bd9;padding:22px 26px;max-width:760px}.call p{font-size:20px;margin:0 auto 16px}.go{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 </style>
-<header id="top"><nav aria-label="Розділи"><a href="#story">Про гру</a><a href="#heroes">Герої</a><a href="#bosses">Боси</a><a href="#shots">Скріни</a><a href="#act2">Акт II</a></nav>
+<style>#soon{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:14px 20px;background:#030816;color:#c8e8ff;text-decoration:none;text-align:center;border-bottom:2px solid #1e8cff;box-shadow:0 0 34px #1468e0;position:relative;z-index:3}#soon b{font:400 clamp(30px,4.4vw,46px)/1 "Jacquard 24",serif;color:#eafaff;text-shadow:0 0 10px #6cc8ff,0 0 28px #1e8cff,0 0 60px #0a50ff}#soon span{font-size:19px}#soon:hover{background:#061230}#lg{font:inherit;color:#fff;background:#0008;border:1px solid #c9a856;padding:4px 14px;cursor:pointer}</style>
+<a id="soon" href="#act2"><b>Bloodgem Act II: Cold Blood</b><span>Скоро вийде. Вже в розробці</span></a>
+<header id="top"><nav aria-label="Розділи"><a href="#story">Про гру</a><a href="#heroes">Герої</a><a href="#bosses">Боси</a><a href="#shots">Скріни</a><a href="#act2">Акт II</a><button id="lg" type="button">English</button></nav>
 <div><h1>Bloodgem</h1><p class="sub">The Rotten Throne</p></div>
 <div class="call"><p>Темна піксельна action-RPG у дусі старих ігор 90-х. Обери героя, збирай здобич і дізнайся, що сталося з королівством.</p><div class="go"><a class="btn" href="play.html">Грати<small>Безкоштовно, просто в браузері</small></a></div></div></header>
 <style>#story{background:var(--red)}#story .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,70px);align-items:center}#story p{font-size:20px}@media(max-width:820px){#story .in{grid-template-columns:minmax(0,1fr)}}</style>
@@ -27,16 +29,16 @@ h1{font:400 clamp(84px,15vw,190px)/.82 "Jacquard 24",serif;margin:2vh 0 0;color:
 <style>.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;align-items:end;text-align:center;margin-top:30px}.row img{height:170px;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 6px #0009)}.row h3{font-size:20px;margin-top:14px}.row p{font-size:16px;line-height:1.3;margin:0;color:var(--dim)}.row div{align-self:start}@media(max-width:1000px){.row{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}</style>
 <section id="heroes"><div class="in"><h2>Сім героїв, 105 умінь і власне древо долі в кожного</h2><p>Рівні ростуть нечасто, зате кожен відчутний. Уміння стоять на Q, E, R, F і V, а власний шлях прокладаєш великим деревом із 142 вузлів.</p><div class="row" id="hr"></div></div></section>
 <style>#bosses{background:#4d6169}.bs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}.bs img{height:300px;width:100%;object-fit:contain;object-position:50% 100%;margin-bottom:18px;filter:drop-shadow(0 14px 8px #0009)}.bs h3{font-size:28px;text-align:center;color:#fff}.bs p{color:#fff}.bs p{font-size:17px}@media(max-width:760px){.bs{grid-template-columns:minmax(0,1fr)}.bs img{height:230px}}</style>
-<section id="bosses"><div class="in"><h2>На арені тебе замкне стіна вогню</h2><p>За порталом чекає окрема арена: тільки ти й господар локації. Хто вони, дізнаєшся сам.</p><div class="bs"><div><img class="px" src="img/mb1.png" alt="Силует боса"><h3>Перший</h3></div><div><img class="px" src="img/mb2.png" alt="Силует боса"><h3>Другий</h3></div><div><img class="px" src="img/king.png" alt="Силует боса"><h3>Третій</h3></div></div></div></section>
+<section id="bosses"><div class="in"><h2>На арені тебе замкне стіна вогню</h2><p>За порталом чекає окрема арена: тільки ти й господар локації. Він заговорить першим, а коли почати бій, вирішиш ти.</p><div class="bs"><div><img class="px" src="img/mb1.png" alt="Силует боса"><h3>Перший</h3></div><div><img class="px" src="img/mb2.png" alt="Силует боса"><h3>Другий</h3></div><div><img class="px" src="img/king.png" alt="Силует боса"><h3>Третій</h3></div></div></div></section>
 <style>.lt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}.lt p{margin:0;font-size:17px}@media(max-width:760px){.lt{grid-template-columns:minmax(0,1fr)}}#loot{background:var(--red)}</style>
 <section id="loot"><div class="in"><h2>Здобич, заради якої йдеш далі</h2><div class="lt"><div><h3>Сумка як у класиці</h3><p>Кожна річ займає своє місце в сітці. Є рідкісні, унікальні речі та набори.</p></div><div><h3>Руни й рунні слова</h3><p>Встав руни в правильному порядку, і звичайна зброя стане особливою.</p></div><div><h3>Зброя з силою</h3><p>Рідкісна зброя вибухає, б’є блискавкою або морозить ворогів.</p></div><div><h3>Табір</h3><p>Крамар, коваль, знахарка, старійшина й найманці, які підуть із тобою.</p></div><div><h3>Фляги</h3><p>Зілля не закінчується назавжди: кожен убитий ворог додає зарядів.</p></div><div><h3>Кошмар і Пекло</h3><p>Після перемоги гра відкриває складніші рівні для того самого героя.</p></div></div></div></section>
 <style>.sh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.sh figure{margin:0;grid-column:span 2}.sh figure:nth-child(-n+2){grid-column:span 3}.sh figcaption{padding:8px 0 0;font-size:16px;color:var(--dim)}@media(max-width:760px){.sh figure,.sh figure:nth-child(-n+2){grid-column:1/-1}}</style>
 <section id="shots"><div class="in"><h2>Так це виглядає</h2><div class="sh"><figure><img src="img/camp.jpg" width="1280" height="720" alt="Табір із наметами й багаттям"><figcaption>Табір: крамар, коваль, знахарка й найманці</figcaption></figure><figure><img src="img/catacombs.jpg" width="1280" height="720" alt="Герой у затоплених катакомбах"><figcaption>Затоплені катакомби</figcaption></figure><figure><img src="img/forest.jpg" width="1280" height="720" alt="Герой у мертвому лісі"><figcaption>Мертвий ліс</figcaption></figure><figure><img src="img/tree.jpg" width="1280" height="720" alt="Древо долі"><figcaption>Древо долі</figcaption></figure><figure><img src="img/citadel.jpg" width="1280" height="720" alt="Зали цитаделі"><figcaption>Цитадель</figcaption></figure></div></div></section>
 <style>#how .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,70px)}#how{background:var(--red)}ol{margin:0 0 24px;padding-left:1.3em;font-size:20px}li{margin-bottom:.6em;padding-left:.3em}dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0}dt{color:var(--gold)}dd{margin:0}@media(max-width:820px){#how .in{grid-template-columns:minmax(0,1fr)}}
 footer .in{display:flex;gap:24px;align-items:center;flex-wrap:wrap}footer img{width:110px;height:128px;object-fit:cover;outline:3px solid #8a6c34;outline-offset:3px}footer p{margin:0;flex:1 1 260px}</style>
-<section id="how"><div class="in"><div><h2>Як грати</h2><ol><li>Відкрий гру на комп’ютері. Скачувати нічого не треба.</li><li>Створи акаунт: достатньо імені. Герої, речі й пройдені акти збережуться самі.</li><li>Обери героя, поговори зі старійшиною й виходь за ворота.</li></ol><a class="btn" href="play.html">Грати<small>Перший акт уже готовий</small></a></div><div><h3>Керування</h3><dl><dt>Мишка</dt><dd>Іти й бити</dd><dt>Q E R F V</dt><dd>Уміння</dd><dt>Пробіл</dt><dd>Перекат</dd><dt>Z і X</dt><dd>Фляги здоров’я та мани</dd><dt>T</dt><dd>Портал у табір</dd><dt>Мова</dt><dd>Українська й англійська</dd></dl></div></div></section>
+<section id="how"><div class="in"><div><h2>Як грати</h2><ol><li>Відкрий гру на комп’ютері. Скачувати нічого не треба.</li><li>Створи акаунт: нікнейм і пароль. Герої, речі й пройдені акти збережуться самі.</li><li>Обери героя, поговори зі старійшиною й виходь за ворота.</li></ol><a class="btn" href="play.html">Грати<small>Перший акт уже готовий</small></a></div><div><h3>Керування</h3><dl><dt>Мишка</dt><dd>Іти й бити</dd><dt>Q E R F V</dt><dd>Уміння</dd><dt>Пробіл</dt><dd>Перекат</dd><dt>Z і X</dt><dd>Фляги здоров’я та мани</dd><dt>T</dt><dd>Портал у табір</dd><dt>Мова</dt><dd>Українська й англійська</dd></dl></div></div></section>
 <style>#act2{position:relative;background:#030816;text-align:center;padding-bottom:0;overflow:hidden}#act2 .in{position:relative;z-index:1;padding-bottom:clamp(170px,24vw,300px)}#act2 .soon{font:700 26px "Alegreya SC",Georgia,serif;color:#bfe6ff;margin:0 auto 6px}#act2 h2{font:400 clamp(72px,13vw,170px)/.86 "Jacquard 24",serif;color:#eafaff;margin:0;text-shadow:0 0 12px #6cc8ff,0 0 38px #1e8cff,0 0 90px #0a50ff;animation:cold 3.2s ease-in-out infinite}#act2 h3{font-size:clamp(28px,4vw,44px);color:#8ad4ff;margin:16px 0 12px;text-shadow:0 0 24px #1870ff}#act2 p{margin:0 auto;color:#c8dcf0}#fire2{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(200px,30vw,380px);image-rendering:pixelated}@keyframes cold{50%{text-shadow:0 0 18px #a0e0ff,0 0 56px #3aa0ff,0 0 130px #1a64ff}}</style>
-<section id="act2"><div class="in"><p class="soon">Скоро. Акт II</p><h2>Cold Blood</h2><h3>Холодна кров</h3><p>На півночі прокинувся другий камінь. Цей синій. Твій герой, його речі й рівень перейдуть разом із тобою.</p></div><canvas id="fire2" aria-hidden="true"></canvas></section>
+<section id="act2"><div class="in"><p class="soon">Скоро вийде. Вже в розробці</p><h2>Cold Blood</h2><h3>Холодна кров</h3><p>На півночі прокинувся другий камінь. Цей синій. Твій герой, його речі й рівень перейдуть разом із тобою. А в короні відкриється гніздо для твого Відчаю: особливої здібності, за яку доведеться платити.</p></div><canvas id="fire2" aria-hidden="true"></canvas></section>
 <footer><div class="in"><img src="img/dev.jpg" alt="Даня, розробник гри"><p><b>Розробник: Даня.</b><br>Код і малюнки: Claude. Готовий перший акт, далі буде.</p><a href="#top">Нагору</a></div></footer>
 <script>{
 const H=[['bar','Варвар','Сокира, стрибки й бойовий клич'],['ama','Лучниця','Стріли, стихії й спритність'],['sor','Чаклунка','Вогонь, лід і блискавка'],['nec','Некромант','Кістки, прокляття й армія мерців'],['pal','Храмовник','Щит, булава й аури'],['dru','Друїд','Звірина подоба, вовки й буря'],['asa','Асасинка','Клинки, пастки й тінь']];
@@ -45,4 +47,78 @@ document.getElementById('hr').innerHTML=H.map(h=>`<div><img class="px" src="img/
 const c=document.getElementById('fire2'),x=c.getContext('2d'),W=c.width=240,G=c.height=72,h=new Float32Array(W*(G+1)),P=[[3,8,22],[6,22,70],[12,56,160],[30,120,240],[96,190,255],[190,236,255],[255,255,255]],im=x.createImageData(W,G),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tick=()=>{for(let i=0;i<W;i++)h[G*W+i]=.72+Math.random()*.34+Math.sin(i*.16+performance.now()/900)*.14;for(let y=0;y<G;y++)for(let i=0;i<W;i++){const q=Math.min(W-1,Math.max(0,i+(Math.random()*3|0)-1));h[y*W+i]=Math.max(0,h[(y+1)*W+q]-Math.random()*.034)}for(let i=0;i<W*G;i++){const v=h[i],k=Math.min(6,v*7|0),p=P[k];im.data[i*4]=p[0];im.data[i*4+1]=p[1];im.data[i*4+2]=p[2];im.data[i*4+3]=v<.05?0:Math.min(255,v*900)}x.putImageData(im,0,0)};
 for(let i=0;i<90;i++)tick();let on=0,last=0;if(!still){new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(loop)}).observe(c);function loop(t){if(!on)return;if(t-last>42){last=t;tick()}requestAnimationFrame(loop)}}
-}</script></body></html>
+}</script><script>{const E=new Map(`Скоро вийде. Вже в розробці|Coming soon. Already in development
+Про гру|About
+Герої|Heroes
+Боси|Bosses
+Скріни|Screenshots
+Акт II|Act II
+Темна піксельна action-RPG у дусі старих ігор 90-х. Обери героя, збирай здобич і дізнайся, що сталося з королівством.|A dark pixel action RPG in the spirit of the classics of the 90s. Pick a hero, gather loot and learn what happened to the kingdom.
+Грати|Play
+Безкоштовно, просто в браузері|Free, right in your browser
+Корону розбито, і мертві більше не сплять|The crown is broken, and the dead no longer sleep
+Bloodgem: гра для одного гравця з видом згори. Ходиш мишкою, б’єш ворогів, підбираєш зброю й броню, вчиш нові вміння і стаєш сильнішим.|Bloodgem is a single-player game seen from above. Move with the mouse, fight, pick up weapons and armour, learn new skills and grow stronger.
+Колись цей край беріг добрий король. Тепер ліс мертвий, катакомби затоплені, а з цитаделі давно ніхто не повертався. Ти йдеш по осколки корони.|A good king once guarded this land. Now the forest is dead, the catacombs are flooded, and no one returns from the citadel. You go for the shards of the crown.
+Готовий перший акт: три локації, табір і три складності. Проходиться приблизно за 15–30 хвилин.|Act one is ready: three areas, a camp and three difficulties. It takes about 15–30 minutes.
+Сім героїв, 105 умінь і власне древо долі в кожного|Seven heroes, 105 skills and a tree of fate for each
+Рівні ростуть нечасто, зате кожен відчутний. Уміння стоять на Q, E, R, F і V, а власний шлях прокладаєш великим деревом із 142 вузлів.|Levels come rarely, but each one counts. Skills sit on Q, E, R, F and V, and you carve your own path through a tree of 142 nodes.
+На арені тебе замкне стіна вогню|A wall of fire locks you in the arena
+За порталом чекає окрема арена: тільки ти й господар локації. Він заговорить першим, а коли почати бій, вирішиш ти.|Beyond the portal waits an arena: only you and its master. He speaks first, and you decide when the fight begins.
+Перший|First
+Другий|Second
+Третій|Third
+Здобич, заради якої йдеш далі|Loot worth going deeper for
+Сумка як у класиці|A classic bag
+Кожна річ займає своє місце в сітці. Є рідкісні, унікальні речі та набори.|Every item takes its own space in the grid. There are rare and unique items and sets.
+Руни й рунні слова|Runes and runewords
+Встав руни в правильному порядку, і звичайна зброя стане особливою.|Set runes in the right order and a plain weapon becomes special.
+Зброя з силою|Weapons with power
+Рідкісна зброя вибухає, б’є блискавкою або морозить ворогів.|Rare weapons explode, strike lightning or freeze enemies.
+Табір|Camp
+Крамар, коваль, знахарка, старійшина й найманці, які підуть із тобою.|A merchant, a blacksmith, a healer, an elder and mercenaries who will join you.
+Фляги|Flasks
+Зілля не закінчується назавжди: кожен убитий ворог додає зарядів.|Potions never run dry for good: every kill adds charges.
+Кошмар і Пекло|Nightmare and Hell
+Після перемоги гра відкриває складніші рівні для того самого героя.|After victory the game opens harder levels for the same hero.
+Так це виглядає|How it looks
+Табір: крамар, коваль, знахарка й найманці|The camp: merchant, blacksmith, healer and mercenaries
+Затоплені катакомби|The Flooded Catacombs
+Мертвий ліс|The Dead Forest
+Древо долі|Tree of Fate
+Цитадель|Citadel
+Як грати|How to play
+Відкрий гру на комп’ютері. Скачувати нічого не треба.|Open the game on a computer. Nothing to download.
+Створи акаунт: нікнейм і пароль. Герої, речі й пройдені акти збережуться самі.|Create an account: a nickname and a password. Heroes, items and finished acts are saved automatically.
+Обери героя, поговори зі старійшиною й виходь за ворота.|Pick a hero, talk to the elder and leave through the gate.
+Перший акт уже готовий|Act one is ready
+Керування|Controls
+Мишка|Mouse
+Іти й бити|Move and attack
+Уміння|Skills
+Пробіл|Space
+Перекат|Dodge roll
+Z і X|Z and X
+Фляги здоров’я та мани|Life and mana flasks
+Портал у табір|Portal to camp
+Мова|Language
+Українська й англійська|Ukrainian and English
+Холодна кров|The ice is waking
+На півночі прокинувся другий камінь. Цей синій. Твій герой, його речі й рівень перейдуть разом із тобою. А в короні відкриється гніздо для твого Відчаю: особливої здібності, за яку доведеться платити.|In the north a second stone has woken. This one is blue. Your hero, items and level will come with you. And in the crown a socket will open for your Despair: a special power that comes at a price.
+Розробник: Даня.|Developer: Dania.
+Код і малюнки: Claude. Готовий перший акт, далі буде.|Code and art: Claude. Act one is ready, more to come.
+Нагору|Back to top
+Варвар|Barbarian
+Лучниця|Archer
+Чаклунка|Sorceress
+Некромант|Necromancer
+Храмовник|Templar
+Друїд|Druid
+Асасинка|Assassin
+Сокира, стрибки й бойовий клич|Axe, leaps and war cries
+Стріли, стихії й спритність|Arrows, elements and agility
+Вогонь, лід і блискавка|Fire, ice and lightning
+Кістки, прокляття й армія мерців|Bones, curses and an army of the dead
+Щит, булава й аури|Shield, mace and auras
+Звірина подоба, вовки й буря|Beast forms, wolves and storm
+Клинки, пастки й тінь|Blades, traps and shadow`.split('\n').map(l=>l.split('|'))),B=document.getElementById('lg'),N=[],w=document.createTreeWalker(document.body,4);let n,en=false;while(n=w.nextNode()){const k=n.data.trim();if(E.has(k))N.push([n,n.data,n.data.replace(k,E.get(k))])}
+const set=v=>{en=v;for(const[n,a,b]of N)n.data=v?b:a;document.documentElement.lang=v?'en':'uk';B.textContent=v?'Українська':'English';try{localStorage.setItem('bg_lang',JSON.stringify(v?'en':'uk'))}catch(e){}};B.onclick=()=>set(!en);try{if(JSON.parse(localStorage.getItem('bg_lang'))=='en')set(true)}catch(e){}}</script></body></html>
