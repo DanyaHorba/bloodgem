@@ -1,4 +1,4 @@
-# Bloodgem: The Rotten Throne
+# Descendant
 
 Темна піксельна action-RPG. Розробник: Даня. Код і малюнки: Claude.
 
