@@ -2979,7 +2979,7 @@ const unpack=async s=>{s=s.replace(/\s/g,'');if(!s.startsWith('BG1.'))throw 0;co
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Акаунти: нікнейм і пароль. Пароль не зберігається, лише його солений відбиток.
 const TST='Адмін',AK=Object.assign({cur:null,list:[],pw:{}},load('bg_accs')||{}),akey=n=>(n=n===undefined?AK.cur:n)?'bloodgem@'+n:'bloodgem';AK.pw=AK.pw||{};if(AK.cur=='Тестовий'||AK.cur==TST)AK.cur=null;if(AK.av!=2){AK.av=2;try{localStorage.removeItem('bloodgem@Адмін');localStorage.removeItem('bloodgem@Тестовий')}catch(e){}store('bg_accs',AK)}
-const ADH='pq1hjE0M7hXHPuR+3GuemWm8eIKP7KfOec0BNiXOFHok=',admOk=async a=>!!a&&await hash_(a,'bgA2')==ADH;
+const ADH='pMPOnMgiNou2NCzbThJQeHAONErsTLvRzrOef8gz5fiY=',admOk=async a=>!!a&&await hash_(a,'bgA2')==ADH;
 const akSave=()=>store('bg_accs',AK),akIs=n=>AK.list.find(x=>x.toLowerCase()==n.toLowerCase())||(n.toLowerCase()==TST.toLowerCase()?TST:null);
 function akSet(n){if(S)save();if(n&&n!=TST&&!AK.list.includes(n)){AK.list.push(n);if(AK.list.length==1){const o=load('bloodgem');if(o&&o.h){store('bloodgem@'+n,o);try{localStorage.removeItem('bloodgem')}catch(e){}}}}AK.cur=n;akSave();S=null;P=null;HR.h={};HR.last=null;HR.st=[];heroes()}
 async function hash_(p,s){const e=new TextEncoder();if(self.crypto&&crypto.subtle){const k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']);return'p'+b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(s),iterations:120000},k,256))}let a=0xdeadbeef,b=0x41c6ce57;for(let r=0;r<4000;r++)for(const c of p+s+r){a=Math.imul(a^c.charCodeAt(0),2654435761);b=Math.imul(b^c.charCodeAt(0),1597334677)}return'f'+(a>>>0).toString(36)+(b>>>0).toString(36)}
