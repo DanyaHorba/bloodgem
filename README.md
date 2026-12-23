@@ -3,4 +3,4 @@
 Темна піксельна action-RPG. Розробник: Даня. Код і малюнки: Claude.
 
 - Сайт: https://danyahorba.github.io/bloodgem/
-- Гра для Windows: у розділі Releases
+- Гра для Windows: файл Bloodgem-Setup.exe
