@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><title>Descendant</title>
 <meta name="claude:search" content="Сайт гри Descendant. Темна піксельна action-RPG для комп'ютера, грати можна просто в браузері.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Descendant: темна піксельна action-RPG. Сім героїв, безкоштовно в браузері.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Descendant: темна піксельна action-RPG. Вісім героїв, безкоштовно в браузері.">
 <link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:RuneT;src:url(img/text.woff2) format("woff2");font-display:swap}@font-face{font-family:Rune;src:url(img/rune.woff2) format("woff2");font-display:swap}
@@ -31,8 +31,8 @@ h1{font:400 clamp(50px,12.4vw,176px)/1 Rune,serif;margin:2vh 0 0;color:#f0c468;t
 <div class="call"><div class="go"><a class="btn" href="play.html">Грати<small>Безкоштовно, просто в браузері</small></a></div></div></header>
 <style>#story{background:var(--red)}#story p{font-size:22px;max-width:760px}</style>
 <section id="story"><div class="in"><h2>Про гру</h2><p>Темна піксельна пригода з видом згори. Обираєш героя, б’єш ворогів, збираєш здобич і стаєш сильнішим. Решту дізнаєшся в грі.</p></div></section>
-<style>.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;align-items:end;text-align:center;margin-top:30px}.row img{height:170px;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 6px #0009)}.row h3{font-size:20px;margin-top:14px}.row p{font-size:16px;line-height:1.3;margin:0;color:var(--dim)}.row div{align-self:start}@media(max-width:1000px){.row{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}</style>
-<section id="heroes"><div class="in"><h2>Сім героїв</h2><div class="row" id="hr"></div></div></section>
+<style>.row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;align-items:end;text-align:center;margin-top:30px}.row img{height:170px;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 6px #0009)}.row h3{font-size:20px;margin-top:14px}.row p{font-size:16px;line-height:1.3;margin:0;color:var(--dim)}.row div{align-self:start}@media(max-width:1000px){.row{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}</style>
+<section id="heroes"><div class="in"><h2>Вісім героїв</h2><div class="row" id="hr"></div></div></section>
 
 
 <style>.sh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.sh figure{margin:0}.sh img{transition:filter .25s}.sh figure:hover img{filter:brightness(1.18)}.sh figcaption{padding:8px 0 0;font-size:16px;color:var(--dim)}@media(max-width:760px){.sh{grid-template-columns:minmax(0,1fr)}}</style>
@@ -44,7 +44,7 @@ footer .in{display:flex;gap:24px;align-items:center;flex-wrap:wrap}footer img{wi
 <section id="act2"><div class="in"><p class="soon">Скоро вийде. Вже в розробці</p><h2>Cold Blood</h2></div><canvas id="fire2" aria-hidden="true"></canvas></section>
 <footer><div class="in"><img src="img/dev.jpg" alt="Даня, розробник гри"><p><b>Розробник: Даня.</b><br>Код і малюнки: Claude.</p><a href="#top">Нагору</a></div></footer>
 <script>{
-const H=[['bar','Варвар','Сокира, стрибки й бойовий клич'],['ama','Лучниця','Стріли, стихії й спритність'],['sor','Чаклунка','Вогонь, лід і блискавка'],['nec','Некромант','Кістки, прокляття й армія мерців'],['pal','Храмовник','Щит, булава й аури'],['dru','Друїд','Звірина подоба, вовки й буря'],['asa','Асасинка','Клинки, пастки й тінь']];
+const H=[['bar','Варвар','Сокира, стрибки й бойовий клич'],['ama','Лучниця','Стріли, стихії й спритність'],['sor','Чаклунка','Вогонь, лід і блискавка'],['nec','Некромант','Кістки, прокляття й армія мерців'],['pal','Храмовник','Щит, булава й аури'],['dru','Друїд','Звірина подоба, вовки й буря'],['asa','Асасинка','Клинки, пастки й тінь'],['spe','Копійниця','Довгий спис, щит і стрибки']];
 document.getElementById('hr').innerHTML=H.map(h=>`<div><img class="px" src="img/${h[0]}.png" alt=""><h3>${h[1]}</h3><p>${h[2]}</p></div>`).join('');
 // синє полум'я: проста симуляція жару, що підіймається знизу
 const c=document.getElementById('fire2'),x=c.getContext('2d'),W=c.width=240,G=c.height=72,h=new Float32Array(W*(G+1)),P=[[3,8,22],[6,22,70],[12,56,160],[30,120,240],[96,190,255],[190,236,255],[255,255,255]],im=x.createImageData(W,G),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -96,7 +96,9 @@ for(let i=0;i<90;i++)tick();let on=0,last=0;if(!still){new IntersectionObserver(
 Клинки, пастки й тінь|Blades, traps and shadow
 Піксельна action-RPG|A pixel action RPG
 Темна піксельна пригода з видом згори. Обираєш героя, б’єш ворогів, збираєш здобич і стаєш сильнішим. Решту дізнаєшся в грі.|A dark pixel adventure seen from above. Pick a hero, fight enemies, gather loot and grow stronger. The rest you will find out in the game.
-Сім героїв|Seven heroes
+Вісім героїв|Eight heroes
+Копійниця|Spearmaiden
+Довгий спис, щит і стрибки|Long spear, shield and leaps
 Обери героя й починай.|Pick a hero and start.
 Особлива сила|Special power
 Код і малюнки: Claude.|Code and art: Claude.`.split('\n').map(l=>l.split('|'))),B=document.getElementById('lg'),N=[],w=document.createTreeWalker(document.body,4);let n,en=false;while(n=w.nextNode()){const k=n.data.trim();if(E.has(k))N.push([n,n.data,n.data.replace(k,E.get(k))])}
