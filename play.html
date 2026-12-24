@@ -114,7 +114,7 @@ b,strong,h1,h2,h3,th{font-weight:400}img,canvas,.pan,button,#base,#pick{image-re
 
 #menu #mact{font:400 24px/1 "Gemcrown Pixel",monospace;color:#e0c890;margin-top:10px}#acts{display:flex;gap:10px;justify-content:center;margin-bottom:12px}#sel #acts button{min-width:190px;font-size:24px;line-height:1.05;padding:7px 12px}#acts small{display:block;font-size:18px;color:#b8a070}#acts .on{outline:2px solid #e8b84a;color:#ffe9a0}#acts button:disabled{opacity:.5}
 
-#nm.boss{min-width:min(560px,60vw)}#nm.boss #nmt{font-size:36px;color:#ff6a5a}
+#nm.boss{min-width:min(560px,60vw)}#nm.boss #nmt{font-size:28px;color:#ff6a5a}
 
 #p1,#p2{width:46px;height:56px}#base .pot canvas{width:100%;height:100%;image-rendering:pixelated;display:block}.pot.off{opacity:.55}.pot.on{box-shadow:0 0 0 2px #000,0 0 0 4px #ffd860,0 0 14px 4px #ffb04088}
 #bfs{position:absolute;left:16px;top:96px;display:flex;gap:8px;flex-wrap:wrap;max-width:330px;pointer-events:auto}#bfs div{position:relative;width:44px;height:44px;background:#0c0a08;box-shadow:0 0 0 2px #000,0 0 0 3px #c9a040}#bfs img{width:100%;height:100%;image-rendering:pixelated;display:block}#bfs b{position:absolute;right:2px;bottom:-2px;font:400 18px/1 "Gemcrown Pixel",monospace;color:#fff;text-shadow:1px 1px #000,-1px 1px #000,1px -1px #000,-1px -1px #000!important}.pw{font-size:24px;margin-top:6px}#bnb{max-width:760px;margin:auto}
@@ -226,6 +226,9 @@ body.kd #hudw,body.kt #hudw{opacity:0;transition:opacity .5s;pointer-events:none
 body.gd>canvas{transform:scale(1.12);transform-origin:50% 50%}body.gd #hudw{opacity:0;pointer-events:none}body.gd::before,body.gd::after{height:8vh}
 
 #talk.nof #tkf{display:none}
+
+#fbk{position:fixed;left:24px;top:24px;font-size:18px;padding:8px 18px;margin:0}#fc [data-ty] img{width:88px;height:88px;image-rendering:pixelated}#fc [data-ty]{min-height:270px}
+#nm.boss::before,#nm.boss::after{top:auto!important;bottom:0;height:14px}
 </style>
 </head><body>
 <canvas id="c" aria-label="Ігрове поле"></canvas><canvas id="t"></canvas>
@@ -1129,7 +1132,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Критичний удар викидає три летючі клинки.|A critical hit throws three flying blades.
 Фінальний бос: Даня|Final boss: Danya
 Книга короля|The King’s Book
-Безкоронний король Велдан|Veldan, the Crownless King
+Безкоронний король Ратмор|Ratmor, the Crownless King
 Тримає портал униз, до катакомб. Б’є корінням з-під землі, кидається ривком. На половині здоров’я кличе вовків.|Holds the portal down to the catacombs. He strikes with roots from below and charges. At half life he calls wolves.
 Складає з мерців нову армію. Замикає в кістяну клітку. На половині здоров’я кличе трьох скелетів.|Builds a new army from the dead. Locks you in a cage of bone. At half life he calls three skeletons.
 Спить на троні, доки не принесеш три осколки. Обрушує кривавий дощ, двічі кличе лицарів, а під кінець шаленіє.|Sleeps on the throne until you bring all three shards. He brings down a rain of blood, calls his knights twice and goes mad near the end.
@@ -1143,10 +1146,10 @@ K: вивчити перше вміння.|K: learn your first skill.
 Акт I. Третя локація|Act I. Third area
 Зараз|Now
 Почати акт спочатку, герой лишиться|Restart the act, keep the hero
-Спадок Велдана|Veldan’s Legacy
-Воля Велдана|Veldan’s Will
-Обручка Велдана|Veldan’s Wedding Ring
-Клятва Велдана|Veldan’s Oath
+Спадок Ратмора|Ratmor’s Legacy
+Воля Ратмора|Ratmor’s Will
+Обручка Ратмора|Ratmor’s Wedding Ring
+Клятва Ратмора|Ratmor’s Oath
 Останній король|The Last King
 Розбита корона|The Broken Crown
 Книга|Book
@@ -1301,12 +1304,12 @@ K: вивчити перше вміння.|K: learn your first skill.
 Поговори зі старійшиною, а тоді йди до воріт.|Talk to the Elder, then go to the gate.
 Пізнання|Identify
 Портал|Portal
-Колись цим краєм правив добрий король Велдан. Його корона мала п’ять самоцвітів, і доки вони сяяли, землю не чіпали ні мор, ні голод.|Once this land was ruled by the good King Veldan. His crown held five gems, and while they shone, neither plague nor hunger touched the earth.
+Колись цим краєм правив добрий король Ратмор. Його корона мала п’ять самоцвітів, і доки вони сяяли, землю не чіпали ні мор, ні голод.|Once this land was ruled by the good King Ratmor. His crown held five gems, and while they shone, neither plague nor hunger touched the earth.
 Та одного дня з глибин під замком видобули шостий камінь, подарунок Дані. Він був теплий, наче серце, і вмів шепотіти. Його назвали Кривавим самоцвітом.|Then one day a sixth stone was dug from the depths beneath the castle, a gift from Danya. It was warm as a heart, and it could whisper. They called it the Bloodgem.
 «Нагодуй мене, і ти не помреш ніколи», обіцяв камінь. Король нагодував його спершу ворогами. Потім друзями. Потім усіма.|“Feed me, and you will never die,” the stone promised. The King fed it his enemies first. Then his friends. Then everyone.
 Королева розбила корону об сходи трону, щоб зупинити чоловіка. Осколки розлетілися по всьому краю. Король не помер. Він сидить і гниє разом зі своїм троном.|The Queen shattered the crown on the steps of the throne to stop her husband. The shards flew across the land. The King did not die. He sits and rots together with his throne.
 На полі бою ти знаходиш порожню корону. Вона сама лягає тобі на голову. Вона пам’ятає, ким була, і хоче назад свої камені.|On a battlefield you find an empty crown. It settles on your head by itself. It remembers what it was, and it wants its stones back.
-Ти варвар із північних гір. Твій клан пішов за корону короля Велдана й не повернувся.|You are a barbarian from the northern mountains. Your clan went to war for King Veldan’s crown and never came back.
+Ти варвар із північних гір. Твій клан пішов за корону короля Ратмора й не повернувся.|You are a barbarian from the northern mountains. Your clan went to war for King Ratmor’s crown and never came back.
 Ти лучниця з пограниччя. Ти бачила, як ліс помер за одну ніч.|You are a huntress from the borderlands. You saw the forest die in a single night.
 Ти чаклунка, вигнана з королівської вежі. Лише ти попереджала, що камінь живий.|You are an enchantress banished from the royal tower. You alone warned them that the stone was alive.
 Ти некромант. Мерці цього краю кличуть тебе, бо не можуть заснути.|You are a necromancer. The dead of this land call to you, for they cannot sleep.
@@ -1316,7 +1319,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Мертвий ліс. Тут упали перші осколки корони. Птахів немає, а ті, хто ходить між деревами, давно мали б лежати в землі. Лісник стереже портал униз.|The Dead Forest. The first shards of the crown fell here. There are no birds, and those who walk among the trees should have been buried long ago. The Woodsman guards the portal below.
 Під лісом лежать королівські катакомби. Коли король відмовився вмирати, вода піднялася, і предки прокинулися разом з нею. Костоправ складає з них нову армію.|Beneath the forest lie the royal catacombs. When the King refused to die, the water rose, and the ancestors woke with it. The Bonesetter is building a new army out of them.
 Цитадель. За цими стінами чутно, як б’ється серце, але це не серце короля. Збери останні осколки, і він відчує тебе. Він чекав на корону дуже довго.|The Citadel. Behind these walls you can hear a heart beating, but it is not the King’s. Gather the last shards and he will sense you. He has waited for the crown a very long time.
-Меч Велдана падає на камінь. Уперше за сто років король бачить світанок. «Дякую», каже він і розсипається на порох.|Veldan’s sword falls on the stone. For the first time in a hundred years the King sees the dawn. “Thank you,” he says, and crumbles to dust.
+Меч Ратмора падає на камінь. Уперше за сто років король бачить світанок. «Дякую», каже він і розсипається на порох.|Ratmor’s sword falls on the stone. For the first time in a hundred years the King sees the dawn. “Thank you,” he says, and crumbles to dust.
 Осколки сходяться, і корона знову ціла. У лісі озивається перший птах. Мерці лягають там, де стояли.|The shards come together and the crown is whole again. In the forest the first bird sings. The dead lie down where they stood.
 Але на троні лишився камінь. Він теплий. Він б’ється. І тепер він шепоче твоє ім’я.|But the stone remains on the throne. It is warm. It beats. And now it whispers your name.
 Кінець першого акту.|End of act one.
@@ -1600,8 +1603,8 @@ K: вивчити перше вміння.|K: learn your first skill.
 Розломи закрито. |Rifts closed. 
 Розломи закрито|Rifts closed
 Короля повалено.|The king has fallen.
-Здолай короля Велдана на його троні.|Defeat King Veldan on his throne.
-Дійди до короля Велдана.|Reach King Veldan.
+Здолай короля Ратмора на його троні.|Defeat King Ratmor on his throne.
+Дійди до короля Ратмора.|Reach King Ratmor.
 IV. Прогнилий трон|IV. The Rotten Throne
 Коваль викував зброю предка|The blacksmith forged your ancestral weapon
 Усі властивості сильніші на третину. Гнізд для каменів: |All properties are a third stronger. Gem sockets: 
@@ -1707,10 +1710,10 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Обери третій камінь. Він спрацює сам, коли настане його мить.|Choose the third stone. It will trigger by itself when its moment comes.
 Він за спиною духа.|It is behind the spirit.
 О, привіт. А ти що тут робиш? До нас давно ніхто живий не заходив.|Oh, hello. What are you doing here? Nobody alive has come to us in a long time.
-Мене прислав дух. Треба вбити короля Велдана.|A spirit sent me. King Veldan must die.
+Мене прислав дух. Треба вбити короля Ратмора.|A spirit sent me. King Ratmor must die.
 Ха! Отак одразу, головного? До нього ще треба дійти.|Ha! The big one, just like that? You have to reach him first.
 Він сидить у цитаделі, а дорога туди закрита. Спершу зроби кілька справ. Ось перша.|He sits in the citadel, and the road there is closed. Do a few jobs first. Here is the first one.
-А тоді йди в табір і знайди короля Велдана. Він служить богові. Убий його.|Then go to the camp and find King Veldan. He serves the god. Kill him.
+А тоді йди в табір і знайди короля Ратмора. Він служить богові. Убий його.|Then go to the camp and find King Ratmor. He serves the god. Kill him.
 Дух безодні має для тебе подарунок. Портал до нього стоїть у таборі.|The Spirit of the Abyss has a gift for you. The portal to him stands in the camp.
 Портал до духа|Portal to the spirit
 Лігво замовкло. Я почув це навіть звідси.|The den has gone silent. I heard it even from here.
@@ -1725,9 +1728,9 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Отримано характеристики: 10|Attribute points gained: 10
 Король мертвий. Але той, кому він служив, не спить.|The king is dead. But the one he served is not asleep.
 Він далі. За холодом. Чекай.|He is further away. Beyond the cold. Wait.
-Брама відчинена. Велдан за нею.|The gate is open. Veldan is behind it.
+Брама відчинена. Ратмор за нею.|The gate is open. Ratmor is behind it.
 Убий його.|Kill him.
-Велдан живий, поки ти стоїш тут.|Veldan lives while you stand here.
+Ратмор живий, поки ти стоїш тут.|Ratmor lives while you stand here.
 Роби, що просить старійшина. Дорога до короля лежить через це.|Do what the elder asks. The road to the king lies through it.
 Виконуй завдання табору. За кожне я щось дам.|Do the camp's quests. I will give you something for each.
 Табір|Camp
@@ -1743,7 +1746,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 О, табір! Зараз піду туди.|Oh, a camp! I am going there.
 Серце Лісника|Heart of the Woodsman
 Серце Костоправа|Heart of the Bonesetter
-Серце Велдана|Heart of Veldan
+Серце Ратмора|Heart of Ratmor
 Серце Лісника. Саме воно й потрібне.|The Woodsman's heart. Just what we need.
 Навіщо воно тобі?|What do you need it for?
 Сувій їсть їхню силу. Дивися: перші руни вже горять.|The scroll eats their power. Look: the first runes are already burning.
@@ -1752,7 +1755,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Богові це не сподобається.|The god will not like this.
 Він уже ворушиться. Йому страшно.|He is stirring already. He is afraid.
 Знову три самоцвіти. Обирай один.|Three gems again. Choose one.
-Серце Велдана. Усі три.|Veldan's heart. All three.
+Серце Ратмора. Усі три.|Ratmor's heart. All three.
 Тепер його можна вбити?|Can he be killed now?
 Ще ні. Сувій зробив його слабшим, але в інших краях є інші серця.|Not yet. The scroll has made him weaker, but there are other hearts in other lands.
 Візьми самоцвіт, сильніший за попередні. Шлях буде довгий.|Take a gem stronger than the others. The road will be long.
@@ -1761,7 +1764,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Чекай.|Wait.
 Брама відчинена. Лісник за нею. Принеси мені його серце.|The gate is open. The Woodsman is behind it. Bring me his heart.
 Брама відчинена. Костоправ за нею. Принеси мені його серце.|The gate is open. The Bonesetter is behind it. Bring me his heart.
-Брама відчинена. Велдан за нею. Принеси мені його серце.|The gate is open. Veldan is behind it. Bring me his heart.
+Брама відчинена. Ратмор за нею. Принеси мені його серце.|The gate is open. Ratmor is behind it. Bring me his heart.
 Портал до мене завжди стоїть у таборі.|The portal to me always stands in the camp.
 Тебе мав убити ритуал. А ти дихаєш. Тому я тебе й забрав.|The ritual was meant to kill you. Yet you breathe. That is why I took you.
 Той, хто приспав бога. Це мій сувій тримав його п’ять тисяч років.|The one who put the god to sleep. It was my scroll that held him for five thousand years.
@@ -1772,7 +1775,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Я допоможу. Візьми кільце. Я дам тобі силу, якою колись користувався сам.|I will help. Take the ring. I will give you the power I once used myself.
 Зараз обери одну, вона буде на клавіші F.|Choose one now, it will be on the F key.
 За кожне серце дам обрати ще: силу, що діє завжди, силу, що спрацьовує сама, або нову на F.|For every heart you may choose more: a power that always works, a power that triggers by itself, or a new one on F.
-Мене прислав дух. Треба вбити сторожів бога. Головний у них король Велдан.|A spirit sent me. The god's wardens must die. King Veldan is their leader.
+Мене прислав дух. Треба вбити сторожів бога. Головний у них король Ратмор.|A spirit sent me. The god's wardens must die. King Ratmor is their leader.
 Слухай духа. Він скаже, що робити, а портал до нього стоїть у нас.|Listen to the spirit. He will tell you what to do, and the portal to him stands here.
 Дух кличе. Портал до нього тут, у таборі.|The spirit is calling. The portal to him is here, in the camp.
 Дух уже все сказав. Ворота он там.|The spirit has said everything. The gate is over there.
@@ -1808,7 +1811,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Повернися в похід|Return to the expedition
 Убий Лісника|Kill the Woodsman
 Убий Костоправа|Kill the Bonesetter
-Убий Велдана|Kill Veldan
+Убий Ратмора|Kill Ratmor
 Король повалений|The king has fallen
 Акт перший пройдено|Act one completed
 Гниль розповзається від нього. Частина світу вже мертва, решта ще тримається.|The rot spreads from him. Part of the world is already dead, the rest still holds.
@@ -1986,6 +1989,139 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Далі другий акт. Він скоро вийде.|Act two comes next. It is coming soon.
 Ти хто такий?|Who are you?
 Ти хто така?|Who are you?
+Гнів гори|Mountain's Wrath
+Удар ногою, і земля підкидає всіх довкола.|A stomp, and the earth throws everyone around into the air.
+Кожен третій удар струшує землю під тобою.|Every third hit shakes the ground beneath you.
+Сокирний вир|Axe Vortex
+Десять сокир розлітаються від тебе трьома хвилями.|Ten axes fly out from you in three waves.
+Кожен третій удар кидає чотири сокири хрестом.|Every third hit throws four axes in a cross.
+Дух предка|Ancestor's Spirit
+Двоє предків-варварів стають поруч і рубають ворогів.|Two barbarian ancestors stand beside you and cut down enemies.
+Кожен третій удар кличе предка на кілька секунд.|Every third hit calls an ancestor for a few seconds.
+Кров вулкана|Volcano Blood
+П’ять тріщин із лавою біжать від тебе вперед.|Five lava cracks run forward from you.
+Кожен третій удар випускає тріщину з лавою.|Every third hit opens a lava crack.
+Стальна злива|Steel Downpour
+Хмара стріл накриває все, куди вкажеш.|A cloud of arrows covers wherever you point.
+Кожен третій удар сипле стріли на ворога попереду.|Every third hit rains arrows on the enemy ahead.
+Зграя соколів|Flock of Falcons
+Дев’ять соколів самі знаходять ворогів.|Nine falcons find enemies on their own.
+Кожен третій удар випускає сокола.|Every third hit releases a falcon.
+Крижаний град|Frozen Hail
+Крижані стріли розлітаються колом і сковують ворогів.|Ice arrows burst in a circle and freeze enemies.
+Кожен третій удар пускає чотири крижані стріли.|Every third hit fires four ice arrows.
+Стріла крізь світ|Arrow Through the World
+Одна стріла прошиває все до самого обрію.|A single arrow pierces everything to the horizon.
+Кожен третій удар прошиває всіх попереду.|Every third hit pierces everyone ahead.
+Подих вітру|Breath of the Wind
+Летиш крізь ворогів разом із вітром і ріжеш їх на льоту.|You fly through enemies with the wind and cut them in flight.
+Кожен третій удар повторює вітер.|Every third hit is repeated by the wind.
+Стовпи полум’я|Pillars of Flame
+Полум’я виривається з-під землі колами.|Flame bursts from the ground in circles.
+Кожен третій удар палить усіх поруч.|Every third hit burns everyone nearby.
+Льодовик|Glacier
+Хвиля холоду зупиняє всіх, хто тебе бачить.|A wave of cold stops everyone who sees you.
+Кожен третій удар морозить усіх поруч.|Every third hit chills everyone nearby.
+Зоряна мапа|Star Map
+Вісім зірок падають одна за одною на вибране місце.|Eight stars fall one after another on the chosen spot.
+Кожен третій удар скидає зірку.|Every third hit drops a star.
+Триголовий промінь|Three-Headed Beam
+Три промені водночас пропалюють усе перед тобою.|Three beams at once burn everything before you.
+Кожен третій удар стріляє променем.|Every third hit fires a beam.
+Кістяна тюрма|Bone Prison
+Кістки виростають колами й тримають ворогів.|Bones grow in circles and hold enemies.
+Кожен третій удар піднімає кістки довкола.|Every third hit raises bones around you.
+Легіон|Legion
+П’ятеро скелетів встають і б’ються за тебе.|Five skeletons rise and fight for you.
+Кожен третій удар піднімає скелета.|Every third hit raises a skeleton.
+Чужі душі|Stolen Souls
+Вириваєш душі з ворогів і лікуєшся ними.|You tear souls from enemies and heal with them.
+Кожен третій удар висмоктує трохи життя.|Every third hit drains a little life.
+Туман могил|Grave Mist
+Густий туман повільно вбиває все живе в ньому.|A thick mist slowly kills every living thing in it.
+Кожен третій удар лишає клубок туману.|Every third hit leaves a puff of mist.
+Кістяні списи|Bone Spears
+П’ять кістяних списів прошивають натовп наскрізь.|Five bone spears pierce right through the crowd.
+Кожен третій удар кидає кістяний спис.|Every third hit throws a bone spear.
+Світло лікує тебе й палить ворогів довкола.|Light heals you and burns enemies around.
+Кожен третій удар трохи лікує.|Every third hit heals a little.
+Вирок неба|Verdict of Heaven
+Дванадцять ударів світла падають на ворогів.|Twelve strikes of light fall on enemies.
+Кожен третій удар кличе світло з неба.|Every third hit calls light from the sky.
+Стіна щитів|Wall of Shields
+Сім щитів кружляють довкола й збивають усіх.|Seven shields circle around and knock everyone down.
+Кожен третій удар пускає щит по колу.|Every third hit sends a shield circling.
+Списи світла|Lances of Light
+Три ряди сяючих списів виростають із землі.|Three rows of shining lances grow from the ground.
+Кожен третій удар піднімає ряд списів.|Every third hit raises a row of lances.
+Крила серафима|Seraph Wings
+Злітаєш крізь ворогів, лишаючи за собою світло.|You soar through enemies, leaving light behind.
+Кожен третій удар повторює світло.|Every third hit is repeated by light.
+Ведмежа лють|Bear Fury
+Велетенський ведмідь виходить із лісу по твоїх ворогів.|A giant bear comes out of the forest for your enemies.
+Кожен третій удар кличе ведмедя на мить.|Every third hit calls a bear for a moment.
+Чотири вихори|Four Whirlwinds
+Чотири вихори розходяться від тебе в усі боки.|Four whirlwinds spread out from you in all directions.
+Кожен третій удар пускає вихор.|Every third hit releases a whirlwind.
+Живі спори|Living Spores
+Дев’ять спор шукають ворогів і лопаються.|Nine spores seek enemies and burst.
+Кожен третій удар випускає чотири спори.|Every third hit releases four spores.
+Кроки лісу|Forest Steps
+Коріння біжить уперед чотирма доріжками.|Roots run forward in four trails.
+Кожен третій удар пускає доріжку коріння.|Every third hit sends a trail of roots.
+Око місяця|Eye of the Moon
+Два місячні промені заморожують усе на шляху.|Two moonbeams freeze everything in their path.
+Кожен третій удар світить місяцем.|Every third hit shines the moon.
+Зміїне жало|Serpent Sting
+Одинадцять отруєних лез летять густим віялом.|Eleven poisoned blades fly in a dense fan.
+Кожен третій удар кидає отруєне лезо.|Every third hit throws a poisoned blade.
+Чотири двійники|Four Doubles
+Чотири твої тіні б’ються поруч.|Four of your shadows fight beside you.
+Кожен третій удар лишає двійника.|Every third hit leaves a double.
+Димова завіса|Smoke Screen
+Їдкий дим ховає тебе й душить ворогів.|Acrid smoke hides you and chokes enemies.
+Кожен третій удар кидає димову кулю.|Every third hit throws a smoke bomb.
+Гільйотина|Guillotine
+Три леза падають з неба на найближчих ворогів.|Three blades fall from the sky on the nearest enemies.
+Кожен третій удар скидає лезо.|Every third hit drops a blade.
+Фаланга|Phalanx
+Троє сестер зі списами стають у стрій поруч.|Three spear sisters line up beside you.
+Кожен третій удар кличе сестру на кілька секунд.|Every third hit calls a sister for a few seconds.
+Ліс списів|Forest of Spears
+Списи виростають із землі довкола тебе.|Spears grow from the ground around you.
+Кожен третій удар піднімає списи поруч.|Every third hit raises spears nearby.
+Спис-комета|Comet Spear
+Чотири палаючі списи падають туди, куди вкажеш.|Four burning spears fall where you point.
+Кожен третій удар скидає палаючий спис.|Every third hit drops a burning spear.
+Грозовий стрій|Storm Formation
+П’ять блискавок біжать землею вперед.|Five bolts of lightning run along the ground.
+Кожен третій удар пускає блискавку землею.|Every third hit sends lightning along the ground.
+Валькірія|Valkyrie
+Пролітаєш крізь ворогів зі списом напереваги.|You fly through enemies with your spear lowered.
+Коло вістрів|Circle of Points
+Чотирнадцять вістрів розлітаються колом двічі.|Fourteen spearheads burst in a circle twice.
+Кожен третій удар випускає чотири вістря.|Every third hit releases four spearheads.
+Яку силу хочеш?|What power do you want?
+Спершу обери, як вона працюватиме.|First choose how it will work.
+На кнопку F|On the F key
+Сама спрацьовує|Triggers itself
+Діє завжди: кожен третій удар стає сильнішим, ще й бонуси.|Always active: every third hit becomes stronger, plus bonuses.
+Випускаєш сам, коли захочеш.|You release it yourself, whenever you want.
+Вмикається від події: крит, рана, перекат або вбивство.|Turns on by an event: a crit, a wound, a roll or a kill.
+Інший тип сили|Another type of power
+Зараз тут|Now here
+Новий замінить його.|The new one will replace it.
+На F поки нічого немає. Таку силу дає дух.|There is nothing on F yet. The spirit grants such power.
+Вхід у катакомби|Entrance to the catacombs
+Брама цитаделі|Citadel gate
+Дорога до цитаделі|Road to the citadel
+Знайди вхід у катакомби|Find the entrance to the catacombs
+Знайди дорогу до цитаделі|Find the way to the citadel
+Далі сам. Вхід десь попереду.|You go on alone. The entrance is somewhere ahead.
+Далі сама. Вхід десь попереду.|You go on alone. The entrance is somewhere ahead.
+Спершу знайди вхід|Find the entrance first
+Дух викинув тебе посеред лісу|The spirit threw you out in the middle of the forest
+Ратмор Безкоронний|Ratmor the Crownless
 Кільця Відчаю немає|You have no Ring of Despair
 Кільце Відчаю|Ring of Despair
 Кільце прийняло тебе|The ring has accepted you
@@ -2142,7 +2278,7 @@ F: випустити Відчай.|F: release Despair.
 Підійди ближче. Корона тебе вже знає.|Come closer. The crown already knows you.
 Ти ще живий. Це хороша новина для всіх нас.|You are still alive. That is good news for all of us.
 Що мені робити?|What should I do?
-Розкажи про короля Велдана.|Tell me about King Veldan.
+Розкажи про короля Ратмора.|Tell me about King Ratmor.
 Він був добрим королем. Доки не прийняв подарунок: червоний камінь, теплий, наче серце.|He was a good king. Until he accepted a gift: a red stone, warm as a heart.
 Камінь попросив їсти. Король нагодував його ворогами. Потім друзями. Потім усіма.|The stone asked for food. The king fed it enemies. Then friends. Then everyone.
 Королева розбила корону об сходи трону. А він сидить там досі й гниє разом із троном.|The queen shattered the crown on the steps of the throne. And he still sits there, rotting with it.
@@ -2661,7 +2797,7 @@ const MOB={
  zomb:{n:'Гнилець',h:1.25,d:1,v:1.5,r:.35},wolf:{n:'Вовк',h:.75,d:.85,v:3.5,r:.4},spid:{n:'Павук',h:.6,d:.7,v:2.9,r:.35},bone:{n:'Кістяний лучник',h:.65,d:.8,v:1.7,r:.35,ai:'r',c:'#efe6d0'},
  skel:{n:'Скелет',h:1,d:1,v:2.3,r:.35},ghos:{n:'Привид',h:.7,d:.9,v:3,r:.35,fly:1},drown:{n:'Потопельник',h:1.9,d:1.3,v:1.35,r:.45,boom:1},cult:{n:'Культист',h:.8,d:1.1,v:1.7,r:.35,ai:'r',c:'#c65cff',orb:1},
  knig:{n:'Лицар',h:1.8,d:1.3,v:2,r:.4},xbow:{n:'Арбалетник',h:.75,d:1,v:2,r:.35,ai:'r',c:'#ffb35a'},garg:{n:'Гаргуйля',h:1.1,d:1.2,v:3.2,r:.45,fly:1},
- mb1:{n:'Лісник-упир',h:80,d:1.59,v:2.6,r:1.1,boss:1},mb2:{n:'Костоправ',h:100,d:1.85,v:2.4,r:1.1,boss:1},king:{n:'Безкоронний король',h:225,d:1.5,v:2.7,r:1.35,boss:2}};
+ mb1:{n:'Лісник-упир',h:80,d:1.59,v:2.6,r:1.1,boss:1},mb2:{n:'Костоправ',h:100,d:1.85,v:2.4,r:1.1,boss:1},king:{n:'Ратмор Безкоронний',h:225,d:1.5,v:2.7,r:1.35,boss:2}};
 const AREA=[
  {n:'Мертвий ліс',lv:1,m:[['zomb',4],['wolf',4],['spid',4],['bone',3]],mb:'mb1',t:'Акт I. Перша локація'},
  {n:'Затоплені катакомби',lv:6,m:[['skel',5],['ghos',3],['drown',2],['bone',2],['cult',3]],mb:'mb2',t:'Акт I. Друга локація'},
@@ -2759,7 +2895,7 @@ const RWS=[['wp',[0,4],'Світанок',{dmg:25,life:20,crit:5}],['wp',[3,8],'
  ['of',[6,1],'Останній рубіж',{arm:40,life:20,reg:2}],['of',[2,9],'Прадавня мова',{sk:1,min:30,cdr:15}],['of',[0,3],'Спритна рука',{as:12,crit:8,cm:30}]];
 const SETS_=[{n:'Остання варта',p:{ar:['Нагрудник варти',{arm:18,life:22}],of:['Заслін варти',{arm:10,life:12,dmg:6}],be:['Пояс варти',{life:20,reg:1}]},b:[{life:30,arm:20},{dmg:25,reg:3,last:1}]},
  {n:'Нічний ліс',p:{bo:['Кроки ночі',{spd:9,dod:3}],gl:['Пальці ночі',{as:9,crit:3}],am:['Око сови',{crit:4,cm:20}]},b:[{spd:8,as:10},{crit:10,proj:1,ls:1.5}]},
- {n:'Спадок Велдана',p:{wp:['Воля Велдана',{dmg:18,crit:3}],ri:['Обручка Велдана',{mana:16,dmg:8}],am:['Клятва Велдана',{life:16,sk:1}]},b:[{dmg:20,mana:25},{sk:2,aoe:20,cdr:15}]}];
+ {n:'Спадок Ратмора',p:{wp:['Воля Ратмора',{dmg:18,crit:3}],ri:['Обручка Ратмора',{mana:16,dmg:8}],am:['Клятва Ратмора',{life:16,sk:1}]},b:[{dmg:20,mana:25},{sk:2,aoe:20,cdr:15}]}];
 const ist=i=>{if(!i.so&&i.rw==null)return i.s;const o={...i.s},add=s=>{for(const k in s)o[k]=+((o[k]||0)+s[k]).toFixed(1)};for(const g of i.so||[])if(g)add(GEM[g.k].s(g.t));if(i.rw!=null)add(RWS[i.rw][3]);return o};
 const nm=i=>i.un?'Невпізнане: '+(i.sl=='ch'?'талісман':SLOT[i.sl].toLowerCase()):i.n,rcl=i=>i.rw!=null?'#d8b45a':RAR[i.r][1];
 // річ зі здобичі: гнізда, набори, «невпізнане»
@@ -2843,7 +2979,7 @@ const dsNew=lv=>mkDs(DSK[Math.random()*DSK.length|0],Math.random()<clamp((lv-8)*
 const DSI={};var dsIcon=function(k,big){const id=k+(big?'b':'');if(DSI[id])return DSI[id];const n=big?96:52,D=DSP[k],o=cnv(n,n),x=o.getContext('2d'),im=new ImageData(n,n),q=hx(D.c),R=n*.46;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=(i+.5-n/2)/R,Y=(j+.5-n/2)/R,d=Math.hypot(X,Y),p=(j*n+i)*4;if(d>1)continue;let c;if(d>.86){const l=.55+(-X-Y)*.42+hash(i,j)*.1;c=[190*l,150*l,80*l]}else{const z=Math.sqrt(1-d*d/.75),w=.5+.5*Math.sin(X*5+Y*3+Math.sin(Y*7+X*2)*1.6),l=.12+.42*w*z+.55*Math.pow(Math.max(0,1-Math.hypot(X+.32,Y+.36)*2.6),2);c=q.map(v=>v*l+Math.pow(Math.max(0,1-Math.hypot(X+.34,Y+.4)*4),2)*200)}for(let h=0;h<3;h++)im.data[p+h]=Q(Math.min(255,c[h]),i,j);im.data[p+3]=255}x.putImageData(im,0,0);const G=F(GL[D.g]('#fff4d8'),n*.62|0,n*.62|0,n*.62/48);x.shadowColor='#000';x.shadowBlur=3;x.drawImage(G,n*.19,n*.19);return DSI[id]=o.toDataURL()};
 // запас відчаю: наповнюється ударами, вбивствами й раною
 const dsAdd=v=>{if(P)P.de=Math.min(100,(P.de||0)+v)};
-function castDs(tx,ty){const i=S.p.eq.ds;if(!i){need1('Перше гніздо кільця порожнє');return false}if(P.hp<=0||P.roll>0||P.leap||P.chg||P.dcd>0)return false;const D=DSP[i.ds];if(P.de<D.co&&!S.p.inf){need1('Замало відчаю. Бий ворогів, і він повернеться.');return false}if(!S.p.inf)P.de-=D.co;const a=Math.atan2(ty-P.y,tx-P.x);P.dcd=.28;P.spin=0;P.an='cast';P.at=P.atm=.24;P.dir=dirOf(tx-P.x,ty-P.y);fx.push({k:'h',x:P.x,y:P.y,z:28,c:D.c,s:2.6,a:0,t:.25,m:.25},{k:'u',x:P.x,y:P.y,c:D.c,t:.45,m:.45,s:.9});D.f(a,tx,ty,dsM(i)*1.15);return true}
+function castDs(tx,ty){const i=S.p.eq.ds;if(!i){need1('На F поки нічого немає. Таку силу дає дух.');return false}if(P.hp<=0||P.roll>0||P.leap||P.chg||P.dcd>0)return false;const D=DSP[i.ds];if(P.de<D.co&&!S.p.inf){need1('Замало відчаю. Бий ворогів, і він повернеться.');return false}if(!S.p.inf)P.de-=D.co;const a=Math.atan2(ty-P.y,tx-P.x);P.dcd=.28;P.spin=0;P.an='cast';P.at=P.atm=.24;P.dir=dirOf(tx-P.x,ty-P.y);fx.push({k:'h',x:P.x,y:P.y,z:28,c:D.c,s:2.6,a:0,t:.25,m:.25},{k:'u',x:P.x,y:P.y,c:D.c,t:.45,m:.45,s:.9});D.f(a,tx,ty,dsM(i)*1.15);return true}
 function dsAtk(a){const i=S.p.eq.d2;if(i&&(P.dn=(P.dn||0)+1)%3==0)DSP[i.ds].b(a,dsM(i)*1.1)}
 // третє гніздо: сила вмикається сама, коли справджується умова
 const TRG={crit:['коли завдаєш критичного удару',7],hurt:['коли тебе поранили',8],kill:['за кожні вісім убитих ворогів',4],low:['коли лишається мало здоров’я',18],roll:['після перекату',5]},DTR={axe:'kill',sword:'crit',great:'low',fire:'kill',ice:'hurt',bolt:'crit',skull:'kill',blood:'low',shade:'roll',star:'crit',storm:'hurt',thorn:'hurt',plague:'kill',hammer:'hurt',knives:'roll',pack:'low',time:'low',beam:'crit'};
@@ -2853,7 +2989,7 @@ const dsBody=(i,D)=>`${demoC(i.ds)}<p>Самоцвіт Відчаю${i.t>1?', с
 const ringBody=()=>{const p=S.p,R=[['ds','1. Клавіша F',i=>DSP[i.ds].t],['d2','2. Діє завжди',i=>DSP[i.ds].p],['d3','3. Спрацьовує сам',i=>capF(TRG[DTR[i.ds]][0])]];return`<h3 style="color:#e8dcc0">Кільце Відчаю</h3>`+R.map(([k,n,f])=>{const i=p.eq[k];return`<p>${n}</p>`+(i?`<div class="pw" style="color:${DSP[i.ds].c}">${i.n}</div><p>${f(i)}</p>`:`<p class="ac">${rnOpen(k)?'Порожнє гніздо':'Дух відкриє його після боса, якщо обереш цю силу'}</p>`)}).join('')};
 // вибір самоцвіту: клік показує силу, окрема кнопка вставляє
 let fRing=null,fSl=1;
-const fW=k=>fSl<2?'ds':SLT[S.p.rq.slice(1).indexOf(k)];
+const fW=k=>fTy||'ds';
 function dsSel(k){fRing=k;for(const b of $('fc').children)b.classList.toggle('on',b.dataset.f==k);{const w=fW(k);$('fdm').innerHTML=demoC(k,w=='d2'?2:w=='d3'?3:1)}const o=$('fok');o.hidden=false;o.textContent='Вставити в кільце: '+DSP[k].n+(fSl>3?' II':'');o.style.setProperty('--c',DSP[k].c);SN.ui()}
 const dsTr=()=>Math.min(3,(fSl>3?2:1)+(self.BOT?0:S.df||0));
 function dsPick(n){fSl=n||1;const p=S.p,own=['ds','d2','d3'].map(k=>p.eq[k]&&p.eq[k].ds);if(!p.rq||p.rq[0]!=fSl)p.rq=[fSl,...(fSl==1?DS0[p.cls]:DSK.filter(k=>!own.includes(k)).sort(()=>Math.random()-.5).slice(0,3))];
@@ -2954,7 +3090,7 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 // Фінальне зведення до палітри рахує відеокарта; якщо її немає або результат інший, усе рахує процесор.
 const cv=$('c'),GPU_=(()=>{const F=/[?&#]cpu/.test(location.href),FG_=/[?&#]gpu/.test(location.href);if(F)return null;try{const c=document.createElement('canvas');c.id='cg';const G=c.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,failIfMajorPerformanceCaveat:!FG_});if(!G)return null;const I=G.getExtension('WEBGL_debug_renderer_info'),R=I?G.getParameter(I.UNMASKED_RENDERER_WEBGL):'';if(!FG_&&/swiftshader|llvmpipe|software|basic render/i.test(R))return null;return{c,G}}catch(e){return null}})(),g=cv.getContext('2d',{willReadFrequently:!GPU_}),tx=$('t'),q=tx.getContext('2d');let LW=640,LH=360,sc=2,dp=1,cam=[0,0],dark=cnv(8,8),dg=dark.getContext('2d',{willReadFrequently:!GPU_}),labels=[],hov=null;
 const PAN=74; // видима частина екрана вища за нижню панель
-let ZM=0,baseSc=2;
+let bCam=0,ZM=0,baseSc=2;
 function size(){dp=window.devicePixelRatio||1;const W=innerWidth,H=innerHeight;baseSc=Math.max(1,Math.ceil(Math.max(H/335,W/700)*dp-.05));sc=clamp(baseSc+ZM,Math.max(1,Math.ceil(W*dp/1100)),baseSc+4);LW=Math.ceil(W*dp/sc);LH=Math.ceil(H*dp/sc);cv.width=dark.width=LW;cv.height=dark.height=LH;cv.style.width=LW*sc/dp+'px';cv.style.height=LH*sc/dp+'px';const td=Math.min(2,dp);tx.width=W*td;tx.height=H*td;tx.k=td}
 addEventListener('resize',size);size();
 const iso=(x,y)=>[(x-y)*16-cam[0],(x+y)*8-cam[1]],toWorld=(cx,cy)=>{const x=cx*dp/sc+cam[0],y=cy*dp/sc+cam[1];return[(x/16+y/8)/2,(y/8-x/16)/2]};
@@ -2986,7 +3122,7 @@ function floorChunk(cx,cy,n,t){const o=cnv(256,130),x=o.getContext('2d'),wet=[],
 function floorDraw(n,t,L){if(FLC.m!==M){FLC={m:M,c:new Map()}}const K=Math.ceil(N/8);for(let cy=0;cy<K;cy++)for(let cx=0;cx<K;cx++){const a=(cx-cy)*128-cam[0]-128,b=(cx+cy)*64-cam[1];if(a>LW+48||a<-304||b>LH+112||b<-146)continue;const k=cy*32+cx;let f=FLC.c.get(k);if(!f){f=floorChunk(cx,cy,n,t);FLC.c.set(k,f);if(FLC.c.size>220)FLC.c.delete(FLC.c.keys().next().value)}
   if(f.o&&b<LH&&a<LW&&a>-256)g.drawImage(f.o,a,b);if(!calm)for(let i=0;i<f.wet.length;i+=2){const x=f.wet[i],y=f.wet[i+1],p=(x-y)*16-cam[0]-16,q_=(x+y)*8-cam[1];if(p<-32||p>LW||q_<-16||q_>LH)continue;const z=(T*.35+hash(x,y))%1;g.globalAlpha=Math.sin(z*PI)*.5;g.fillStyle='#a8dce8';g.fillRect(p+6+hash(x,y+3)*16+z*5|0,q_+5+hash(x+5,y)*6|0,4,1)}g.globalAlpha=1;
   for(let i=0;i<f.wall.length;i+=3){const x=f.wall[i],y=f.wall[i+1],p=(x-y)*16-cam[0]-16,q_=(x+y)*8-cam[1];if(p<-80||p>LW+48||q_<-16||q_>LH+112)continue;L.push([x+y+1,0,f.wall[i+2],p,q_,x,y])}}}
-function draw(){SAY=[];const n=S.tw>2&&S.tw!=5?1:S.a.n,t=scene(n),Th=TH[n];cam=[Math.round((P.x-P.y)*16-LW/2),Math.round((P.x+P.y)*8-(LH-PAN*dp/sc*.8)/2-14)];if(mode=='talk'&&TK&&TK.e){const z=TK.z*TK.z*(3-2*TK.z)*.72,e=TK.e;cam[0]+=Math.round((e.x-P.x-e.y+P.y)*16*z);cam[1]+=Math.round((e.x-P.x+e.y-P.y)*8*z)-10}if(S.tw==6)cam[1]-=96;if(shake>0&&!calm){cam[0]+=rnd(-3,3)|0;cam[1]+=rnd(-3,3)|0}
+function draw(){SAY=[];const n=S.tw==7?0:S.tw>2&&S.tw!=5?1:S.a.n,t=scene(n),Th=TH[n];cam=[Math.round((P.x-P.y)*16-LW/2),Math.round((P.x+P.y)*8-(LH-PAN*dp/sc*.8)/2-14)];if(mode=='talk'&&TK&&TK.e){const z=TK.z*TK.z*(3-2*TK.z)*.72,e=TK.e;cam[0]+=Math.round((e.x-P.x-e.y+P.y)*16*z);cam[1]+=Math.round((e.x-P.x+e.y-P.y)*8*z)-10}if(S.tw==6)cam[1]-=96;if(S.tw==2){bCam+=((boss&&boss.hp>0?1:0)-bCam)*.06;cam[1]-=Math.round(58*bCam)}else bCam=0;if(shake>0&&!calm){cam[0]+=rnd(-3,3)|0;cam[1]+=rnd(-3,3)|0}
  g.imageSmoothingEnabled=false;g.fillStyle=Th.bg;g.fillRect(0,0,LW,LH);const L=[],LG=[],lit=(a,b,r,c)=>LG.push([a,b,r,c]);labels=[];
  const s0=Math.floor(cam[1]/8)-2,s1=Math.ceil((cam[1]+LH)/8)+14,d0=Math.floor(cam[0]/16)-3,d1=Math.ceil((cam[0]+LW)/16)+3,ps=P.x+P.y,[px,py]=iso(P.x,P.y);
  floorDraw(n,t,L);
@@ -3030,7 +3166,7 @@ const gT=DEMO||mode!='play'&&mode!='pan'?null:goal_();if(gT){const w=1+Math.sin(
   // стрілка над тим, до кого вести завдання
   else if(k==9)sprite(e.k,(e.v==null?e.v=Math.random()*2|0:e.v)&&!e.boss&&LOOK[e.k]&&LOOK[e.k][0]=='human'?'die2':'die',Math.min(6+(e.v&&!e.boss&&LOOK[e.k]&&LOOK[e.k][0]=='human'?1:0),e.age*(e.boss?6:13)|0),e.dir,e.x,e.y,{t:e.out});
   else if(k==2){const[a,b]=iso(e.x,e.y);if(a<-90||a>LW+90||b<-10||b>LH+160)continue;shd(e.x,e.y,e.r*1.2);if(!DEMO&&!e.d.boss&&!e.out&&!e.sleep&&!(e.ri>0)){const w=e.r*1.35+.18;ell(e.x,e.y,w,'rgba(255,255,255,.13)');ell(e.x,e.y,w,e==hov?'#ffffff':'rgba(255,255,255,.72)',e==hov?2.4:1.4)}if(e.act=='dash'){g.strokeStyle='rgba(200,40,30,.4)';g.lineWidth=14;g.beginPath();g.moveTo(a,b);const w=iso(e.x+e.ux*5.5,e.y+e.uy*5.5);g.lineTo(w[0],w[1]);g.stroke()}
-   if(e.d.boss){const c=e.k=='mb1'?'#a8d03a':e.k=='mb2'?'#3affb0':'#ff2a48',R=e.r*1.9+.25;ell(e.x,e.y,R,c+'1c');ell(e.x,e.y,R,c+'88',1);for(let i=0;i<16;i++){const w=T*.5+i*TAU/16,[x,y]=iso(e.x+Math.cos(w)*R*.88,e.y+Math.sin(w)*R*.88);g.fillStyle=c;g.fillRect(x|0,y|0,i%4?2:4,i%4?1:2)}if(e.st!='idle'&&!calm&&Math.random()<.5)fx.push({k:'p',x:e.x+rnd(-.8,.8),y:e.y+rnd(-.8,.8),z:rnd(0,50),vx:0,vy:0,vz:rnd(40,90),c,t:.6});lit(a,b-46,92,c)}const[an,i]=fix(...anim(e)),im=sprite(e.k,an,i,e.dir||0,e.x,e.y,{t:e.fz>0?'#6fb8ff':e.cu?e.cu.c:e.out,h:e.hit>0||e==hov,a:e.k=='ghos'?.72:0,rz:e.ri>0?e.ri/.55:0,z:e.jz?e.jz:e.d.fly&&e.k!='ghos'?7+Math.sin(T*5+e.sd)*3:0});e.top=im.top-im.oy;
+   if(e.d.boss){const c=e.k=='mb1'?'#a8d03a':e.k=='mb2'?'#3affb0':'#ff2a48',R=e.r*1.9+.25;ell(e.x,e.y,R,c+'1c');ell(e.x,e.y,R,c+'88',1);for(let i=0;i<16;i++){const w=T*.5+i*TAU/16,[x,y]=iso(e.x+Math.cos(w)*R*.88,e.y+Math.sin(w)*R*.88);g.fillStyle=c;g.fillRect(x|0,y|0,i%4?2:4,i%4?1:2)}if(e.st!='idle'&&!calm&&Math.random()<.5)fx.push({k:'p',x:e.x+rnd(-.8,.8),y:e.y+rnd(-.8,.8),z:rnd(0,50),vx:0,vy:0,vz:rnd(40,90),c,t:.6});lit(a,b-46,92,c);if(BS[e.k]){lit(a,b-105,135,'#7a6e60');lit(a,b-45,125,'#5a5046')}}const[an,i]=fix(...anim(e)),im=sprite(e.k,an,i,e.dir||0,e.x,e.y,{t:e.fz>0?'#6fb8ff':e.cu?e.cu.c:e.out,h:e.hit>0||e==hov,a:e.k=='ghos'?.72:0,rz:e.ri>0?e.ri/.55:0,z:e.jz?e.jz:e.d.fly&&e.k!='ghos'?7+Math.sin(T*5+e.sd)*3:0});e.top=im.top-im.oy;
    if(e.out)lit(a,b-20,46,e.out);if(e.cu){const y=b+e.top-7,w=T*3;for(let i=0;i<4;i++){g.fillStyle=e.cu.c;g.fillRect(a+Math.cos(w+i*1.57)*6|0,y+Math.sin(w+i*1.57)*2|0,2,2)}}if(e.bn>0)flame(a,b-8,9,T+e.sd,6);if(e.d.boss)lit(a,b-30,110,'#c85040')}
   else if(k==8){shd(e.x,e.y,.42);const[an,i]=fix(...anim(e)),im=sprite(e.k,an,i,e.dir||0,e.x,e.y,{h:e.hit>0,a:e.k=='spir'||e.k=='asa'?.65:0,t:e.k=='skel'||e.k=='bone'||e.k=='knig'?'#a8e0b0':e.k=='asa'?'#8070b0':e.tur?e.col:0}),[a,b]=iso(e.x,e.y),y=b+im.top-im.oy-4;g.fillStyle='#000';g.fillRect(a-8|0,y|0,16,3);if(e.tur)lit(a,b-18,44,e.col);g.fillStyle='#3fae4a';g.fillRect(a-7|0,y+1|0,Math.ceil(14*clamp(e.hp/e.mx,0,1)),1)}
   else if(k==3){if(P.hid)continue;if(P.hp<=0){sprite(P.form||S.p.cls,'die',Math.min(6,(1.6-deadT)*9|0),P.dir,P.x,P.y);continue}shd(P.x,P.y,.5);let an='idle',i=(T*3|0)%4;if(P.roll>0){if(LOOK[P.form||S.p.cls][0]=='human'){an='roll';i=clamp((1-P.roll/RL)*9|0,0,8)}else{an='walk';i=(P.fr|0)%8;P.jz=Math.sin((1-P.roll/RL)*PI)*16}}else if(P.at>0){an=P.an||'atk';i=clamp((1-P.at/P.atm)*FR[an]|0,0,FR[an]-1)}else if(P.mv){an='walk';i=(P.fr|0)%8}else if(P.xa&&P.xa.t>0){an=P.xa.a;i=clamp((1-P.xa.t/P.xa.m)*FR[an]|0,0,FR[an]-1)}else if(P.hit>0){an='hurt';i=1}
@@ -3158,7 +3294,7 @@ function die(e){if(e.dead)return;e.dead=1;dsAdd(e.el?14:5);e.hp=0;S.p.kills++;if
 function xp(v){const p=S.p;p.xp+=v;while(p.xp>=need(p.lv)){p.xp-=need(p.lv);p.lv++;p.ap+=8;p.pt++;stats();P.hp=sf.life;P.mp=sf.mana;fx=fx.filter(f=>f.k!='t'||f.o!=P);xAn('shout',.6);lvFx(p.lv);for(let i=0;i<(calm?0:14);i++)fx.push({k:'p',x:P.x+rnd(-.35,.35),y:P.y+rnd(-.35,.35),z:rnd(20,56),vx:0,vy:0,vz:rnd(60,130),c:i%3?'#ffd860':'#fff',t:rnd(.4,.9),b:2});save()}}
 function drop(o,x,y){for(let i=0;i<12;i++){const a=rnd(0,TAU),r=rnd(.3,1.2),z=x+Math.cos(a)*r,w=y+Math.sin(a)*r;if(!sol(z,w)){o.x=z;o.y=w;break}}if(o.x==null){o.x=x;o.y=y}o.t=0;o.x0=x;o.y0=y;o.r0=rnd(2,5)*(Math.random()<.5?-1:1);dr.push(o)}
 const rar=b=>{const r=Math.random()*100;return r<1.2*b?3:r<11*b?2:r<45*b?1:0};
-function loot(e){const gg=1+sf.gold/100,B=e.d.boss,el=e.el;if(B||el||Math.random()<.3)for(let i=0;i<(B?8:el?3:1);i++)drop({k:'gold',v:Math.round((2+e.lv*1.1)*rnd(.7,1.4)*gg)},e.x,e.y);const n=B?2:e.ep?1:el?(Math.random()<.35?1:0):Math.random()<.018?1:0;if(B&&!DEMO){const nd=Math.min(4,S.a.n+2);if(S.p.rg&&!self.BOT&&nd>(S.p.rn||1))later(self.BOT?0:.4,()=>drop({k:'dsg'},e.x,e.y));else item(dsNew(e.lv),e.x,e.y)}for(let i=0;i<n;i++)item(Math.random()<.09?mkCharm(e.lv):mk2(e.lv,B&&i==0?(Math.random()<.45?3:2):Math.max(e.ep?2:el||B?1:0,rar(B||el?3.4:1.6)),S.p.cls),e.x,e.y);if(B||Math.random()<(e.ep?.5:el?.2:.012))for(let i=0;i<(B?2:1);i++)drop({k:'gem',g:Math.random()<.5?mkRune(e.lv):{k:pick(GK),t:B?2:Math.random()<.15?2:1}},e.x,e.y)}
+function loot(e){const gg=1+sf.gold/100,B=e.d.boss,el=e.el;if(B||el||Math.random()<.3)for(let i=0;i<(B?8:el?3:1);i++)drop({k:'gold',v:Math.round((2+e.lv*1.1)*rnd(.7,1.4)*gg)},e.x,e.y);const n=B?2:e.ep?1:el?(Math.random()<.35?1:0):Math.random()<.018?1:0;for(let i=0;i<n;i++)item(Math.random()<.09?mkCharm(e.lv):mk2(e.lv,B&&i==0?(Math.random()<.45?3:2):Math.max(e.ep?2:el||B?1:0,rar(B||el?3.4:1.6)),S.p.cls),e.x,e.y);if(B||Math.random()<(e.ep?.5:el?.2:.012))for(let i=0;i<(B?2:1);i++)drop({k:'gem',g:B||Math.random()<.5?mkRune(e.lv):{k:pick(GK),t:Math.random()<.15?2:1}},e.x,e.y)}
 function item(i,x,y){drop({k:'item',i},x,y);SN.loot(i.r)}
 function hurt(d,src){if(P.roll>.05&&P.hp>0&&!(P.pd>T)&&!win&&!DEMO){P.pd=T+1.2;P.pc=T+2.5;slow=Math.max(slow,.32);dsAdd(10);ring(P.x,P.y,2.6,'#fff',.4);num(P.x,P.y,'вчасно!','#ffe98a',1.3)}if(S.p.god||P.inv>0||P.roll>.05||P.leap||P.hp<=0||win)return;if(Math.random()*100<sf.dod){P.inv=.15;num(P.x,P.y,'повз','#a9d8f5');return}d*=(1-sf.arm/(sf.arm+mDm(lvA(S.a.n)+2)*7))*TOUGH[S.p.cls];if(src&&src.cu)d*=1-(src.cu.weak||0)/100;d=Math.max(1,d);if(P.es>0){const q=Math.min(P.es,d);P.es-=q;d-=q;fx.push({k:'r',x:P.x,y:P.y,r:.95,c:'#7ab0ff',t:.2,m:.2})}P.eq_=T+3;P.hp-=d;dsAdd(4);if(P.hp>0){dsTrg('hurt',src&&src.x,src&&src.y);if(P.hp<sf.life*.35)dsTrg('low',src&&src.x,src&&src.y)}P.inv=.16;P.hit=.1;shake=Math.max(shake,.1);SN.hurt();num(P.x,P.y,Math.round(d),'#ff6a6a',1.1);if(sf.thorn&&src&&src.hp>0)hit(src,sf.thorn/100,{dot:1});
  if(P.hp<=0){if(sf.last&&P.last<=0){P.last=60;P.hp=sf.life*.4;P.inv=1.5;ring(P.x,P.y,3,'#fff',.6);note('Друге дихання')}else{P.hp=0;puff(P.x,P.y,'#7a1016',30,4);deadT=1.6;SN.die()}}}
@@ -3241,7 +3377,7 @@ function control(){const w=toWorld(In.mx,In.my);let v=null;if(In.x||In.y){const 
   else if(G.d){if(!dr.includes(G.d))P.goal=null;else if(Math.hypot(G.d.x-P.x,G.d.y-P.y)<1.1){grab(G.d);P.goal=null}else busy=steer(G.d.x,G.d.y)}
   else if(G.o){if(near==G.o){P.goal=null;act()}else busy=steer(G.o.x,G.o.y+.3)}}
  return v||busy||null}
-function grab(d){if(d.k=='gem'){if(!put(gemItem(d.g))){note('Сумка повна','#ff8a7a');return}note(GEM[d.g.k].n+(isR(gemItem(d.g))?'':' '+d.g.t),GEM[d.g.k].c)}else{if(!put(d.i)){note('Сумка повна','#ff8a7a');return}note(nm(d.i),rcl(d.i));if(d.i.sl=='ch')stats()}flyIn(d);d.x=NaN;SN.drop();save();dots()}
+function grab(d){if(d.k=='gem'){if(!put(gemItem(d.g))){note('Сумка повна','#ff8a7a');return}note(GEM[d.g.k].n+(isR(gemItem(d.g))?'':' '+d.g.t),GEM[d.g.k].c)}else{if(!put(d.i)){note('Сумка повна','#ff8a7a');return}note(nm(d.i),rcl(d.i));if(d.i.sl=='ch')stats()}flyIn(d);d.x=NaN;save();dots()}
 // скриню відчиняють самі: клік по ній або по напису
 function chestOpen(o){S.a.ch.push(o.i);o.ot=T;SN.drop();const L=lvA(S.a.n)+2;for(let i=0;i<5;i++)drop({k:'gold',v:Math.round((3+L)*rnd(1,2))},o.x,o.y);for(let i=0;i<1;i++)item(Math.random()<.12?mkCharm(L):mk2(L,rar(2.6),S.p.cls),o.x,o.y);if(Math.random()<.25)drop({k:'gem',g:Math.random()<.5?mkRune(L):{k:pick(GK),t:1}},o.x,o.y);if(!self.BOT){xAn('pick',.4);P.dir=dirOf(o.x-P.x,o.y-P.y);save()}}
 function act(){if(!near)return;const k=near.k;if(k=='chest'){if(!S.a.ch.includes(near.i))chestOpen(near)}else if(k=='merch')npcOpen('merch','Крамар',[['Показати товар',shop]]);else if(k=='stash'){SN.ui();panels('stashp','inv')}else if(k=='npc')talk(near.n);else if(k=='book')openBook();else if(k=='gate'&&!self.BOT&&!S.a.q&&AK.cur!=TST){note('Спершу візьми завдання в духа. Портал до нього в таборі.','#ffd95e')}else if(k=='gate')travel(0);else if(k=='tp')(S.tw==4?(S.a.ret=S.a.den,travel(0)):travel(S.tw==3?1:0));else if(S.tw==2||S.a.bd)nextArea();else travel(2)}
@@ -3388,7 +3524,7 @@ function mStep(c,o,k,i,t,hot){if(k=='doom'){mDoom(c,o,i,t,hot);return}const K=TR
 function mBus(c,out){const I=c.createGain(),w=c.createGain(),cv=c.createConvolver(),R=c.sampleRate,n=R*2.6|0,b=c.createBuffer(2,n,R),cp=c.createDynamicsCompressor();for(let h=0;h<2;h++){const d=b.getChannelData(h);let l=0;for(let i=0;i<n;i++){l=l*.55+(Math.random()*2-1)*.45;d[i]=l*Math.pow(1-i/n,2.8)}}cv.buffer=b;w.gain.value=.85;cp.threshold.value=-16;cp.ratio.value=5;const M=c.createGain();I.connect(cp);I.connect(cv);cv.connect(w).connect(cp);cp.connect(M).connect(out);return{I,M}}
 const MV=[0,.05,.115];
 function mDoom(c,o,i,t,L){const e=60/96/2,s=i%8,b=(i/8|0)%4,ch=TRK.doom.ch[b],B=e*8;if(L<0)return;if(L==0){if(s==0){mPad(c,o,t,[50,57,62+(b%2)*3],B,.035);mBell(c,o,t+e*2,[74,77,72,69][b],.05)}if(s==5)mBell(c,o,t,[81,79,77,76][b],.03);return}if(L>3){const m=[50,0,51,50,0,45,0,0,50,0,53,51,0,50,0,0][(i%16)];if(m){mStr(c,o,t,m,e*2.4,.17);mStr(c,o,t,m+12,e*2,.1);mChoir(c,o,t,m+12,e*2,.1)}}if(s==0){mPad(c,o,t,[ch[1],ch[2],ch[1]+12],B,.05+L*.012);mPad(c,o,t,[ch[1]-.2],B,.05);if(L>0)mChoir(c,o,t,ch[3]+12,B*.95,.05+L*.03);if(L>1)mChoir(c,o,t,ch[2]+24,B*.95,.03+L*.02);if(L>2)mChoir(c,o,t,ch[1]+37-(b%2),B*.95,.07)}if(s==0||s==1)mDrum(c,o,t,(s?.35:.6)+L*.1);if(L>0&&s%2==0||L>1)mStr(c,o,t,ch[1]+12+(s%4==3?1:0)+(L>2&&s>5?12:0),e*.9,.05+L*.022);if(L>1&&(s==4||s==6))mDrum(c,o,t,.3+L*.08,1);if(L>2)mDrum(c,o,t,.22+s*.03,1);if(s==0&&b%2==0)mBell(c,o,t,50,.07)}
-function mWant(){if(mode=='cine'&&CN&&(CN.id=='intro'||CN.l[CN.i].v))return'doom';if(['menu','sel','cine','pc'].includes(mode)||!S||!P)return'menu';if(S.tw==1)return'camp';if(S.tw==5)return'a0';if(S.tw==6)return'doom';if(S.tw>2)return'a1';if(S.tw==2)return boss?'boss':'a'+S.a.n;return'a'+S.a.n}
+function mWant(){if(mode=='cine'&&CN&&(CN.id=='intro'||CN.l[CN.i].v))return'doom';if(['menu','sel','cine','pc'].includes(mode)||!S||!P)return'menu';if(S.tw==1)return'camp';if(S.tw==5)return'a0';if(S.tw==6)return'doom';if(S.tw==7)return'a0';if(S.tw>2)return'a1';if(S.tw==2)return boss?'boss':'a'+S.a.n;return'a'+S.a.n}
 function mTick(){if(!AC||AC.state!='running')return;const c=AC,n=c.currentTime;if(!MUS.bus)MUS.bus=mBus(c,c.destination);MUS.bus.M.gain.setTargetAtTime(MV[MUS.vol]*(MUS.cur=='doom'?3.2:mode=='msg'?.7:1),n,.25);if(!MUS.vol){MUS.cur=null;MUS.g=null;return}
  const w=mWant();if(w!=MUS.cur){if(MUS.g){const g=MUS.g;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+1.6);setTimeout(()=>g.disconnect(),2600)}MUS.cur=w;MUS.i=0;MUS.t=n+.12;const g=MUS.g=c.createGain();g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(w=='doom'?.72:1,n+(w=='boss'||w=='doom'?.3:2));g.connect(MUS.bus.I)}
  MUS.hot=MUS.cur=='doom'?(CN?CN.id=='intro'?[1,1,0,3,2,2,3,2,4,-1][CN.i]:3:3):mode=='play'&&P&&es.some(e=>e.hp>0&&e.st!='idle'&&!e.sleep&&Math.hypot(e.x-P.x,e.y-P.y)<9)?1:0;if(MUS.t<n)MUS.t=n+.05;
@@ -3416,6 +3552,9 @@ SN.die=()=>rich('die',.08,(c,o,t)=>{sO(c,o,t,.34,.34,'sawtooth',150,42);sN(c,o,t
 SN.hurt=()=>rich('hurt',.12,(c,o,t)=>{sO(c,o,t,.18,.4,'triangle',170,70);sN(c,o,t,.1,.24,'lowpass',1600,400)});
 // чим рідкісніша річ, тим довший передзвін
 SN.loot=r=>rich('loot',.25,(c,o,t)=>{if(r<2){sO(c,o,t,.08,.1,'triangle',900,1300);return}const N_=r==2?[74,81]:r==3||r==4?[69,74,78,81,86]:[62,69,74,78,81,86,93];N_.forEach((m,i)=>{mBell(c,o,t+i*.075,m,.11);if(r>2)mPluck(c,o,t+i*.075,m-12,.16)});if(r>2){mChoir(c,o,t+.2,N_[2],1.4,.09);mChoir(c,o,t+.2,N_[0],1.4,.09);sN(c,o,t,1.1,.07,'highpass',6000,9000)}});
+
+// жодного дзвону, коли щось підбираєш чи отримуєш
+SN.gold=SN.loot=SN.know=()=>{};
 </script><script>// Сюжет: сцени складені з ігрових фігур, текст друкується знизу.
 const FEM=['ama','sor','asa','spe'],WHO=Object.fromEntries(['bar','ama','sor','nec','dru','asa','pal','spe'].map(k=>[k,FEM.includes(k)?'З тих, кого привели на ритуал, вижила лише ти. І прокинулася сама, посеред лісу.':'З тих, кого привели на ритуал, вижив лише ти. І прокинувся сам, посеред лісу.']));
 const TALE={
@@ -3436,7 +3575,7 @@ const TALE={
  a1:()=>[{s:'crypt',x:'Під лісом лежать королівські катакомби. Коли король відмовився вмирати, вода піднялася, і предки прокинулися разом з нею. Костоправ складає з них нову армію.'}],
  a2:()=>[{s:'hall',x:'Цитадель. За цими стінами чутно, як б’ється серце, але це не серце короля. Збери останні осколки, і він відчує тебе. Він чекав на корону дуже довго.'}],
  end:()=>[
-  {s:'fall',x:'Меч Велдана падає на камінь. Уперше за сто років король бачить світанок. «Дякую», каже він і розсипається на порох.'},
+  {s:'fall',x:'Меч Ратмора падає на камінь. Уперше за сто років король бачить світанок. «Дякую», каже він і розсипається на порох.'},
   {s:'whole',x:'Осколки сходяться, і корона знову ціла. На ній проступають літери. Це ім’я твого предка.'},
   {s:'gem2',x:'Але на троні лишився камінь. Він теплий. Він б’ється. І тепер він шепоче твоє ім’я.'},
   {s:'gem',x:'А далеко на півночі, під кригою, відгукнувся інший. Синій. Холодний. Королева досі тримає його в руках.',blue:1},
@@ -3889,7 +4028,7 @@ const NQ={
   ['Чого ти боїшся?',[['b','Неоплачених рахунків.'],['h','А якщо серйозно?'],['b','Тиші після бою. Тоді рахуєш своїх.']]],
   ['Що там, за брамами?',[['b','Ми тримали міст, нас було три сотні. А потім звідти дихнуло.'],['b','Залізо взялося іржею, а люди чорніли просто на очах.'],['h','А ти?'],['b','А я відтоді не стою на мостах.']]]]},
  eld:{hi:['Підійди ближче. Корона тебе вже знає.','Ти ще живий. Це хороша новина для всіх нас.'],q:[
-  ['Розкажи про короля Велдана.',[['b','Він був добрим королем. Доки не прийняв подарунок: червоний камінь, теплий, наче серце.'],['b','Камінь попросив їсти. Король нагодував його ворогами. Потім друзями. Потім усіма.'],['b','Королева розбила корону об сходи трону. А він сидить там досі й гниє разом із троном.']]],
+  ['Розкажи про короля Ратмора.',[['b','Він був добрим королем. Доки не прийняв подарунок: червоний камінь, теплий, наче серце.'],['b','Камінь попросив їсти. Король нагодував його ворогами. Потім друзями. Потім усіма.'],['b','Королева розбила корону об сходи трону. А він сидить там досі й гниє разом із троном.']]],
   ['Хто прислав королю камінь?',[['b','Той, хто лежить під нами. Цей камінь то шматок його серця.'],['h','Як його спинити?'],['b','Закрий брами. Погаси всі три камені. А тоді спустися до нього й доверши те, що почав твій предок.']]],
   ['Чому саме я?',[['b','Бо гниль тебе не бере. Ти нащадок того, хто поховав бога.'],['h','А якщо я не впораюся?'],['b','Тоді згниє все. Іди вже, не лякай старого.']]]]}};
 function npcOpen(k,nm,act_,first){const D=NQ[k],hi=pick(D.hi),bye=['Бувай',()=>{TK=null;show('play')}],home=t=>tkOpen({sp:k,nm,vx:k,l:[['b',t]],bt:[...act_.map(([n,f])=>[n,()=>{TK=null;show('play');f()}]),...D.q.map(([q,a])=>[q,()=>tkOpen({sp:k,nm,vx:k,l:a||[['b',ETX[S.a.n].replace(/[«»]/g,'')],['b','Осколків у тебе: '+S.a.sh.filter(Boolean).length+' із 3.']],bt:[['Ще питання',()=>home(pick(['Питай.','Слухаю.','Ну?']))],bye]})]),bye]});home(first||hi)}
@@ -3957,7 +4096,7 @@ $('fok').onclick=()=>dsTake();
 {const na0=newArea;newArea=function(n){na0(n);if(self.BOT){const p=S.p,d=DS0[p.cls];p.rg=1;p.rn=Math.max(p.rn||1,n+1);if(!p.eq.ds)p.eq.ds=mkDs(d[0],1);if(n>0&&!p.eq.d2)p.eq.d2=mkDs(d[1],1);if(n>1&&!p.eq.d3)p.eq.d3=mkDs(d[2],1)}}}
 </script><script>// Перший акт: три великі завдання, свій табір під кожну локацію, лігво й серця гнилі на аренах.
 const CMP=['Табір вигнанців','Останнє сховище','Двір цитаделі'],BLN=['Мідний дзвін','Срібний дзвін','Чорний дзвін'],BLA=['мідний','срібний','чорний'],BLC=['#d08a40','#c8d8e8','#5a5468'];
-const placeN=()=>S.tw==2?'Арена':S.tw==5?'Мертвий ліс':S.tw==6?'???':S.tw==3?'Безодня':S.tw==4?'Лігво гнилі':S.tw?CMP[S.a.n]:AREA[S.a.n].n;
+const placeN=()=>S.tw==2?'Арена':S.tw==5?'Мертвий ліс':S.tw==6?'???':S.tw==7?(S.a.n==1?'Лісова стежка':'Дорога до цитаделі'):S.tw==3?'Безодня':S.tw==4?'Лігво гнилі':S.tw?CMP[S.a.n]:AREA[S.a.n].n;
 const bellO=()=>[[1,0,2],[2,1,0],[0,2,1],[1,2,0]][S.a.seed%4],bellP=()=>(S.a.bl||[]).length,sqd=()=>!!S.a.sqd;
 LOOK.chron=['human',27,{b:.9,skin:'#d8b894',cl:'#4a3a5a',robe:'#54426a',trim:'#c8b070',leg:'#222222',boot:'#33261a',gl:'#d8b894',he:'hair',hc:'#8a8078',beard:'#a8a098',wp:'staff',wc:'#a8d8ff'}];
 LOOK.hrt=['golem',34,{cl:'#5c6a26',dk:'#2a3210',eye:'#e0ff60'}];
@@ -4053,7 +4192,7 @@ function qDraw(e,a,b,put,lit){if(!DEMO&&QNR[e.k]>1&&e.k!='hgt'&&!qOpen())return 
  if(e.k=='alt'){put(ob('shrine'));const y=b-58+Math.sin(T*2)*4;if(!sqd()){g.save();g.translate(a|0,y|0);g.rotate(-.5);for(const[o,c,h]of[[2,'#0a0604','#0a0604'],[0,'#6b4828','#8a909c']]){g.fillStyle=c;g.fillRect(-3-o,-4-o,6+o*2,40+o*2);g.fillStyle=h;g.fillRect(-17-o,-18-o,34+o*2,17+o*2)}g.fillStyle='#d0d8e4';g.fillRect(-15,-16,30,3);g.fillStyle='#ff9a30';g.fillRect(-4,-14,8,8);g.restore();lit(a,y,110,'#ffb040')}lb(100,sqd()?'Порожній вівтар':'Молот предка','#ffcf80');return 1}
  return 0}
 /* --- журнал завдань --- */
-function journal(){const R=[],n=S.a.n,ph=S.done?9:qPh(),RF=['Розломи в Мертвому лісі','Розломи в катакомбах','Розломи в цитаделі'];for(let i=0;i<3;i++){R.push([RF[i],'Закрий три розломи й забери осколки корони',i,1],[SQN[i],SQT[i],i,2],[['Серце Лісника','Серце Костоправа','Серце Велдана'][i],['Здолай Лісника за вогняною брамою.','Здолай Костоправа в кінці катакомб.','Здолай короля Велдана на його троні.'][i],i,3])}
+function journal(){const R=[],n=S.a.n,ph=S.done?9:qPh(),RF=['Розломи в Мертвому лісі','Розломи в катакомбах','Розломи в цитаделі'];for(let i=0;i<3;i++){R.push([RF[i],'Закрий три розломи й забери осколки корони',i,1],[SQN[i],SQT[i],i,2],[['Серце Лісника','Серце Костоправа','Серце Ратмора'][i],['Здолай Лісника за вогняною брамою.','Здолай Костоправа в кінці катакомб.','Здолай короля Ратмора на його троні.'][i],i,3])}
  const dn=([,,i,k])=>S.done||i<n||i==n&&(k<ph||k==3&&S.a.bd),cu=([,,i,k])=>!S.done&&i==n&&k==ph&&!(k==3&&S.a.bd),D=R.filter(dn).length,L=R.filter(r=>dn(r)||cu(r)).reverse();
  msg('Журнал завдань','',[['Грати далі',()=>show('play')]]);$('mp').innerHTML=`<p>${'Виконано'}: ${D} / 9</p><div class="jl">`+(ph==0?`<div class="jq cu"><b>Голос із безодні</b><span>Поговори з духом. Він дасть нове завдання.</span></div>`:'')+L.map(r=>{const d=dn(r);return`<div class="jq${d?' dn':' cu'}"><b>${r[0]}</b><span>${r[1]}</span>${d?'':`<i>${qDone()&&r[3]<3?'Повернися до духа по нове завдання':r[3]==1?'Закрий розломи: '+S.a.sh.filter(Boolean).length+' / 3':r[3]==2?sqText():''}</i>`}<small>${d?'Виконано':''}</small></div>`}).join('')+'</div>';msgK='p'}
 addEventListener('keydown',e=>{if(e.repeat||/INPUT|TEXTAREA/.test(e.target.tagName)||e.code!='KeyJ')return;if(mode=='play'&&S&&P){SN.ui();journal()}else if(mode=='msg'&&document.querySelector('.jl'))show('play')});
@@ -4336,8 +4475,8 @@ const ctF=control;control=function(){if(KD||P.fall!=null){In.f=false;In.r=In.l=0
 // безодня: уламок каміння висить у порожнечі, довкола повільно пливуть іскри
 const abF=step;step=function(dt){abF(dt);if(DEMO||!P||S.tw!=3||calm||fx.length>200)return;for(let i=0;i<2;i++)if(Math.random()<.5)fx.push({k:'p',x:P.x+rnd(-22,22),y:P.y+rnd(-22,22),z:rnd(-20,60),vx:rnd(-.2,.2),vy:rnd(-.2,.2),vz:rnd(170,240),c:pick(['#5a48a0','#8a70ff','#3a3070','#c8b8ff']),t:rnd(1,1.9),b:pick([1,2,2,3])})};
 function shadeFx(e,a,b,lit){if(S.tw==3){const n=scN();scroll_(g,a|0,b-104+Math.sin(T*1.4)*3|0,112,26,.95+n*3.7*.28,T,0);lit(a,b-100,60+n*26,'#ffc860')}ell(e.x,e.y,1.1,'#8a70ff',1.5);for(let i=0;i<9;i++){const p=(T*.5+i/9)%1,w=i*2.4;g.globalAlpha=(1-p)*.6;g.fillStyle=i%3?'#1a1430':'#6a5aa8';const z=3+(1-p)*4|0;g.fillRect(a+Math.cos(w+T)*(7+p*13)-z/2|0,b-6-p*44|0,z,z)}g.globalAlpha=1}
-const HRT=['Серце Лісника','Серце Костоправа','Серце Велдана'],scN=()=>Math.min(3,Math.max(0,(S.p.rn||1)-1));
-const SHL={2:[['b','Серце Лісника. Саме воно й потрібне.'],['h','Навіщо воно тобі?'],['b','Сувій їсть їхню силу. Дивися: перші руни вже горять.'],['b','А тепер твоя черга. Три самоцвіти. Обирай один.']],3:[['b','Серце Костоправа. Сувій уже дихає.'],['h','Богові це не сподобається.'],['b','Він уже ворушиться. Йому страшно.',1],['b','Знову три самоцвіти. Обирай один.']],4:[['b','Серце Велдана. Усі три.'],['h','Тепер його можна вбити?'],['b','Ще ні. Сувій зробив його слабшим, але в інших краях є інші серця.'],['b','Візьми самоцвіт, сильніший за попередні. Шлях буде довгий.']]};
+const HRT=['Серце Лісника','Серце Костоправа','Серце Ратмора'],scN=()=>Math.min(3,Math.max(0,(S.p.rn||1)-1));
+const SHL={2:[['b','Серце Лісника. Саме воно й потрібне.'],['h','Навіщо воно тобі?'],['b','Сувій їсть їхню силу. Дивися: перші руни вже горять.'],['b','А тепер твоя черга. Три самоцвіти. Обирай один.']],3:[['b','Серце Костоправа. Сувій уже дихає.'],['h','Богові це не сподобається.'],['b','Він уже ворушиться. Йому страшно.',1],['b','Знову три самоцвіти. Обирай один.']],4:[['b','Серце Ратмора. Усі три.'],['h','Тепер його можна вбити?'],['b','Ще ні. Сувій зробив його слабшим, але в інших краях є інші серця.'],['b','Візьми самоцвіт, сильніший за попередні. Шлях буде довгий.']]};
 function shadeGive(n){if(self.BOT||!SHL[n]){dsPick(n);return}let x=P.x,y=P.y;for(const[u,v]of[[1.2,-1.2],[-1.2,1.2],[1.5,0],[0,-1.5],[-1.4,-.4],[0,1.5]])if(!sol(P.x+u,P.y+v)){x=P.x+u;y=P.y+v;break}
  const o={k:'npc',n:'tin',x,y,tmp:1};M.obj=M.obj.filter(q=>!q.tmp);M.obj.push(o);puff(x,y,'#2a2048',30,2.6,50);ring(x,y,2.2,'#8a70ff',.6);SN.zap();P.dir=dirOf(x-P.x,y-P.y);P.goal=null;
  tkOpen({sp:'tin',nm:NPC.tin.n,vx:'tin',l:SHL[n],bt:[['Обрати самоцвіт',()=>{TK=null;show('play');dsPick(n)}]]})}
@@ -4357,12 +4496,12 @@ function spTalk(op){const n=S.a.n;if(bWait())return bTalk();
  if(spGift())return op(SPG[n],[['Узяти подарунок',()=>{TK=null;show('play');S.a.sg=1;const p=S.p;let t;if(n==0){p.flm++;p.mlm++;p.fl=p.flm;p.ml=p.mlm;t='Фляг здоров’я й мани тепер на одну більше'}else if(n==1){p.ap+=10;t='Отримано характеристики: 10'}else{p.pt+=2;t='Отримано очки вмінь: 2'}dots();stats();save();xAn('shout',.6);flash=.3;SN.know();gain('#b090ff',`<i class="ry"></i><h3>Подарунок духа</h3><div class="bx">${t}</div>`,4);later(4.4,()=>{if(mode=='play'&&S.tw==3&&spWait())qTalk(NPC.tin)})}]]);
  qTalk(NPC.tin)}
 // що дух каже, коли нового завдання ще немає
-function spStat(op,s){const sc=['b','Серць у сувої: '+scN()+' із 3.'],end=['Бувай',()=>{TK=null;show('play')}];op(S.done?[sc,['b','Бог уже слабший, але ще не настільки, щоб його вбити. Решта сердець далі, за холодом.'],['b','Чекай.',1]]:qSt()>1?[sc,['b',['Брама відчинена. Лісник за нею. Принеси мені його серце.','Брама відчинена. Костоправ за нею. Принеси мені його серце.','Брама відчинена. Велдан за нею. Принеси мені його серце.'][S.a.n]],['b','Убий його.',1]]:[sc,['b',s],['b','Портал до мене завжди стоїть у таборі.']],[end])}
+function spStat(op,s){const sc=['b','Серць у сувої: '+scN()+' із 3.'],end=['Бувай',()=>{TK=null;show('play')}];op(S.done?[sc,['b','Бог уже слабший, але ще не настільки, щоб його вбити. Решта сердець далі, за холодом.'],['b','Чекай.',1]]:qSt()>1?[sc,['b',['Брама відчинена. Лісник за нею. Принеси мені його серце.','Брама відчинена. Костоправ за нею. Принеси мені його серце.','Брама відчинена. Ратмор за нею. Принеси мені його серце.'][S.a.n]],['b','Убий його.',1]]:[sc,['b',s],['b','Портал до мене завжди стоїть у таборі.']],[end])}
 // старійшина тільки вітається й показує дорогу до духа
-function eldTalk(){const F=!S.p.eh;S.p.eh=1;save();tkOpen({sp:'eld',nm:NPC.eld.n,vx:'eld',l:F?[['b','О, привіт. А ти що тут робиш? До нас давно ніхто живий не заходив.'],['h','Мене прислав дух. Треба вбити сторожів бога. Головний у них король Велдан.'],['b','Ха! Отак одразу, головного? До нього ще треба дійти.'],['b','Нам тут пощастило. Гниль до нас ще не дійшла. Але вона вже за лісом.'],['b','Щоб її спинити, доведеться йти просто крізь заражені землі.'],['b','Слухай духа. Він скаже, що робити, а портал до нього стоїть у нас.']]:[['b',spWait()?'Дух кличе. Портал до нього тут, у таборі.':'Дух уже все сказав. Ворота он там.']],bt:[['Розпитати',()=>npcOpen('eld',NPC.eld.n,[],'Питай.')],['Бувай',()=>{TK=null;show('play')}]]})}
+function eldTalk(){const F=!S.p.eh;S.p.eh=1;save();tkOpen({sp:'eld',nm:NPC.eld.n,vx:'eld',l:F?[['b','О, привіт. А ти що тут робиш? До нас давно ніхто живий не заходив.'],['h','Мене прислав дух. Треба вбити сторожів бога. Головний у них король Ратмор.'],['b','Ха! Отак одразу, головного? До нього ще треба дійти.'],['b','Нам тут пощастило. Гниль до нас ще не дійшла. Але вона вже за лісом.'],['b','Щоб її спинити, доведеться йти просто крізь заражені землі.'],['b','Слухай духа. Він скаже, що робити, а портал до нього стоїть у нас.']]:[['b',spWait()?'Дух кличе. Портал до нього тут, у таборі.':'Дух уже все сказав. Ворота он там.']],bt:[['Розпитати',()=>npcOpen('eld',NPC.eld.n,[],'Питай.')],['Бувай',()=>{TK=null;show('play')}]]})}
 
 /* --- список завдань на екрані --- */
-const HRN=['Лісника','Костоправа','Велдана'];
+const HRN=['Лісника','Костоправа','Ратмора'];
 function qTrack(){if(!S||!P||S.tw==6)return[];const n=S.a.n,q=qSt(),sh=S.a.sh.filter(Boolean).length,o=(x,d)=>({x,d}),R=[];
  if(S.tw==5)return[{m:1,t:'Пробудження',l:S.kdS?[o('Іди стежкою крізь ліс',1),o('Підійди до табору')]:[o('Іди стежкою крізь ліс')]}];
  if(!S.p.rg)return[{m:1,t:'Голос із безодні',l:[o('Поговори з духом')]}];
@@ -4598,7 +4737,7 @@ const ctG=control;control=function(){if(XB||GS){In.f=false;In.r=In.l=0;In.d=-1;I
 /* --- малюнок: велетень у синьому вогні й ланцюги --- */
 const qdG=qDraw;qDraw=function(e,a,b,put,lit){if(e.k!='god')return qdG(e,a,b,put,lit);const O=GS;if(!O)return 1;const up=O.up?Math.min(1,(T-O.up)/.7):0,go=O.go?clamp((T-O.go)/2.2,0,1):0,al=up*(1-go),br=Math.sin(T*1.3)*2,yy=b-go*30;
  g.save();g.globalCompositeOperation='lighter';if(up)for(let i=0;i<13;i++){const x=a+(i-6)*17,h=(120+Math.sin(T*3+i*1.7)*30+hash(i,2)*60)*al,w=13+Math.sin(T*5+i)*3;for(const[k,c]of[[1,'#0c2a70'],[.66,'#2a70e0'],[.34,'#a8e4ff']]){g.globalAlpha=.34*al;g.fillStyle=c;g.beginPath();g.moveTo(x-w*k,b+4);g.quadraticCurveTo(x-w*k+Math.sin(T*6+i)*6,b-h*k*.5,x+Math.sin(T*4+i)*9,b-h*k);g.quadraticCurveTo(x+w*k,b-h*k*.5,x+w*k,b+4);g.fill()}}g.restore();lit(a,b-80,260*al+20,'#4a9aff');lit(a,b-30,120*al+10,'#a8e4ff');
- if(al>0){const cu=O.st==2&&O.t<4.4,im=frame('god',cu?'cast':'idle',cu?Math.min(4,O.t*5|0):(T*2|0)%4,1);g.globalAlpha=al;g.drawImage(im,a-im.width/2|0,yy-im.oy+br*.5|0);g.globalAlpha=1}
+ if(al>0){const cu=O.st==2&&O.t<4.4,im=frame('god',cu?'cast':'idle',cu?Math.min(6,O.t*4|0):(T*7|0)%8,1);g.globalAlpha=al;g.drawImage(im,a-im.width/2|0,yy-im.oy+br*.5|0);g.globalAlpha=1}
  // очі світяться ще до того, як видно його самого
  if(O.eye&&!go){const k=Math.min(1,(T-O.eye)/.5),h=yy-119;if(up<1)for(const s of[-1,1]){g.globalAlpha=k*(1-up);g.fillStyle='#c8f4ff';g.fillRect(a+s*4-2|0,h+14|0,4,3);lit(a+s*6,h+14,50*k,'#6ac8ff')}g.globalAlpha=1}
  return 1};
@@ -4613,5 +4752,105 @@ const tpG=testP;testP=function(){tpG();const b=document.createElement('button');
 
 // головного не видно в обличчя: лише голос і напис
 const tkL0=talkL;talkL=function(){tkL0();const h=TK&&TK.sp=='god'&&TK.l[TK.i][0]=='b';$('talk').classList.toggle('nof',!!h)};
+</script><script>// Самоцвіти: у кожного класу своя сімка. Дає їх лише дух, і тип сили обираєш ти сам.
+const gQ=(s,x,y,r,c)=>s=='rock'?(puff(x,y,'#8a7050',4,3,10),shards(x,y,['#7a6248','#5a4836'],2,4,4)):fx.push({k:'q',s,x,y,r:r||.8,t:.7,m:.7,c});
+const mini_=(k,t,m,mx)=>{const id='g'+k,w=al.filter(z=>z.id==id);if(w.length>=mx)w[0].hp=0;const h=sf.life*(k=='ursa'?1.4:.6);al.push({id,ttl:t,k,x:P.x+rnd(-1.2,1.2),y:P.y+rnd(-1.2,1.2),hp:h,mx:h,m,d:{},st:'chase',mv:0,fr:0,sd:rnd(0,9),dir:P.dir,v:k=='ursa'?4.6:5.2,r:.4,cd:.2,t:0,hit:0});ring(P.x,P.y,1.4,'#ffe0a0',.4)};
+const bmC_=(a,L,w,m,n,c,el)=>{const X=P.x,Y=P.y;fx.push({k:'bm',x:X,y:Y,a,r:L,c,s:w,t:n*.09+.12,m:n*.09+.12});for(let i=0;i<n;i++)later(i*.09,()=>{for(const e of es)if(e.hp>0&&!e.sleep){const dx=e.x-X,dy=e.y-Y,u=dx*Math.cos(a)+dy*Math.sin(a),v=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(u>0&&u<L&&v<w*.6+e.r)hit(e,m,{el,dot:i>0})}shake=Math.max(shake,.06)})};
+const GE=c=>({
+ fan:(k,el,n,sp,m,o,v)=>({f:(a,x,y,M)=>{for(let i=0;i<n;i++)later(i*.02,()=>dShot(a+(i-(n-1)/2)*sp,v||12,m*M,{k,c,el,...o}));(el=='l'?SN.zap:SN.atk)()},b:(a,M)=>dShot(a,v||12,.85*M,{k,c,el,...o})}),
+ ring:(k,el,n,w,m,o,h)=>h?{f:(a,x,y,M)=>{for(let i=0;i<7;i++)ham_(a+i*TAU/7,1.3*M)},b:(a,M)=>ham_(a,.7*M)}:({f:(a,x,y,M)=>{for(let q=0;q<w;q++)later(q*.16,()=>{for(let i=0;i<n;i++)dShot(a+i*TAU/n+q*.2,11,m*M,{k,c,el,t:1.1,...o});SN.atk()})},b:(a,M)=>{for(let i=0;i<4;i++)dShot(a+i*PI/2,11,.42*M,{k,c,el,t:.9,...o})}}),
+ line:(s,el,n,L,m,o)=>({f:(a,x,y,M)=>{for(let q=0;q<n;q++)line_(a+(q-(n-1)/2)*.26,L,.035,(p,z,i)=>{gQ(s,p,z,.7+i*.03,c);dR(p,z,.95,m*M,{el,...o})});SN.boom()},b:(a,M)=>line_(a,4.6,.04,(p,z)=>{gQ(s,p,z,.7,c);dR(p,z,.85,.75*M,{el,...o})})}),
+ nova:(s,el,Rd,m,o)=>({f:(a,x,y,M)=>{const X=P.x,Y=P.y;for(let r=1.4;r<Rd;r+=1.15)later((r-1.4)*.09,()=>{for(let i=0;i<r*4;i++){const w=i/(r*4|0)*TAU+r;gQ(s,X+Math.cos(w)*r,Y+Math.sin(w)*r,.75,c)}ring(X,Y,r+.4,c,.3)});SN.boom();shake=.25;dR(X,Y,Rd,m*M,{el,...o})},b:(a,M)=>{for(let i=0;i<6;i++)gQ(s,P.x+Math.cos(i*1.05)*1.5,P.y+Math.sin(i*1.05)*1.5,.6,c);ring(P.x,P.y,2,c,.3);dR(P.x,P.y,2.1,.7*M,{el,...o})}}),
+ met:(el,n,r,m)=>({f:(a,x,y,M)=>{const[p,q]=dAt(x,y,9);for(let i=0;i<n;i++)fire.push({k:'met',x:p+(i?rnd(-r,r):0),y:q+(i?rnd(-r,r):0),r:1.7,t:.45+i*.12,m:m*M,el});SN.cast()},b:(a,M)=>{const e=near_(P.x+Math.cos(a)*3,P.y+Math.sin(a)*3,5);if(e)fire.push({k:'met',x:e.x,y:e.y,r:1.3,t:.35,m:M,el})}}),
+ zone:(el,g,r,t,m)=>({f:(a,x,y,M)=>{const[p,q]=dAt(x,y,9);fire.push({k:'rain',x:p,y:q,r,t,n:0,m:m*M,el,g});SN.cast()},b:(a,M)=>fire.push({k:'rain',x:P.x+Math.cos(a)*2.2,y:P.y+Math.sin(a)*2.2,r:1.5,t:1.6,n:0,m:.4*m*M,el,g})}),
+ mini:(k,n,t,m,mx)=>({f:(a,x,y,M)=>{for(let i=0;i<n;i++)mini_(k,t,m*M,mx);SN.cast()},b:(a,M)=>mini_(k,4.5,m*.4*M,mx)}),
+ beam:(n,L,w,m,el)=>({f:(a,x,y,M)=>{for(let i=0;i<n;i++)bmC_(a+(i-(n-1)/2)*.3,L,w,m*M,6,c,el);SN.zap()},b:(a,M)=>bmC_(a,6,.55,.42*M,2,c,el)}),
+ sky:(n,m)=>({f:(a,x,y,M)=>{const[p,q]=dAt(x,y,9);for(let i=0;i<n;i++)later(i*.06,()=>{const l=es.filter(e=>e.hp>0&&Math.hypot(e.x-p,e.y-q)<4.6),e=l[Math.random()*l.length|0];sky_(e?e.x:p+rnd(-3,3),e?e.y:q+rnd(-3,3),m*M)})},b:(a,M)=>{const e=near_(P.x+Math.cos(a)*3,P.y+Math.sin(a)*3,5);if(e)sky_(e.x,e.y,1.1*M)}}),
+ swrd:(n,m)=>{const one=(x,y,q)=>{fx.push({k:'gs',x,y,c,t:1.1,m:1.1});later(.34,()=>{dX(x,y,1.9,c,.5);ring(x,y,2.4,c,.4);shake=Math.max(shake,.25);SN.boom();dR(x,y,1.9,q,{kb:4})})};return{f:(a,x,y,M)=>{const[p,q]=dAt(x,y,9),l=es.filter(e=>e.hp>0&&!e.sleep&&Math.hypot(e.x-p,e.y-q)<5.5);for(let i=0;i<n;i++)later(i*.17,()=>{const e=l[i%Math.max(1,l.length)];one(e?e.x:p+rnd(-2,2),e?e.y:q+rnd(-2,2),m*M)})},b:(a,M)=>{const e=near_(P.x+Math.cos(a)*2,P.y+Math.sin(a)*2,5);if(e)one(e.x,e.y,.95*M)}}},
+ heal:(el,h,r,m)=>({f:(a,x,y,M)=>{P.hp=Math.min(sf.life,P.hp+sf.life*h);fx.push({k:'u',x:P.x,y:P.y,c,t:1.2,m:1.2,s:2.4});ring(P.x,P.y,r,c,.7);ring(P.x,P.y,r*.6,'#fff',.5);SN.cast();for(const e of es)if(e.hp>0&&Math.hypot(e.x-P.x,e.y-P.y)<r)fx.push({k:'z',x:e.x,y:e.y,x2:P.x,y2:P.y,t:.25,m:.25});dR(P.x,P.y,r,m*M,{el,kb:2})},b:(a,M)=>{P.hp=Math.min(sf.life,P.hp+sf.life*.02);ring(P.x,P.y,1.8,c,.3);dR(P.x,P.y,1.9,.45*M,{el})}}),
+ time:(el,t)=>({f:(a,x,y,M)=>{ring(P.x,P.y,10,c,1);ring(P.x,P.y,6,'#fff',.8);flash=Math.max(flash,.3);SN.ice();for(const e of es)if(e.hp>0&&Math.hypot(e.x-P.x,e.y-P.y)<10){hit(e,2*M,{el});e.fz=Math.max(e.fz,e.d.boss?.8:t)}},b:(a,M)=>{ring(P.x,P.y,2.6,c,.3);dR(P.x,P.y,2.6,.5*M,{el,fz:.6})}}),
+ dash:()=>({f:DSP.shade.f,b:DSP.shade.b})});
+const GPO={bar:['axe','great','blood'],ama:['ice','star'],sor:['fire','storm','beam'],nec:['skull','plague'],pal:['hammer','sword'],dru:['pack','thorn'],asa:['knives','shade','time'],spe:['bolt']};
+for(const[id,c,n,g,col,co,s,tr_,e,t,p]of[
+ ["quak","bar","Гнів гори","quake","#c89050",30,{dmg:8,arm:12},"hurt",E=>E.nova('rock','n',4.6,3.4,{st:1.4,kb:7}),"Удар ногою, і земля підкидає всіх довкола.","Кожен третій удар струшує землю під тобою."],
+ ["whir","bar","Сокирний вир","whirl","#ff9a5a",26,{as:7,aoe:8},"kill",E=>E.ring('spin','n',10,3,1.2,{pi:3,big:1}),"Десять сокир розлітаються від тебе трьома хвилями.","Кожен третій удар кидає чотири сокири хрестом."],
+ ["ance","bar","Дух предка","horn","#ffd8a0",34,{life:26,reg:1.4},"low",E=>E.mini('bar',2,12,2.4,3),"Двоє предків-варварів стають поруч і рубають ворогів.","Кожен третій удар кличе предка на кілька секунд."],
+ ["lava","bar","Кров вулкана","flame","#ff5a20",32,{burn:16,dmg:7},"crit",E=>E.line('gem','f',5,7,1.5,{kb:3}),"П’ять тріщин із лавою біжать від тебе вперед.","Кожен третій удар випускає тріщину з лавою."],
+ ["hail","ama","Стальна злива","rain","#d8e0c8",28,{as:7,crit:3},"crit",E=>E.zone('n','arrow',3.8,3.6,1.5),"Хмара стріл накриває все, куди вкажеш.","Кожен третій удар сипле стріли на ворога попереду."],
+ ["hunt","ama","Зграя соколів","wing","#e8c060",26,{crit:4,spd:4},"kill",E=>E.fan('spear','n',9,.24,1.1,{ho:1,t:2.2,pi:1}),"Дев’ять соколів самі знаходять ворогів.","Кожен третій удар випускає сокола."],
+ ["fros","ama","Крижаний град","ice","#90dcff",28,{slow:14,cm:14},"hurt",E=>E.ring('spear','c',16,2,1.1,{pi:2}),"Крижані стріли розлітаються колом і сковують ворогів.","Кожен третій удар пускає чотири крижані стріли."],
+ ["pier","ama","Стріла крізь світ","pierce","#c8ff90",30,{dmg:9,cm:18},"low",E=>E.beam(1,14,.8,1.5,'n'),"Одна стріла прошиває все до самого обрію.","Кожен третій удар прошиває всіх попереду."],
+ ["gale","ama","Подих вітру","leap","#b8f0e0",20,{spd:7,dod:4},"roll",E=>E.dash(),"Летиш крізь ворогів разом із вітром і ріжеш їх на льоту.","Кожен третій удар повторює вітер."],
+ ["pyre","sor","Стовпи полум’я","flame","#ff9030",30,{burn:18,mana:14},"kill",E=>E.nova('gem','f',5,2.8,{kb:2}),"Полум’я виривається з-під землі колами.","Кожен третій удар палить усіх поруч."],
+ ["glac","sor","Льодовик","snow","#a0e8ff",34,{slow:18,arm:12},"hurt",E=>E.time('c',2.4),"Хвиля холоду зупиняє всіх, хто тебе бачить.","Кожен третій удар морозить усіх поруч."],
+ ["arca","sor","Зоряна мапа","sun","#c890ff",32,{mana:26,cdr:8},"crit",E=>E.met('l',8,3.4,1.6),"Вісім зірок падають одна за одною на вибране місце.","Кожен третій удар скидає зірку."],
+ ["trid","sor","Триголовий промінь","sun","#ff70b0",34,{dmg:8,aoe:10},"low",E=>E.beam(3,9,.7,1.1,'f'),"Три промені водночас пропалюють усе перед тобою.","Кожен третій удар стріляє променем."],
+ ["bonc","nec","Кістяна тюрма","teeth","#e0d8b8",28,{arm:14,min:10},"hurt",E=>E.nova('bone','n',4.8,2.6,{st:2}),"Кістки виростають колами й тримають ворогів.","Кожен третій удар піднімає кістки довкола."],
+ ["legi","nec","Легіон","skulls","#a0ffc0",36,{min:22,life:12},"kill",E=>E.mini('skel',5,16,1.5,8),"П’ятеро скелетів встають і б’ються за тебе.","Кожен третій удар піднімає скелета."],
+ ["drai","nec","Чужі душі","curse","#d060ff",30,{ls:1.6,mana:16},"low",E=>E.heal('s',.35,4.6,2.6),"Вириваєш душі з ворогів і лікуєшся ними.","Кожен третій удар висмоктує трохи життя."],
+ ["fogg","nec","Туман могил","poison","#80c090",28,{burn:12,slow:10},"roll",E=>E.zone('p','gas',4.4,6,.8),"Густий туман повільно вбиває все живе в ньому.","Кожен третій удар лишає клубок туману."],
+ ["lanc","nec","Кістяні списи","spear","#fff0c8",26,{dmg:8,crit:3},"crit",E=>E.fan('spear','n',5,.16,1.7,{pi:6,r:.45}),"П’ять кістяних списів прошивають натовп наскрізь.","Кожен третій удар кидає кістяний спис."],
+ ["dawn","pal","Світанок","sun","#fff0a0",32,{reg:1.8,life:16},"low",E=>E.heal('h',.4,5,2.4),"Світло лікує тебе й палить ворогів довкола.","Кожен третій удар трохи лікує."],
+ ["judg","pal","Вирок неба","bolts","#ffe060",30,{dmg:9,chain:10},"kill",E=>E.sky(12,1.3),"Дванадцять ударів світла падають на ворогів.","Кожен третій удар кличе світло з неба."],
+ ["wall","pal","Стіна щитів","shield","#c0d0e8",28,{arm:20,thorn:50},"hurt",E=>E.ring('ham','h',1,1,1,{},1),"Сім щитів кружляють довкола й збивають усіх.","Кожен третій удар пускає щит по колу."],
+ ["lani","pal","Списи світла","spear","#ffffd0",28,{crit:4,mana:12},"crit",E=>E.line('gem','h',3,9,1.6,{kb:4}),"Три ряди сяючих списів виростають із землі.","Кожен третій удар піднімає ряд списів."],
+ ["sera","pal","Крила серафима","wing","#ffe8b0",24,{spd:5,dod:3},"roll",E=>E.dash(),"Злітаєш крізь ворогів, лишаючи за собою світло.","Кожен третій удар повторює світло."],
+ ["bear","dru","Ведмежа лють","claw","#c08050",34,{life:28,dmg:6},"low",E=>E.mini('ursa',1,14,3.6,2),"Велетенський ведмідь виходить із лісу по твоїх ворогів.","Кожен третій удар кличе ведмедя на мить."],
+ ["torn","dru","Чотири вихори","whirl","#b0e0d0",28,{spd:5,chain:8},"kill",E=>E.fan('orb','l',4,1.57,1.3,{pi:9,t:2.8,big:1},5),"Чотири вихори розходяться від тебе в усі боки.","Кожен третій удар пускає вихор."],
+ ["spor","dru","Живі спори","poison","#b8e050",26,{burn:14,reg:1},"hurt",E=>E.ring('skull','p',9,1,1.1,{ho:1,t:2.6,ex:1}),"Дев’ять спор шукають ворогів і лопаються.","Кожен третій удар випускає чотири спори."],
+ ["wood","dru","Кроки лісу","leaf","#70b040",30,{thorn:50,arm:10},"crit",E=>E.line('root','p',4,8,1.4,{st:1.2}),"Коріння біжить уперед чотирма доріжками.","Кожен третій удар пускає доріжку коріння."],
+ ["moon","dru","Око місяця","eye","#c0d0ff",32,{mana:20,crit:3},"roll",E=>E.beam(2,10,.8,1.3,'c'),"Два місячні промені заморожують усе на шляху.","Кожен третій удар світить місяцем."],
+ ["veno","asa","Зміїне жало","poison","#90e060",24,{burn:14,crit:4},"crit",E=>E.fan('spin','p',11,.12,.9,{pi:3}),"Одинадцять отруєних лез летять густим віялом.","Кожен третій удар кидає отруєне лезо."],
+ ["twin","asa","Чотири двійники","swords","#b080e0",34,{as:6,dod:4},"low",E=>E.mini('asa',4,9,1.5,5),"Чотири твої тіні б’ються поруч.","Кожен третій удар лишає двійника."],
+ ["smok","asa","Димова завіса","tele","#a0a0b8",26,{dod:6,spd:5},"hurt",E=>E.zone('s','gas',4,5,.9),"Їдкий дим ховає тебе й душить ворогів.","Кожен третій удар кидає димову кулю."],
+ ["exec","asa","Гільйотина","sword","#ff6080",32,{cm:26,dmg:7},"kill",E=>E.swrd(3,4),"Три леза падають з неба на найближчих ворогів.","Кожен третій удар скидає лезо."],
+ ["phal","spe","Фаланга","spear","#ffd070",30,{arm:14,dmg:6},"hurt",E=>E.mini('spe',3,12,1.6,4),"Троє сестер зі списами стають у стрій поруч.","Кожен третій удар кличе сестру на кілька секунд."],
+ ["impa","spe","Ліс списів","pierce","#e8c890",28,{crit:4,aoe:10},"crit",E=>E.nova('bone','n',5,3,{kb:5}),"Списи виростають із землі довкола тебе.","Кожен третій удар піднімає списи поруч."],
+ ["come","spe","Спис-комета","meteor","#ff9a50",34,{burn:10,cm:18},"kill",E=>E.swrd(4,3.6),"Чотири палаючі списи падають туди, куди вкажеш.","Кожен третій удар скидає палаючий спис."],
+ ["volt","spe","Грозовий стрій","bolts","#90b8ff",28,{chain:14,as:5},"roll",E=>E.line('ice','l',5,8,1.3,{}),"П’ять блискавок біжать землею вперед.","Кожен третій удар пускає блискавку землею."],
+ ["valk","spe","Валькірія","wing","#fff0d0",24,{spd:6,dod:3},"low",E=>E.dash(),"Пролітаєш крізь ворогів зі списом напереваги.","Кожен третій удар повторює твоя тінь."],
+ ["orbi","spe","Коло вістрів","arc","#ffe0a0",26,{thorn:40,reg:1},"hurt",E=>E.ring('spear','n',14,2,1.1,{pi:3}),"Чотирнадцять вістрів розлітаються колом двічі.","Кожен третій удар випускає чотири вістря."]]){const o=e(GE(col));DSP[id]={n,g,c:col,co,s,t,p,f:o.f,b:o.b};DTR[id]=tr_;DSK.push(id);GPO[c].push(id)}
+for(const c in GPO)DS0[c]=GPO[c].slice(0,3);
+/* --- вибір у духа: спершу тип сили, потім один самоцвіт із трьох --- */
+const GTY=[['d2','Пасивна','Діє завжди: кожен третій удар стає сильнішим, ще й бонуси.','shield','#7ac0ff'],['ds','На кнопку F','Випускаєш сам, коли захочеш.','flame','#ff9a4a'],['d3','Сама спрацьовує','Вмикається від події: крит, рана, перекат або вбивство.','bolt','#c8a0ff']];let fTy=null;
+dsPick=function(n){fSl=n||1;const p=S.p,own=['ds','d2','d3'].map(k=>p.eq[k]&&p.eq[k].ds);if(!p.rq||p.rq[0]!=fSl||p.rq.length<4||p.rq.slice(1).some(k=>!DSP[k])){const L=GPO[p.cls].filter(k=>!own.includes(k)).sort(()=>Math.random()-.5);p.rq=[fSl,...L.slice(0,3)]}fTy=null;fRing=null;$('feat').classList.add('dsf');dsTypes()};
+function dsTypes(){fTy=null;fRing=null;$('fok').hidden=true;$('feat').querySelector('h2').textContent='Яку силу хочеш?';$('feat').querySelector('p').textContent='Спершу обери, як вона працюватиме.';$('fc').innerHTML=GTY.map(([k,n,t,g,c])=>{const o=S.p.eq[k];return`<button data-ty="${k}" style="--c:${c}"><img alt="" src="${sIcon(g,c)}"><b>${n}</b><span>${t}</span><small>${o?'Зараз тут: '+o.n+'. Новий замінить його.':''}</small></button>`}).join('');$('fdm').innerHTML='';show('feat')}
+function dsList(ty){fTy=ty;fRing=null;$('fok').hidden=true;const p=S.p,T_=GTY.find(g=>g[0]==ty);$('feat').querySelector('h2').textContent='Обери самоцвіт';$('feat').querySelector('p').textContent=T_[1]+'. '+T_[2];
+ $('fc').innerHTML=p.rq.slice(1).map(k=>{const D=DSP[k],q=mkDs(k,dsTr());return`<button data-f="${k}" style="--c:${D.c}"><img alt="" src="${dsIcon(k,1)}"><b>${D.n}${q.t>1?' '+ROM[q.t]:''}</b>${ty=='d2'?`<span>${D.p}</span><small>${Object.entries(d2S(q)).map(([a,v])=>'+'+fmt(v)+ST[a][1]+' '+ST[a][0].toLowerCase()).join(', ')}</small>`:`<span>${D.t}</span><small>${ty=='d3'?capF(TRG[DTR[k]][0]):'Клавіша F'}</small>`}</button>`}).join('');
+ $('fdm').innerHTML='<p class="fh">Натисни на самоцвіт, щоб побачити його силу.</p>';const b=document.createElement('button');b.textContent='Інший тип сили';b.id='fbk';b.onclick=()=>{SN.ui();dsTypes()};$('fdm').append(b)}
+$('fc').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(b){e.stopImmediatePropagation();SN.ui();dsList(b.dataset.ty)}},true);
+// нічого з них більше не випадає з ворогів: тільки від духа
+const dsGt=dsSel;dsSel=function(k){if(!fTy)fTy='ds';dsGt(k);const b=document.createElement('button');b.textContent='Інший тип сили';b.id='fbk';b.onclick=()=>{SN.ui();dsTypes()};$('fdm').append(b)};
+</script><script>// Дорога до наступного краю: дух викидає в лісі, а вхід треба знайти самому.
+const WLD={};function genWild(n){const r=rng(900+n*7+(S.a.seed%97)),g=new Uint8Array(N*N),wl=new Uint8Array(N*N),vf=new Uint8Array(N*N),obj=[],dec=[],mobs=[],Y0=104,Y1=42,sg=(S.a.seed%2?1:-1),px=y=>58+sg*(Math.sin((y-42)*.1)*10+Math.sin((y-42)*.045)*6),dig=(X,Y,R)=>{for(let y=-R-1|0;y<=R+1;y++)for(let x=-R-1|0;x<=R+1;x++)if(Math.hypot(x,y)<=R+(r()-.5)*.7){const a=X+x|0,b=Y+y|0;if(a>3&&b>3&&a<N-4&&b<N-4)g[b*N+a]=1}};
+ for(let y=Y0;y>=Y1;y-=.6)dig(px(y),y,2.6+Math.sin(y*.6)*.7);
+ // три відгалуження: два порожні, одне зі скринею
+ const br=[[90,1],[73,-1],[57,1]].map(([y,s],i)=>{let x=px(y),z=y;for(let k=0;k<17;k++){x+=s*1.05;z+=Math.sin(k*.5+i)*.6;dig(x,z,2)}dig(x,z,3.4);return[x,z]});dig(px(Y1),Y1,5);dig(px(Y0),Y0,3.6);
+ const A=(k,x,y,o)=>obj.push({k,x,y,...o}),ex=[px(Y1)+.5,Y1-1.5];A('went',ex[0],ex[1],{n});for(const s of[-3,3])A('torch',ex[0]+s,ex[1]+2.4);const c=br[S.a.seed%3];A('chest',c[0]+.5,c[1]+.5,{i:90+n});for(const b of br)if(b!=c)A('prop',b[0]+.5|0,(b[1]|0)-1.5,{im:'menhir'});
+ let id=0;const lv=Math.max(2,lvA(n)-1),pk=(X,Y,m)=>{for(let k=0;k<m;k++){const x=X+(r()-.5)*4,y=Y+(r()-.5)*4;if(g[(y|0)*N+(x|0)])mobs.push({id:'v'+n+'_'+id++,pk:800+(X|0),k:['wolf','zomb','spid','bone'][(id+k)%4],x,y,lv,el:0})}};for(const y of[94,82,67,53])pk(px(y),y,4);for(const b of br)pk(b[0],b[1],4);
+ for(let y=Y1-16;y<=Math.min(N-3,Y0+16);y++)for(let x=4;x<=N-5;x++){const i=y*N+x;vf[i]=r()*6|0;if(g[i])continue;let nr=0;for(let b=-14;b<=14&&!nr;b+=2)for(let a=-14;a<=14&&!nr;a+=2)if(y+b>0&&y+b<N&&g[(y+b)*N+x+a]){nr=1;break}if(!nr)continue;wl[i]=4;if(Math.hypot(x-ex[0],y-ex[1])<4.5)continue;if(r()<.42)wl[i]=x+y<px(y)+y?2:1}
+ for(let k=0;k<420;k++){const y=Y1+r()*(Y0-Y1),x=20+r()*80;if(g[(y|0)*N+(x|0)])dec.push([x,y,(q=>q<.45?'tuft':q<.7?'fern':q<.86?'rub':q<.93?'bones':'stain')(r()),r()*3|0])}
+ return{n:0,town:1,fld:1,wd:n,g,rooms:[],obj,mobs,vf,wl,lights:[],dec,start:{x:px(Y0)+.5,y:Y0-1.3},ex:{x:ex[0],y:ex[1]},car:0}}
+const gtW=genTown;genTown=function(){return S.tw==7?genWild(S.a.n):gtW()};
+// кам'яний вхід у склеп
+OBJ.cryp=()=>{const P=[],st=['#5e5c58','#524f4c','#6c6964','#474442'];for(const s of[-1,1]){for(let z=0;z<6;z++)for(let q=0;q<2;q++)P.push([[s*(1.02+q*.34),-.12+q*.1,z*.36+.18],[s*(1.05+q*.34),.12,z*.36+.18],.21,.2,st[(z+q*2)%4]]);P.push([[s*1.2,.05,2.3],[s*1.2,.05,3.05],.2,.02,'#474442']);P.push([[s*1.2,.05,3.05],[s*1.2,.05,3.12],.06,.06,'#b8ad90'])}for(let i=0;i<=8;i++){const a=PI*i/8;P.push([[Math.cos(a)*.98,.02,2.02+Math.sin(a)*.62],[Math.cos(a)*.98,.06,2.04+Math.sin(a)*.62],.2,.2,st[i%4]])}for(let i=-3;i<=3;i++)P.push([[i*.4,-.05,2.78+(.25-Math.abs(i)*.08)],[i*.4,.1,2.78+(.25-Math.abs(i)*.08)],.2,.18,st[(i+4)%4]]);P.push([[0,.2,2.84],[0,.24,2.8],.16,.13,'#c8bc98']);for(const s of[-1,1])P.push([[s*.055,.36,2.86],[s*.055,.36,2.86],.035,.035,'#8affc0',0,1]);for(let i=0;i<4;i++)P.push([[-.8+i*.02,.24+i*.16,.10-i*.02],[.8-i*.02,.24+i*.16,.10-i*.02],.11,.11,st[i]]);for(let i=0;i<7;i++)P.push([[-1.4+i*.47,-.16,.1],[-1.4+i*.47,-.16,2.2],.26,.24,'#0a0a0c']);return pr(P,200,190,166,40,PI/2)};
+QNR.went=.01;const qdW=qDraw;qDraw=function(e,a,b,put,lit){if(e.k!='went')return qdW(e,a,b,put,lit);put(ob(e.n==1?'cryp':'bgate'));const c=e.n==1?'#6affc0':'#ff9a4a',y=e.n==1?40:90;lit(a,b-y,150+Math.sin(T*3)*12,c);for(let i=0;i<12;i++){const u=(T*.25+hash(i,3))%1;g.globalAlpha=(1-u)*.5;g.fillStyle=e.n==1?'#8adcc0':'#ffc080';g.fillRect(a+(hash(i,4)-.5)*60+Math.sin(T+i)*5|0,b-10-u*80|0,3,3)}g.globalAlpha=1;if(Math.hypot(e.x-P.x,e.y-P.y)<16)labels.push({x:a,y:b-(e.n==1?142:214),s:e.n==1?'Вхід у катакомби':'Брама цитаделі',c:'#e8fff0'});return 1};
+// куди дух викидає після розмови
+const pkW0=pkEnd;pkEnd=function(){if(!PK||!PK.to)return pkW0();PK=null;document.body.classList.remove('kd','kt');S.tw=7;S.a.tpn=0;S.a.ret=null;enter();banner={t:3.4,a:S.a.n==1?'Лісова стежка':'Дорога до цитаделі',b:'Дух викинув тебе посеред лісу'};P.fall=0;P.jz=300;flash=1.1;xAn('roll',.62);save();later(3.3,()=>note(FEM.includes(S.p.cls)?'Далі сама. Вхід десь попереду.':'Далі сам. Вхід десь попереду.','#c0a0ff'))};
+const stW=step;step=function(dt){stW(dt);if(DEMO||!P||S.tw!=7||mode!='play'||P.hp<=0||P.fall!=null)return;const o=M.obj.find(o=>o.k=='went');if(o&&Math.hypot(o.x-P.x,o.y+.8-P.y)<1.7){SN.boom();save();cine('a'+S.a.n,()=>{S.tw=1;S.a.ret=null;enter()})}};
+const ptW=portal;portal=function(){if(S&&S.tw==7){need1('Спершу знайди вхід');return}return ptW()};
+const plW=qText;qText=function(){return S.tw==7?(S.a.n==1?'Знайди вхід у катакомби':'Знайди дорогу до цитаделі'):plW()};
+const trW=qTrack;qTrack=function(){if(S&&P&&S.tw==7)return[{m:1,t:S.a.n==1?'Лісова стежка':'Дорога до цитаделі',l:[{x:qText()}]}];return trW()};
+const goW=goal_;goal_=function(){return S.tw==7?null:goW()};
+</script><script>// Нові постаті босів: намальовані наперед, лежать окремими файлами. Поки не завантажились, грає старий малюнок.
+const BS={},BSC={mb1:67,mb2:68,king:74,god:90},BFR={idle:8,walk:8,atk:8,cast:8,die:7};
+function bossSet(k,m,src,fc){const im=new Image();im.onload=()=>{const c=cnv(im.width,im.height);c.getContext('2d').drawImage(im,0,0);BS[k]={m,im:c};for(const f in FC)if((f.startsWith(k)||f.startsWith('B'+k)))delete FC[f]};im.src=src;if(fc)FCE[k]=fc}
+const bMir=[0,1,2,1,0,7,6,7],bFl=[0,0,0,1,1,1,0,0],frB=frame;
+frame=function(k,an,i,dir,tint,hit){const B=BS[k];if(!B)return frB(k,an,i,dir,tint,hit);let a=BFR[an]?an:an=='die2'||an=='wake'?'die':an=='atk2'||an=='slam'||an=='thr'?'atk':an=='shout'?'cast':an=='hurt'?'cast':'idle';if(an=='wake')i=6-i;if(an=='hurt')i=1;i=Math.max(0,Math.min(BFR[a]-1,i|0));const id='B'+k+a+i+'|'+dir+(tint||'')+(hit?'h':'');if(FC[id])return FC[id];
+ const[x,y,w,h,ox,oy]=B.m[a+i+'_'+bMir[dir]],R=Math.max(-ox,ox+w)+1,up=Math.max(-oy,10),dn=Math.max(oy+h,2),c=cnv(R*2,up+dn),q=c.getContext('2d');q.imageSmoothingEnabled=false;if(bFl[dir]){q.translate(R*2,0);q.scale(-1,1)}q.drawImage(B.im,x,y,w,h,R+ox,up+oy,w,h);q.setTransform(1,0,0,1,0,0);if(tint){q.globalCompositeOperation='source-atop';q.globalAlpha=.38;q.fillStyle=tint;q.fillRect(0,0,c.width,c.height)}if(hit){q.globalCompositeOperation='source-atop';q.globalAlpha=.3;q.fillStyle='#ffecd6';q.fillRect(0,0,c.width,c.height)}c.oy=up;c.top=Math.round(up-BSC[k]*1.95);return FC[id]=c};
+const anB=anim;anim=function(e){if(!e.d||!e.d.boss||!BS[e.k])return anB(e);const st=e.st;if(e.act)e.la=e.act;if(e.tr>0)return['cast',3+(T*7|0)%4];if(e.lp)return['atk',3];if(e.dash>0)return['atk',4];if(e.bm||e.sv>0)return['cast',3+(T*7|0)%3];const ph=['swing','dash','hunt','leap'].includes(e.la);if(e.act||st=='wind'){const u=clamp(1-e.t/(e.wm||.42),0,1);return ph?['atk',u*3.6|0]:['cast',u*4.6|0]}if(st=='hit'){const u=clamp(1-e.t/.25,0,1);return ph?['atk',4+u*3.6|0]:['cast',5+u*2.6|0]}if(e.mv&&!(e.fz>0))return['walk',(e.fr*.8|0)%8];return['idle',(T*7+(e.sd||0)*3|0)%8]};
+const warmB=warm;warm=function(ks){warmB(ks.filter(k=>!BS[k]))};
+// файли підвантажуються тихо, коли гра вже працює
+if(!self.BOT){const L=['mb1','mb2','king','god'];const nx=()=>{const k=L.shift();if(!k)return;const s=document.createElement('script');s.src='boss/'+k+'.js';s.onload=s.onerror=()=>setTimeout(nx,60);document.head.append(s)};addEventListener('load',()=>setTimeout(nx,500))}
 </script>
 </body></html>
