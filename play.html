@@ -2394,7 +2394,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Кінець другого акту.|End of Act II.
 Далі другий акт: Cold Blood.|Next is Act II: Cold Blood.
 Акт II, бос |Act II, boss 
-Крижаний палац|The Ice Palace
 Замерзла північ|The Frozen North
 Кільця Відчаю немає|You have no Ring of Despair
 Кільце Відчаю|Ring of Despair
@@ -4791,7 +4790,7 @@ return R}
 let qLast='';setInterval(()=>{const e=$('obq');if(!e||!S||!P||DEMO||$('hudw').hidden)return;const R=qTrack(),h=R.map(q=>`<div class="qq${q.m?' m':''}"><b>${q.t}</b>${q.l.map(l=>`<span class="${l.d?'dn':''}">${l.x.replace(/\n/g,'<br>')}</span>`).join('')}</div>`).join('');if(h==qLast)return;qLast=h;e.innerHTML=h;e.classList.remove('nw');void e.offsetWidth;e.classList.add('nw')},200);
 
 /* --- карта світу: чиста частина, заражена частина і дорога до бога --- */
-const WW=480,WH=270,WN=[[92,196,'Табір',0],[136,168,'Мертвий ліс',1],[176,186,'Катакомби',1],[206,150,'Цитадель',1],[232,86,'Замерзле море',2],[282,66,'Ліс Мордзвона',2],[334,46,'Крижаний палац',2],[322,132,'Акт III',3],[378,160,'Акт IV',4],[418,72,'???',5]],WS=[418,72];let WB=null,wT0=0,wCb=null;
+const WW=480,WH=270,WN=[[92,196,'Табір',0],[136,168,'Мертвий ліс',1],[176,186,'Катакомби',1],[206,150,'Цитадель',1],[232,86,'Замерзле море',2],[282,66,'Ліс Мордзвона',2],[334,46,'Палац хуртовини',2],[322,132,'Акт III',3],[378,160,'Акт IV',4],[418,72,'???',5]],WS=[418,72];let WB=null,wT0=0,wCb=null;
 const vns=(x,y,s)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,U=u*u*(3-2*u),V=v*v*(3-2*v);return(hash(a+s,b)*(1-U)+hash(a+1+s,b)*U)*(1-V)+(hash(a+s,b+1)*(1-U)+hash(a+1+s,b+1)*U)*V},fbm=(x,y,s)=>vns(x,y,s)*.5+vns(x*2,y*2,s+31)*.26+vns(x*4,y*4,s+67)*.14+vns(x*8,y*8,s+97)*.1;
 const rotE=(x,y)=>Math.hypot((x-WS[0])*.92,(y-WS[1])*1.25)-(292+(fbm(x*.035,y*.035,500)-.5)*150);
 // замерзла північ: мороз тримає гниль за межею, тому тут чисто
