@@ -328,6 +328,11 @@ body.gp #lvu .lc div{width:236px;padding-right:72px;background-size:236px 72px}b
 /* печатки з кількістю вільних очок на кнопках унизу */
 #mn button[data-n]:not([data-n=""])::after{right:-9px;top:-15px;min-width:28px;height:28px;padding:0;background:var(--lvw) 50%/28px 28px no-repeat;box-shadow:none;color:#ffe2bc;text-shadow:0 -1px #3a0608!important;font-size:16px;line-height:27px;text-align:center;image-rendering:pixelated}
 @media(prefers-reduced-motion:reduce){#lvu *,#lvu,#kn{animation:none!important}}
+</style><style>/* перекати: залізна планка над смугою досвіду, біля кулі здоров'я. Малює roll.js */
+#rl{position:absolute;left:146px;bottom:95px;display:flex;align-items:center;gap:8px;pointer-events:auto}#rl canvas{display:block;width:196px;height:34px;image-rendering:pixelated}
+#rl kbd{font:400 18px/16px "Gemcrown Pixel",monospace;color:#d8cfb4;background:#000000b8;padding:1px 6px}
+#lvu{bottom:136px}@media(max-width:1000px){#lvu{bottom:176px}}@media(max-width:700px){#lvu{bottom:192px}}
+@media(max-height:640px){#rl canvas{width:147px;height:25.5px}}
 </style>
 </head><body>
 <canvas id="c" aria-label="Ігрове поле"></canvas><canvas id="t"></canvas>
@@ -373,6 +378,12 @@ const ENT=`Здоров’я|Life
 Шипи|Thorns
 Золото|Gold
 Швидший перекат|Faster roll
+Перекати скінчилися. Вони повертаються по одному.|Out of rolls. They come back one at a time.
+Перекат|Roll
+Герой прокочується крізь ворогів, і їхні удари його не дістають.|You roll through enemies, and their blows do not reach you.
+Три перекати поспіль, далі вони повертаються по одному.|Three rolls in a row, then they come back one at a time.
+У бою на один треба|In a fight one takes
+Поки тікаєш і не б’єшся, перекати не повертаються.|While you run without fighting, rolls do not come back.
 Летючі клинки|Flying blades
 Черепи-стрільці|Shooting skulls
 Вогняний слід|Fire trail
@@ -4059,7 +4070,7 @@ F: випустити Відчай.|F: release Despair.
 F: Відчай. Q, E, R, V, B: вміння.|F: Despair. Q, E, R, V, B: skills.
 M: велика мапа з телепортами. N: карта світу. J: завдання. Tab: прозора мапа.|M: big map with teleports. N: world map. J: quests. Tab: overlay map.
 На весь екран: F11, вийти: тричі швидко Escape.|Full screen: F11, to leave: press Escape three times quickly.
-WASD: ходити. Ліва кнопка: завжди бити в бік курсора (перемикається в меню). Права: сильне вміння. F: Відчай. Q, E, R, V, B: вміння. Shift: бити з місця. Пробіл: перекат, утримуй: біг. 1 і 2: фляги, заряди дають убиті вороги. G: підняти або говорити. C, K, I: герой, уміння, сумка. P: древо долі. T: портал у табір. M: велика мапа з телепортами. N: карта світу. J: завдання. Tab: прозора мапа. Коліщатко або + і −: ближче й далі. На весь екран: F11, вийти: тричі швидко Escape.|WASD: walk. Left button: always attack toward the cursor (switch it in the menu). Right: main skill. F: Despair. Q, E, R, V, B: skills. Shift: attack in place. Space: roll, hold: run. 1 and 2: flasks, kills refill them. G: pick up or talk. C, K, I: hero, skills, bag. P: Tree of Fate. T: portal to the camp. M: big map with teleports. N: world map. J: quests. Tab: overlay map. Wheel or + and −: zoom. Full screen: F11, to leave: press Escape three times quickly.
+WASD: ходити. Ліва кнопка: завжди бити в бік курсора (перемикається в меню). Права: сильне вміння. F: Відчай. Q, E, R, V, B: вміння. Shift: бити з місця. Пробіл: перекат крізь ворогів, три поспіль, утримуй: біг. 1 і 2: фляги, заряди дають убиті вороги. G: підняти або говорити. C, K, I: герой, уміння, сумка. P: древо долі. T: портал у табір. M: велика мапа з телепортами. N: карта світу. J: завдання. Tab: прозора мапа. Коліщатко або + і −: ближче й далі. На весь екран: F11, вийти: тричі швидко Escape.|WASD: walk. Left button: always attack toward the cursor (switch it in the menu). Right: main skill. F: Despair. Q, E, R, V, B: skills. Shift: attack in place. Space: roll through enemies, three in a row, hold: run. 1 and 2: flasks, kills refill them. G: pick up or talk. C, K, I: hero, skills, bag. P: Tree of Fate. T: portal to the camp. M: big map with teleports. N: world map. J: quests. Tab: overlay map. Wheel or + and −: zoom. Full screen: F11, to leave: press Escape three times quickly.
 Того вечора падав перший сніг.|That evening the first snow was falling.
 У замку святкували. Хтось надіслав королю подарунок без підпису.|The castle was celebrating. Someone had sent the king a gift without a name.
 Уночі подарунок розплющив око.|In the night the gift opened its eye.
@@ -4324,7 +4335,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 вміння 4|skill 4
 вміння 5|skill 5
 Відчай, сила кільця|Despair, the power of the ring
-перекат, утримуй: біг|roll, hold to run
+перекат крізь ворогів, утримуй: біг|roll through enemies, hold to run
 підняти, говорити, відчинити|pick up, talk, open
 фляга здоров’я|health flask
 фляга мани|mana flask
@@ -5883,7 +5894,7 @@ function pause(){if(mode!='play')return;const re=()=>{show('play');pause()};msg(
 const LNG=()=>LANG=='uk'?'UA':'EN';
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();pause()}});
 /* меню: герої біля багаття */
-const HELP='WASD: ходити. Ліва кнопка: завжди бити в бік курсора (перемикається в меню). Права: сильне вміння. F: Відчай. Q, E, R, V, B: вміння. Shift: бити з місця. Пробіл: перекат, утримуй: біг. 1 і 2: фляги, заряди дають убиті вороги. G: підняти або говорити. C, K, I: герой, уміння, сумка. P: древо долі. T: портал у табір. M: велика мапа з телепортами. N: карта світу. J: завдання. Tab: прозора мапа. Коліщатко або + і −: ближче й далі. На весь екран: F11, вийти: тричі швидко Escape.';
+const HELP='WASD: ходити. Ліва кнопка: завжди бити в бік курсора (перемикається в меню). Права: сильне вміння. F: Відчай. Q, E, R, V, B: вміння. Shift: бити з місця. Пробіл: перекат крізь ворогів, три поспіль, утримуй: біг. 1 і 2: фляги, заряди дають убиті вороги. G: підняти або говорити. C, K, I: герой, уміння, сумка. P: древо долі. T: портал у табір. M: велика мапа з телепортами. N: карта світу. J: завдання. Tab: прозора мапа. Коліщатко або + і −: ближче й далі. На весь екран: F11, вийти: тричі швидко Escape.';
 const LEG=['Жив собі Даня, який любив Diablo 2 і Path of Exile 2. Одного грудня він вирішив: чужі підземелля добре, але своє буде краще.', 'Він попросив ліс, і виріс ліс. Попросив катакомби, і під лісом піднялася вода. Попросив боса, і на трон сів король.', 'Герої чекали між ударами. Даня сказав: «Жодних перезарядок». Відтоді ніхто не чекає. Героїв було троє. Даня сказав: «Мало». Стало восьмеро.', 'Спершу гра звалася Bloodgem. Потім була Descendant. А потім він вирішив назвати її іменем самого бога: Hollowmire, Пустодраг. І все стало на свої місця. Він сам дивився кожен скрін і відправляв броню на перекування, поки вона не стала такою, як треба.', 'А в кінці дороги на тебе чекатиме бог, який гноїть світи. Він уже знає, як ти граєш.', 'А це справжнє повідомлення Дані посеред роботи: «Ти все фіксиш швидко, б***ь, 50 ботів, б***ь, і проганяєш… я ще ні разу ще не доходив до боса жодного… і перехід зробив між другим і третім нормально… там ходив, шукав щось, б**, ходив, б**, шукав, ну, б**, зроби це, пожалуйста, тупий чи що, не розумію… дуже часто якийсь ап має бути так само, така має бути частота, як і в Diablo 2, поняв?»', 'Ідея, сюжетні забаганки й останнє слово: Даня. Код і малюнки: Claude.'];
 let sel='bar',sure=0,mh=null;
 function conv(s){if(!s||!s.p||!s.a)return null;if(s.p.at){const p=s.p;if(s.a.fog&&s.a.fog.length==1369){s.a.fog='0'.repeat(FG*FG);s.a.rs=s.a.ret=s.a.den=null;s.a.dead=[]}if(!s.a.fog||s.a.fog.length!=FG*FG)s.a={n:s.a.n,seed:Math.random()*1e9|0,dead:[],sh:[0,0,0],ch:[],sr:[],cp:0,fog:'0'.repeat(FG*FG),wp:[]},s.tw=1;p.cube=p.cube||[];p.pv=(p.pv||[]).slice(0,p.lv-1);p.ft={};p.fp=0;if(p.sc==null){p.sc=3;p.tp=2;p.mc=null;s.a.shop=null}s.a.br=s.a.br||[];return CLS[p.cls]?s:null}const o=s.p,cls={war:'bar',arc:'ama',mag:'sor'}[o.cls];if(!cls)return null;const h=newHero(cls);h.lv=o.lv;h.xp=o.xp||0;h.gold=o.gold||0;h.ap=(o.lv-1)*5;h.pt=o.lv;h.time=o.time||0;h.kills=o.kills||0;h.ft=o.sp||{};h.cr=o.cr||h.cr;const fx_=i=>{if(!i||i.gem||!i.sl)return i;i.c=cls;const d=i.sl=='wp'?DIM.wp[cls]:DIM[i.sl];i.w=d[0];i.h=d[1];if(i.b==null)i.b=Math.min(2,i.il/6|0);if(i.sl=='wp'&&i.r<3)i.n=BASE.wp[cls][i.b]+i.n.replace(/^(Меч|Клинок|Палаш|Лук|Довгий лук|Ясеновий лук|Посох|Жезл|Костур)/,'');return i};
@@ -8315,10 +8326,10 @@ const tsA5=testP;testP=function(){const w=adT=='Акт V';if(w)adT='Сила';ts
  const q=(n,o,tw)=>()=>{SN.ui();const f=()=>{a3New(n);Object.assign(S.a,o||{});S.p.acts=Math.max(4,S.p.acts||0);S.p.rg=S.p.pr=S.p.kd=S.p.wk=1;S.a.inn=1;S.tw=tw||0;show('play');if(!tw)a2In();else enter()};a5Load(f);if(!a5Rd())note('Завантажую п’ятий акт: '+a5Pc()+'%')};
  for(const b of[...['Ключник','Лицар Дзеркал','Гнилий Король','Пустодраг'].map((s,i)=>mk(tr('Бос')+': '+tr(s),q(i+12,{st:2,bn:[1,1,1]},2),'#ff9a8a')),...[12,13,14].map(n=>mk(AREA[n].n,q(n),'#ffb0a0')),mk('Небесний вимір',()=>{SN.ui();show('play');a5Go(15)},'#ffe8c0'),mk('Дорога до замку',()=>{SN.ui();show('play');a5Go(12)},'#ff8a70'),mk('Утеча до воріт',()=>{SN.ui();a5Load(()=>{a3New(14);S.p.rg=S.p.pr=S.p.kd=S.p.wk=1;show('play');S.tw=3;enter();a5Esc()})},'#c8a8ff'),mk('Завдання виконано',()=>{SN.ui();if(!A5()){note('Спершу зайди в п’ятий акт');return}Object.assign(S.a,{bn:[1,1,1],ib:[1,1,1],mr:[1,1,1],st:2});save();show('play');note('Бос чекає. Дорогу видно на мапі.')}),mk('Вільний берег',q(15,{bd:1,pu:2,fin:1},7),'#a8e0ff')])box.append(b)};
 </script><script>// Вороги стають стіною, а боси б'ються по-справжньому: частіше, сильніше й зі своїми снарядами.
-/* --- крізь ворогів не пройти: ні кроком, ні перекатом (боси лишилися, як були). Прислужники, люди таборів і «прорив» (chase.js) не заважають --- */
+/* --- крізь ворогів не пройти: ні кроком, ні бігом; лише перекатом (roll.js). Прислужники, люди таборів і «прорив» (chase.js) не заважають --- */
 const wallE=e=>e.hp>0&&!e.sleep&&!(e.bu>0)&&!(e.dv>0)&&!(e.rz_>.3)&&!e.lp&&!(e.ri>0)&&!(e.jz>30);
-const mvH=move;move=function(o,dx,dy,r,fly){if(o!==P||DEMO||fly||!P||P.leap||P.gh_>T||!es.length||S.p.god&&self.GHOST)return mvH(o,dx,dy,r,fly);
- for(let k=0;k<3;k++)for(const e of es){const ax=e.x-P.x,ay=e.y-P.y;if(ax>4||ax<-4||ay>4||ay<-4||!wallE(e))continue;const m=e.d.boss?(e.r*.8+.27)*(P.roll>0?.72:1):e.r+.34,d=Math.hypot(ax,ay)||.01,X=ax-dx,Y=ay-dy,n=Math.hypot(X,Y);if(n>=m||n>=d)continue;
+const mvH=move;move=function(o,dx,dy,r,fly){if(o!==P||DEMO||fly||!P||P.roll>0||P.leap||P.gh_>T||!es.length||S.p.god&&self.GHOST)return mvH(o,dx,dy,r,fly);
+ for(let k=0;k<3;k++)for(const e of es){const ax=e.x-P.x,ay=e.y-P.y;if(ax>4||ax<-4||ay>4||ay<-4||!wallE(e)||e.rg_>T)continue;const m=e.d.boss?e.r*.8+.27:e.r+.34,d=Math.hypot(ax,ay)||.01,X=ax-dx,Y=ay-dy,n=Math.hypot(X,Y);if(n>=m||n>=d)continue;
   // лишаємо тільки ковзання вздовж ворога
   const ux=ax/d,uy=ay/d,q=dx*ux+dy*uy,lim=Math.max(0,d-m);if(q>lim){dx-=ux*(q-lim);dy-=uy*(q-lim)}}
  return mvH(o,dx,dy,r,fly)};
@@ -9939,9 +9950,7 @@ const huC=hurt;hurt=function(d,src){if(DEMO||!P)return huC(d,src);if(stunned())d
  // важкі вороги й ватажки можуть приголомшити і звичайним ударом
  if(P.hp<h&&src&&src.d&&!src.lu&&!src.d.boss&&src.st=='hit'&&(src.el||src.d.r>=.45||src.d.h>=1.6)&&Math.hypot(src.x-P.x,src.y-P.y)<src.r+1.3&&(S.a.n||S.p.lv>2)&&Math.random()<.2)stunP(src);return r};
 const ctC=control;control=function(){if(stunned()){In.f=false;In.d=-1;In.fb=0;In.qb=null;In.la=0;P.goal=null;return null}return ctC()};
-const dgC=dodge;dodge=function(){if(P&&!DEMO&&stunned())return;const r0=P&&P.roll;dgC();
- // у втечі перекат не можна повторювати без упину
- if(P&&!DEMO&&P.roll>0&&!(r0>0)&&chArea())P.rcd+=.85*(P.fl_||0)};
+const dgC=dodge;dodge=function(){if(P&&!DEMO&&stunned())return;dgC()};// заряди й те, що у втечі вони майже не повертаються, в roll.js
 /* --- прорив: якщо вороги затисли з усіх боків, герой за півтори секунди розштовхує їх --- */
 function chSqz(dt,mv,st){let n=0;if(st&&mv<dt*1.1&&P.roll<=0&&!stunned())for(const e of es)if(wallE(e)&&!e.d.boss&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+.6)n++;chSq=n?chSq+dt:Math.max(0,chSq-dt*2);
  if(chSq<CH.sq||P.sq_>T)return;chSq=0;P.sq_=T+CH.sqc;P.gh_=T+.7;ring(P.x,P.y,2.2,'#ffe9a8',.4);puff(P.x,P.y,'#8a7a62',14,3.4,10);SN.boom();shake=Math.max(shake,.2);for(const e of es)if(e.hp>0&&!e.d.boss&&!e.sleep){const x=e.x-P.x,y=e.y-P.y,l=Math.hypot(x,y)||.01;if(l<2){e.kx=x/l*9;e.ky=y/l*9;e.sn=Math.max(e.sn||0,.4);e.lu=null}}}
@@ -10045,6 +10054,42 @@ treeFx=function(t){const c=$('trc');if(!c||!S)return;const x=c.getContext('2d'),
 // ---------- древо долі: замість зоряного неба темна кам'яна долівка склепу ----------
 FST.length=0;fBG=lvPx(256,256,(x,y)=>{const n=fb(x/32,y/32,8,41)*.55+fb(x/8,y/8,32,44)*.4+(hash(x,y)-.5)*.1,j=(a,b)=>vn(a/32,b/32,8,77),h=128,r=y/h|0,X=(x+(r?64:0))%128,Y=y%h,w=(j(x,y)-.5)*5,e=Math.min(X+w,128-X-w,Y+w,h-Y-w),ck=Math.abs(vn(x/21.333,y/21.333,12,51)-.5)<.011&&vn(x/32,y/32,8,5)>.62;let k=.2+n*.34;if(e<1.6)k*=.25;else if(e<3)k*=X<64&&Y<64?1.5:.7;if(ck)k*=.5;return[Q(110*k,x,y),Q(100*k,x,y),Q(90*k,x,y)]});
 setTimeout(()=>{lvSlab();lvGnd()},900);
+</script><script>// Перекат: герой котиться крізь ворогів. Три заряди поспіль, потім вони повертаються по одному.
+// P.rc_ дробове: ціла частина це готові заряди, решта це наскільки повернувся наступний. У збереження не пишеться.
+/* n заряди; t секунд на заряд у бою; rest поза боєм; fl наскільки втеча сповільнює повернення, run наскільки перекат без бою її посилює; in кого герой прокотив, той ще мить не тримає його */
+const RLC={n:3,t:2,rest:.45,fl:1,run:.2,in:.4};
+const rlC=()=>P.rc_==null?(P.rc_=RLC.n):P.rc_,rlT=()=>RLC.t/(1+sf.dcd/100);
+let rlF=false,rlFt=0,rlNo=0,rlUp=0;
+// бій: поруч є ворог, який не спить
+const rlFight=()=>{if(boss&&boss.hp>0&&S.tw==2)return true;for(const e of es)if(e.hp>0&&e.st!='idle'&&!e.sleep&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<16)return true;return false};
+const dgR=dodge;dodge=function(){if(!P||DEMO)return dgR();const again=In.db>T;
+ if(rlC()<1&&mode=='play'&&P.hp>0&&!P.leap&&!P.chg&&!(P.roll>0)){
+  // натиснули трохи зарано: перекат спрацює сам, щойно заряд повернеться
+  if(!again){if((1-P.rc_)*rlT()<.3&&P.fl_!==1)In.db=T+.35;rlNo=.3;SN.tick();if(!(S.p.rln_>1)){S.p.rln_=(S.p.rln_||0)+1;note('Перекати скінчилися. Вони повертаються по одному.','#e0c890')}}return}
+ const r0=P.roll>0;dgR();if(!r0&&P.roll>0){P.rc_=Math.max(0,P.rc_-1);rlF=rlF||rlFight();if(rlF&&chArea()&&T-(P.ht_||-9)>1.3)P.fl_=Math.min(1,(P.fl_||0)+RLC.run)}};
+/* --- кінець перекату всередині натовпу: ворогів розсуває, і вони ще мить не тримають героя --- */
+function rlOut(){let n=0;for(const e of es){if(!wallE(e))continue;const x=e.x-P.x,y=e.y-P.y,d=Math.hypot(x,y)||.01,m=e.d.boss?e.r*.8+.27:e.r+.34;if(d>=m)continue;e.rg_=T+RLC.in;if(!e.d.boss&&e.d.v){const k=Math.min(8,(m-d)*11+2);e.kx=x/d*k;e.ky=y/d*k;n++}}if(n)puff(P.x,P.y,'#8a7a62',6,2.6,6)}
+const stR=step;step=function(dt){const p=P,r0=P&&P.roll;stR(dt);if(!P||DEMO||!S||!S.a||P!==p&&P.rc_==null){return}
+ if(r0>0&&P.roll<=0&&P.hp>0)rlOut();
+ if((rlFt-=dt)<=0){rlFt=.2;rlF=rlFight()}
+ const c=rlC();if(c<RLC.n&&P.roll<=0){P.rc_=Math.min(RLC.n,c+dt*(rlF?(1-RLC.fl*(P.fl_||0))/rlT():1/Math.min(RLC.rest,rlT())));if((P.rc_|0)>(c|0)){rlUp=.22;if(rlF&&c<1)SN.tick()}}};
+/* --- вигляд: залізна планка з трьома жолобами, як смуга бадьорості --- */
+const RLE=document.createElement('div');RLE.id='rl';RLE.innerHTML='<canvas width="98" height="17"></canvas><kbd>Пробіл</kbd>';$('hud').append(RLE);
+let RLB=null,rlK='';const RLW=24,RLX=[19,45,71];
+// підкладка: кований метал, заклепки, чобіт
+function rlBack(){if(RLB)return RLB;const W=98,H=17,B=['.####....','.####....','.####....','.####....','.####....','.#####...','.#######.','.########','.########','.###.####'];
+ return RLB=lvPx(W,H,(x,y)=>{const e=Math.min(x,y,W-1-x,H-1-y);if(e==0)return[0,0,0];if((x==1||x==W-2)&&(y==1||y==H-2))return[0,0,0];
+  for(const a of RLX){const i=Math.min(x-a,a+RLW-1-x,y-4,12-y);if(i>=0)return i==0?[8,6,5]:[22,18,15];if(i==-1)return y>12||x>=a+RLW?[126,112,82]:[34,28,22]}
+  const q=(B[y-3]||'')[x-5];if(q=='#'){const l=(B[y-3]||'')[x-6]!='#',u=(B[y-4]||'')[x-5]!='#';return y==12?[52,34,20]:l||u?[176,128,78]:[128,88,52]}
+  if((B[y-4]||'')[x-6]=='#')return[20,16,13];
+  let k=.72+(e==1?(y==1||x==1?.55:-.3):0)+(lvN(x,y,5,3)-.5)*.35+(hash(x,y)-.5)*.14;for(const a of[43,69])if(Math.hypot(x+.5-a-.5,y-2)<1)k=1.5;return lvMul([92,82,64],k)})}
+// 0..1 на жолоб: порожній, повертається, готовий
+function rlDraw(){const c=P?rlC():RLC.n,no=rlNo>0,up=rlUp>0,f=RLX.map((_,i)=>clamp(c-i,0,1)),k=f.map(v=>v>=1?99:v*(RLW-2)|0).join()+no+up;if(k===rlK)return;rlK=k;const x=RLE.firstChild.getContext('2d');x.clearRect(0,0,98,17);x.drawImage(rlBack(),0,0);
+ RLX.forEach((a,i)=>{const v=f[i],w=v>=1?RLW-2:v*(RLW-2)|0,hot=up&&i==(c|0)-1,C=v>=1?hot?['#fff6c8','#f0e090','#d8c060']:['#e8d890','#a8963c','#5e5420']:['#6a5c38','#483e24','#2c2616'];
+  if(w>0){x.fillStyle=C[1];x.fillRect(a+1,5,w,7);x.fillStyle=C[0];x.fillRect(a+1,5,w,2);x.fillStyle=C[2];x.fillRect(a+1,10,w,2);if(v<1){x.fillStyle='#b8a870';x.fillRect(a+w,5,1,7)}else{x.fillStyle=C[2];for(let q=4;q<RLW-3;q+=5)x.fillRect(a+1+q,7,1,3)}}
+  if(no&&v<1){x.fillStyle='#b02018';x.fillRect(a,4,RLW,1);x.fillRect(a,12,RLW,1);x.fillRect(a,4,1,9);x.fillRect(a+RLW-1,4,1,9)}})}
+const hdR=hud;hud=function(dt){hdR(dt);if(rlNo>0)rlNo-=dt;if(rlUp>0)rlUp-=dt;rlDraw()};
+RLE.onmouseenter=()=>{if(S&&P)tip(`<h3>Перекат</h3><p>Герой прокочується крізь ворогів, і їхні удари його не дістають.</p><p>Три перекати поспіль, далі вони повертаються по одному.</p><p>У бою на один треба: ${+rlT().toFixed(1)} с</p><p>Поки тікаєш і не б’єшся, перекати не повертаються.</p>`,RLE)};RLE.onmouseleave=()=>$('tt').hidden=true;
 </script><script>// Джойстик. Кнопки в бою натискають ті самі клавіші, що й людина, тому сцени й приголомшення діють на нього так само.
 // У меню джойстик водить рамкою й посилає справжні події миші, тож панелі працюють без змін.
 const GMP={on:false,ps:false,id:-1,b:[],h:{},ui:null,mv:0,f:null,cx:'',t0:0,rp:0,rd:'',grp:0,free:0,kb:null,nx:0,ref:[0,0,0,0]};
@@ -10055,7 +10100,7 @@ const gpKey=(c,d)=>{document.body.dispatchEvent(new KeyboardEvent(d?'keydown':'k
 const gpEv=(el,t,x,y,o)=>el.dispatchEvent(new (/^pointer/.test(t)?PointerEvent:t=='wheel'?WheelEvent:MouseEvent)(t,{bubbles:!/enter$|leave$/.test(t),cancelable:true,clientX:x,clientY:y,button:0,...(/^pointer/.test(t)?{pointerId:1,pointerType:'mouse',isPrimary:true}:{}),...o}));
 
 /* --- підписи кнопок --- */
-const GPH={'ЛКМ':7,'ПКМ':6,'Права кнопка':6,Q:2,E:3,R:5,V:4,B:12,F:11,1:14,2:15,K:8,P:8,C:8},GPX={T:13,G:0,E:0,K:8,M:17,P:8,C:8};
+const GPH={'ЛКМ':7,'ПКМ':6,'Права кнопка':6,Q:2,E:3,R:5,V:4,B:12,F:11,1:14,2:15,K:8,P:8,C:8,'Пробіл':1},GPX={T:13,G:0,E:0,K:8,M:17,P:8,C:8};
 const gpL=c=>c=='M'?gpB(10)+', '+gpB(9):gpB(GPX[c]);
 const GPT={uk:[
  [/^Натисни K, щоб вивчити вміння, P.*$/,()=>`Натисни ${gpB(8)}, щоб витратити очки. ${gpB(4)} і ${gpB(5)} гортають сторінки.`],
@@ -10086,7 +10131,7 @@ const trGp=tr;tr=function(s){const r=trGp(s);return GMP.on&&r&&typeof r=='string
 const lnGp=lNode;lNode=function(n){const p=n.nodeType==3&&n.parentNode;if(!p||p.nodeName!='KBD'&&!(p.nodeName=='EM'&&p.parentNode&&p.parentNode.classList.contains('rs')))return lnGp(n);if(p.closest('.gpx'))return;
  const o=LO.get(n),b=o&&n.data===o.t?o.b:n.data,t=GMP.on&&GPH[b]!=null?gpB(GPH[b]):trGp(b);LO.set(n,{b,t,l:LANG});if(n.data!==t)n.data=t};
 function gpText(){GPC.clear();const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const o=LO.get(n);if(o)o.l=''}$('hwd').innerHTML=(GMP.on?'<kbd class="gpx">L</kbd>':'<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>')+' <span>ходити</span>';lNode(document.body)}
-const gpHelp=()=>{const n=i=>GMP.on?gpB(i):GPN[i][0]==GPN[i][1]?GPN[i][0]:GPN[i][0]+' / '+GPN[i][1];return[['L','ходити, лівий стік'],['R','цілитися, правий стік'],[n(7),'звичайний удар'],[n(6),'сильне вміння'],[n(2),'вміння 1'],[n(3),'вміння 2'],[n(5),'вміння 3'],[n(4),'вміння 4'],['↑','вміння 5'],['R3','Відчай, сила кільця'],[n(1),'перекат, утримуй: біг'],[n(0),'підняти, говорити, відчинити'],['←','фляга здоров’я'],['→','фляга мани'],['↓','портал у табір'],['L3','прозора мапа'],[n(8),'сумка, а далі сторінки: '+n(4)+', '+n(5)],[n(9),'пауза']]};
+const gpHelp=()=>{const n=i=>GMP.on?gpB(i):GPN[i][0]==GPN[i][1]?GPN[i][0]:GPN[i][0]+' / '+GPN[i][1];return[['L','ходити, лівий стік'],['R','цілитися, правий стік'],[n(7),'звичайний удар'],[n(6),'сильне вміння'],[n(2),'вміння 1'],[n(3),'вміння 2'],[n(5),'вміння 3'],[n(4),'вміння 4'],['↑','вміння 5'],['R3','Відчай, сила кільця'],[n(1),'перекат крізь ворогів, утримуй: біг'],[n(0),'підняти, говорити, відчинити'],['←','фляга здоров’я'],['→','фляга мани'],['↓','портал у табір'],['L3','прозора мапа'],[n(8),'сумка, а далі сторінки: '+n(4)+', '+n(5)],[n(9),'пауза']]};
 const msGp=msg;msg=function(t,p,bs){if(t!='Керування'||p!=HELP)return msGp(t,p,bs);
  const kb=()=>{msGp(t,p,[['Джойстик',pd],...bs])},pd=()=>{msGp(t,'',[['Миша й клавіатура',kb],...bs]);$('mp').innerHTML='<span class="gpl gpx">'+gpHelp().map(([k,s])=>`<span><kbd>${k}</kbd><span>${s}</span></span>`).join('')+'</span>'};GMP.on?pd():kb()};
 
