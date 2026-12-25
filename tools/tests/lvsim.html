@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>lvsim</title>
+<!-- Перевірка підвищення рівня: гра з src/ у рамці. ?s=lv|tree|char|note|quest|skill &l=uk|en &w=1280 &h=720 &c=клас &n=скільки рівнів &t=мс (зупинити картинку) &pad=1 &d=стара версія без level.js -->
+<style>body{margin:0;background:#222;color:#ddd;font:13px monospace}iframe{border:0;display:block}pre{white-space:pre-wrap;margin:6px}</style>
+<iframe id="f"></iframe><pre id="o">завантаження</pre>
+<script>
+const Z=new URLSearchParams(location.search),q=(k,d)=>Z.get(k)??d,F=document.getElementById('f'),O=document.getElementById('o'),zz=ms=>new Promise(r=>setTimeout(r,ms)),log=(...a)=>O.textContent+='\n'+a.map(x=>typeof x=='string'?x:JSON.stringify(x)).join(' ');
+F.style.width=q('w',1280)+'px';F.style.height=q('h',720)+'px';
+const INJ=`<base href="${new URL('../../src/',location.href)}"><script>window.ERR=[];addEventListener('error',e=>ERR.push(e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno));const _mm=matchMedia.bind(window);window.matchMedia=q=>/any-pointer/.test(q)?{matches:true,addEventListener(){}}:_mm(q);window.isErr=0;<\/script>`;
+(async()=>{let h=await(await fetch('../../src/index.html?'+Date.now())).text();h=q('d')?h.replace(/<script src="level.js"><\/script>|<link[^>]*level.css"[^>]*>/g,''):h.includes('level.js')?h:h.replace('</head>','<link rel="stylesheet" href="level.css"></head>').replace('</body>','<script src="level.js"><\/script></body>');
+ F.srcdoc=h.replace(/(src|href)="([\w.]+\.(js|css))"/g,'$1="$2?'+Date.now()+'"').replace('<head>','<head>'+INJ);await new Promise(r=>F.onload=r);const W=F.contentWindow,E=s=>W.eval(s);await zz(1200);
+ const c=q('c','bar'),lv=+q('v',11),n=+q('a',0);E(`setLang('${q('l','uk')}');AK.cur=null;S={v:2,p:newHero('${c}'),a:null};${n<3?'newArea':n<6?'a2New':'a3New'}(${n});Object.assign(S.p,{rg:1,pr:1,kd:1,wk:1,rn:1,lv:${lv},pt:3,ap:8,gold:900});S.a.q=1;S.a.hi=1;S.a.tk=1;S.tw=${q('tw',0)};HR.h={};enter();S.p.eq.ds=mkDs(DS0['${c}'][0],1);stats();P.hp=sf.life;P.inv=1e9;slots();dots();S.p.god=1`);
+ for(let i=0;i<60&&E('mode')!='play';i++)await zz(200);await zz(1500);const s=q('s','lv'),k=+q('n',1);
+ if(q('pad'))E('GMP.on=1;document.body.classList.add("gp");langUI()');
+ const go=()=>{if(s=='lv')E(`for(let i=0;i<${k};i++)xp(need(S.p.lv)-S.p.xp)`);if(s=='tree')E(`tog('r','tree')`);if(s=='char')E(`tog('l','char')`);if(s=='bag')E(`tog('r','inv')`);if(s=='fate')E(`$('bF').click()`);if(s=='note')E(`lvFxS();gain('#b090ff',\`<i class="ry"></i><h3>Нагорода духа</h3>\`+knL(0,'','Очки вмінь: <b>+1</b>','K')+knL(1,'','Очки характеристик: <b>+3</b>','C')+knL(2,'','Фляги й здоров’я повні',''),3)`);if(s=='quest')E(`qNote('Нове завдання',['Закрий три розломи й забери осколки корони','Повернися до духа по нове завдання'])`);if(s=='skill')E(`gainSk('${c}01')`);if(s=='win')E(`sqWin('Ліс знову дихає.','')`)};
+ go();O.textContent='готово '+E('S.p.lv');if(q('t')){await zz(+q('t'));E(`window.requestAnimationFrame=()=>0;const e_=document.createElement('style');e_.textContent='*{animation-play-state:paused!important}';document.head.append(e_)`)}else if(q('loop'))for(;;){await zz(+q('loop'));go()}
+ log('помилки',E('ERR.length'),E('[...new Set(ERR)].slice(0,6)'));log('стан',E('[S.p.lv,S.p.pt,S.p.ap,fPts(),mode].join()'))})();
+</script>
