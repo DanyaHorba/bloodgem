@@ -185,9 +185,13 @@ function drawMenu(t){const W=LW,H=LH,cx=W/2|0,cy=H*.57|0;if(!MG||MG.w!=W||MG.h!=
 function drawTitle(t){stage('title',t,Math.round(LH*.1));crush();q.clearRect(0,0,tx.width,tx.height);cv.style.cursor='default'}
 /* керування */
 let keys={},big=false;
-cv.addEventListener('pointerdown',e=>{In.mx=e.clientX;In.my=e.clientY;$('pick').hidden=true;if(mode=='sel'){if(mh){sel=mh;sure=0;SN.ui();cls()}return}if(mode=='pan'){if(!D)panels(null,null);return}if(mode!='play')return;In.sh=e.shiftKey;if(e.button==0){In.l=1;press()}if(e.button==2){In.r=1;P.goal=null}});
-addEventListener('pointermove',e=>{In.mx=e.clientX;In.my=e.clientY;In.sh=e.shiftKey});
-addEventListener('pointerup',e=>{if(e.button==0){In.l=0;if(P&&P.goal&&P.goal.m&&P.goal.x!=null&&In.held>.35)P.goal=null}if(e.button==2)In.r=0});addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{In.mx=e.clientX;In.my=e.clientY;$('pick').hidden=true;if(mode=='sel'){if(mh){sel=mh;sure=0;SN.ui();cls()}return}if(mode=='pan'){if(!D)panels(null,null);return}if(mode!='play')return;msDn(e.button,e)});
+/* Поки затиснуто одну кнопку миші, браузер шле про другу лише pointermove, тож натиски й відпускання звіряємо з e.buttons: інакше удар лишається «затиснутим» сам */
+function msDn(b,e){In.sh=e.shiftKey;if(b==0){In.l=1;press()}if(b==2){In.r=1;P.goal=null}}
+function msUp(b){if(b==0){In.l=0;if(P&&P.goal&&P.goal.m&&P.goal.x!=null&&In.held>.35)P.goal=null}if(b==2)In.r=0}
+function msSync(e){if(e.pointerType!='mouse'||!e.isTrusted||GMP.on)return;if(In.l&&!(e.buttons&1))msUp(0);if(In.r&&!(e.buttons&2))msUp(2)}
+addEventListener('pointermove',e=>{In.mx=e.clientX;In.my=e.clientY;In.sh=e.shiftKey;msSync(e);const b=e.button;if(e.pointerType=='mouse'&&e.isTrusted&&e.target==cv&&mode=='play'&&P&&(b==0&&e.buttons&1&&!In.l||b==2&&e.buttons&2&&!In.r))msDn(b,e)});
+addEventListener('pointerup',e=>{msUp(e.button);msSync(e)});addEventListener('pointercancel',()=>{msUp(0);msUp(2)});addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();if(mode=='play'||mode=='pan'){const n=performance.now();if(n-(cv.wt||0)>90&&Math.abs(e.deltaY)>2){cv.wt=n;zoom(e.deltaY<0?1:-1)}}},{passive:false});
 const QK=['KeyQ','KeyE','KeyR','KeyV','KeyB'];
 const kd=()=>{In.x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);In.y=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);In.d=QK.findIndex((k,i)=>keys[k]);In.f=!!keys.KeyF};

@@ -154,7 +154,7 @@ const portalOn=()=>S.a.sh.every(Boolean)&&(S.tw==2||qSt()>=2||S.p.inf)&&!es.some
 function hover(){if(!P)return;const k=dp/sc,mx=In.mx*k,my=In.my*k,L=In.mx*tx.k,U=In.my*tx.k;hov=null;let bd=99;for(const e of es){if(e.hp<=0||Math.abs(e.x-P.x)>22)continue;const[a,b]=iso(e.x,e.y),w=e.r*20+8;if(Math.abs(mx-a)<w&&my<b+8&&my>b+e.top-3){const d=Math.abs(mx-a)+Math.abs(my-(b+e.top/2))*.5;if(d<bd){bd=d;hov=e}}}if(hov)return;for(const l of labels)if(Math.abs(L-l.X)<l.W&&Math.abs(U-l.Y)<l.H){hov=l;return}const HB={book:[24,50],npc:[19,56],merch:[19,56],stash:[27,36],chest:[22,32],gate:[42,86],tp:[24,62],portal:[30,74]};bd=99;for(const o of M.obj){const h=HB[o.k];if(!h||o.k=='portal'&&!portalOn()||o.k=='chest'&&S.a.ch.includes(o.i))continue;const[a,b]=iso(o.x,o.y),dx=Math.abs(mx-a);if(dx<h[0]&&my<b+9&&my>b-h[1]&&dx<bd){bd=dx;hov={o}}}}
 // ліва кнопка б'є завжди й усюди, у бік курсора; перемикається в меню
 const lmHit=()=>OPT.lm;
-function press(){if(!P||P.hp<=0)return;hover();if(In.sh)return;if(lmHit()&&!(hov&&(hov.d||hov.o))){In.la=T+.25;P.goal=null;return}P.goal=hov?hov.hp>0?{e:hov}:hov.d?{d:hov.d}:{o:hov.o}:{m:1}}
+function press(){if(!P||P.hp<=0)return;hover();if(In.sh){In.la=T+Math.max(.25,(P.cd||0)+.12);return}if(lmHit()&&!(hov&&(hov.d||hov.o))){In.la=T+Math.max(.25,(P.cd||0)+.12);P.goal=null;return}P.goal=hov?hov.hp>0?{e:hov}:hov.d?{d:hov.d}:{o:hov.o}:{m:1}}
 function bullet(e,a,v,o){pr_.push({x:e.x,y:e.y,z:24,vx:Math.cos(a)*v,vy:Math.sin(a)*v,d:e.dm,t:3.5,k:'orb',c:'#ff5a4a',r:.3,src:e,...o})}
 
 function step(dt){T+=dt;S.p.time+=dt;shake=Math.max(0,shake-dt);if(banner&&(banner.t-=dt)<0)banner=null;for(const l of[...lat])if((l.t-=dt)<=0){lat.splice(lat.indexOf(l),1);if(P.hp>0)l.f()}
