@@ -6,7 +6,7 @@
 - `src/`: код гри, звичайні скрипти зі спільною областю видимості. Порядок задає `src/index.html`, пізніші файли обгортають функції з попередніх (`const x=fn;fn=function(){…}`).
 - `boss/`: намальовані спрайти, вантажаться під час гри.
 - `play.html`: зібрана гра. Руками не правити, збирати: `python3 tools/build.py`.
-- `index.html`, `history.html` (історія назв і старі кадри), `img/`, `logo.js`: сайт. Краєвиди в `img/w/` зняті з самої гри без браузера: `tools/site` (npm i jsdom @napi-rs/canvas; `node shots.js ./scenes.js forest`), вогонь у них окремо, у `flames.webp`. `node tools/site/check.js` шукає помилки й рядки без перекладу. Портрет Дані намальований: `tools/art/danya.py`. GitHub Pages оновлює його після push у main.
+- `index.html`, `history.html` (історія назв і старі кадри), `img/`, `logo.js`: сайт. Краєвиди в `img/w/` зняті з самої гри без браузера: `tools/site` (npm i jsdom @napi-rs/canvas; `node shots.js ./scenes.js fire`), вогонь у них окремо, у `flames.webp`. `node tools/site/check.js` шукає помилки й рядки без перекладу. Портрет Дані намальований: `tools/art/danya.py`. GitHub Pages оновлює його після push у main.
 - `tools/tests/`: боти й знімки екрана. `tools/art/`: генератор спрайтів (Python і C). Частина його проміжних даних лежала в /tmp і сюди не входить, тому старі спрайти змінювати через нього можна не всі.
 
 ## Початок роботи
