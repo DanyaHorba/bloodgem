@@ -90,21 +90,30 @@ const ptFr=portal;portal=function(){if(!S||!S.vs)return ptFr();if(mode!='play'||
 const dzLeaveA=()=>dzMove(()=>{const n=S.a.n;S.tw=0;if(n<3){const o=genArea(n,S.a.seed).obj.find(o=>o.k=='portal');S.a.rs=[o.x,o.y+2.4]}else{const o=genArea(n,S.a.seed).obj.find(o=>o.k=='a2g');S.a.rs=o?[o.x,o.y+4]:null}});
 /* --- розмови --- */
 const dzT=(u,e)=>u?LANG=='en'&&e?e:u:'…',dzL=l=>(l&&l.length?l:[['b','','']]).map(([w,u,e])=>[w,dzT(u,e)]),dzBye=['Бувай',()=>{TK=null;show('play')}];
+// Сєва завжди говорить російською: словник не чіпає ні його рядків, ні їхніх початків, поки текст друкується
+const DZR=new Set();{const D=DZL.frsev,t=l=>l.forEach(q=>q[0]=='b'&&DZR.add(q[1]));[D.found,D.more,...D.camp,...D.ask.map(q=>q[2])].forEach(t);[...D.follow,...D.shout].forEach(q=>DZR.add(q[0]))}
+const trFr=tr;tr=function(s){if(LANG!='uk'&&s&&typeof s=='string'){if(DZR.has(s))return s;const k=TK;if(k&&k.sp=='frsev'){const l=k.l[k.i];if(l&&l[0]=='b'&&l[1].startsWith(s))return s}}return trFr(s)};
+// мішечок: набір вичерпується повністю, перш ніж щось повториться, і ніколи не дає те саме двічі поспіль
+const DZB={},dzBag=(k,L)=>{if(!L.length)return null;const B=DZB[k]||(DZB[k]={u:[],z:null});let f=L.filter(x=>!B.u.includes(x));if(!f.length){B.u=[];f=L.filter(x=>x!=B.z);if(!f.length)f=L}const x=pick(f);B.u.push(x);return B.z=x},
+ dzNow=n=>!n||n==(dzQ()>3?2:1);
 function dzSay(k,l,bt){tkOpen({sp:k,nm:DZN[k],vx:k,l:dzL(l),bt:bt||dzAsk(k)})}
-const dzAsk=k=>[...(DZL[k].ask||[]).filter(q=>q[0]).map(q=>[dzT(q[0],q[1]),()=>dzSay(k,q[2],[['Ще питання',()=>dzSay(k,DZL[k].after||DZL[k].camp)],dzBye])]),dzBye];
-const tkFr=talk;talk=function(k){if(!DZN[k])return tkFr(k);SN.ui();const F=dzP(),D=DZL[k];if(k!='frdan')return dzSay(k,F.q>3?D.after:D.before);
+const dzAsk=k=>[...(DZL[k].ask||[]).filter(q=>q[0]&&dzNow(q[3])).map(q=>[dzT(q[0],q[1]),()=>dzSay(k,q[2],[['Ще питання',()=>dzSay(k,DZL[k].more)],dzBye])]),dzBye],
+ dzTalk=k=>{const D=DZL[k];dzSay(k,dzBag(k,D.camp||[...(dzQ()>3?D.after:D.before),...D.any]))};
+const tkFr=talk;talk=function(k){if(!DZN[k])return tkFr(k);SN.ui();const F=dzP(),D=DZL[k];if(k!='frdan')return dzTalk(k);
  if(F.q==0)return dzSay(k,D.start,[['Я знайду Сєву',()=>{TK=null;show('play');F.q=1;save();qNote('Нове завдання',['Сєва поцупив кубок і зник у лісі','Іди за порожніми пляшками'])}],['Не зараз',dzBye[1]]]);
- if(F.q==3){if(dzHome())return dzSay(k,D.done,[['Тримай кубок',dzWin]]);}
- return dzSay(k,F.q>3?D.after:D.wait)};
+ if(F.q==3)return dzHome()?dzSay(k,D.done,[['Тримай кубок',dzWin]]):dzSay(k,D.lead);
+ return dzTalk(k)};
 const dzSv=()=>M&&M.obj.find(o=>o.k=='frs'),dzHome=()=>{const o=dzSv();return!!o&&Math.hypot(o.x-DZC[0],o.y-DZC[1])<12};
 function dzWin(){TK=null;show('play');const F=dzP(),p=S.p,g_=250+p.lv*20;F.q=4;p.gold+=g_;let t='Золото: '+g_;if(p.flm+p.mlm<12){p.flm++;p.fl=p.flm;t='Фляг здоров’я тепер на одну більше. '+t}save();const o=M.obj.find(o=>o.k=='frk');if(o){ring(o.x,o.y,2.6,'#ffd860',.8);puff(o.x,o.y,'#ffe8a0',20,2.4,40)}xAn('shout',.6);flash=.3;SN.lvl();gain('#ffd060',`<i class="ry"></i><h3>Завдання виконано</h3><h2>Кубок повернуто</h2><div class="bx">${t}</div>`,4.4)}
 /* --- Сєва: хитається, п'є, падає, встає --- */
-const dzHic=()=>{kdSnd(520,1100,.09,.1);vox('frsev',1)},dzCry=(o,l)=>{const L=l.filter(q=>q[0]);if(L.length&&Math.random()<.7){const q=pick(L);say(o,dzT(q[0],q[1]),'#ffe9b0',2.6);vox('frsev',4)}else{say(o,'Гик!','#d8f0a8',1.2);dzHic()}};
+const dzHic=()=>{kdSnd(520,1100,.09,.1);vox('frsev',1)},dzCut=(o,q)=>{const s=dzT(q[0],q[1]);say(o,s,'#ffe9b0',1.8+s.length*.05)},dzCry=(o,l)=>{const q=Math.random()<.72&&dzBag(l==DZL.frsev.follow?'follow':'shout',l);if(q){dzCut(o,q);vox('frsev',4)}else{say(o,'Гик!','#d8f0a8',1.2);dzHic()}};
+// Данило, Дмитро й Вова теж перемовляються біля вогню, по одному й не навперебій
+let dzCt=5,dzCw=null;const dzChat=dt=>{if((dzCt-=dt)>0)return;dzCt=1.2;if(fx.some(f=>f.k=='t'&&f.o&&f.o.k&&/^fr[ns]$/.test(f.o.k)))return;const L=M.obj.filter(o=>o.k=='frn'&&Math.hypot(o.x-P.x,o.y-P.y)<9),o=pick(L.length>1?L.filter(o=>o!=dzCw):L);if(!o)return;const q=dzBag('c'+o.n,DZL[o.n].chat.filter(q=>dzNow(q[2])));if(!q)return;dzCw=o;dzCut(o,q);vox(o.n,3);dzCt=rnd(8,14)};
 const dzPull=()=>{const o=dzSv();if(o&&o.fl){o.x=P.x-.9;o.y=P.y+.6}};
 function dzSev(o,dt){o.t-=dt;o.a=(o.a||0)+dt;const d=Math.hypot(P.x-o.x,P.y-o.y),near_=d<11,set=(m,t)=>{o.m=m;o.t=t;o.a=0};
  if(o.sl!==0&&dzQ()<3){o.m='lie';if(!calm&&near_&&(o.z=(o.z||0)-dt)<=0){o.z=1.5;say(o,'Хр-р...','#c8d8f0',1.2)}return}
  if(!calm&&near_&&Math.random()<dt*2.2)fx.push({k:'p',x:o.x,y:o.y,z:o.m=='lie'?12:56,vx:rnd(-.3,.3),vy:rnd(-.3,.3),vz:70,c:pick(['#e8f8c0','#fff','#c8e890']),t:rnd(.4,.8),b:2});
- if(near_&&(o.c=(o.c==null?3:o.c)-dt)<=0){o.c=rnd(4.5,9);dzCry(o,o.fl?DZL.frsev.follow:DZL.frsev.shout)}
+ if(near_&&(o.c=(o.c==null?3:o.c)-dt)<=0){o.c=rnd(5.5,10);dzCry(o,o.fl?DZL.frsev.follow:DZL.frsev.shout)}
  if(o.fl){// плентається за героєм, а в таборі відстає
   if(dzQ()==3&&Math.hypot(o.x-DZC[0],o.y-DZC[1])<8){o.fl=0;set('drink',1.8);note('Сєва вдома. Віднеси кубок Данилові.','#ffd95e');return}
   if(d>13||sol(o.x,o.y)){o.x=P.x;o.y=P.y;set('idle',.4)}
@@ -117,18 +126,18 @@ function dzSev(o,dt){o.t-=dt;o.a=(o.a||0)+dt;const d=Math.hypot(P.x-o.x,P.y-o.y)
 function dzStep(o,a,v,dt){a+=Math.sin(T*2.6)*.62+Math.sin(T*1.1)*.3;const x=Math.cos(a)*v*dt,y=Math.sin(a)*v*dt;move(o,x,y,.25);o.dir=dirOf(x,y);o.fr=(o.fr||0)+dt*v*2.4}
 const dzPose=o=>{const u=o.a||0;return o.m=='walk'?['walk',(o.fr|0)%8]:o.m=='drink'?['cast',clamp(u/1.9*8|0,0,7)]:o.m=='fall'?['die',clamp(u/.6*7|0,0,6)]:o.m=='lie'?['die',6]:o.m=='up'?['die',clamp(6-u/.8*7|0,0,6)]:['idle',(T*6|0)%8]};
 Object.assign(QNR,{frn:1.8,frs:1.9,frb:1.8,frw:2.1,frg:2,frk:.01});
-const nrFr=qNear;qNear=function(o){return o.k=='frs'?!o.fl:o.k=='frb'?dzQ()==1&&!dzP().b[o.i]:o.k=='frw'||o.k=='frg'||o.k=='frn'?1:o.k=='frk'?0:nrFr(o)};
+const nrFr=qNear;qNear=function(o){return o.k=='frs'?!o.fl&&dzQ()!=3:o.k=='frb'?dzQ()==1&&!dzP().b[o.i]:o.k=='frw'||o.k=='frg'||o.k=='frn'?1:o.k=='frk'?0:nrFr(o)};
 const acFr=act;act=function(){const o=near;if(!o)return acFr();
  if(o.k=='tp'&&o.fb){const v=S.vs;if(v.tw==1)dzBack();else dzGoArea(0,1);return}if(o.k=='tp'&&o.fa){dzLeaveA();return}
  if(S.vs&&o.k=='portal'){if(!S.tw)dzMove(()=>{S.tw=2;return null});return}
  if(o.k=='frn')return talk(o.n);if(o.k=='frg')return dzGoCamp(1);if(o.k=='frw')return dzOpen();
  if(o.k=='frb'){const F=dzP();F.b[o.i]=1;save();SN.know();puff(o.x,o.y,'#a8e080',10,2,14);const n=F.b.filter(Boolean).length;note(n>2?'Остання пляшка ще холодна. Він десь поруч.':'Порожня пляшка: '+n+' / 3. Слід веде далі.','#ffd95e');if(n>2){F.q=2;save()}return}
- if(o.k=='frs'){const F=dzP();if(F.q>2){if(!['lie','fall'].includes(o.m)){o.m='idle';o.t=1;o.dir=dirOf(P.x-o.x,P.y-o.y)}dzSay('frsev',DZL.frsev.camp);return}
+ if(o.k=='frs'){const F=dzP();if(F.q>2){if(!['lie','fall'].includes(o.m)){o.m='idle';o.t=1;o.dir=dirOf(P.x-o.x,P.y-o.y)}dzTalk('frsev');return}
   if(!F.q){note('Він міцно спить. Спитай про нього в таборі.','#ffd95e');return}if(!calmNear()||es.some(e=>e.hp>0&&Math.hypot(e.x-o.x,e.y-o.y)<8)){note('Спершу віджени від нього звірів.','#ff8a7a');return}
   o.sl=0;o.m='up';o.t=.8;o.a=0;P.goal=null;F.q=3;F.b=[1,1,1];save();o.fl=1;o.c=99;later(.9,()=>{if(!dzOn())return;o.m='idle';o.t=9;dzSay('frsev',DZL.frsev.found,[['Ходімо в табір',()=>{TK=null;show('play');o.c=2;SN.lvl();qNote('Кубок знайдено',['Сєва йде за тобою','Повернися до Данила (T)'])}]])});return}
  return acFr()};
 /* --- крок, мета, список завдань, музика --- */
-const stFr=step;step=function(dt){stFr(dt);if(!P||DEMO||mode!='play'||P.hp<=0||!dzOn())return;const o=dzSv();if(o)dzSev(o,dt);
+const stFr=step;step=function(dt){stFr(dt);if(!P||DEMO||mode!='play'||P.hp<=0||!dzOn())return;const o=dzSv();if(o)dzSev(o,dt);dzChat(dt);
  // до вогню звірі не підходять: повертаються у свій ліс
  for(const e of es)if(e.hx!=null&&e.hp>0&&e.st!='idle'&&Math.hypot(e.x-DZC[0],e.y-DZC[1])<13.5){puff(e.x,e.y,'#4a4a3a',8,2.4,20);e.x=e.hx;e.y=e.hy;e.st='idle';e.mv=0;e.hp=e.mx}};
 const dzGoal=()=>{const F=dzP(),n=k=>M.obj.find(o=>o.k=='frn'&&o.n==k);return F.q==0?n('frdan'):F.q==1?M.obj.find(o=>o.k=='frb'&&!F.b[o.i]):F.q==2?dzSv():F.q==3?n('frdan'):S.vs.tw==1?M.obj.find(o=>o.fb):dzStone()};
