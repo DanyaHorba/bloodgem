@@ -1,6 +1,6 @@
 // Люди таборів: у кожному таборі хтось новий зі своєю історією. А також велика арка й натовп, що проводжає.
 const NBK=['nb0','nb1','nb2','nb3','nb4','nb5','nb6','nb7','nb8','nb9','nb10','nb11','nb12','nb13','nb14','n5h','n5s','n5c'];
-let nbR=0;function nbProps(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnv(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}nbR=1};im.src=src}
+let nbR=0;function nbProps(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnr(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}nbR=1};im.src=src}
 (function nbGet(n){const s=document.createElement('script');s.src='boss/nb.js';s.onerror=()=>n<6&&setTimeout(()=>nbGet(n+1),2500);const go=()=>document.head.append(s);self.BOT?0:setTimeout(go,n?0:900)})(0);
 for(const k of NBK){LOOK[k]=k=='n5s'?LOOK.smith:k=='n5h'?LOOK.heal:LOOK.eld;BSC[k]=44;OBJ[k]=OBJ[k]||0}
 const frNb=frame;frame=function(k,an,i,dir,tint,hit){return(/^(nb\d|n5)/.test(k)&&BS[k])?nbSm(k,frNb(k,'idle',(i|0)%8,dir,tint,hit)):frNb(k,an,i,dir,tint,hit)};

@@ -1,7 +1,12 @@
 // Графіка у дусі 90-х: тіла складені з об'ємних капсул, освітлені, зведені до малої палітри й відрендерені у 8 напрямках.
 const TAU=Math.PI*2,PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},HX={};
+// CNW.r: гра малює процесором, тоді й усі допоміжні полотна тримаємо там само, бо інакше кожне довелося б читати назад із відеокарти
+const CNW={r:false},cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;if(CNW.r)c.getContext('2d',{willReadFrequently:true});return c},HX={};
+// полотно, з якого гра потім читає пікселі: живе в пам'яті процесора, тож читання не зупиняє відеокарту
+const cnr=(w,h)=>{const c=cnv(w,h);c.getContext('2d',{willReadFrequently:true});return c};
+// силует удвічі менший, рахується одразу з пікселів: тіні беруть його готовим і не читають малюнок назад із відеокарти
+const alMask=(d,W,H)=>{const w=Math.max(1,W>>1),h=Math.max(1,H>>1),m=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*2*W+x*2)*4+3;m[y*w+x]=(d[i]+(d[i+4]||0)+(d[i+W*4]||0)+(d[i+W*4+4]||0))>>2}return m};
 const hx=c=>HX[c]||(HX[c]=c.length==4?[1,2,3].map(i=>parseInt(c[i]+c[i],16)):[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]);
 const hash=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
 const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],Q=(v,x,y)=>clamp(Math.round((v+(BY[(y&3)*4+(x&3)]-7.5)*.9)/10)*10,0,255);
@@ -14,7 +19,7 @@ function render(pr,yaw,W,H,ox,oy,k,o){o=o||{};const z=new Float32Array(W*H).fill
    const nx=cx/r,ny=cy/r,n=nz/r,df=Math.max(0,-nx*.5-ny*.62+n*.6);let l=em?1.05+n*.3:.17+df*1.1;if(!em&&m>3.2&&L>4){const ln=Math.sqrt(L),sd=(cx*-dy+cy*dx)/ln;if(me>=.7){const w=(t*ln/4.6+.35)%1;l*=w<.2?.62:w<.42?1.2:1}else l*=1+Math.sin(sd*1.9+t*ln*.16+(q[1]&7))*.13}const sp=me?Math.pow(Math.max(0,-nx*.42-ny*.55+n*.72),18)*150*me:0;l*=.88+hash(x*7+(q[0]&15),y*5)*.24;const rm=em?0:Math.max(0,nx*.75-ny*.25-n*.42)*34,j=i*4;for(let h=0;h<3;h++){let v=q[h]*l+sp+(em?0:h==2?9*(1-df):h==0?df*7:0)+rm*[.7,.95,1.4][h];if(o.t)v*=o.t[h];if(o.w)v=v*.9+62;d[j+h]=v}d[j+3]=255}}
  const al=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=(y*W+x)*4;if(!d[j+3])continue;let e=!al(x+1,y)||!al(x,y+1)?.46:!al(x-1,y)||!al(x,y-1)?.74:1;const I=y*W+x,Z=z[I],T1=k*.05;let oc=0;for(const n of[I-1,I+1,I-W,I+W])if(z[n]-Z>T1)oc=1;if(oc)e*=.55;else{for(const n of[I-2,I-2*W,I-W-1])if(z[n]-Z>T1)oc=1;if(oc)e*=.76;else if(Z-z[I+1]>T1&&al(x+1,y))e*=1.14}e*=.8+hash(x>>1,y>>2)*.2+hash(x,(y>>1)+9)*.2;for(let h=0;h<3;h++)d[j+h]=Q(d[j+h]*e,x,y)}
- const cv=cnv(W,H);cv.getContext('2d').putImageData(im,0,0);return cv}
+ const cv=cnv(W,H);cv.getContext('2d').putImageData(im,0,0);cv.al=alMask(d,W,H);return cv}
 const key=(u,...k)=>{for(let i=2;i<k.length;i+=2)if(u<=k[i])return mix(k[i-1],k[i+1],(u-k[i-2])/(k[i]-k[i-2]||1));return k[k.length-1]};
 
 /* --- гуманоїд --- s: праворуч, f: вперед, z: вгору */
@@ -145,7 +150,8 @@ function frame(k,an,i,dir,tint,hit){if(an=='wake'){an='die';i=Math.max(0,6-i)}if
 // кадри готуються наперед, коли браузер вільний: перша зустріч з ворогом не смикає гру
 let WQ=[],wOn=0;const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>4}),30));
 function warm(ks){WQ=[];if(LOOK[ks[0]]&&LOOK[ks[0]][0]=='human')for(let d=0;d<8;d++)for(let i=0;i<FR.roll;i++)WQ.push([ks[0],'roll',i,d]);for(const k of new Set(ks))if(LOOK[k])for(const an of LOOK[k][0]=='human'?(k==ks[0]?['walk','atk','idle','die','cast','atk2','slam','thr','shout','pick','drink','drnk2','hurt']:['walk','atk','idle','hurt','die','die2','cast']):['walk','atk','idle','die'])for(let d=0;d<8;d++)for(let i=0;i<FR[an];i++)WQ.push([k,an,i,d]);WQ.reverse();if(!wOn){wOn=1;idle(wStep)}}
-function wStep(t){const e=performance.now()+Math.min(6,Math.max(1,t.timeRemaining()-1));while(WQ.length&&performance.now()<e){const q=WQ.pop();frame(...q)}if(WQ.length)idle(wStep);else wOn=0}
+// малюємо лише тоді, коли до наступного кадру справді лишився час: wE скільки зазвичай забирає одна постать
+let wE=1.5,wS=0;function wStep(t){const r=t.timeRemaining();if(r<wE+1&&wS++<6){idle(wStep);return}wS=0;const e=performance.now()+Math.min(6,r-1);do{const q=WQ.pop();if(!q)break;const s=performance.now();frame(...q);wE+=(Math.min(8,performance.now()-s)-wE)*.1}while(WQ.length&&performance.now()+wE<e);if(WQ.length)idle(wStep);else wOn=0}
 const dirOf=(wx,wy)=>Math.round(Math.atan2(wx+wy,wx-wy)/(PI/4))+8&7;
 
 /* --- земля й стіни: суцільна текстура 8×8 плиток --- */

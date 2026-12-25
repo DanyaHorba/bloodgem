@@ -5,7 +5,7 @@ let A5R=0,a5Q=null,a5St=0;
 const A5F=['knight','hound','star','mourn','mirr','bellk','anb','ang','seraf','klu','mirk','lord','pus'],a5Rd=()=>A5R==1&&A5F.every(k=>BS[k]),a5Pc=()=>(A5R+A5F.filter(k=>BS[k]).length)/(A5F.length+1)*100|0,a5Ok=()=>{if(a5Q&&a5Rd()){const f=a5Q;a5Q=null;setTimeout(f,60)}};setInterval(()=>{
  // король у цьому акті червоний: той самий велетень, інше світло
  if(a5St&&BS.god&&!BS.pus){const s=BS.god,c=cnv(s.im.width,s.im.height),x=c.getContext('2d');x.filter='hue-rotate(148deg) saturate(1.5) brightness(1.05)';x.drawImage(s.im,0,0);BS.pus={m:s.m,im:c}}a5Ok()},220);
-function a5Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnv(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}A5R=1;a5Ok()};im.src=src}
+function a5Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnr(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}A5R=1;a5Ok()};im.src=src}
 function a5Load(cb){if(a5Rd()){cb&&cb();return}a5Q=cb||a5Q;if(a5St)return;a5St=1;for(const k of['a5','a5m','klu','mirk','lord',...(BS.god?[]:['god'])])a5Get(k,0)}
 function a5Get(k,n){const s=document.createElement('script');s.src='boss/'+k+'.js';s.onerror=()=>{if(n<3){setTimeout(()=>a5Get(k,n+1),1500);return}a5St=0;if(a5Q){a5Q=null;msg('Не вдалося завантажити п’ятий акт','Перевір інтернет і спробуй ще раз.',[['У меню',menu]])}};document.head.append(s)}
 /* --- хто тут живе --- */

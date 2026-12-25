@@ -25,11 +25,11 @@ const RM={
 const RCL={0:[[46,40,34],[24,22,20]],3:[[70,110,160],[20,40,84]],4:[[104,116,146],[36,42,66]],6:[[78,42,28],[28,14,12]],7:[[96,36,28],[36,12,12]],8:[[104,60,40],[30,14,12]],9:[[104,40,38],[34,10,14]],10:[[92,50,48],[30,14,20]],11:[[66,48,60],[18,12,22]],30:[[110,28,34],[34,6,12]],31:[[84,38,44],[26,8,14]],32:[[78,42,48],[24,8,14]],33:[[198,170,164],[112,66,80]]};
 const rWal=n=>n==1||n==2||n==5,rZone=(n,z)=>n>5&&z==1?n>8&&n<12?'s':'g':n==6&&z==3?4:n;
 /* шматок підлоги 256×130: кожна точка знає своє місце у світі */
-function richPix(d,cx,cy,n){rnT();const W=256,H=130,g_=M.g,wl=M.wl,lz=M.lz,wal=rWal(n),occ=(X,Y)=>X<0||Y<0||X>=N||Y>=N?0:!g_[Y*N+X]&&wl[Y*N+X]?1:0,fl=(X,Y)=>X<0||Y<0||X>=N||Y>=N?0:g_[Y*N+X]||wl[Y*N+X]&&OPN(n)?1:0;
+function richPix(d,cx,cy,n,r0,r1){rnT();const W=256,H=130,g_=M.g,wl=M.wl,lz=M.lz,wal=rWal(n),occ=(X,Y)=>X<0||Y<0||X>=N||Y>=N?0:!g_[Y*N+X]&&wl[Y*N+X]?1:0,fl=(X,Y)=>X<0||Y<0||X>=N||Y>=N?0:g_[Y*N+X]||wl[Y*N+X]&&OPN(n)?1:0;
  // чи темно тут від стін: 11×11 кутів сітки
  const ao=new Float32Array(121);for(let v=0;v<11;v++)for(let u=0;u<11;u++){const X=cx*8+u-1,Y=cy*8+v-1;ao[v*11+u]=(occ(X,Y)+occ(X-1,Y)+occ(X,Y-1)+occ(X-1,Y-1))/4}
  const bare=RCL[n]&&!wal&&n!=20&&!M.vd,vk=M.vd?new Float32Array(100):null;if(vk)for(let v=0;v<10;v++)for(let u=0;u<10;u++){let q=0;for(const[a,b]of[[0,0],[-1,0],[0,-1],[-1,-1]]){const X=cx*8+u+a,Y=cy*8+v+b,k=X<0||Y<0||X>=N||Y>=N?9:M.vd[Y*N+X];q+=k?vdk(k):1}vk[v*10+u]=q/4}let Z=-1,R=null;const night=n<3?1:0;
- for(let py=0;py<H;py++)for(let px=0;px<W;px++){const i=(py*W+px)*4,a=(px-127.5)/16,b=(py+.5)/8,lu=(a+b)/2,lv=(b-a)/2;if(lu<0||lv<0||lu>=8||lv>=8)continue;const u=cx*8+lu,v=cy*8+lv;
+ for(let py=r0|0,pe=r1||H;py<pe;py++)for(let px=0;px<W;px++){const i=(py*W+px)*4,a=(px-127.5)/16,b=(py+.5)/8,lu=(a+b)/2,lv=(b-a)/2;if(lu<0||lv<0||lu>=8||lv>=8)continue;const u=cx*8+lu,v=cy*8+lv;
   if(d[i+3]<8){if(!bare)continue;/* обрив */let k=0,s=0;const X0=u|0,Y0=v|0;if(!(fl(X0-1,Y0)||fl(X0,Y0-1)||fl(X0-1,Y0-1)||fl(X0-2,Y0-1)||fl(X0-1,Y0-2)||fl(X0-2,Y0-2)))continue;
    let pX=X0;for(k=1;k<34;k++){const X=u-k/16|0,Y=v-k/16|0;if(fl(X,Y)){s=pX!=X?2:1;break}pX=X}if(!s)continue;const C=RCL[n],al=s>1?v:u,n1=rnN(al*30|0,(k*5+al*4)|0),n2=rnN((al*9|0)+90,k*2|0),h=15+rnN((al*14|0)+40,7)*24;if(k>h)continue;const st=((k+n2*7|0)%6)<1?.6:1,t=k/h,l=(s>1?.62:1)*(.5+n1*.95)*st*(1-t*.62)*(k<3?1.5:1);for(let q=0;q<3;q++)d[i+q]=mix(C[0][q],C[1][q],t)*l;d[i+3]=t<.55?255:(t-.55)/.45>((px*7+py*5+(px*py%3))%8+.5)/8?0:255;continue}
   const fine=rnN(u*32|0,v*32|0),z=lz?lz[(v+(fine-.5)*.5|0)*N+(u+(fine-.5)*.5|0)]:0;if(z!=Z){Z=z;R=RM[rZone(n,z)]}if(!R||z==2&&n==6)continue;
@@ -61,9 +61,11 @@ function richPix(d,cx,cy,n){rnT();const W=256,H=130,g_=M.g,wl=M.wl,lz=M.lz,wal=r
   {const x=lu+1,y=lv+1,X=x|0,Y=y|0,f=x-X,w=y-Y,j=Y*11+X,o=(ao[j]*(1-f)+ao[j+1]*f)*(1-w)+(ao[j+11]*(1-f)+ao[j+12]*f)*w;if(o>.02){const s=1-Math.min(.5,o*.62);r*=s;G*=s;B*=s}}
   if(vk){const X=lu|0,Y=lv|0,f=lu-X,w=lv-Y,j=Y*10+X,o=(vk[j]*(1-f)+vk[j+1]*f)*(1-w)+(vk[j+10]*(1-f)+vk[j+11]*f)*w;if(o<1){r*=o;G*=o;B*=o}}
   d[i]=r;d[i+1]=G;d[i+2]=B}}
-const RSC=cnv(256,130),RSX=RSC.getContext('2d',{willReadFrequently:true});
-const fcR=floorChunk;floorChunk=function(cx,cy,n,t){const r=fcR(cx,cy,n,t);if(n==20||S.tw==8||!t.f)return r;if(!M.rch)richMap(M,n);let near=0;if(M.vd){let x=null;for(let v=0;v<8;v++)for(let u=0;u<8;u++){const X=cx*8+u,Y=cy*8+v;if(X>=N||Y>=N)continue;const i=Y*N+X;if(!M.vd[i])continue;if(!x){if(!r.o)r.o=cnv(256,130);x=r.o.getContext('2d');x.save();x.globalCompositeOperation='destination-over'}x.drawImage(((M.lz&&t['f'+M.lz[i]])||t.f)[(Y&15)*16+(X&15)],(u-v+7)*16,(u+v)*8)}if(x)x.restore()}if(!r.o){if(!RCL[n]||rWal(n))return r;for(let y=cy*8-3;y<cy*8+8&&!near;y++)for(let x=cx*8-3;x<cx*8+8;x++)if(x>=0&&y>=0&&x<N&&y<N&&(M.g[y*N+x]||M.wl[y*N+x])){near=1;break}if(!near)return r;r.o=cnv(256,130)}
- const x=r.o.getContext('2d');RSX.clearRect(0,0,256,130);RSX.drawImage(r.o,0,0);const I=RSX.getImageData(0,0,256,130);richPix(I.data,cx,cy,n);x.putImageData(I,0,0);if(typeof richDeco=='function')richDeco(x,cx,cy,n,t);return r};
+/* Шматок землі робиться в три кроки: основа (flBase, пів мілісекунди), дрібна картинка (richPix, найдовше) і тіні та предмети (flDone).
+   Під час гри довгий крок рахує окремий потік, тож кадр його не чекає; поки він не готовий, видно основу. */
+const fcR=floorChunk,flBase=(cx,cy,n,t)=>{const r=fcR(cx,cy,n,t);if(n==20||S.tw==8||!t.f)return r;if(!M.rch)richMap(M,n);let near=0;if(M.vd){let x=null;for(let v=0;v<8;v++)for(let u=0;u<8;u++){const X=cx*8+u,Y=cy*8+v;if(X>=N||Y>=N)continue;const i=Y*N+X;if(!M.vd[i])continue;if(!x){if(!r.o)r.o=cnr(256,130);x=r.o.getContext('2d');x.save();x.globalCompositeOperation='destination-over'}x.drawImage(((M.lz&&t['f'+M.lz[i]])||t.f)[(Y&15)*16+(X&15)],(u-v+7)*16,(u+v)*8)}if(x)x.restore()}if(!r.o){if(!RCL[n]||rWal(n))return r;for(let y=cy*8-3;y<cy*8+8&&!near;y++)for(let x=cx*8-3;x<cx*8+8;x++)if(x>=0&&y>=0&&x<N&&y<N&&(M.g[y*N+x]||M.wl[y*N+x])){near=1;break}if(!near)return r;r.o=cnr(256,130)}
+ r.raw=1;return r},flDone=(r,I,cx,cy,n,t)=>{const o=cnv(256,130),x=o.getContext('2d');x.putImageData(I,0,0);richDeco(x,cx,cy,n,t);r.o=o;r.raw=0;return r};
+floorChunk=function(cx,cy,n,t){const r=flBase(cx,cy,n,t);if(!r.raw)return r;const I=r.o.getContext('2d').getImageData(0,0,256,130);richPix(I.data,cx,cy,n);return flDone(r,I,cx,cy,n,t)};
 
 /* --- дрібниці з об'ємом: лежать під ногами, нікого не зупиняють --- */
 const rP=(s,n,f)=>{const r=rng(s),P=[];for(let i=0;i<n;i++)P.push(...f(i,r));return P},rA=(r,d)=>{const a=r()*TAU,q=Math.sqrt(r())*d;return[Math.cos(a)*q,Math.sin(a)*q]};
@@ -126,7 +128,7 @@ const RBS={};function rBig(k,n,sd){const id=k+n+sd;if(RBS[id])return RBS[id];rnT
   if(!q||r>2.95)continue;const ed=clamp((3-r)*3,0,1);d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2];d[i+3]=255*al*ed}
  c.getContext('2d').putImageData(im,0,0);return RBS[id]=c}
 /* --- тіні: силует малюнка лягає на землю --- */
-const RSI=new WeakMap(),rSil=im=>{let c=RSI.get(im);if(c)return c;const oy=Math.max(4,Math.min(im.height,(im.oy||im.height)+1)),w=Math.max(1,im.width>>1),h=Math.max(1,oy>>1);c=cnv(w,h);const x=c.getContext('2d');x.drawImage(im,0,0,im.width,oy,0,0,w,h);x.globalCompositeOperation='source-in';x.fillStyle='#050208';x.fillRect(0,0,w,h);c.fw=im.width;c.fh=oy;RSI.set(im,c);return c};
+const RSI=new WeakMap(),rSil=im=>{let c=RSI.get(im);if(c)return c;const oy=Math.max(4,Math.min(im.height,(im.oy||im.height)+1)),w=Math.max(1,im.width>>1),h=Math.max(1,oy>>1);c=cnv(w,h);const x=c.getContext('2d');if(im.al){const I=x.createImageData(w,h),d=I.data,m=im.al;for(let i=0,k=Math.min(w*h,m.length);i<k;i++)if(m[i]){d[i*4]=5;d[i*4+1]=2;d[i*4+2]=8;d[i*4+3]=m[i]}x.putImageData(I,0,0);c.fw=im.width;c.fh=oy;RSI.set(im,c);return c}x.drawImage(im,0,0,im.width,oy,0,0,w,h);x.globalCompositeOperation='source-in';x.fillStyle='#050208';x.fillRect(0,0,w,h);c.fw=im.width;c.fh=oy;RSI.set(im,c);return c};
 // a, b де стоять ноги; dx, dy куди й наскільки падає тінь від кожної точки висоти
 const rShd=(x,im,a,b,dx,dy,al)=>{const c=rSil(im),kx=c.fw/c.width,ky=c.fh/c.height;x.globalAlpha=al;x.setTransform(kx,0,-dx*ky,-dy*ky,a-c.fw/2+c.fh*dx,b+c.fh*dy);x.drawImage(c,0,0);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1};
 const RSD=[.92,-.34];
@@ -155,7 +157,7 @@ const RDM={},rDim=(im,d)=>{const q=d>4?1:0,id=im.rid||(im.rid='d'+Math.random())
 /* --- тіні живих: лягають від найближчого вогню, а без нього від місяця --- */
 let RLG=[];const rDir=(a,b)=>{let x=RSD[0]*.9,y=RSD[1]*.9,w=.9;for(const l of RLG){const X=a-l[0],Y=(b-12-l[1])*1.7,d=Math.hypot(X,Y);if(d<14||d>l[2]*1.15)continue;const k=(1-d/(l[2]*1.15))*2.6;x+=X/d*.95*k;y+=Y/d*.5*k;w+=k}return[x/w,y/w]};
 function richShadows(){if(S.tw==8)return;richMarks();g.imageSmoothingEnabled=true;const al_=S.a.n>14?.36:.5,put=(im,x,y,z,k)=>{if(!im||im.width<3)return;const[a,b]=iso(x,y);if(a<-90||a>LW+90||b<-20||b>LH+90)return;const[dx,dy]=rDir(a,b);rShd(g,im,a+(z||0)*.5,b-1,dx,dy,al_*(k||1))};
- for(const e of es)if(e.hp>0&&!(e.al&&e.al<.3)&&!(e.rz_>0)&&!(e.ri>0)&&e.k!='ghos'){const[a,b]=iso(e.x,e.y);if(a<-90||a>LW+90||b<-20||b>LH+120)continue;const[an,i]=fix(...anim(e));put(frame(e.k,an,i,e.dir||0),e.x,e.y,e.jz||(e.d&&e.d.fly?9:0),e.d&&e.d.fly?.6:1)}
+ for(const e of es)if(e.hp>0&&(FQ.l<2||e.d&&e.d.boss)&&!(e.al&&e.al<.3)&&!(e.rz_>0)&&!(e.ri>0)&&e.k!='ghos'){const[a,b]=iso(e.x,e.y);if(a<-90||a>LW+90||b<-20||b>LH+120)continue;const[an,i]=fix(...anim(e));put(frame(e.k,an,i,e.dir||0),e.x,e.y,e.jz||(e.d&&e.d.fly?9:0),e.d&&e.d.fly?.6:1)}
  for(const e of al)if(!e.gh){const[an,i]=fix(...anim(e));put(frame(e.k,an,i,e.dir||0),e.x,e.y,0,.8)}
  for(const o of M.obj){if(o.k!='npc'&&o.k!='guard'&&o.k!='merch'||o.n=='tin'||Math.abs(o.x-P.x)+Math.abs(o.y-P.y)>40)continue;put(o.k=='npc'?frame(o.n,...npcAn(o),2):o.k=='merch'?frame('merch','idle',(T*3|0)%4,2):frame(o.sk||'mek','idle',(T*2.4+o.x|0)%4,o.dir==null?2:o.dir),o.x,o.y)}
  if(!P.hid&&P.hp>0&&!(P.fall!=null&&P.fall>0)){const f=richP();put(frame(P.form||S.p.cls,f[0],f[1],f[2]),P.x,P.y,P.jz||0)}
@@ -169,10 +171,10 @@ const RAF={0:['#5c7a70',.15],1:['#3e6678',.17],2:['#6a3630',.15],3:['#a8c8ec',.1
 // безодня: два шари, що пливуть повільніше за землю
 const RVD={8:['#8a2c10','#ff8a3a'],11:['#3a2450','#8a4a6a'],30:['#6e0814','#e03a30'],31:['#5a0a14','#c83428'],32:['#64081a','#e02a3c'],33:['#b06a72','#ffe6dc']};
 function richVoid(n){const v=RVD[n];if(!v||calm)return;rTile(rFog(v[0],.30,1.1),-cam[0]*.35+T*5,-cam[1]*.35+T*1.5,n==33?.5:n>29?.36:.62);rTile(rFog(v[1],.66,1.6),-cam[0]*.55-T*7,-cam[1]*.55+T*3,n==33?.55:n>29?.22:.34)}
-const RVGS={};function richVig(d){const id=LW+'_'+LH;let RVG=RVGS[id];if(!RVG){if(Object.keys(RVGS).length>6)for(const k in RVGS)delete RVGS[k];RVG=RVGS[id]=cnv(LW,LH);const x=RVG.getContext('2d'),G=x.createRadialGradient(LW/2,LH*.45,LH*.5,LW/2,LH*.45,Math.hypot(LW,LH)*.60);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'rgba(0,0,6,.3)');x.fillStyle=G;x.fillRect(0,0,LW,LH)}d.drawImage(RVG,0,0)}
+const RVGS={};function richVig(d,W,H){const id=W+'_'+H;let c=RVGS[id];if(!c){if(Object.keys(RVGS).length>6)for(const k in RVGS)delete RVGS[k];c=RVGS[id]=cnv(W,H);const x=c.getContext('2d'),G=x.createRadialGradient(W/2,H*.45,H*.5,W/2,H*.45,Math.hypot(W,H)*.60);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'rgba(0,0,6,.3)');x.fillStyle=G;x.fillRect(0,0,W,H)}d.drawImage(c,0,0)}
 const RBM={};function rBeam(c){if(RBM[c])return RBM[c];const o=cnv(150,260),x=o.getContext('2d'),I=x.createImageData(150,260),q=hx(c);for(let y=0;y<260;y++)for(let X=0;X<150;X++){const u=X-(260-y)*.34,w=24+y*.12,k=1-Math.abs(u-w)/w;if(k<=0)continue;const i=(y*150+X)*4;I.data[i]=q[0];I.data[i+1]=q[1];I.data[i+2]=q[2];I.data[i+3]=255*k*k*(1-Math.abs(y/260-.55)*1.6>0?1-Math.abs(y/260-.55)*1.6:0)}x.putImageData(I,0,0);return RBM[c]=o}
 const RBMC={0:'#9ab8c8',4:'#c0d4f0',6:'#e89a58',7:'#f0a070',33:'#fff0d0'};
-const aiR=air;air=function(n,LG){aiR(n,LG);if(calm||S.tw==8||S.tw==3&&n==20)return;const f=RAF[n];if(f){rTile(rFog(f[0],.44,1.35),-cam[0]*1.08+T*10,-cam[1]*1.08+T*2,f[1]*1.7)}
+const aiR=air;air=function(n,LG){aiR(n,LG);if(calm||FQ.l||S.tw==8||S.tw==3&&n==20)return;const f=RAF[n];if(f){rTile(rFog(f[0],.44,1.35),-cam[0]*1.08+T*10,-cam[1]*1.08+T*2,f[1]*1.7)}
  const b=RBMC[n];if(b){g.globalCompositeOperation='lighter';const im=rBeam(b),wr=(v,m)=>((v%m)+m)%m;for(let i=0;i<5;i++){const x=wr(hash(i,71)*900-cam[0],LW+320)-170,y=wr(hash(i,72)*620-cam[1],LH+320)-190;g.globalAlpha=(.10+.05*Math.sin(T*.5+i*2))*(n==33?1.5:1);g.drawImage(im,x|0,y|0)}g.globalAlpha=1;g.globalCompositeOperation='source-over'}};
 /* --- світло: купа спалахів в одному місці більше не засліплює --- */
 function richGlow(LG){const B=new Map();g.globalCompositeOperation='lighter';for(const l of LG){if(l[2]>150)continue;const k=(l[0]/30|0)*999+(l[1]/22|0),c=B.get(k)||0;B.set(k,c+1);if(c>3)continue;const r=Math.round(l[2]*.45/8)*8||8,i=glow(r,l[3]);g.globalAlpha=[.3,.14,.08,.05][c];g.drawImage(i,l[0]-r|0,l[1]-i.height/2|0)}g.globalAlpha=1;g.globalCompositeOperation='source-over';RLG=LG.filter(l=>l[2]>=58&&l[2]<=170).slice(0,40)}
@@ -182,7 +184,7 @@ function richSee(){if(DEMO||P.hp<=0||P.hid)return;const see=(x,y,R)=>{let c=0;fo
  if(boss&&boss.hp>0&&boss.d&&(!boss.al||boss.al>.5)){const b=see(boss.x,boss.y,boss.r+.6)*.8;if(b>.1){const[an,i]=fix(...anim(boss)),im=frame(boss.k,an,i,boss.dir||0),[x,y]=iso(boss.x,boss.y);g.globalAlpha=b;g.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.oy-(boss.jz||0)));g.globalAlpha=1}}}
 
 /* --- готові спрайти ворогів і босів: чіткіша фактура, світло зліва згори, холодна тінь справа --- */
-const RSS=cnv(8,8),RSY=RSS.getContext('2d',{willReadFrequently:true});function rSpr(c){const w=c.width,h=c.height;if(w<4||h<4)return;if(RSS.width<w)RSS.width=w;if(RSS.height<h)RSS.height=h;RSY.clearRect(0,0,w,h);RSY.drawImage(c,0,0);const I=RSY.getImageData(0,0,w,h),s=I.data,o=new Uint8ClampedArray(s),W4=w*4;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;if(s[i+3]<40)continue;const L=i-4,Rr=i+4,U=i-W4,D=i+W4,eL=s[L+3]<40||s[U+3]<40,eR=s[Rr+3]<40||s[D+3]<40,k=eL&&!eR?1.24:eR&&!eL?.8:1;for(let q=0;q<3;q++){let n=0,m=0;for(const j of[L,Rr,U,D])if(s[j+3]>40){n+=s[j+q];m++}const v=s[i+q],b=m?n/m:v;o[i+q]=(v+(v-b)*(.95-v*.0026)+(v-112)*.10)*k+(eL&&!eR?[12,9,6][q]:eR&&!eL?[-2,0,9][q]:0)}}I.data.set(o);const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='copy';x.putImageData(I,0,0);x.restore()}
+function rSpr(I){const w=I.width,h=I.height;if(w<4||h<4)return;const s=I.data,o=new Uint8ClampedArray(s),W4=w*4;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;if(s[i+3]<40)continue;const L=i-4,Rr=i+4,U=i-W4,D=i+W4,eL=s[L+3]<40||s[U+3]<40,eR=s[Rr+3]<40||s[D+3]<40,k=eL&&!eR?1.24:eR&&!eL?.8:1;for(let q=0;q<3;q++){let n=0,m=0;for(const j of[L,Rr,U,D])if(s[j+3]>40){n+=s[j+q];m++}const v=s[i+q],b=m?n/m:v;o[i+q]=(v+(v-b)*(.95-v*.0026)+(v-112)*.10)*k+(eL&&!eR?[12,9,6][q]:eR&&!eL?[-2,0,9][q]:0)}}I.data.set(o)}
 
 /* --- сліди бою: підпалини після вибухів, дим, кров під полеглими --- */
 let RMK=[],RMM=null;const RMS={};function rMark(k){if(RMS[k])return RMS[k];rnT();const W=k=='smk'?48:84,H=k=='smk'?40:42,c=cnv(W,H),x=c.getContext('2d'),I=x.createImageData(W,H),d=I.data,sd=k.charCodeAt(1)*13;for(let y=0;y<H;y++)for(let X=0;X<W;X++){const a=(X-W/2+.5)/(W/2),b=(y-H/2+.5)/(H/2),r=Math.hypot(a,b),w=Math.atan2(b,a),n=rnN(X*5+sd,y*9),q=rnB(Math.cos(w)*18+sd,Math.sin(w)*18+40),i=(y*W+X)*4;
@@ -195,11 +197,44 @@ function richMarks(){if(DEMO)return;if(RMM!==M){RMM=M;RMK=[]}for(const f of fx)i
  for(const c of corp)if(!/^(skel|bone|mb2|ghos|igol|sgol|iknt|orb4|mirr)$/.test(c.k)&&c.age>.25)put('b'+((c.x*7|0)%3),c.x,c.y,Math.min(1,(c.age-.25)*2.5)*(c.boss?2.6:1.05),.8);g.globalAlpha=1}
 // дим здіймається над місцем вибуху вже поверх постатей
 function richSmoke(){if(calm||DEMO)return;const im=rMark('smk');for(const m of RMK){const q=T-m.t;if(q<.12||q>1.7)continue;const k=(q-.12)/1.58,[a,b]=iso(m.x,m.y);for(let i=0;i<3;i++){const w=(16+m.r*9)*(.6+k*1.1)*(1-i*.16)|0;g.globalAlpha=.5*(1-k)*(1-i*.2);g.drawImage(im,a-w/2+Math.sin(i*2.6+m.t)*m.r*9|0,b-10-k*(26+i*13)-w*.4|0,w,w*.8|0)}}g.globalAlpha=1}
-/* --- земля наперед: по одному шматку за кадр одразу за краєм екрана, щоб рух не смикався --- */
-// показ уміння в підказці й сама гра тримають кожен свою землю, а змінені шматки перемальовуються по три за кадр
-const RFC=new WeakMap(),flcStale=(x,y,r)=>{if(FLC.m!==M)return;const st=FLC.st||(FLC.st=new Set());for(const k of FLC.c.keys()){const cx=(k&31)*8+4,cy=(k>>5)*8+4;if(x==null||Math.abs(cx-x)<r+8&&Math.abs(cy-y)<r+8)st.add(k)}};
-const flR=floorDraw;floorDraw=function(n,t,L){if(FLC.m!==M){const o=RFC.get(M);if(o&&o.m===M)FLC=o}if(FLC.m===M&&FLC.st&&FLC.st.size){let c=0;for(const k of FLC.st){const cx=k&31,cy=k>>5,a=(cx-cy)*128-cam[0]-128,b=(cx+cy)*64-cam[1];FLC.st.delete(k);if(a>LW+48||a<-304||b>LH+112||b<-146){FLC.c.delete(k);continue}FLC.c.set(k,floorChunk(cx,cy,n,t));if(++c>2)break}}
- const m0=FLC.m,s0=FLC.c.size;flR(n,t,L);if(m0!==FLC.m)RFC.set(M,FLC);if(DEMO||FLC.m!==m0||FLC.c.size>s0||FLC.c.size>190)return;const K=Math.ceil(N/8);for(let cy=0;cy<K;cy++)for(let cx=0;cx<K;cx++){const a=(cx-cy)*128-cam[0]-128,b=(cx+cy)*64-cam[1];if(a>LW+150||a<-410||b>LH+190||b<-230||FLC.c.has(cy*32+cx))continue;FLC.c.set(cy*32+cx,floorChunk(cx,cy,n,t));return}};
+/* --- гра сама стежить за плавністю: якщо комп'ютер кілька секунд поспіль не встигає, прибирає спершу серпанок і промені, потім тіні натовпу --- */
+const FQ={l:0,p:0,s:0,n:0,b:0};function fqTick(){const t=performance.now(),d=t-FQ.p;FQ.p=t;if(mode!='play'||RW.fd||!(d<250)||document.hidden){FQ.s=FQ.n=0;return}FQ.s+=d;FQ.n++;if(FQ.s<2500)return;const a=FQ.s/FQ.n;FQ.s=FQ.n=0;if(a<23){FQ.b=0;return}if(++FQ.b>1&&FQ.l<2){FQ.l++;FQ.b=0}}
+/* --- земля наперед і без затримок --- */
+// RW.k: 1 рахують окремі потоки, 2 потоків нема, тож по кілька рядків за кадр тут само, 0 усе одразу (без браузера)
+const RW={k:typeof Worker=='undefined'||self.BOT?0:1,w:null,j:new Map(),id:0,dn:[],sl:[],seen:new WeakSet(),fd:0,t0:0,t1:0,u:0};
+function rwInit(){if(RW.w||RW.k!=1)return;RW.w=[];try{const f=a=>a.map(([k,v])=>`${k}=${typeof v=='function'?v:JSON.stringify(v)}`).join(',');
+ const u=URL.createObjectURL(new Blob([`let M={},RN=null;const ${f([['N',N],['clamp',clamp],['mix',mix],['hash',hash],['RM',RM],['RCL',RCL],['rWal',rWal],['rZone',rZone],['OPN',OPN],['vdk',vdk],['rnB',rnB],['rnN',rnN]])},rnT=()=>RN;${richPix}
+onmessage=e=>{const q=e.data;if(q.rn)RN=q.rn;else if(q.g)M=q;else{richPix(new Uint8ClampedArray(q.b),q.cx,q.cy,q.n);postMessage({id:q.id,b:q.b},[q.b])}}`],{type:'text/javascript'}));
+ const c=clamp((navigator.hardwareConcurrency||4)-2,1,3);for(let i=0;i<c;i++){const w=new Worker(u);w.onerror=rwOff;w.onmessage=e=>{w.q--;const j=RW.j.get(e.data.id);if(!j)return;RW.j.delete(j.id);j.I=new ImageData(new Uint8ClampedArray(e.data.b),256,130);RW.dn.push(j)};w.q=0;w.postMessage({rn:rnT()});RW.w.push(w)}}catch(e){rwOff()}}
+function rwOff(){if(RW.k!=1)return;RW.k=2;for(const w of RW.w||[])w.terminate();RW.w=[];for(const j of RW.j.values()){j.I=j.r.o.getContext('2d').getImageData(0,0,256,130);j.y=0;RW.sl.push(j)}RW.j.clear()}
+// попросити шматок: r основа, яку видно одразу; swap, коли стара земля лишається на екрані, поки нова не готова
+function flAsk(cx,cy,n,t,swap){const r=flBase(cx,cy,n,t),k=cy*32+cx;if(!r.raw){if(swap){FLC.c.set(k,r);FGR.k=0}return r}const j={id:++RW.id,F:FLC,M,k,cx,cy,n,t,r,swap};(FLC.j||(FLC.j=new Map())).set(k,j.id);const I=r.o.getContext('2d').getImageData(0,0,256,130);
+ if(RW.k==1){let w=RW.w[0];for(const q of RW.w)if(q.q<w.q)w=q;if(w.m!==M||w.v!==(M.rv|0)){w.m=M;w.v=M.rv|0;w.postMessage({g:M.g,wl:M.wl,lz:M.lz,vd:M.vd})}w.q++;RW.j.set(j.id,j);w.postMessage({id:j.id,cx,cy,n,b:I.data.buffer},[I.data.buffer])}else{j.I=I;j.y=0;RW.sl.push(j)}return r}
+function rwPut(j){const F=j.F,c=F.c.get(j.k);if(F.j.get(j.k)!==j.id||!c||!j.swap&&c!==j.r)return 0;if(j.M!==M){if(!j.swap)F.c.delete(j.k);return 0}F.j.delete(j.k);flDone(j.r,j.I,j.cx,j.cy,j.n,j.t);j.r.u=RW.u;if(j.swap){F.c.set(j.k,j.r);if(FGR.F===F)FGR.k=0}else fgAdd(F,j.k,j.r);return 1}
+// показ уміння в підказці й сама гра тримають кожен свою землю
+const RFC=new WeakMap(),flcStale=(x,y,r)=>{M.rv=(M.rv|0)+1;if(FLC.m!==M)return;const st=FLC.st||(FLC.st=new Set());for(const k of FLC.c.keys()){const cx=(k&31)*8+4,cy=(k>>5)*8+4;if(x==null||Math.abs(cx-x)<r+8&&Math.abs(cy-y)<r+8)st.add(k)}};
+// уся видима земля лежить одним великим полотном із запасом по краях: кадр кладе його один раз замість пів сотні шматків
+const FGR={c:null,x:null,m:null,F:null,ox:0,oy:0,w:0,h:0,k:0,mx:112,my:72};
+const fgPut=(k,f)=>{const cx=k&31,cy=k>>5,a=(cx-cy)*128-128-FGR.ox,b=(cx+cy)*64-FGR.oy;if(f.o&&b<FGR.h&&b>-130&&a<FGR.w&&a>-256)FGR.x.drawImage(f.o,a,b)},fgAdd=(F,k,f)=>{if(FGR.F===F&&FGR.k)fgPut(k,f)};
+function fgDraw(){const w=LW+FGR.mx*2,h=LH+FGR.my*2;if(!FGR.k||FGR.F!==FLC||FGR.w!=w||FGR.h!=h||cam[0]<FGR.ox||cam[1]<FGR.oy||cam[0]>FGR.ox+FGR.mx*2||cam[1]>FGR.oy+FGR.my*2){if(!FGR.c||FGR.w!=w||FGR.h!=h){FGR.c=cnv(w,h);FGR.x=FGR.c.getContext('2d',{willReadFrequently:!GPU_});FGR.w=w;FGR.h=h}else FGR.x.clearRect(0,0,w,h);FGR.F=FLC;FGR.ox=cam[0]-FGR.mx;FGR.oy=cam[1]-FGR.my;FGR.k=1;for(const[k,f]of FLC.c)fgPut(k,f)}g.drawImage(FGR.c,cam[0]-FGR.ox,cam[1]-FGR.oy,LW,LH,0,0,LW,LH)}
+const flWet=W=>{for(let i=0;i<W.length;i+=2){const x=W[i],y=W[i+1],p=(x-y)*16-cam[0]-16,q_=(x+y)*8-cam[1];if(p<-32||p>LW||q_<-16||q_>LH)continue;const z=(T*.35+hash(x,y))%1;g.globalAlpha=Math.sin(z*PI)*.5;g.fillStyle='#a8dce8';g.fillRect(p+6+hash(x,y+3)*16+z*5|0,q_+5+hash(x+5,y)*6|0,4,1)}g.globalAlpha=1};
+const flR=floorDraw;floorDraw=function(n,t,L){flR(n,t,L);if(!DEMO&&RW.k)fqTick();if(FLC.m!==M){const o=RFC.get(M);FLC=o&&o.m===M?o:{m:M,c:new Map()};RFC.set(M,FLC)}
+ if(RW.k==1&&!RW.w&&!DEMO)rwInit();const now=DEMO||!RW.k,K=Math.ceil(N/8),u=++RW.u,C=FLC.c,nw=!now&&!RW.seen.has(M);let raw=0,ask=0;const WT=[];
+ if(!now){if(nw)RW.seen.add(M);
+  // готові шматки: один-два за кадр, а поки екран ще темний, більше
+  const e=performance.now()+(RW.fd?7:1.2);let q=0;while(RW.dn.length&&(!q||performance.now()<e))q+=rwPut(RW.dn.shift());
+  for(let z=RW.fd?5:1;z>0&&RW.sl.length;z--){const j=RW.sl[0];richPix(j.I.data,j.cx,j.cy,j.n,j.y,Math.min(130,j.y+26));if((j.y+=26)>=130){RW.sl.shift();rwPut(j)}}}
+ for(let cy=0;cy<K;cy++)for(let cx=0;cx<K;cx++){const a=(cx-cy)*128-cam[0]-128,b=(cx+cy)*64-cam[1],k=cy*32+cx;if(a>LW+48||a<-304||b>LH+112||b<-146){if(FLC.st&&FLC.st.delete(k))C.delete(k);else if(!now&&!nw&&!ask&&a<LW+210&&a>-466&&b<LH+240&&b>-280&&!C.has(k)&&C.size<420){ask=1;const f=flAsk(cx,cy,n,t);f.u=u;C.set(k,f);fgAdd(FLC,k,f)}continue}
+  let f=C.get(k);if(!f){f=now?floorChunk(cx,cy,n,t):flAsk(cx,cy,n,t);C.set(k,f);if(!DEMO)fgAdd(FLC,k,f)}else if(FLC.st&&FLC.st.delete(k)){if(now){f=floorChunk(cx,cy,n,t);C.set(k,f);FGR.k=0}else flAsk(cx,cy,n,t,1)}f.u=u;if(f.raw)raw++;
+  if(DEMO){if(f.o&&b<LH&&a<LW&&a>-256)g.drawImage(f.o,a,b)}else if(!calm&&f.wet.length)WT.push(f.wet);if(DEMO&&!calm)flWet(f.wet);
+  for(let i=0;i<f.wall.length;i+=3){const x=f.wall[i],y=f.wall[i+1],p=(x-y)*16-cam[0]-16,q_=(x+y)*8-cam[1];if(p<-80||p>LW+48||q_<-16||q_>LH+112)continue;L.push([x+y+1,0,f.wall[i+2],p,q_,x,y])}}
+ if(!DEMO){fgDraw();for(const w of WT)flWet(w)}
+ // нове місце виходить із темряви, щойно земля готова: не пізніше ніж за секунду
+ if(nw){RW.fd=raw>6?1:0;RW.t0=RW.t1=performance.now()}else if(RW.fd&&!DEMO){const q=performance.now();if(raw&&q-RW.t0<900)RW.t1=q;RW.fd=clamp(1-(q-RW.t1)/260,0,1)}
+ // далека земля забувається, найдавніше бачена першою
+ if(C.size>330){const l=[...C].sort((a,b)=>(a[1].u|0)-(b[1].u|0));for(let i=0;i<60;i++)if(l[i][1].u!==u)C.delete(l[i][0])}};
+// таблиця шуму й потоки готуються ще в меню
+if(RW.k)setTimeout(()=>{rnT();rwInit()},1200);
 
 /* --- та сама земля в головному меню й виборі героя --- */
 function richBack(x,W,H,hz,cx,cy,t,s){const S_=S,M_=M;try{const g1=new Uint8Array(N*N).fill(1),r=rng(77+t);S={tw:0,a:{n:t>29?t-18:t,seed:7},p:S_&&S_.p};M={g:g1,wl:new Uint8Array(N*N),obj:[],dec:[],big:[],rch:1,mn:1};const L=RBG[t],at=(u,v)=>{const a=(u*W-cx)/16,b=(v*H-cy+8)/8;return[(a+b)/2+64,(b-a)/2+64]};if(L)for(const[u,v,k]of[[.36,.82,0],[.62,.9,1]]){const[X,Y]=at(u,v);M.big.push({x:X,y:Y,n:t,k:L[k%L.length],s:k})}
