@@ -277,6 +277,10 @@ body.gp,body.gp *{cursor:none!important}#gpf{position:fixed;z-index:90;pointer-e
 #gpn{position:fixed;left:0;top:0;z-index:4;color:#fff0c0;text-shadow:2px 2px #000!important;white-space:nowrap;pointer-events:none}#gpr{position:fixed;left:-7px;top:-7px;width:14px;height:14px;z-index:4;pointer-events:none;box-shadow:0 0 0 1px #000,inset 0 0 0 2px #e8b84a}
 .gpl{display:grid;grid-template-columns:repeat(2,auto);gap:9px 34px;justify-content:center;text-align:left}.gpl>span{display:flex;gap:12px;align-items:center}.gpl kbd{min-width:62px;white-space:nowrap}
 #gpk{position:fixed;z-index:80;left:50%;bottom:52px;transform:translateX(-50%);padding:12px 16px;background:var(--stone) #2a251f;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #000}#gpk div{display:flex;justify-content:center;gap:5px;margin-top:5px}#gpk p{text-align:center;color:#ffe9a0;min-height:24px}#gpk button{min-width:38px;padding:5px 9px}body.gp #fhp{display:none}body.gp.gpp #log{top:84px}
+/* список запитань у таборі друзів: рядки золотим шрифтом, поставлені тьмяніють */
+#tkx.dzx #tkt{min-height:0;margin:2px 0 12px}#tkb.dzl{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px;max-height:min(330px,52vh);overflow-y:auto;padding:4px 6px 2px 2px;border-top:2px solid #4a3f2a;scrollbar-width:thin;scrollbar-color:#7a6c4e #0000}#tkb.dzl button{animation:none;background:none;box-shadow:none;border:0;border-image:none;text-align:left;text-shadow:1px 1px 0 #000;padding:5px 8px 5px 26px!important;position:relative;line-height:1.2;color:#d8b768;min-height:0;transform:none}#tkb.dzl button::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-4px;rotate:45deg;background:#e8b84a;box-shadow:0 0 0 1px #000,0 0 6px #e8a83a}#tkb.dzl button:is(:hover,:focus){color:#fff;background:#ffffff12;outline:0}#tkb.dzl button:focus-visible{box-shadow:inset 0 0 0 1px #a88c50}#tkb.dzl .hf{color:#a89468}#tkb.dzl .hf::before{background:#5a4620;box-shadow:0 0 0 1px #a88c50}#tkb.dzl .dn{color:#77705f}#tkb.dzl .dn::before{background:#1a1610;box-shadow:0 0 0 1px #57503f}#tkb.dzl .mn{grid-column:1/-1;color:#ffe9a8}#tkb.dzl .mn::before{background:#d8402c;box-shadow:0 0 0 1px #000,0 0 7px #ff6a3a}#tkb.dzl .by{grid-column:1/-1;position:sticky;bottom:-2px;color:#c8bfa8;background:#0c0a08;border-top:1px solid #3a3222;margin-top:3px}#tkb.dzl .by:is(:hover,:focus){background:#241f16;color:#fff}#tkb.dzl .by::before{background:#8a8272;box-shadow:0 0 0 1px #000}body.gp #tkb.dzl .by{position:relative;bottom:0}
+@media(max-width:860px){#tkb.dzl{grid-template-columns:1fr;max-height:min(330px,44vh)}}
+@media(max-width:620px){.dzt #tkx{left:3vw}.dzt #tkp{bottom:auto;top:calc(7vh + 10px);width:112px}.dzt #tkf{width:100%;height:auto}.dzt #tkn{font-size:16px}#tkb.dzl{max-height:46vh}}
 </style><style>/* новий рівень: плита, пергаменти, воскові печатки. Малюнки дає level.js */
 #lvu{bottom:98px;width:max-content;max-width:98vw}
 #lvu .lvt{position:relative;width:312px;margin:0 auto}#lvu canvas{display:block;width:312px;height:160px;image-rendering:pixelated}
@@ -8713,7 +8717,8 @@ const rMnd=[[41,.3],[42,.26],[43,.34],[44,.22]],scRc=scene;scene=function(t){con
 // Сєва завжди говорить російською, без перекладу: тому в його рядках лише один текст.
 // (с) справжня фраза з чату друзів, решту придумано в тому ж дусі.
 // before / any / after: набори розмов, гра бере їх по черзі без повтору. before лише до повернення кубка, after лише потім, any завжди.
-// ask: ['запитання', 'англійською', [відповідь], коли], де коли: 1 до повернення кубка, 2 потім, порожньо завжди.
+// ask: ['запитання', 'англійською', варіанти відповіді, [коли]]: 1 до повернення кубка, 2 потім, порожньо завжди. У Сєви свої часи, дивись нижче.
+// more: що каже, коли до нього звертаються вдруге поспіль.
 // chat, shout, follow: короткі вигуки над головою, [текст, англійською, коли].
 const DZL={
  frdan:{ // Данило, розробник
@@ -8748,12 +8753,44 @@ const DZL={
   after:[
    [['b','Кубок стоїть, Сєва лежить. Нарешті все на своїх місцях.','The goblet is standing, Sieva is lying down. Everything’s finally in its place.']]],
   ask:[
-   ['Що це за кубок?','What is this goblet?',[
+   ['Що це за кубок?','What is this goblet?',[[
     ['b','Головний скарб табору. За що він, уже ніхто не пам’ятає.','The camp’s greatest treasure. Nobody remembers what it was for.'],
-    ['b','Сєва каже, що за нього. Тому й носить із собою.','Sieva says it was for him. That’s why he carries it around.']]],
-   ['Що то за камінь біля вогню?','What’s that stone by the fire?',[
+    ['b','Сєва каже, що за нього. Тому й носить із собою.','Sieva says it was for him. That’s why he carries it around.']]]],
+   ['Що то за камінь біля вогню?','What’s that stone by the fire?',[[
     ['b','Камінь шляхів. Він пам’ятає місця, де ти вже був, і може туди закинути.','A waystone. It remembers the places you’ve been and can drop you there.'],
     ['b','Прокидається, коли пройдеш ці ліси до кінця. Сєва його вже будив. Не допомогло.','It wakes once you’ve made it through these woods. Sieva tried waking it. Didn’t help.']]]],
+   ['Чому Сєва вічно десь окремо?','Why is Sieva always off on his own?',[[
+    ['b','Чого Сєва ізгой?','Why is Sieva an outcast?'], // (с)
+    ['b','Та ні. Він щоразу йде до нас. Просто падає раніше, ніж доходить.','He isn’t. He’s always on his way to us. He just falls over before he gets here.']]]],
+   ['Сєва хоч розуміє, що накоїв?','Does Sieva even know what he did?',{1:[[
+    ['b','Він нічого не знає.','He knows nothing.'], // (с)
+    ['h','А коли протверезіє?','And when he sobers up?'],
+    ['b','Перевірити ще не вдалося.','We haven’t had a chance to check.']]],2:[[
+    ['b','Він нічого не знає.','He knows nothing.'],
+    ['b','Зранку спитав, хто вкрав кубок, і пішов шукати злодія.','This morning he asked who stole the goblet and went off to find the thief.']]]}],
+   ['То це ти зробив увесь цей світ?','So you made this whole world?',[[
+    ['b','Кожне дерево. Деякі двічі, бо перші росли догори корінням.','Every tree. Some of them twice, the first ones grew upside down.'],
+    ['h','І ти тут усіх контролюєш?','And you control everyone in it?'],
+    ['b','Хахаха, контролюєш всіх.','Hahaha, control everyone.'], // (с)
+    ['b','Учора вовк з’їв мій чобіт. Контролюю, ага.','Yesterday a wolf ate my boot. Sure, I’m in control.']]]],
+   ['Що чути з лісу?','Any news from the woods?',[[
+    ['b','Я нічого не чую і не можу говорити.','I hear nothing and I cannot speak.'], // (с)
+    ['h','Ти ж щойно сказав.','You just did.'],
+    ['b','От бачиш, уже якась вада.','See, there’s a bug already.']]]],
+   ['Коли ти востаннє спав?','When did you last sleep?',[[
+    ['b','А який сьогодні день?','What day is it?'],
+    ['h','Не знаю.','I don’t know.'],
+    ['b','І я не знаю. Значить, давно.','Neither do I. So, a while ago.']]]],
+   ['Як тобі живеться з братом?','How’s life with your brother?',[[
+    ['b','Дмитро каже, що нічого не робив. І це правда. Дрова рубав я.','Dmytro says he didn’t do anything. And it’s true. I chopped the wood.']]]],
+   ['Як вижити в бою?','How do I survive a fight?',[[
+    ['b','Дивись під ноги. Якщо земля світиться, стань деінде.','Watch the ground. If it glows, stand somewhere else.'],
+    ['h','А якщо не встигну?','And if I’m too slow?'],
+    ['b','Тоді пий флягу. Тільки не ту, що дає Сєва.','Then drink your flask. Just not the one Sieva gives you.']]]],
+   ['Що там далі?','What lies ahead?',[[
+    ['b','Знаю, але не скажу.','I know, but I won’t tell.'],
+    ['h','Хоч натякни.','Give me a hint.'],
+    ['b','Буде важче. Потім ще важче. А потім Сєва попросить у тебе монету.','It gets harder. Then harder still. And then Sieva asks you for a coin.']]]]],
   more:[['b','Питай, поки не заснув.','Ask while I’m still awake.']],
   chat:[['Ще одна правка, і спати.','One more fix, then sleep.'],['Хто знову чіпав вогонь?','Who touched the fire again?'],['Не рубай ялинку, я її сам ставив.','Don’t chop that fir, I put it there myself.'],['Кубок на місці? На місці.','Is the goblet there? It’s there.',2]]},
  frdim:{ // Дмитро, брат
@@ -8781,11 +8818,45 @@ const DZL={
     ['b','Тільки кубок постав.','Just put the goblet down.']],
    [['b','Одним оком стежу за кубком, другим за Сєвою. Уже голова крутиться.','One eye on the goblet, the other on Sieva. My head’s spinning.']]],
   ask:[
-   ['Куди пішов Сєва?','Where did Sieva go?',[
+   ['Куди пішов Сєва?','Where did Sieva go?',[[
     ['b','Туди, де дзенькало. Потім гупнуло. Потім стало тихо.','Toward the clinking. Then there was a thud. Then it went quiet.'],
-    ['b','От де стало тихо, там і шукай.','Look where it went quiet.']],1],
-   ['Як ти його терпиш?','How do you put up with him?',[
+    ['b','От де стало тихо, там і шукай.','Look where it went quiet.']]],[1]],
+   ['Сєва не втече знову?','Won’t Sieva run off again?',[[
+    ['b','Утече. Але тепер я прив’язав до кубка дзвіночок.','He will. But now I’ve tied a little bell to the goblet.'],
+    ['h','Не бачу дзвіночка.','I don’t see a bell.'],
+    ['b','...Сєва!','...Sieva!']]],[2]],
+   ['Як ти його терпиш?','How do you put up with him?',[[
     ['b','Він раз на день каже щось розумне. Головне, не проспати.','Once a day he says something smart. The trick is not to sleep through it.']]]],
+   ['Тільки не наливай Сєві більше.','Just don’t pour Sieva any more.',[[
+    ['b','Обіцяю цього не робити.','I promise not to do that.'], // (с)
+    ['h','А що ти сховав за спину?','What’s that behind your back?'],
+    ['b','Воду. Для краси.','Water. For decoration.']]]],
+   ['Що це за тварюки в лісі?','What are those beasts in the woods?',[[
+    ['b','Вас поглинути хочуть.','They want to devour you.'], // (с)
+    ['h','А вас чому не чіпають?','Why don’t they touch you?'],
+    ['b','Понюхали Сєву й вирішили, що ми вже зіпсовані.','They sniffed Sieva and decided we’d all gone bad.']]]],
+   ['Що кажуть зорі?','What do the stars say?',[[
+    ['b','Астрологи об’явили неділю мук.','Astrologers proclaim the week of torment.'], // (с)
+    ['h','І довго вона триватиме?','How long will it last?'],
+    ['b','До наступної неділі. А тоді об’являть ще одну.','Until next week. Then they’ll proclaim another.']]]],
+   ['Про ваш табір щось розповідають?','Do people tell stories about your camp?',[[
+    ['b','Ходять легенди.','Legends walk around.'], // (с)
+    ['h','Які?','Which ones?'],
+    ['b','Не знаю. Вони не зупиняються.','No idea. They don’t stop to chat.']]]],
+   ['Коли ви вирушаєте далі?','When are you moving on?',[[
+    ['b','Го сьогодні.','Let’s go today.'], // (с)
+    ['h','Справді?','Really?'],
+    ['b','Ні. Але ж гарно прозвучало.','No. But it sounded great.']]]],
+   ['Що ти вариш?','What are you cooking?',[[
+    ['b','Кашу.','Porridge.'],
+    ['h','Вона ворушиться.','It’s moving.'],
+    ['b','Значить, свіжа.','Then it’s fresh.']]]],
+   ['Як бити сильного ворога?','How do I fight a strong enemy?',[[
+    ['b','Удар. Відійди. Знову вдар.','Hit it. Step back. Hit it again.'],
+    ['h','І це все?','That’s all?'],
+    ['b','Можеш іще крикнути. Йому байдуже, а тобі приємно.','You can yell, too. It won’t care, but you’ll enjoy it.']]]],
+   ['Що скажеш про Данила?','What can you say about Danylo?',[[
+    ['b','Він три дні дивився на одну ялинку. Потім посунув її на крок і сказав: готово.','He stared at one fir tree for three days. Then he moved it one step and said: done.']]]]],
   more:[['b','Ну, питай.','Go on, ask.']],
   chat:[['Хто доїв кашу?','Who finished the porridge?'],['Золото порахував? Порахуй ще раз.','Counted your gold? Count it again.'],['Сєва, постав кубок.','Sieva, put the goblet down.',2],['Щось без Сєви тихо.','It’s quiet without Sieva.',1]]},
  frvov:{ // Вова
@@ -8810,10 +8881,43 @@ const DZL={
     ['h','А кубок?','And the goblet?'],
     ['b','Кубок теж стабільно. Поки я дивлюся.','The goblet’s stable too. As long as I’m watching.']]],
   ask:[
-   ['Чому ти сам його не знайшов?','Why didn’t you find him yourself?',[
-    ['b','Знайшов. Двічі. Він щоразу пропонував мені сісти.','I did. Twice. Each time he offered me a seat.']],1],
-   ['Що порадиш у дорогу?','Any advice for the road?',[
+   ['Чому ти сам його не знайшов?','Why didn’t you find him yourself?',[[
+    ['b','Знайшов. Двічі. Він щоразу пропонував мені сісти.','I did. Twice. Each time he offered me a seat.']]],[1]],
+   ['Кубок уже відмили?','Has the goblet been washed?',[[
+    ['b','Все вже давно наче.','All done ages ago, I think.'], // (с)
+    ['b','Але п’ю я однаково з кухля.','I still drink from my mug, though.']]],[2]],
+   ['Що порадиш у дорогу?','Any advice for the road?',[[
     ['b','Не стій на місці, коли на тебе хтось біжить. І не пий того, що дає Сєва.','Don’t stand still when something runs at you. And don’t drink what Sieva hands you.']]]],
+   ['Хто це так виє вночі?','Who howls like that at night?',[[
+    ['b','Його тупо всі ненавидять.','Everybody just hates him.'], // (с)
+    ['h','Вовк?','A wolf?'],
+    ['b','Якби ж. Дмитро співає.','If only. It’s Dmytro singing.']]]],
+   ['Крамарям у таборах можна вірити?','Can I trust the camp merchants?',[[
+    ['b','Їм треба твої гроші.','They want your money.'], // (с)
+    ['h','А тобі що треба?','And what do you want?'],
+    ['b','Тиша. Вона дорожча.','Silence. It costs more.']]]],
+   ['Коли тут стане безпечно?','When will it be safe here?',[[
+    ['b','Працюємо над цим.','We’re working on it.'], // (с)
+    ['h','Ви ж просто сидите.','You’re just sitting there.'],
+    ['b','Це найважча частина роботи.','That’s the hardest part of the job.']]]],
+   ['Що в тебе в наплічнику?','What’s in your backpack?',[[
+    ['b','Усе потрібне.','Everything I need.'],
+    ['h','Наприклад?','Such as?'],
+    ['b','Ще один наплічник. Менший.','Another backpack. A smaller one.']]]],
+   ['Ти добре бачиш у цих окулярах?','Can you see well in those glasses?',[[
+    ['b','До того пагорба бачу все.','I see everything up to that hill.'],
+    ['h','А за пагорбом?','And past the hill?'],
+    ['b','А за пагорбом хай самі розбираються.','Past the hill they can sort it out themselves.']]]],
+   ['Хто з вас найміцніший?','Who’s the toughest of you?',[[
+    ['b','Сєва.','Sieva.'],
+    ['h','Серйозно?','Seriously?'],
+    ['b','Він тричі впав на один камінь. Камінь тріснув.','He fell on the same rock three times. The rock cracked.']]]],
+   ['Чому ти завжди такий спокійний?','Why are you always so calm?',[[
+    ['b','Один раз я похвилювався. Не допомогло.','I got nervous once. It didn’t help.']]]],
+   ['А якщо ворогів забагато?','What if there are too many enemies?',[[
+    ['b','Відійди туди, де вузько. Там вони заважають одне одному.','Back up to a narrow spot. They get in each other’s way there.'],
+    ['h','А якщо й там забагато?','And if there are still too many?'],
+    ['b','Тоді клич Сєву. Дихне, і стане вільніше.','Then call Sieva. One breath and you’ll have more room.']]]]],
   more:[['b','Слухаю.','I’m listening.']],
   chat:[['Готуйтеся до дикого пінга.','Get ready for wild ping.'],['Ахахах, оце м’ясо буде.','Ahahah, this is gonna be a massacre.'],['Я все бачу.','I see everything.'],['Сєва, ліворуч дерево. Друге ліворуч.','Sieva, tree on your left. Your other left.',2]]}, // (с) перші дві
  frsev:{ // Сєва: завжди напідпитку, лише алкоголь
@@ -8852,12 +8956,139 @@ const DZL={
     ['b','А потом забыл, где сцена.']],
    [['h','Вчора біля вогню хтось співав. Ти?','Someone was singing by the fire yesterday. You?'],
     ['b','Жалкая копия легенды.']]], // (с)
+  // відповіді Сєви залежать від часу: 1 щойно знайдений у лісі, 2 вдома, але кубок ще не віддано, 3 кубок повернуто, 0 решта.
+  // кілька варіантів у списку: перше запитання, друге і далі. Третє слово в рядку: що він робить (sway, drink, hic, fall, sleep, up, stand).
   ask:[
-   ['Навіщо ти взяв кубок?','Why did you take the goblet?',[
-    ['b','Из горла пить некультурно.']]],
-   ['Ти взагалі буваєш тверезий?','Are you ever sober?',[
-    ['b','Был один раз. Мне не понравилось.'],
-    ['b','Все вокруг стояли ровно. Жуть.']]]],
+   ['Навіщо ти взяв кубок?','Why did you take the goblet?',{0:[[
+    ['b','Из горла пить некультурно.','drink'],
+    ['h','Міг узяти кухоль.','You could’ve taken a mug.'],
+    ['b','Кружка не блестит. А этот сам на меня посмотрел.','sway'],
+    ['h','Кубок?','The goblet?'],
+    ['b','Ну да. Или это было ведро. Темно было.']],[
+    ['b','Я его не взял. Я его выгулял.','sway'],
+    ['h','Уночі? У лісі?','At night? In the woods?'],
+    ['b','А когда ещё? Днём он стесняется.']]],3:[[
+    ['b','Какой кубок?','sway'],
+    ['h','Он той, що на ящиках.','That one, on the crates.'],
+    ['b','А, этот. Мы с ним больше не разговариваем.'],
+    ['h','Чому?','Why not?'],
+    ['b','Он обещал молчать, где мы были. А сам звенел всю дорогу.','hic']],[
+    ['b','Я ничего не брал. Он сам пошёл гулять, а я его охранял.','sway'],
+    ['h','Лежачи?','Lying down?'],
+    ['b','Из засады.']]]}],
+   ['Скільки ти випив?','How much did you drink?',[[
+    ['b','Я щас только макс банку пива.','drink'], // (с)
+    ['h','Там сім порожніх пляшок.','There are seven empty bottles over there.'],
+    ['b','Так это не мои. Это кустов.','sway'],
+    ['h','Кущі не п’ють.','Bushes don’t drink.'],
+    ['b','А чего они тогда шатаются?']],[
+    ['b','Ладно, две. Но вторая была грустная.','sway'],
+    ['h','І що ти зробив?','So what did you do?'],
+    ['b','Утешил её третьей.','drink']],[
+    ['b','Не дави на меня, я считать умею только до...','sway'],
+    ['h','До скількох?','Up to what?'],
+    ['b','Вот до этого места.','hic']]]],
+   ['Ти взагалі буваєш тверезий?','Are you ever sober?',[[
+    ['b','Был один раз. Мне не понравилось.','sway'],
+    ['b','Все вокруг стояли ровно. Жуть.']],[
+    ['b','Это вы, алкаши, без бухла не можете.','sway'], // (с)
+    ['h','А ти можеш?','And you can?'],
+    ['b','Могу. Просто повода не было проверить.','drink']]]],
+   ['Може, тобі вже досить?','Maybe you’ve had enough?',[[
+    ['b','Мне спать уже пора.','sway'], // (с)
+    ['h','Перша розумна думка за вечір.','First smart thought all evening.'],
+    ['b','Хр-р-р...','sleep'],
+    ['h','Сєво?','Sieva?'],
+    ['b','Я не сплю! Я землю проверял. Хорошая земля, тёплая.','up']],[
+    ['b','Всё, бросаю.','sway'],
+    ['h','Пити?','Drinking?'],
+    ['b','Нет, считать.','drink']]]],
+   ['Звідки в тебе гроші на випивку?','Where do you get money for booze?',[[
+    ['b','Всё очень просто: даёшь деньги, и хопа, ты инвестор.','sway'], // (с)
+    ['h','Інвестор у що?','Investor in what?'],
+    ['b','В бочку.'],
+    ['h','І де прибуток?','And where’s the profit?'],
+    ['b','Я его выпил. Рынок, понимаешь, нестабильный.','hic']],[
+    ['b','Хочешь в долю? Одна монета, и треть бочки твоя.','sway'],
+    ['h','Яка третина?','Which third?'],
+    ['b','Верхняя. Её уже нет.','drink']]]],
+   ['Що ти робив цієї ночі?','What did you do last night?',[[
+    ['b','То схватил бога за бороду.','sway'], // (с)
+    ['h','Якого бога?!','Which god?!'],
+    ['b','Да откуда я знаю, темно было. Может, и козла.'],
+    ['h','І що він сказав?','What did he say?'],
+    ['b','«Ме-е». Но так, с достоинством.','hic']],[
+    ['b','Дрался с деревом.','sway'],
+    ['h','Хто переміг?','Who won?'],
+    ['b','Дерево. Но оно начало первое.']]]],
+   ['Сходиш зі мною в бій?','Will you fight by my side?',[[
+    ['b','Го форест побегаем.','stand'], // (с)
+    ['h','Там вовки.','There are wolves in there.'],
+    ['b','Тогда го форест полежим.','fall'],
+    ['h','Вставай, герою.','Get up, hero.'],
+    ['b','Я уже готов. Это боевая стойка, нижняя.','up']],[
+    ['b','Я бы пошёл, но меч забыл.','sway'],
+    ['h','У тебе немає меча.','You don’t own a sword.'],
+    ['b','Вот настолько забыл.','drink']]]],
+   ['Чому ти сам не повернувся?','Why didn’t you come back on your own?',{0:[[
+    ['b','Бля, никто не подсказывает.','sway'], // (с)
+    ['h','Що підказати?','Suggest what?'],
+    ['b','Где лагерь. Я у совы спросил, а она только «у» да «у».'],
+    ['b','Ну я и пошёл к «у».','hic']],[
+    ['b','Я шёл прямо. Это лагерь свернул.','sway']]],3:[[
+    ['b','Бля, никто не подсказывает.','sway'],
+    ['h','Ти вже вдома.','You’re already home.'],
+    ['b','Серьёзно? А я думал, это лес кончился.']],[
+    ['b','Я и сейчас не уверен, что вернулся.','sway'],
+    ['h','Ти в таборі.','You’re in the camp.'],
+    ['b','Докажи.','hic']]]}],
+   ['Боїшся каменя біля вогню?','Are you scared of the stone by the fire?',[[
+    ['b','Нет, я боюсь заходить, оно всё видит.','sway'], // (с)
+    ['h','То «ні» чи «боюся»?','So is that a no or a yes?'],
+    ['b','Да.'],
+    ['h','Це просто камінь.','It’s just a stone.'],
+    ['b','Это он при тебе просто. А при мне он двоится.','hic']],[
+    ['b','Я ему анекдот рассказал. Молчит. Каменное лицо.','sway'],
+    ['h','Який анекдот?','What joke?'],
+    ['b','Про камень. Может, обиделся.','drink']]],[2,3]],
+   ['Тебе шукав увесь табір!','The whole camp was looking for you!',[[
+    ['b','Ну бля, хорошего человека можно дважды поздравить.','sway'], // (с)
+    ['h','Із чим?','With what?'],
+    ['b','Что потерялся и что нашёлся. Два праздника!','drink']],[
+    ['b','А я искал весь лагерь. Мы просто искали в разные стороны.','sway']]]],
+   ['Що скажеш Данилові?','What will you tell Danylo?',{0:[[
+    ['b','Ебать щас срач будет.','sway'], // (с)
+    ['h','Просто віддай кубок і вибачся.','Just hand over the goblet and say sorry.'],
+    ['b','А если он спросит, что внутри?'],
+    ['h','А що всередині?','What’s inside?'],
+    ['b','Вот именно. Уже ничего.','hic']],[
+    ['b','Скажу: кубок спас я. От кражи.','sway'],
+    ['h','Украв його ти.','You were the one who stole it.'],
+    ['b','Потому и спас первым.']]],3:[[
+    ['b','Уже всё сказал. Он молча кивнул и дёрнул глазом.','sway'],
+    ['h','Ти вибачився?','Did you apologize?'],
+    ['b','Перед кубком. Он тоже многое пережил.','drink']],[
+    ['b','Скажу, что больше не буду.','sway'],
+    ['h','Красти?','Stealing?'],
+    ['b','Попадаться.','hic']]]}],
+   ['Можеш пройти рівно?','Can you walk in a straight line?',[[
+    ['b','Смотри и учись.','stand'],
+    ['b','Оп.','fall'],
+    ['h','Ти впав.','You fell.'],
+    ['b','Это финал. Самая сложная часть.'],
+    ['b','Аплодисменты можно.','up']],[
+    ['b','Один раз показал, хватит. Искусство не повторяют.','sway']],[
+    ['b','Ладно, на бис.','stand'],
+    ['b','Земля опять жульничает.','fall'],
+    ['h','Вона навіть не ворухнулась.','It didn’t even move.'],
+    ['b','Вот это и подозрительно.','up']]]],
+   ['Ти хоч пам’ятаєш, хто я?','Do you even remember who I am?',[[
+    ['b','Конечно. Ты же этот, ну. С руками.','sway'],
+    ['h','Руки є в усіх.','Everyone has hands.'],
+    ['b','Не путай меня. Вас тут и так двое.','hic']],[
+    ['b','Ты герой. Я это сразу понял, когда упал.','sway'],
+    ['h','Чому саме тоді?','Why right then?'],
+    ['b','А ты не упал.','drink']]],[1,3]]],
   more:[['b','Наливай. То есть спрашивай.']],
   follow:[['О, блять, тут я сразу ливну.'],['Медленнее, за мной дерево идёт.'],['Далеко ещё? А теперь?'],['Я держу кубок. Кубок держит меня.'],['Вас же двое было?'],['Этот куст я уже видел. Привет, куст.']], // (с) перша
   shout:[['Ну чисто бухаем.'],['Вот литрасик расслабляет с чипсиками.'],['АГА, НАЕБАТЬ МЕНЯ ХОТЕЛ!'],['Лимонад тоже не самый худший вариант будет.'],['Лучшие места хочу занять.'], // (с) ці п'ять
@@ -8953,18 +9184,37 @@ $('wcv').addEventListener('pointermove',e=>{In.mx=e.clientX;In.my=e.clientY});$(
 const ptFr=portal;portal=function(){if(!S||!S.vs)return ptFr();if(mode!='play'||P.hp<=0||P.leap||P.chg)return;if(dzOn()){const d=Math.hypot(P.x-DZC[0],P.y-DZC[1]),v=S.vs;if(d<11){if(v.r){const[x,y]=v.r;v.r=null;wpGo(x,y)}else need1('Ти вже в таборі');return}v.r=[P.x,P.y];wpGo(DZC[0]+.5,DZC[1]+2);dzPull();return}if(S.tw==2){dzLeaveA();return}return ptFr()};
 const dzLeaveA=()=>dzMove(()=>{const n=S.a.n;S.tw=0;if(n<3){const o=genArea(n,S.a.seed).obj.find(o=>o.k=='portal');S.a.rs=[o.x,o.y+2.4]}else{const o=genArea(n,S.a.seed).obj.find(o=>o.k=='a2g');S.a.rs=o?[o.x,o.y+4]:null}});
 /* --- розмови --- */
-const dzT=(u,e)=>u?LANG=='en'&&e?e:u:'…',dzL=l=>(l&&l.length?l:[['b','','']]).map(([w,u,e])=>[w,dzT(u,e)]),dzBye=['Бувай',()=>{TK=null;show('play')}];
+const dzT=(u,e)=>u?LANG=='en'&&e?e:u:'…',dzByeF=()=>{TK=null;show('play')};
+// у Сєви третє слово рядка це не переклад, а те, що він робить під час фрази
+const dzL=(k,l)=>(l&&l.length?l:[['b','']]).map(([w,u,e])=>k=='frsev'&&w=='b'?[w,u||'…',e]:[w,dzT(u,e)]);
+// час розмови: у Сєви 1 ліс, 2 вдома з кубком, 3 кубок повернуто; у решти 1 до повернення кубка, 2 потім
+const dzTm=k=>k!='frsev'?dzQ()>3?2:1:dzQ()>3?3:dzHome()?2:1,dzVar=(q,t)=>Array.isArray(q[2])?q[2]:q[2][t]||q[2][0];
 // Сєва завжди говорить російською: словник не чіпає ні його рядків, ні їхніх початків, поки текст друкується
-const DZR=new Set();{const D=DZL.frsev,t=l=>l.forEach(q=>q[0]=='b'&&DZR.add(q[1]));[D.found,D.more,...D.camp,...D.ask.map(q=>q[2])].forEach(t);[...D.follow,...D.shout].forEach(q=>DZR.add(q[0]))}
+const DZR=new Set();{const D=DZL.frsev,t=l=>l.forEach(q=>q[0]=='b'&&DZR.add(q[1]));[D.found,D.more,...D.camp].forEach(t);for(const q of D.ask)for(const v of Array.isArray(q[2])?[q[2]]:Object.values(q[2]))v.forEach(t);[...D.follow,...D.shout].forEach(q=>DZR.add(q[0]))}
 const trFr=tr;tr=function(s){if(LANG!='uk'&&s&&typeof s=='string'){if(DZR.has(s))return s;const k=TK;if(k&&k.sp=='frsev'){const l=k.l[k.i];if(l&&l[0]=='b'&&l[1].startsWith(s))return s}}return trFr(s)};
 // мішечок: набір вичерпується повністю, перш ніж щось повториться, і ніколи не дає те саме двічі поспіль
 const DZB={},dzBag=(k,L)=>{if(!L.length)return null;const B=DZB[k]||(DZB[k]={u:[],z:null});let f=L.filter(x=>!B.u.includes(x));if(!f.length){B.u=[];f=L.filter(x=>x!=B.z);if(!f.length)f=L}const x=pick(f);B.u.push(x);return B.z=x},
  dzNow=n=>!n||n==(dzQ()>3?2:1);
-function dzSay(k,l,bt){tkOpen({sp:k,nm:DZN[k],vx:k,l:dzL(l),bt:bt||dzAsk(k)})}
-const dzAsk=k=>[...(DZL[k].ask||[]).filter(q=>q[0]&&dzNow(q[3])).map(q=>[dzT(q[0],q[1]),()=>dzSay(k,q[2],[['Ще питання',()=>dzSay(k,DZL[k].more)],dzBye])]),dzBye],
- dzTalk=k=>{const D=DZL[k];dzSay(k,dzBag(k,D.camp||[...(dzQ()>3?D.after:D.before),...D.any]))};
-const tkFr=talk;talk=function(k){if(!DZN[k])return tkFr(k);SN.ui();const F=dzP(),D=DZL[k];if(k!='frdan')return dzTalk(k);
- if(F.q==0)return dzSay(k,D.start,[['Я знайду Сєву',()=>{TK=null;show('play');F.q=1;save();qNote('Нове завдання',['Сєва поцупив кубок і зник у лісі','Іди за порожніми пляшками'])}],['Не зараз',dzBye[1]]]);
+// запитання, які вже ставили: S.p.fr.ak, ключ від тексту запитання й часу, значення скільки разів
+const dzKey=(k,q)=>{let h=7;for(const c of k+q[0])h=h*31+c.charCodeAt(0)|0;return(h>>>0).toString(36)+(Array.isArray(q[2])?'':dzTm(k))},dzAk=()=>{const F=dzP();return F.ak||(F.ak={})};
+let dzLt={};
+// список тем: спершу головна дія (mn), далі запитання, наприкінці «Бувай»
+function dzSay(k,l,mn){const t=dzTm(k),L=DZL[k].ask.filter(q=>!q[3]||q[3].includes(t)),A=dzAk(),n=q=>A[dzKey(k,q)]||0,
+  bt=[...(mn||[]).map(b=>[b[0],b[1],'mn']),...L.map(q=>[dzT(q[0],q[1]),()=>{const c=n(q),V=dzVar(q,t);A[dzKey(k,q)]=c+1;save();dzLt.q=q;dzSay(k,V[c%V.length],mn)},n(q)?n(q)<dzVar(q,t).length?'hf':'dn':'nw']),...(mn&&mn[0][2]?[]:[['Бувай',dzByeF,'by']])];
+ // рамка стає на головну дію, а без неї на перше ще не поставлене запитання після щойно поставленого
+ const at=L.indexOf(dzLt.q),o=L.map((q,i)=>i).sort((a,b)=>(a<=at)-(b<=at)||a-b).find(i=>!n(L[i])),m=(mn||[]).length;
+ dzLt={k,q:dzLt.q,t:performance.now()};tkOpen({sp:k,nm:DZN[k],vx:k,l:dzL(k,l),bt,dz:m?0:m+(o==null?0:o)})}
+const dzTalk=k=>{const D=DZL[k],r=dzLt.k==k&&performance.now()-dzLt.t<4e4;dzLt.q=null;dzSay(k,r?D.more:dzBag(k,D.camp||[...(dzQ()>3?D.after:D.before),...D.any]))};
+const btFr=talkBt;talkBt=function(){btFr();const k=TK,b=$('tkb'),on=!!k&&k.dz!=null;b.classList.toggle('dzl',on);$('tkx').classList.toggle('dzx',on);if(!on)return;const C=[...b.children];C.forEach((e,i)=>{e.className=k.bt[i][2]||'';e.id=i==k.dz?'tkg':''});b.scrollTop=0;C[k.dz].focus({preventScroll:true});C[k.dz].scrollIntoView({block:'nearest'})};
+const tlFr=talkL;talkL=function(){tlFr();$('tkx').classList.remove('dzx');$('talk').classList.toggle('dzt',!!TK&&TK.dz!=null);const l=TK&&TK.l[TK.i];if(l&&TK.sp=='frsev'&&l[0]=='b'&&l[2])dzDo(l[2])};
+const ttFr=talkTick;talkTick=function(dt){ttFr(dt);if(TK&&TK.sp=='frsev'){const o=dzSv();if(o)o.a=(o.a||0)+dt}};
+// стрілками по списку тем
+addEventListener('keydown',e=>{if(mode!='talk'||!TK||TK.dz==null||$('tkb').hidden)return;const d={ArrowDown:[0,1],KeyS:[0,1],ArrowUp:[0,-1],KeyW:[0,-1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]}[e.code];if(!d)return;e.preventDefault();
+ const C=[...$('tkb').children],f=C.includes(document.activeElement)?document.activeElement:C[0],r=f.getBoundingClientRect();let b=null,bd=1e9;for(const c of C){if(c==f)continue;const q=c.getBoundingClientRect(),x=(q.left+q.right-r.left-r.right)/2,y=(q.top+q.bottom-r.top-r.bottom)/2,m=x*d[0]+y*d[1];if(d[0]?m<8||Math.abs(y)>4:m<8)continue;const v=d[0]?m:m*4+Math.max(0,Math.max(q.left-r.right,r.left-q.right))+Math.abs(x)*.2;if(v<bd){bd=v;b=c}}if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});SN.tick()}});
+// що робить Сєва посеред фрази
+function dzDo(a){const o=dzSv();if(!o)return;const m={sway:'sway',hic:'sway',drink:'drink',fall:'fall',sleep:'fall',up:'up',stand:'idle'}[a];if(!m)return;if(m=='sway'&&o.m=='sway');else{o.m=m;o.a=0}o.t=1;if(a=='hic')dzHic();if(m=='fall'){puff(o.x,o.y,'#6a6048',8,2,8);SN.hit()}if(a=='sleep')say(o,'Хр-р...','#c8d8f0',2)}
+const tkFr=talk;talk=function(k){if(!DZN[k])return tkFr(k);SN.ui();const F=dzP(),D=DZL[k];if(k!='frdan')return dzTalk(k);dzLt.q=null;
+ if(F.q==0)return dzSay(k,D.start,[['Я знайду Сєву',()=>{dzByeF();F.q=1;save();qNote('Нове завдання',['Сєва поцупив кубок і зник у лісі','Іди за порожніми пляшками'])}]]);
  if(F.q==3)return dzHome()?dzSay(k,D.done,[['Тримай кубок',dzWin]]):dzSay(k,D.lead);
  return dzTalk(k)};
 const dzSv=()=>M&&M.obj.find(o=>o.k=='frs'),dzHome=()=>{const o=dzSv();return!!o&&Math.hypot(o.x-DZC[0],o.y-DZC[1])<12};
@@ -8988,9 +9238,9 @@ function dzSev(o,dt){o.t-=dt;o.a=(o.a||0)+dt;const d=Math.hypot(P.x-o.x,P.y-o.y)
  const q=Math.random();if(q<.2&&o.m!='drink')set('drink',1.9);else if(q<.3&&o.m!='up'){set('fall',.6);puff(o.x,o.y,'#6a6048',8,2,8);if(near_)SN.hit()}
  else{for(let i=0;i<20;i++){const w=rnd(0,TAU),l=rnd(2.6,8),x=DZC[0]+.5+Math.cos(w)*l,y=DZC[1]+.5+Math.sin(w)*l;if(sol(x,y)||!los(o.x,o.y,x,y)||M.obj.some(z=>z!=o&&z.k!='torch'&&Math.hypot(z.x-x,z.y-y)<1.3))continue;o.gx=x;o.gy=y;o.v=Math.random()<.35?4:1.9;set('walk',6);return}set('idle',1)}}
 function dzStep(o,a,v,dt){a+=Math.sin(T*2.6)*.62+Math.sin(T*1.1)*.3;const x=Math.cos(a)*v*dt,y=Math.sin(a)*v*dt;move(o,x,y,.25);o.dir=dirOf(x,y);o.fr=(o.fr||0)+dt*v*2.4}
-const dzPose=o=>{const u=o.a||0;return o.m=='walk'?['walk',(o.fr|0)%8]:o.m=='drink'?['cast',clamp(u/1.9*8|0,0,7)]:o.m=='fall'?['die',clamp(u/.6*7|0,0,6)]:o.m=='lie'?['die',6]:o.m=='up'?['die',clamp(6-u/.8*7|0,0,6)]:['idle',(T*6|0)%8]};
+const dzPose=o=>{const u=o.a||0;return o.m=='walk'?['walk',(o.fr|0)%8]:o.m=='sway'?['die',[0,1,2,1,0,0][(u*3.4|0)%6]]:o.m=='drink'?['cast',clamp(u/1.9*8|0,0,7)]:o.m=='fall'?['die',clamp(u/.6*7|0,0,6)]:o.m=='lie'?['die',6]:o.m=='up'?['die',clamp(6-u/.8*7|0,0,6)]:['idle',(T*6|0)%8]};
 Object.assign(QNR,{frn:1.8,frs:1.9,frb:1.8,frw:2.1,frg:2,frk:.01});
-const nrFr=qNear;qNear=function(o){return o.k=='frs'?!o.fl&&dzQ()!=3:o.k=='frb'?dzQ()==1&&!dzP().b[o.i]:o.k=='frw'||o.k=='frg'||o.k=='frn'?1:o.k=='frk'?0:nrFr(o)};
+const nrFr=qNear;qNear=function(o){return o.k=='frs'?!o.fl&&(dzQ()!=3||!M.obj.some(z=>z.n=='frdan'&&Math.hypot(z.x-P.x,z.y-P.y)<2.8)):o.k=='frb'?dzQ()==1&&!dzP().b[o.i]:o.k=='frw'||o.k=='frg'||o.k=='frn'?1:o.k=='frk'?0:nrFr(o)};
 const acFr=act;act=function(){const o=near;if(!o)return acFr();
  if(o.k=='tp'&&o.fb){const v=S.vs;if(v.tw==1)dzBack();else dzGoArea(0,1);return}if(o.k=='tp'&&o.fa){dzLeaveA();return}
  if(S.vs&&o.k=='portal'){if(!S.tw)dzMove(()=>{S.tw=2;return null});return}
@@ -8998,7 +9248,7 @@ const acFr=act;act=function(){const o=near;if(!o)return acFr();
  if(o.k=='frb'){const F=dzP();F.b[o.i]=1;save();SN.know();puff(o.x,o.y,'#a8e080',10,2,14);const n=F.b.filter(Boolean).length;note(n>2?'Остання пляшка ще холодна. Він десь поруч.':'Порожня пляшка: '+n+' / 3. Слід веде далі.','#ffd95e');if(n>2){F.q=2;save()}return}
  if(o.k=='frs'){const F=dzP();if(F.q>2){if(!['lie','fall'].includes(o.m)){o.m='idle';o.t=1;o.dir=dirOf(P.x-o.x,P.y-o.y)}dzTalk('frsev');return}
   if(!F.q){note('Він міцно спить. Спитай про нього в таборі.','#ffd95e');return}if(!calmNear()||es.some(e=>e.hp>0&&Math.hypot(e.x-o.x,e.y-o.y)<8)){note('Спершу віджени від нього звірів.','#ff8a7a');return}
-  o.sl=0;o.m='up';o.t=.8;o.a=0;P.goal=null;F.q=3;F.b=[1,1,1];save();o.fl=1;o.c=99;later(.9,()=>{if(!dzOn())return;o.m='idle';o.t=9;dzSay('frsev',DZL.frsev.found,[['Ходімо в табір',()=>{TK=null;show('play');o.c=2;SN.lvl();qNote('Кубок знайдено',['Сєва йде за тобою','Повернися до Данила (T)'])}]])});return}
+  o.sl=0;o.m='up';o.t=.8;o.a=0;P.goal=null;F.q=3;F.b=[1,1,1];save();o.fl=1;o.c=99;later(.9,()=>{if(!dzOn())return;o.m='idle';o.t=9;dzSay('frsev',DZL.frsev.found,[['Ходімо в табір',()=>{TK=null;show('play');o.c=2;SN.lvl();qNote('Кубок знайдено',['Сєва йде за тобою','Повернися до Данила (T)'])},1]])});return}
  return acFr()};
 /* --- крок, мета, список завдань, музика --- */
 const stFr=step;step=function(dt){stFr(dt);if(!P||DEMO||mode!='play'||P.hp<=0||!dzOn())return;const o=dzSv();if(o)dzSev(o,dt);dzChat(dt);
@@ -9318,7 +9568,7 @@ function gpPts(){const L=[],add=(r,s)=>{for(const e of(typeof r=='string'?$(r):r
 const gpCtx=()=>[mode,PL,PR,$('pick').hidden,gpCar(),!!GMP.kb,GMP.grp,mode=='msg'?$('mt').textContent+!!document.querySelector('#mp input'):'',mode=='talk'?$('tkb').hidden+'':mode=='map'?!!(MV_.pts||[]).length:'',NZ_z?NZ_z.i:'',mode=='feat'?$('feat').querySelector('h2').textContent:''].join('|');
 function gpDef(L){const by=q=>{const e=[...document.querySelectorAll(q)].find(gpVis);return e&&L.find(p=>p.el==e)};if(GMP.kb||NZ_z)return L[0];if(gpCar()=='s')return L.find(p=>p.k=='sr');if(gpCar())return null;
  if(mode=='menu')return by('#cont')||by('#play');if(mode=='sel')return L.find(p=>p.h==sel);if(mode=='fate'&&!GMP.grp)return L[0];if(mode=='msg')return $('mt').textContent==tr('Завантаження')||$('mt').textContent=='Завантаження'?null:by('#mp input')||by('#mp [data-ak]:not(.ts)')||by('#mb button');
- if(mode=='pan')return!$('pick').hidden?L[0]:PL=='shopp'?by('.ware'):PL=='char'?by('#cha button:not([disabled])')||by('.at'):PR=='tree'?by('.nd.can .sk')||by('#trb .sk'):by('#bag .it')||by('#doll [data-e]');if(mode=='map'){const q=L.filter(p=>p.c);return q.length?gpClose(q,{x:innerWidth/2,y:innerHeight/2}):L[0]};return L[0]}
+ if(mode=='pan')return!$('pick').hidden?L[0]:PL=='shopp'?by('.ware'):PL=='char'?by('#cha button:not([disabled])')||by('.at'):PR=='tree'?by('.nd.can .sk')||by('#trb .sk'):by('#bag .it')||by('#doll [data-e]');if(mode=='map'){const q=L.filter(p=>p.c);return q.length?gpClose(q,{x:innerWidth/2,y:innerHeight/2}):L[0]};return mode=='talk'&&by('#tkg')||L[0]}
 function gpFocus(f,q){const o=GMP.f;GMP.f=f;if(!f){gpF.hidden=true;return}if(f.el&&f.el.scrollIntoView)f.el.scrollIntoView({block:'nearest',inline:'nearest'});const[x,y]=f.p();f.x=x;f.y=y;In.mx=x;In.my=y;if(!q)SN.tick();
  if(f.h){if(sel!=f.h){sel=f.h;sure=0;cls()}}
  if(gpCar()){gpEv(document.body,'pointermove',x,y);return}
