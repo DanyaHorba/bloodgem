@@ -3873,6 +3873,8 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Миша й клавіатура|Mouse and keyboard
 Джойстик від’єднано|Gamepad disconnected
 цілитися|aim
+лівий стік|left stick
+правий стік|right stick
 звичайний удар|basic attack
 сильне вміння|main skill
 вміння 1|skill 1

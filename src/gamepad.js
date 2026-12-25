@@ -1,7 +1,7 @@
 // Джойстик. Кнопки в бою натискають ті самі клавіші, що й людина, тому сцени й приголомшення діють на нього так само.
 // У меню джойстик водить рамкою й посилає справжні події миші, тож панелі працюють без змін.
 const GMP={on:false,ps:false,id:-1,b:[],h:{},ui:null,mv:0,f:null,cx:'',t0:0,rp:0,rd:'',grp:0,free:0,kb:null,nx:0,ref:[0,0,0,0]};
-const GPN=[['A','✕'],['B','○'],['X','□'],['Y','△'],['LB','L1'],['RB','R1'],['LT','L2'],['RT','R2'],['View','Share'],['Menu','Options'],['L3','L3'],['R3','R3'],['↑','↑'],['↓','↓'],['←','←'],['→','→']],gpB=i=>GPN[i][GMP.ps?1:0];
+const GPN=[['A','✖\uFE0E'],['B','○'],['X','□'],['Y','△'],['LB','L1'],['RB','R1'],['LT','L2'],['RT','R2'],['View','Share'],['Menu','Options'],['L3','L3'],['R3','R3'],['↑','↑'],['↓','↓'],['←','←'],['→','→']],gpB=i=>GPN[i][GMP.ps?1:0];
 const GPK={0:'KeyG',1:'Space',2:'KeyQ',3:'KeyE',4:'KeyV',5:'KeyR',8:'KeyI',10:'Tab',11:'KeyF',12:'KeyB',13:'KeyT',14:'Digit1',15:'Digit2',17:'KeyM'};
 const gpDz=(x,y)=>{const l=Math.hypot(x,y);if(l<.25)return[0,0];const k=Math.min(1,(l-.25)/.7)/l;return[x*k,y*k]};
 const gpKey=(c,d)=>{document.body.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,bubbles:true,cancelable:true}));if(c=='Escape')fsE=[]};
@@ -39,7 +39,7 @@ const trGp=tr;tr=function(s){const r=trGp(s);return GMP.on&&r&&typeof r=='string
 const lnGp=lNode;lNode=function(n){const p=n.nodeType==3&&n.parentNode;if(!p||p.nodeName!='KBD'&&!(p.nodeName=='EM'&&p.parentNode&&p.parentNode.classList.contains('rs')))return lnGp(n);if(p.closest('.gpx'))return;
  const o=LO.get(n),b=o&&n.data===o.t?o.b:n.data,t=GMP.on&&GPH[b]!=null?gpB(GPH[b]):trGp(b);LO.set(n,{b,t,l:LANG});if(n.data!==t)n.data=t};
 function gpText(){GPC.clear();const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const o=LO.get(n);if(o)o.l=''}$('hwd').innerHTML=(GMP.on?'<kbd class="gpx">L</kbd>':'<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>')+' <span>ходити</span>';lNode(document.body)}
-const gpHelp=()=>{const n=i=>GMP.on?gpB(i):GPN[i][0]==GPN[i][1]?GPN[i][0]:GPN[i][0]+' / '+GPN[i][1];return[['L','ходити'],['R','цілитися'],[n(7),'звичайний удар'],[n(6),'сильне вміння'],[n(2),'вміння 1'],[n(3),'вміння 2'],[n(5),'вміння 3'],[n(4),'вміння 4'],['↑','вміння 5'],['R3','Відчай, сила кільця'],[n(1),'перекат, утримуй: біг'],[n(0),'підняти, говорити, відчинити'],['←','фляга здоров’я'],['→','фляга мани'],['↓','портал у табір'],['L3','прозора мапа'],[n(8),'сумка, а далі сторінки: '+n(4)+', '+n(5)],[n(9),'пауза']]};
+const gpHelp=()=>{const n=i=>GMP.on?gpB(i):GPN[i][0]==GPN[i][1]?GPN[i][0]:GPN[i][0]+' / '+GPN[i][1];return[['L','ходити, лівий стік'],['R','цілитися, правий стік'],[n(7),'звичайний удар'],[n(6),'сильне вміння'],[n(2),'вміння 1'],[n(3),'вміння 2'],[n(5),'вміння 3'],[n(4),'вміння 4'],['↑','вміння 5'],['R3','Відчай, сила кільця'],[n(1),'перекат, утримуй: біг'],[n(0),'підняти, говорити, відчинити'],['←','фляга здоров’я'],['→','фляга мани'],['↓','портал у табір'],['L3','прозора мапа'],[n(8),'сумка, а далі сторінки: '+n(4)+', '+n(5)],[n(9),'пауза']]};
 const msGp=msg;msg=function(t,p,bs){if(t!='Керування'||p!=HELP)return msGp(t,p,bs);
  const kb=()=>{msGp(t,p,[['Джойстик',pd],...bs])},pd=()=>{msGp(t,'',[['Миша й клавіатура',kb],...bs]);$('mp').innerHTML='<span class="gpl gpx">'+gpHelp().map(([k,s])=>`<span><kbd>${k}</kbd><span>${s}</span></span>`).join('')+'</span>'};GMP.on?pd():kb()};
 
@@ -52,6 +52,9 @@ function gpHints(){const A=gpB(0),B=gpB(1),X=gpB(2),Y=gpB(3),LR=gpB(4)+' '+gpB(5
  if(mode=='pan'){const L=[];if(!$('pick').hidden)return[[A,'обрати'],[B,'назад']];if(d.k!=null)L.push([A,'купити']);else if(d.b||d.e){L.push([A,'взяти'],[X,d.e?'зняти':PL=='shopp'?'продати':PL=='stashp'||PL=='cubep'?'перекласти':'одягти'])}else if(d.s)L.push([A,'вивчити'],[X,'на '+gpB(6)],[Y,'на кнопку']);else if(d.a)L.push([A,'додати'],[X,'додати п’ять']);else L.push([A,'обрати']);if(PR=='inv'&&!d.s)L.push([Y,'скласти']);return[...L,[LR,SIDE.includes(PL)?'інший бік':'сторінки'],[B,'закрити']]}
  if(mode=='fate')return GMP.grp?[[A,'обрати'],[Y,'до древа'],[B,'закрити']]:[[A,'взяти'],[X,'повернути'],[Y,'кнопки'],[Z,'масштаб'],[LR,'сторінки'],[B,'закрити']];if(mode=='map')return[[A,'перенестись'],[Z,'масштаб'],[LR,'сторінки'],[B,'закрити']];if(mode=='book')return[[LR,'сторінки'],[B,'закрити']];
  const L=[[A,'обрати']];if(mode=='msg'&&document.querySelector('.jl'))L.push([LR,'сторінки']);if(mode!='menu'&&mode!='feat'&&!(mode=='msg'&&$('mb').children.length<1))L.push([B,'назад']);if(mode=='menu'&&sound&&(!AC||AC.state!='running'))L.push(['Enter','увімкнути звук']);return L}
+
+// у панелях підказка стає у вільне місце між ними
+function gpSp(){let l='',w='';if(mode=='pan'){const a=PL?$(PL).getBoundingClientRect().right:0,b=PR?$(PR).getBoundingClientRect().left:innerWidth;if(b-a>220){l=(a+b)/2+'px';w=b-a-16+'px'}}if(gpS.style.left!=l)gpS.style.left=l;if(gpS.style.maxWidth!=w)gpS.style.maxWidth=w;document.body.classList.toggle('gpp',mode=='pan')}
 
 /* --- бій --- */
 let gpG=null;
@@ -140,7 +143,7 @@ let gpZt=0;function gpMenu(b,e,a,n){if(GMP.kb&&!GMP.kb.el.isConnected){GMP.kb=nu
   else{let s=GMP.f&&GMP.f.el;const ok=q=>q.scrollHeight>q.clientHeight+2&&/auto|scroll/.test(getComputedStyle(q).overflowY);while(s&&s!=document.body&&!ok(s))s=s.parentNode;if(!s||s==document.body)s=SCR.includes(mode)?[$(mode),...$(mode).querySelectorAll('*')].find(ok):null;if(s)s.scrollTop+=ry*15}}
  gpKeep();const f=GMP.f;if(f&&f.n&&!GMP.free&&(Math.abs(f.n.x-fv.x)+Math.abs(f.n.y-fv.y))>1){fv.x=mix(fv.x,f.n.x,.22);fv.y=mix(fv.y,f.n.y,.22);const[x,y]=f.p();gpEv(f.c,'pointermove',x,y)}
  if(f&&f.o&&!GMP.free&&mode=='map'){const[x,y]=f.p();if(x<90||y<90||x>innerWidth-90||y>innerHeight-120){MV_.x=mix(MV_.x,f.o.x,.14);MV_.y=mix(MV_.y,f.o.y,.14)}}
- if(f&&!GMP.free&&!(mode=='talk'&&$('tkb').hidden)){const[x,y,w,h]=f.p();f.x=x;f.y=y;In.mx=x;In.my=y;gpF.hidden=!!f.h||gpCar()=='i';gpF.style.cssText=`left:${x-w/2|0}px;top:${y-h/2|0}px;width:${w|0}px;height:${h|0}px`}else gpF.hidden=true;gpS.className='gpx'+(mode=='pan'||mode=='map'?' up':mode=='sel'?' rt':'');gpHint(gpHints())}
+ if(f&&!GMP.free&&!(mode=='talk'&&$('tkb').hidden)){const[x,y,w,h]=f.p();f.x=x;f.y=y;In.mx=x;In.my=y;gpF.hidden=!!f.h||gpCar()=='i';gpF.style.cssText=`left:${x-w/2|0}px;top:${y-h/2|0}px;width:${w|0}px;height:${h|0}px`}else gpF.hidden=true;gpS.className='gpx'+(mode=='pan'||mode=='map'?' up':mode=='sel'?' rt':'');gpHint(gpHints());gpSp()}
 
 /* --- стан джойстика --- */
 function gpSet(on){if(GMP.on==on)return;if(!on){gpRel();gpDrop();if(GMP.kb){GMP.kb=null;gpO.hidden=true}for(const e of[gpF,gpS,gpP,gpR])e.hidden=true;$('tt').hidden=true;GMP.f=null;GMP.cx='';GMP.grp=0}GMP.on=on;GMP.ui=null;document.body.classList.toggle('gp',on);gpText()}
@@ -151,7 +154,7 @@ function gpNorm(g){const ps=/054c|sony|playstation|dualshock|dualsense|^wireless
 function gpRead(){let L=[];try{L=[...navigator.getGamepads()].filter(g=>g&&g.connected&&g.buttons.length>=4&&g.axes.length>=2)}catch(e){}if(!L.length)return null;const c=L.find(g=>g.index==GMP.id),o=L.find(g=>g!=c&&g.buttons.some(q=>q.pressed));const g=o||c||L[0];if(g.index!=GMP.id){GMP.id=g.index;GMP.b=[];GMP.ref=[...g.axes].slice(0,4)}return gpNorm(g)}
 function gpTick(n){if(self.BOT)return;const g=gpRead();if(!g){if(GMP.id>=0){GMP.id=-1;GMP.b=[];if(GMP.on){gpSet(false);if(mode=='play'){note('Джойстик від’єднано');pause()}}}return}
  const e=g.b.map((v,i)=>v&&!GMP.b[i]),r=g.r;GMP.b=g.b;if(!GMP.on){if(!e.some(Boolean)&&!r.some((v,i)=>Math.abs(v)>.5&&Math.abs(v-(GMP.ref[i]||0))>.35))return;GMP.ps=g.ps;gpSet(true);if(gpUi()){GMP.t0=n;e.fill(false)}}
- if(GMP.ps!=g.ps){GMP.ps=g.ps;gpText()}const u=gpUi(),a=[...gpDz(r[0],r[1]),...gpDz(r[2],r[3])];if(u!=GMP.ui){gpRel();GMP.ui=u;GMP.t0=n;GMP.rd=u&&(a[0]||a[1]||g.b[12]||g.b[13]||g.b[14]||g.b[15])?'x':'';if(u)GMP.rp=n+400;else{GMP.f=null;GMP.cx='';$('tt').hidden=true}}
+ if(GMP.ps!=g.ps){GMP.ps=g.ps;gpText()}const u=gpUi(),a=[...gpDz(r[0],r[1]),...gpDz(r[2],r[3])];if(u!=GMP.ui){gpRel();GMP.ui=u;GMP.t0=n;GMP.rd=u&&(a[0]||a[1]||g.b[12]||g.b[13]||g.b[14]||g.b[15])?'x':'';if(u)GMP.rp=n+400;else{GMP.f=null;GMP.cx='';$('tt').hidden=true;document.body.classList.remove('gpp')}}
  u?gpMenu(g.b,e,a,n):gpPlay(g.b,e,a);GMP.r=r}
 const lpGp=loop;loop=function(t){try{gpTick(performance.now())}catch(e){console.error(e)}lpGp(t)};
 // миша або клавіатура одразу забирає керування назад
