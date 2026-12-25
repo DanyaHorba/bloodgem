@@ -79,3 +79,4 @@ treeFx=function(t){const c=$('trc');if(!c||!S)return;const x=c.getContext('2d'),
   l.forEach((A,i)=>{const n=Math.min(8,p.sk[p.cls+k+i]||0),a=tX(A[0]),b=tY(A[1]);if(n)for(let j=0;j<8;j++){const w=j*TAU/8-PI/2,X=a+Math.cos(w)*19|0,Y=b+Math.sin(w)*18|0;x.fillStyle='#0a0807';x.fillRect(X-2,Y-2,5,5);x.fillStyle=j<n?C[1]:'#4a4640';x.fillRect(X-1,Y-1,3,3);x.fillStyle=j<n?C[2]:'#7a7468';x.fillRect(X-1,Y-1,1,1)}})})};
 // ---------- древо долі: замість зоряного неба темна кам'яна долівка склепу ----------
 FST.length=0;fBG=lvPx(256,256,(x,y)=>{const n=fb(x/32,y/32,8,41)*.55+fb(x/8,y/8,32,44)*.4+(hash(x,y)-.5)*.1,j=(a,b)=>vn(a/32,b/32,8,77),h=128,r=y/h|0,X=(x+(r?64:0))%128,Y=y%h,w=(j(x,y)-.5)*5,e=Math.min(X+w,128-X-w,Y+w,h-Y-w),ck=Math.abs(vn(x/21.333,y/21.333,12,51)-.5)<.011&&vn(x/32,y/32,8,5)>.62;let k=.2+n*.34;if(e<1.6)k*=.25;else if(e<3)k*=X<64&&Y<64?1.5:.7;if(ck)k*=.5;return[Q(110*k,x,y),Q(100*k,x,y),Q(90*k,x,y)]});
+setTimeout(()=>{lvSlab();lvGnd()},900);

@@ -37,7 +37,7 @@ body.gp #lvu .lc div{width:236px;padding-right:72px;background-size:236px 72px}b
 
 /* вікна героя й умінь: очки на пергаменті, без неонового сяйва */
 #cha+.hint,#pts{width:max-content;min-width:212px;height:40px;margin:4px auto 0!important;padding:0 30px;line-height:40px;color:#2e1509!important;font-size:19px;background:var(--lvp2) 0 0/100% 40px no-repeat;image-rendering:pixelated}#cha+.hint b,#pts b{color:#8c1216!important;font-size:22px!important}
-#trb{height:min(480px,calc(100vh - 350px))!important}#fsm{padding:4px 12px 8px;border:22px solid #2a2624;border-image:var(--lvf) 13 fill/26px round;background:none;box-shadow:none;image-rendering:pixelated}#fsm h3{color:#e0b050}#fpt{color:#e2d6b8}.fz{background:#0e0c0b;border-left-color:var(--c)}
+#trb{height:min(480px,calc(100vh - 340px))!important}#fsm{padding:4px 12px 8px;border:22px solid #2a2624;border-image:var(--lvf) 13 fill/26px round;background:none;box-shadow:none;image-rendering:pixelated}#fsm h3{color:#e0b050}#fpt{color:#e2d6b8}.fz{background:#0e0c0b;border-left-color:var(--c)}
 .at b{background:#0e0c0b!important;box-shadow:inset 2px 2px #000,inset -1px -1px #5a544a;color:#e2d6b8}.at button:not(:disabled){color:#f0b848}
 .nd .sk{box-shadow:0 0 0 2px #000,0 0 0 5px #4a4640,0 0 0 6px #000!important}.nd.has .sk{box-shadow:0 0 0 2px #000,0 0 0 4px #8a8070,0 0 0 6px #000!important}.nd.can .sk{box-shadow:0 0 0 2px #000,0 0 0 4px #e0a040,0 0 0 6px #6a2a0c,0 0 0 7px #000!important}@keyframes cn{50%{filter:brightness(1.3)}}
 
