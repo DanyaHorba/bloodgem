@@ -133,7 +133,7 @@ function gpKbDo(a){const K=GMP.kb;if(a=='del')gpKbIn([...K.el.value].slice(0,-1)
 let gpZt=0;function gpMenu(b,e,a,n){if(GMP.kb&&!GMP.kb.el.isConnected){GMP.kb=null;gpO.hidden=true}if(mode!='fate')GMP.grp=0;gpP.hidden=gpR.hidden=true;gpKeep();
  const lx=a[0],ly=a[1];let d='';if(b[12]||ly<-.5&&-ly>=Math.abs(lx))d='u';else if(b[13]||ly>.5&&ly>=Math.abs(lx))d='d';else if(b[14]||lx<-.5)d='l';else if(b[15]||lx>.5)d='r';
  if(d&&(d!=GMP.rd&&GMP.rd!='x'||n>GMP.rp)){GMP.rp=n+(d!=GMP.rd?360:gpCar()?80:120);GMP.rd=d;if(!(mode=='talk'&&$('tkb').hidden)&&mode!='cine')gpNav(d=='l'?-1:d=='r'?1:0,d=='u'?-1:d=='d'?1:0)}else if(!d)GMP.rd='';
- if(n-GMP.t0>220){if(e[0])gpA();else if(e[1])gpBack();else if(e[2])gpXb();else if(e[3])gpY();else if(e[4])gpTab(-1);else if(e[5])gpTab(1);else if(e[9])gpStart();else if(e[8]&&!GMP.kb&&(mode=='pan'||mode=='fate'||mode=='map'))gpBack();else if(e[17]&&mode=='map')gpBack()}
+ if(n-GMP.t0>150){if(e[0])gpA();else if(e[1])gpBack();else if(e[2])gpXb();else if(e[3])gpY();else if(e[4])gpTab(-1);else if(e[5])gpTab(1);else if(e[9])gpStart();else if(e[8]&&!GMP.kb&&(mode=='pan'||mode=='fate'||mode=='map'))gpBack();else if(e[17]&&mode=='map')gpBack()}
  if(!gpUi())return;const z=mode=='map'?$('mcv'):mode=='fate'?$('fcv'):null,rx=a[2],ry=a[3];
  if(z&&(b[6]||b[7])&&n>gpZt){gpZt=n+70;gpEv(z,'wheel',innerWidth/2,innerHeight/2,{deltaY:b[7]?-1:1})}
  if(rx||ry){if(mode=='map'){const q=MV_.z,u=-rx*13,v=-ry*13;GMP.free=1;MV_.x=clamp(MV_.x-(u/q+v*2/q)/2,0,N);MV_.y=clamp(MV_.y-(v*2/q-u/q)/2,0,N)}else if(mode=='fate'){GMP.free=1;fv.x=clamp(fv.x+rx*9/fv.z,-1100,1100);fv.y=clamp(fv.y+ry*9/fv.z,-1100,1100);$('tt').hidden=true}
@@ -150,7 +150,7 @@ function gpNorm(g){const ps=/054c|sony|playstation|dualshock|dualsense|^wireless
 function gpRead(){let L=[];try{L=[...navigator.getGamepads()].filter(g=>g&&g.connected&&g.buttons.length>=4&&g.axes.length>=2)}catch(e){}if(!L.length)return null;const c=L.find(g=>g.index==GMP.id),o=L.find(g=>g!=c&&g.buttons.some(q=>q.pressed));const g=o||c||L[0];if(g.index!=GMP.id){GMP.id=g.index;GMP.b=[];GMP.ref=[...g.axes].slice(0,4)}return gpNorm(g)}
 function gpTick(n){if(self.BOT)return;const g=gpRead();if(!g){if(GMP.id>=0){GMP.id=-1;GMP.b=[];if(GMP.on){gpSet(false);if(mode=='play'){note('Джойстик від’єднано');pause()}}}return}
  const e=g.b.map((v,i)=>v&&!GMP.b[i]),r=g.r;GMP.b=g.b;if(!GMP.on){if(!e.some(Boolean)&&!r.some((v,i)=>Math.abs(v)>.5&&Math.abs(v-(GMP.ref[i]||0))>.35))return;GMP.ps=g.ps;gpSet(true);if(gpUi()){GMP.t0=n;e.fill(false)}}
- if(GMP.ps!=g.ps){GMP.ps=g.ps;gpText()}const u=gpUi(),a=[...gpDz(r[0],r[1]),...gpDz(r[2],r[3])];if(u!=GMP.ui){gpRel();GMP.ui=u;GMP.t0=n;GMP.rd=u&&(a[0]||a[1]||g.b[12]||g.b[13]||g.b[14]||g.b[15])?'x':'';if(u)GMP.rp=n+400;else{GMP.f=null;GMP.cx=''}}
+ if(GMP.ps!=g.ps){GMP.ps=g.ps;gpText()}const u=gpUi(),a=[...gpDz(r[0],r[1]),...gpDz(r[2],r[3])];if(u!=GMP.ui){gpRel();GMP.ui=u;GMP.t0=n;GMP.rd=u&&(a[0]||a[1]||g.b[12]||g.b[13]||g.b[14]||g.b[15])?'x':'';if(u)GMP.rp=n+400;else{GMP.f=null;GMP.cx='';$('tt').hidden=true}}
  u?gpMenu(g.b,e,a,n):gpPlay(g.b,e,a);GMP.r=r}
 const lpGp=loop;loop=function(t){try{gpTick(performance.now())}catch(e){console.error(e)}lpGp(t)};
 // миша або клавіатура одразу забирає керування назад
