@@ -955,13 +955,8 @@ K: вивчити перше вміння.|K: learn your first skill.
 Встав руни в цьому порядку у звичайну річ, де рівно стільки гнізд.|Put the runes in this order into a common item with exactly that many sockets.
 Легенда про розробника|Legend of the developer
 Легенда про Даню|The Legend of Danya
-Жив собі Даня, який любив Diablo 2 і Path of Exile 2. Одного грудня він вирішив: чужі підземелля добре, але своє буде краще.|Once there was Danya, who loved Diablo 2 and Path of Exile 2. One December he decided: other people’s dungeons are fine, but his own will be better.
-Він попросив ліс, і виріс ліс. Попросив катакомби, і під лісом піднялася вода. Попросив боса, і на трон сів король.|He asked for a forest, and a forest grew. He asked for catacombs, and water rose beneath it. He asked for a boss, and a king sat on the throne.
-Герої чекали між ударами. Даня сказав: «Жодних перезарядок». Відтоді ніхто не чекає. Героїв було троє. Даня сказав: «Мало». Стало восьмеро.|The heroes had to wait between blows. Danya said: “No cooldowns.” No one has waited since. There were three heroes. Danya said: “Not enough.” Now there are eight.
 Він сам обрав ім’я Bloodgem, сам дивився кожен скрін і відправляв броню на перекування, поки вона не стала такою, як треба.|He chose the name Bloodgem himself, checked every screenshot himself and sent the armour back to the forge until it was right.
 А в третьому акті на тебе чекатиме фінальний бос. Його звати Даня. Він уже знає, як ти граєш.|And in Act III the final boss will be waiting for you. His name is Danya. He already knows how you play.
-А це справжнє повідомлення Дані посеред роботи: «Ти все фіксиш швидко, б***ь, 50 ботів, б***ь, і проганяєш… я ще ні разу ще не доходив до боса жодного… і перехід зробив між другим і третім нормально… там ходив, шукав щось, б**, ходив, б**, шукав, ну, б**, зроби це, пожалуйста, тупий чи що, не розумію… дуже часто якийсь ап має бути так само, така має бути частота, як і в Diablo 2, поняв?»|And this is a real message from Danya, mid-work: “You fix everything fast, f***, 50 bots, f***, you run them through… I still haven’t made it to a single boss… and do the move from the second to the third properly… I walked around, looked for something, f***, walked, f***, looked, come on, f***, do it, please, are you dumb or what, I don’t get it… level-ups should come really often, as often as in Diablo 2, got it?”
-Ідея, сюжетні забаганки й останнє слово: Даня. Код і малюнки: Claude.|Idea, story wishes and the final word: Danya. Code and art: Claude.
 Розробник|Developer
 Даня|Danya
 Даня, розробник гри|Danya, the game’s developer
@@ -1294,8 +1289,6 @@ K: вивчити перше вміння.|K: learn your first skill.
 Колись нас було ціле місто. Потім прийшла гниль, і воно почорніло за одну зиму.|Once we were a whole city. Then the rot came, and it turned black in a single winter.
 Лишилися ті, кому вже нічого втрачати. Так і з’явився культ.|Only those with nothing left to lose remained. That is how the cult began.
 Ні. Ти. Ми лише берегли кільце, доки не знайдеться нащадок.|No. You will. We only kept the ring until the descendant was found.
-А в кінці дороги на тебе чекатиме бог, який гноїть світи. Він уже знає, як ти граєш.|And at the end of the road a god who rots worlds will be waiting for you. He already knows how you play.
-Спершу гра звалася Bloodgem. Потім була Descendant. А потім він вирішив назвати її іменем самого бога: Hollowmire, Пустодраг. І все стало на свої місця. Він сам дивився кожен скрін і відправляв броню на перекування, поки вона не стала такою, як треба.|At first the game was called Bloodgem. Then it was Descendant. Then he decided to name it after the god himself: Hollowmire. And everything fell into place. He checked every screenshot himself and sent the armour back to be reforged until it was just right.
 Скоро: Чорна кров|Soon: Black Blood
 Акт IV|Act IV
 Фінал: Серце гнилі|Finale: The Heart of Rot
@@ -4011,6 +4004,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 скласти|tidy up
 інший бік|other side
 сторінки|pages
+розділи|sections
 до древа|to the tree
 повернути|return
 кнопки|buttons

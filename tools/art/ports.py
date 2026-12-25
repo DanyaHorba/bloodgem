@@ -201,6 +201,57 @@ def danya():
     g_=np.clip((XX-18)/54,0,1);v=p.ramp(.25+.6*np.abs(g_-.42)+.02*(ey-YY),['#d8e04a','#a8d83c','#6cc040','#2c9a58']);a_=m*np.clip(.80-.30*(YY-ey+1)/6,.50,.80);p.c=p.c*(1-a_)[...,None]+v*a_[...,None];p.glow(area([(24,y0),(30,y0),(25,y1),(19,y1)],False)*m,'#ffffff',.22)
     p.dark(np.roll(line(V+[V[0]],1.2),int(.9*Q),0)*(1-m),.4);p.put(line(V+[V[0]],1.35),.62-.03*(YY-ey),['#063a44','#0e6a78','#1ca4b0','#6ce0e0'])
     p.txt=('ЗСУ - КОТИКИ',ey-5.0);return p
+def danya2():
+    """Даня без окулярів: сірий худі, кучері на чолі, ліниве півусміх, позаду завіса з візерунком і подушка"""
+    p=Pic(21);cx,ey=45,46;H=['#070506','#150e0f','#281b1a','#3e2b28','#5a4139','#7e6153'];J=['#17191e','#2a2e36','#434852','#626874','#868c98','#aeb4be']
+    # завіса: зліва холодне денне світло, справа тепла тінь
+    CU=['#1c1a1c','#3a3432','#5e544c','#8a7c6c','#b8a990','#e6dcc6'];d=np.clip(1-np.hypot(XX-16,(YY-20)*.8)/66,0,1);fold=.055*np.sin(XX*.62+np.sin(YY*.06)*1.6)
+    p.c=p.ramp(np.clip(.10+.70*d+fold,0,1),CU)
+    def curl(x,y,r,g,k):# завиток візерунка на тканині
+        t=np.linspace(0,5.4,13);P=[(x+g*np.cos(a)*r*(1-a/7),y+np.sin(a)*r*(1-a/7)) for a in t];p.dark(line(P,.9,.5,1.5),k);p.dark(line([(x+g*r,y),(x+g*r*1.5,y+r*1.3),(x+g*r*.7,y+r*2.3)],1.2,.4),k*.8)
+    def leaf(x,y,r,g,k):# гілка з листям, виткана на завісі
+        m=line([(x,y+r*1.5),(x+g*r*.35,y+r*.5),(x,y-r*.5),(x-g*r*.5,y-r*1.4)],.8,.4)
+        for u,v,a in[(.9,.6,.5),(-.8,.1,2.6),(.8,-.6,.3),(-.9,-1.0,2.9)]:m=np.maximum(m,G(x+g*u*r*.62,y+v*r,r*.50,r*.20,a*g))
+        p.dark(np.clip(m*1.15,0,1),k)
+    for x,y,r,g in[(8,14,6,1),(23,4,5,-1),(11,42,6,-1),(70,8,6,1),(84,24,6,-1),(72,38,5,1)]:leaf(x,y,r,g,.16)
+    # крісло й подушка
+    SO=['#0c0706','#1c100c','#301c14','#46291d','#5e3a29'];so=area([(-4,62),(8,58),(24,59),(34,66),(34,96),(-4,96)]);p.put(so,.52+vol(so,3,1.3)-.012*(YY-60),SO)
+    cu=area([(62,60),(70,53),(84,51),(95,55),(95,92),(66,92)]);p.put(cu,.42+vol(cu,3,1.3)-.010*(XX-62),['#0a0708','#1c1416','#34282a','#524244'])
+    for i in range(7):# золота тасьма навхрест
+        for g in(-1,1):p.put(line([(58+i*8-g*14,48),(58+i*8+g*14,92)],.55)*cu,.50-.012*(XX-70),['#2a1c10','#5a4220','#92743a','#c4a45c'])
+    p.put(line([(62.6,61),(70,54),(84,52.2),(95,56)],1.4),.62-.012*(XX-62),['#3a2a14','#7a5c2c','#b8944c','#e0c684'])
+    neck(p,cx,73,10);tr=torso(p,J,79,45,.52)
+    # каптур лежить на плечах
+    hb=area([(20,82),(22,73),(29,68),(61,68),(68,73),(70,82),(60,87),(45,89),(30,87)]);p.put(hb,.46+vol(hb,2.6,1.3),J);p.put(area([(30,72),(60,72),(57,80),(50,84.2),(45,85),(40,84.2),(33,80)]),.10,J);neck(p,cx,72,10,.40)
+    for g in(-1,1):C=area([(45+g*12.6,71),(45+g*19.6,69),(45+g*23,75),(45+g*18,83.4),(45+g*5,88.4),(45+g*1,86),(45+g*9.8,80.4)]);p.put(C,.60-.18*(g>0)+vol(C,1.9,1.35),J)
+    for g in(-1,1):p.flat(G(45+g*8.4,84.4,.85),'#1a1c20');p.put(line([(45+g*8.4,84.6),(45+g*9.6,88),(45+g*8.8,93)],1.3),.86-.2*(g>0),J)
+    for x0,x1 in((14,20),(74,69)):p.dark(line([(x0,82),((x0+x1)/2,87),(x1,93)],1.4,.6),.32)
+    # волосся позаду
+    p.put(area([(25,54),(20.6,43),(20.6,31),(26,19.6),(36,12.4),(47,10.2),(58,13),(66,21),(70,32),(69.6,44),(65.6,54),(58,54),(32,54)]),.16,H)
+    def curls(P,lo,hi=.60,w=.50):
+        for x,y,r in P:
+            l=lo+hi*np.clip(1-np.hypot(x-32,y-15)/40,0,1)+(p.rn.rand()-.5)*.16;a0=p.rn.rand()*6.28;T=[(x+np.cos(a0+t)*r*(1-.10*t),y+np.sin(a0+t)*r*.95*(1-.10*t)) for t in np.linspace(0,4.4,7)];p.dark(np.roll(line(T,r*.9),int(.7*Q),0),.42);p.put(line(T,r*w,.4,r*.64),l+.16*np.clip((y-YY)/r,-1,1),H)
+    pts=[]
+    for i in range(66):
+        t=(i+.5)/66;a=i*2.39996;r=t**.5;x=45+np.cos(a)*24*r;y=31+np.sin(a)*20*r
+        if y>34 and abs(x-45)<18:continue
+        pts.append((x,y,2.7+p.rn.rand()*1.1))
+    curls(pts,.20)
+    [ear(p,45+g*18.8,ey+6,g,l=.60 if g<0 else .42) for g in(-1,1)]
+    m,L,_=head(p,(18.0,19.2,16.6,ey,75.0,8.8),base=.66);L=nose(p,L,cx,60.6,ey+1.6,1.04)
+    for g in(-1,1):L=L-.06*G(cx+g*10.4,63.6,.9,3.2,g*-.5)+.11*G(cx+g*12,59.4,4.2,3)
+    p.put(m,L,SK);rim(p,m,'#ffb070',.35);p.glow(np.clip(m-np.roll(m,(int(1.0*Q),int(1.8*Q)),(0,1)),0,1)*(XX<45)*np.clip((YY-ey+2)/6,0,1),'#e8eef8',.34)
+    for g in(-1,1):p.glow(G(cx+g*12,60.4,4.2,2.8)*m,'#e07060',.30)
+    for g in(-1,1):eye(p,cx+g*9.3,ey+1.4,3.8,['#120a08','#2e1c12','#54341e'],.40,2.1)
+    for g in(-1,1):p.put(line([(cx+g*4.4,ey-4.0-(g>0)*.4),(cx+g*9.4,ey-5.8-(g>0)*.7),(cx+g*15.6,ey-3.6-(g>0)*.5)],1.7,.8,1.9),.30,H)
+    smile(p,cx+.3,67.8,8.2,1.5,['#5a2420','#9a4c44','#c4746a','#dc9c8e','#f0c0b0'],0,side=1.3)
+    # чуб: два великі завитки падають на чоло
+    p.dark(G(45,37,20,4.5)*m,.42)
+    p.put(area([(26.6,45),(25,33),(28.6,22),(37,15),(47,13.4),(58,16),(65,23),(66.6,33),(65,45),(62.4,38),(58,34.4),(52,36),(47,33.6),(41,35.6),(34,33.6),(29.6,38)]),.12,H)
+    curls([(45+np.cos(i*2.39996)*19.6*((i+.5)/34)**.5,23+np.sin(i*2.39996)*10.6*((i+.5)/34)**.5,2.8+p.rn.rand()*1.1) for i in range(34)],.16)
+    curls([(29.6,35,2.4),(33.4,31.6,2.6),(38,34.2,2.9),(43,31.6,2.6),(48.6,34.8,3.1),(53.6,32,2.6),(58.4,34.2,2.6),(62.2,36.6,2.3),(28.4,40.4,2.0),(63.4,41,2.0),(36,28.4,2.6),(45,28,2.6),(54,28.4,2.6)],.22)
+    for P,l in(([(36,27),(32.6,32),(34,38.4),(38.4,39.2),(39.4,35.8)],.62),([(49,28),(47.4,34),(50,39.6),(54.2,38.6),(53.4,35)],.50),([(41,15),(36,17.4),(35,22),(39,23.6)],.55),([(52,14.4),(57.4,17),(57.6,22),(53.6,22.8)],.42)):p.dark(np.roll(line(P,2.0),int(.7*Q),0),.36);p.put(line(P,1.7,.5,1.9),l+.10*np.sin(YY*1.1),H)
+    return p
 def fin(p):
     im=p.out()
     if getattr(p,'txt',0):# літери ставляться точка в точку, інакше на такому розмірі їх не прочитати
@@ -212,10 +263,12 @@ def fin(p):
                 if b=='1':im[y+i//k,x+i%k]=(18,58,30)
             x+=k+1
     return im
-ALL=dict(frdan=danya,frdim=dima,frvov=vova,frsev=seva)
+ALL=dict(frdan=danya,frdim=dima,frvov=vova,frsev=seva);EXTRA=dict(dan2=danya2)# EXTRA: портрети для вікна автора, рядком FCE.ім'я у boss/friends.js
 if __name__=='__main__':
-    P={k:fin(f()) for k,f in ALL.items()}
-    if sys.argv[1:2]==['pv']:os.makedirs('/tmp/s',exist_ok=True);Image.fromarray(np.hstack([cv2.resize(P[k],None,fx=5,fy=5,interpolation=0) for k in('frsev','frvov','frdim','frdan')])).save('/tmp/s/ports.png');sys.exit()
+    if sys.argv[1:2]==['one']:os.makedirs('/tmp/s',exist_ok=True);Image.fromarray(cv2.resize(fin({**ALL,**EXTRA}[sys.argv[2]]()),None,fx=8,fy=8,interpolation=0)).save('/tmp/s/one.png');sys.exit()
+    P={k:fin(f()) for k,f in ALL.items()};E_={k:fin(f()) for k,f in EXTRA.items()}
+    if sys.argv[1:2]==['pv']:os.makedirs('/tmp/s',exist_ok=True);Image.fromarray(np.hstack([cv2.resize(P[k],None,fx=5,fy=5,interpolation=0) for k in('frsev','frvov','frdim','frdan')]+[cv2.resize(E_[k],None,fx=5,fy=5,interpolation=0) for k in E_])).save('/tmp/s/ports.png');sys.exit()
     R_=os.path.dirname(os.path.abspath(__file__))+'/../../';webp=lambda a:(lambda b:(Image.fromarray(a).save(b,'WEBP',lossless=True,method=6),b.getvalue())[1])(io.BytesIO());o=open(R_+'boss/friends.js').read()
     for k in P:o,n=re.subn(r"(bossSet\('%s',.*,')data:image/webp;base64,[A-Za-z0-9+/=]+('\);)"%k,lambda m:m[1]+'data:image/webp;base64,'+base64.b64encode(webp(P[k])).decode()+m[2],o);assert n==1
+    for k in E_:o=re.sub(r"FCE\.%s='[^']*';\n?"%k,'',o).rstrip('\n')+"\nFCE.%s='data:image/webp;base64,%s';\n"%(k,base64.b64encode(webp(E_[k])).decode())
     open(R_+'boss/friends.js','w').write(o);open(R_+'img/w/danya.webp','wb').write(webp(P['frdan'].repeat(2,0).repeat(2,1)))
