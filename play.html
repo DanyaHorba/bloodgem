@@ -270,6 +270,13 @@ body.bwz #mm,body.bwz #obj,body.bwz #obt,body.bwz #oba{visibility:hidden}#nzc{po
 #nzw{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}#nzw b{position:absolute;font-family:"Descendant Rune",serif;font-weight:400;white-space:nowrap;opacity:0;transform:rotate(var(--r))}#nzw .g{color:#e01410;text-shadow:0 0 18px #000;animation:nzg 1.5s both}#nzw .l{color:#000;-webkit-text-stroke:1px #fff;animation:nzl 1.3s both}@keyframes nzg{0%{opacity:0;transform:rotate(var(--r)) scale(.4)}18%{opacity:1;transform:rotate(var(--r)) scale(1.25)}30%,50%{transform:translate(9px,-5px) rotate(var(--r)) scale(1.1)}40%,60%{transform:translate(-9px,6px) rotate(var(--r)) scale(1.1)}100%{opacity:0;transform:rotate(var(--r)) scale(1.5)}}@keyframes nzl{0%{opacity:0;transform:translateY(30px) rotate(var(--r)) scale(.5)}30%{opacity:1;transform:translateY(-14px) rotate(calc(var(--r)*-1))}55%{transform:translateY(10px) rotate(var(--r))}100%{opacity:0;transform:translateY(-60px) rotate(calc(var(--r)*-1)) scale(1.2)}}body.nzg #c,body.nzg #cg{animation:nzs .09s steps(2) infinite}@keyframes nzs{50%{transform:translate(5px,-4px)}}body.nzl #c,body.nzl #cg{animation:nzb .38s ease-in-out infinite}@keyframes nzb{50%{transform:scale(1.03) rotate(.5deg)}}@media(prefers-reduced-motion:reduce){#nzw b{animation:none;opacity:1}body.nzg #c,body.nzl #c,body.nzg #cg,body.nzl #cg{animation:none}}
 
 #mact,#cd,#ct,#cn{text-shadow:0 0 3px #000,0 0 6px #000,0 2px 0 #000,1px 0 0 #000,-1px 0 0 #000}#mact{color:#f0d8a8}
+/* джойстик: рамка, підказки знизу, підпис біля героя, літери */
+body.gp,body.gp *{cursor:none!important}#gpf{position:fixed;z-index:90;pointer-events:none;box-shadow:0 0 0 2px #000,0 0 0 4px #e8b84a,0 0 0 5px #000,inset 0 0 0 1px #000}#gpf::after{content:"";position:absolute;right:-9px;bottom:-11px;border:8px solid #0000;border-right-color:#ffe9a0;border-bottom-color:#ffe9a0;filter:drop-shadow(0 0 0 #000) drop-shadow(1px 1px 0 #000)}
+#gph{position:fixed;z-index:89;left:50%;bottom:10px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:96vw;padding:7px 14px;color:#d8cfb4;background:linear-gradient(90deg,#0000,#07080ce8 12%,#07080ce8 88%,#0000);pointer-events:none}#gph.up{bottom:auto;top:6px}#gph.rt{left:auto;right:14px;transform:none}
+#gph kbd,#gpn kbd,.gpl kbd{display:inline-block;min-width:26px;padding:1px 6px;margin-right:4px;text-align:center;font:inherit;color:#fff;background:#1c1712e0;box-shadow:0 0 0 1px #000,0 0 0 3px #8f7f58}
+#gpn{position:fixed;left:0;top:0;z-index:4;color:#fff0c0;text-shadow:2px 2px #000!important;white-space:nowrap;pointer-events:none}#gpr{position:fixed;left:-7px;top:-7px;width:14px;height:14px;z-index:4;pointer-events:none;box-shadow:0 0 0 1px #000,inset 0 0 0 2px #e8b84a}
+.gpl{display:grid;grid-template-columns:repeat(2,auto);gap:9px 34px;justify-content:center;text-align:left}.gpl>span{display:flex;gap:12px;align-items:center}.gpl kbd{min-width:62px;white-space:nowrap}
+#gpk{position:fixed;z-index:80;left:50%;bottom:52px;transform:translateX(-50%);padding:12px 16px;background:var(--stone) #2a251f;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #000}#gpk div{display:flex;justify-content:center;gap:5px;margin-top:5px}#gpk p{text-align:center;color:#ffe9a0;min-height:24px}#gpk button{min-width:38px;padding:5px 9px}body.gp #fhp{display:none}
 </style>
 </head><body>
 <canvas id="c" aria-label="Ігрове поле"></canvas><canvas id="t"></canvas>
@@ -4162,7 +4169,72 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Знайоме місце|A familiar place
 Похід триває|The journey goes on
 Тут безпечно|It is safe here
-У гостях|Visiting`;
+У гостях|Visiting
+Джойстик|Gamepad
+Миша й клавіатура|Mouse and keyboard
+Джойстик від’єднано|Gamepad disconnected
+цілитися|aim
+звичайний удар|basic attack
+сильне вміння|main skill
+вміння 1|skill 1
+вміння 2|skill 2
+вміння 3|skill 3
+вміння 4|skill 4
+вміння 5|skill 5
+Відчай, сила кільця|Despair, the power of the ring
+перекат, утримуй: біг|roll, hold to run
+підняти, говорити, відчинити|pick up, talk, open
+фляга здоров’я|health flask
+фляга мани|mana flask
+портал у табір|portal to the camp
+прозора мапа|overlay map
+сумка, а далі сторінки|bag, then pages
+пауза|pause
+літера|letter
+стерти|erase
+мова|language
+готово|done
+закрити|close
+покласти|put down
+викинути|throw away
+скасувати|cancel
+далі|next
+пропустити|skip
+обрати|choose
+назад|back
+купити|buy
+взяти|take
+зняти|take off
+продати|sell
+перекласти|move
+одягти|equip
+вивчити|learn
+на кнопку|to a button
+додати|add
+додати п’ять|add five
+скласти|tidy up
+інший бік|other side
+сторінки|pages
+до древа|to the tree
+повернути|return
+кнопки|buttons
+масштаб|zoom
+перенестись|travel
+увімкнути звук|turn the sound on
+Говорити|Talk
+Відчинити|Open
+Читати|Read
+Підняти|Pick up
+Зайти|Go in
+Торкнутися|Touch
+Українські|Ukrainian
+Латинські|Latin
+Пробіл|Space
+Стерти|Erase
+Готово|Done
+Від ворогів не втечеш. Бийся!|You can’t outrun them. Fight!
+Приголомшено! Після цього кілька секунд тебе не станять.|Stunned! You can’t be stunned again for a few seconds.
+Спершу здолай ворогів поруч|First defeat the enemies nearby`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
@@ -5141,7 +5213,7 @@ function step(dt){T+=dt;S.p.time+=dt;shake=Math.max(0,shake-dt);if(banner&&(bann
  if(P.leap){const L=P.leap;L.t+=dt;const k=Math.min(1,L.t/L.d);P.an='slam';P.x=mix(L.x0,L.x1,k);P.y=mix(L.y0,L.y1,k);P.jz=Math.sin(k*PI)*46;P.at=.2;P.atm=.4;if(k>=1){P.leap=null;P.jz=0;ring(P.x,P.y,L.r,L.c,.4);puff(P.x,P.y,'#7a6a56',18,4,8);shake=.2;SN.boom();area(P.x,P.y,L.r,L.m,{kb:5,st:.4})}}
  else if(P.chg){const c=P.chg,x=c.x-P.x,y=c.y-P.y,l=Math.hypot(x,y);c.t-=dt;P.dir=dirOf(x,y);P.mv=1;P.fr+=dt*22;const near_=es.some(e=>e.hp>0&&!e.sleep&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+.9);if(!near_&&(l<.3||c.t<=0))P.chg=null;else{if(l>.05)move(P,x/l*15*dt,y/l*15*dt,.27);if(Math.random()<.5)puff(P.x,P.y,'#7a6a56',1,1,6);for(const e of es)if(e.hp>0&&!e.sleep&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+.9){swing(Math.atan2(e.y-P.y,e.x-P.x),2.1,1.2,c.m,{kb:7,st:.8},'#ffe9a8');P.at=P.atm=.25;P.an='atk';P.chg=null;break}}}
  else if(P.roll>0){{const u=1-P.roll/RL,v=12.2-u*7.4;P.roll-=dt;move(P,P.lx*v*dt,P.ly*v*dt,.27);if(P.roll>0&&(P.gt=(P.gt||0)-dt)<=0){P.gt=.055;fx.push({k:'gh',x:P.x,y:P.y,f:P.form||S.p.cls,i:Math.min(8,u*9|0),d:P.dir,t:.22,m:.22})}if(P.roll<=0){P.gt=0;puff(P.x,P.y,'#8a7a62',9,2,5);fx.push({k:'r',x:P.x,y:P.y,r:.9,c:'#a8977a',t:.2,m:.2})}}P.fr+=dt*14;if(sf.trail&&Math.random()<dt*22)fire.push({k:'fl',x:P.x,y:P.y,r:.8,t:2.2,n:0,m:.3*sf.trail,el:'f'})}
- else{const w_=P.at>0&&P.spin<=0?.72:1,sp=st&&keys.Space&&w_==1,ft=es.some(e=>e.hp>0&&e.st!='idle'&&!e.sleep&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<11);P.rt=st&&w_==1&&!ft?(P.rt||0)+dt:0;P.run=mix(P.run||1,sp?1.55:P.rt>.6?1.3:1,Math.min(1,dt*7));
+ else{const w_=P.at>0&&P.spin<=0?.72:1,sp=st&&keys.Space&&w_==1,ft=es.some(e=>e.hp>0&&e.st!='idle'&&!e.sleep&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<11);P.rt=st&&w_==1&&!ft?(P.rt||0)+dt:0;P.run=mix(P.run||1,sp?1.55-.5*(P.fl_||0):P.rt>.6?1.3:1,Math.min(1,dt*7));
   const V=v*w_*P.run,tx_=st?st[0]*V:0,ty_=st?st[1]*V:0,k=1-Math.exp(-dt*(st?18:26));P.vx=mix(P.vx||0,tx_,k);P.vy=mix(P.vy||0,ty_,k);const q=Math.hypot(P.vx,P.vy);if(st){P.lx=st[0];P.ly=st[1];if(w_==1)P.dir=dirH(st[0],st[1],P.dir)}
   if(q>.2){move(P,P.vx*dt,P.vy*dt,.27);P.mv=st||q>1.4?1:0;P.fr+=dt*q*2.4;if(!calm&&P.run>1.42&&(P.du=(P.du||0)-dt)<=0){P.du=.13;puff(P.x-P.vx*.04,P.y-P.vy*.04,'#8a7a62',2,1.2,4)}}else P.vx=P.vy=0}
  P.hp=Math.min(sf.life,P.hp+sf.reg*dt);P.mp=Math.min(sf.mana,P.mp+(.9+sf.mana*.016+sf.mreg*.8)*dt);if(P.heal>0){P.heal-=dt;P.hp=Math.min(sf.life,P.hp+sf.life*.24*dt);if(!calm&&Math.random()<dt*16)fx.push({k:'p',x:P.x+rnd(-.4,.4),y:P.y+rnd(-.4,.4),z:rnd(0,20),vx:0,vy:0,vz:90,c:'#ff5a6a',t:.6})}if(P.hm>0){P.hm-=dt;P.mp=Math.min(sf.mana,P.mp+sf.mana*.28*dt);if(!calm&&Math.random()<dt*16)fx.push({k:'p',x:P.x+rnd(-.4,.4),y:P.y+rnd(-.4,.4),z:rnd(0,20),vx:0,vy:0,vz:90,c:'#6a9aff',t:.6})}
@@ -5150,7 +5222,7 @@ function step(dt){T+=dt;S.p.time+=dt;shake=Math.max(0,shake-dt);if(banner&&(bann
  if(sf.blade){P.bl+=dt*3.2;for(let i=0;i<sf.blade;i++){const a=P.bl+i*TAU/sf.blade,x=P.x+Math.cos(a)*1.7,y=P.y+Math.sin(a)*1.7;for(const e of es)if(e.hp>0&&(e.bt||0)<T&&Math.hypot(e.x-x,e.y-y)<e.r+.4){e.bt=T+.35;hit(e,.5,{ch:1})}}}
  if(sf.skull&&(P.sc-=dt)<=0){let b=null,bd=7.5;for(const e of es)if(e.hp>0&&!e.sleep&&e.st!='idle'){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd&&los(P.x,P.y,e.x,e.y)){bd=d;b=e}}if(b){P.sc=1.15/sf.skull;shoot(Math.atan2(b.y-P.y,b.x-P.x),9,.65,{k:'orb',c:'#ffb35a',el:'f'})}}
  if(boss&&M.ar){const A=M.ar,x=P.x-A.x,y=P.y-A.y,l=Math.hypot(x,y);if(l<A.R-1.4&&!P.ar){P.ar=1;SN.boom()}if(P.ar&&l>A.R-.9){P.x=A.x+x/l*(A.R-.9);P.y=A.y+y/l*(A.R-.9)}for(const z of[boss]){const u=z.x-A.x,v=z.y-A.y,q_=Math.hypot(u,v);if(q_>A.R-1.2){z.x=A.x+u/q_*(A.R-1.2);z.y=A.y+v/q_*(A.R-1.2)}}}else P.ar=0;
- if((flT-=dt)<=0){flT=.22;field(flow,P.x,P.y,18);fogOpen()}if((saveT-=dt)<=0){saveT=8;save()}
+ if((flT-=dt)<=0){flT=.22;field(flow,P.x,P.y,30);fogOpen()}if((saveT-=dt)<=0){saveT=8;save()}
  // прислужники
  for(const a of al){if(a.hp<=0)continue;a.hit-=dt;a.cd-=dt;if(a.ttl!=null&&(a.ttl-=dt)<=0){a.hp=0;puff(a.x,a.y,'#7a7e86',8);continue}if(a.st=='wind'){a.t-=dt;if(a.t<=0){a.st='hit';a.t=.22;const e=a.tg;if(e&&e.hp>0){if(a.rgd){const z=Math.atan2(e.y-a.y,e.x-a.x);pr_.push({me:1,mi:1,x:a.x,y:a.y,z:24,vx:Math.cos(z)*12,vy:Math.sin(z)*12,mul:a.m,t:1,h:[],k:a.tur?'orb':'arrow',el:a.tur?a.el:'n',c:a.tur?a.col:'#a8e0b0',r:.3,pi:0})}else if(Math.hypot(e.x-a.x,e.y-a.y)<e.r+1.6){hit(e,a.m,{mi:1});if(a.sl)e.sl=2;SN.atk()}}}continue}if(a.st=='hit'){a.t-=dt;if(a.t<=0){a.st='chase';a.cd=.55}continue}
   let b=null,bd=a.rgd?8:6.5;for(const e of es)if(e.hp>0&&!e.sleep&&(e.st!='idle'||Math.hypot(e.x-P.x,e.y-P.y)<6)){const d=Math.hypot(e.x-a.x,e.y-a.y);if(d<bd&&(a.tur||Math.hypot(e.x-P.x,e.y-P.y)<10)&&los(a.x,a.y,e.x,e.y)){bd=d;b=e}}const pd=Math.hypot(P.x-a.x,P.y-a.y);if(a.tur){a.mv=0;if(b&&a.cd<=0){a.st='wind';a.t=a.wm=.12;a.tg=b}continue}if(pd>13){a.x=P.x;a.y=P.y}a.mv=0;
@@ -5158,7 +5230,7 @@ function step(dt){T+=dt;S.p.time+=dt;shake=Math.max(0,shake-dt);if(banner&&(bann
   else if(pd>2.4){let s=pd<4&&los(a.x,a.y,P.x,P.y)?[P.x-a.x,P.y-a.y]:down(flow,a)||[P.x-a.x,P.y-a.y];const l=Math.hypot(...s)||1;a.dir=dirOf(s[0],s[1]);a.mv=1;a.fr+=dt*a.v*2.6;move(a,s[0]/l*a.v*1.15*dt,s[1]/l*a.v*1.15*dt,.24)}
   a.hp=Math.min(a.mx,a.hp+a.mx*.01*dt);for(const c of al)if(c!=a){const x=a.x-c.x,y=a.y-c.y,d=Math.hypot(x,y)||.01;if(d<.6)move(a,x/d*dt*1.5,y/d*dt*1.5,.2)}}for(const a of al)if(a.hp<=0&&a.id=='merc'){S.p.mc.dead=1;note(MERC[S.p.mc.k].n+' загинула в бою. Крамар поверне її за золото.'.replace('загинула',S.p.mc.k=='war'?'загинув':'загинула').replace('її',S.p.mc.k=='war'?'його':'її'),'#ff8a7a')}al=al.filter(a=>a.hp>0);
  // вороги
- for(const e of es){let dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||.01;if(d>17&&!e.d.boss)continue;if(e.hp<=0)continue;e.hit-=dt;e.cd-=dt;if(e.cu&&(e.cu.t-=dt)<=0)e.cu=null;
+ for(const e of es){let dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||.01;if(d>(e.hu?32:17)&&!e.d.boss)continue;if(e.hp<=0)continue;e.hit-=dt;e.cd-=dt;if(e.cu&&(e.cu.t-=dt)<=0)e.cu=null;
   if(S.tw==2&&e.d.boss&&e.st=='idle'){e.sleep=false;e.dir=dirOf(dx,dy);if(d<5||self.BOT&&d<8){wake(e);e.cd=1}continue}
   if(e.k=='king'&&e.st=='idle'){e.sleep=!S.a.sh.every(Boolean);e.dir=2;if(d<6.5&&!e.sleep){wake(e);e.cd=1.4}continue}
   if(e.bn>0){e.bn-=dt;e.hp-=e.bd*dt;if(e.bn<=0)e.bd=0;if(e.hp<=0){die(e);continue}}
@@ -5184,11 +5256,11 @@ function step(dt){T+=dt;S.p.time+=dt;shake=Math.max(0,shake-dt);if(banner&&(bann
  // здобич
  for(const d of dr){d.t+=dt;if(d.k!='gold'&&d.k!='heal')continue;const l=Math.hypot(P.x-d.x,P.y-d.y);if(d.t>.35&&l<2.4){const k=Math.min(1,dt*(9+d.t*4));d.x+=(P.x-d.x)*k;d.y+=(P.y-d.y)*k;if(l<.5){d.x=NaN;SN.gold();if(d.k=='gold')S.p.gold+=d.v;else P.hp=Math.min(sf.life,P.hp+sf.life*.25)}}}dr=dr.filter(d=>d.x==d.x);
  near=null;let nl=9;for(const o of M.obj){const l=Math.hypot(o.x-P.x,o.y-P.y);if(l>2.6)continue;
-  if(o.k=='shard'&&!S.a.sh[o.i]&&l<1){S.a.sh[o.i]=1;SN.lvl();ring(o.x,o.y,3,'#ff5a78',.7);const n=S.a.sh.filter(Boolean).length;banner={t:7,a:'Розлом закрито '+n+' / 3',b:MEM[S.a.n*3+n-1]};vox('nar',10);ambush(o);if(n==3&&!self.BOT)later(3,()=>note('Усі розломи закрито. Натисни T і віднеси осколки духові.','#ffd95e'));flash=.4;fx.push({k:'u',x:o.x,y:o.y,c:'#ff4060',t:1.2,m:1.2,s:1.6});save()}
+  if(o.k=='shard'&&!S.a.sh[o.i]&&l<1&&!lockO(o,1)){S.a.sh[o.i]=1;SN.lvl();ring(o.x,o.y,3,'#ff5a78',.7);const n=S.a.sh.filter(Boolean).length;banner={t:7,a:'Розлом закрито '+n+' / 3',b:MEM[S.a.n*3+n-1]};vox('nar',10);ambush(o);if(n==3&&!self.BOT)later(3,()=>note('Усі розломи закрито. Натисни T і віднеси осколки духові.','#ffd95e'));flash=.4;fx.push({k:'u',x:o.x,y:o.y,c:'#ff4060',t:1.2,m:1.2,s:1.6});save()}
   if(o.k=='chest'&&self.BOT&&!S.a.ch.includes(o.i)&&l<1.2)chestOpen(o);
   if(o.k=='shrine'&&!S.a.sr.includes(o.i)&&l<1.2){S.a.sr.push(o.i);buff=45;SN.lvl();ring(o.x,o.y,3,'#4fd2ff',.7);banner={t:2,a:'Святиня сили',b:'Шкода й швидкість більші на 45 секунд'}}
   if((o.k=='cool'||o.k=='wp')&&l<2.2&&S.tw!=2){if(!S.tw&&S.a.cp!=o.i){S.a.cp=o.i;save()}if(!S.tw)wpTouch(o);P.hp=Math.min(sf.life,P.hp+sf.life*.4*dt);P.mp=Math.min(sf.mana,P.mp+sf.mana*.4*dt);S.p.fl=Math.max(S.p.fl,S.p.flm);S.p.ml=Math.max(S.p.ml,S.p.mlm)}
-  if(o.k=='bar'&&l<.75)smash(o.x,o.y,.1);if(((o.k=='merch'&&l<1.9)||(o.k=='stash'&&l<1.5)||(o.k=='tp'&&l<(S.tw==3?2:1.3))||(o.k=='npc'&&l<1.8)||(o.k=='book'&&l<1.6)||(QNR[o.k]&&l<QNR[o.k]&&qNear(o))||(o.k=='chest'&&l<1.5&&!S.a.ch.includes(o.i))||(o.k=='gate'&&l<2)||(o.k=='portal'&&l<2&&portalOn()&&!(S.tw==2&&S.a.n==2)))&&(!near||l<nl)){near=o;nl=l}}}
+  if(o.k=='bar'&&l<.75)smash(o.x,o.y,.1);if(((o.k=='merch'&&l<1.9)||(o.k=='stash'&&l<1.5)||(o.k=='tp'&&l<(S.tw==3?2:1.3))||(o.k=='npc'&&l<1.8)||(o.k=='book'&&l<1.6)||(QNR[o.k]&&l<QNR[o.k]&&qNear(o))||(o.k=='chest'&&l<1.5&&!S.a.ch.includes(o.i)&&!lockO(o,1))||(o.k=='gate'&&l<2)||(o.k=='portal'&&l<2&&portalOn()&&!(S.tw==2&&S.a.n==2)&&!lockO(o,1)))&&(!near||l<nl)){near=o;nl=l}}}
 function go(e,ux,uy,v,dt){move(e,ux*v*dt,uy*v*dt,.25,e.d.fly);e.mv=1;e.fr+=dt*v*2.8;e.dir=dirOf(ux,uy)}
 // власна сила кожного боса: коріння, кістяна клітка, кривавий дощ
 function spell(e,dx,dy,d,ph,K){const T_=(x,y,r,t,m,c,s)=>{if(!sol(x,y))tel.push({x,y,r,t,m:t,d:e.dm*m,c,s})};SN.boom();if(e.k=='mb1'){const a=Math.atan2(dy,dx);for(const w of ph?[-.5,0,.5]:[0])for(let i=1;i<9;i++)T_(e.x+Math.cos(a+w)*i*1.05,e.y+Math.sin(a+w)*i*1.05,.72,.5+i*.09,1,'140,200,60','root')}
@@ -5690,7 +5762,7 @@ $('macc').onclick=()=>{SN.ui();account()};$('play').onclick=()=>{SN.ui();AK.cur?
 $('hgo').onclick=()=>{SN.ui();const h=HR.h[sel];if(h){S=h;go_()}else fresh()};$('hnew').onclick=()=>{SN.ui();if(!sure){sure=1;$('hnew').textContent='Стерти цього героя?';return}fresh()};$('acts').onclick=e=>{if(!e.target.closest('[data-a]'))return;SN.ui();const h=HR.h[sel];if(!h){fresh();return}msg('Акт I: Прогнилий трон',CLS[sel].n+', рівень '+h.p.lv+'. '+(h.done?'Акт пройдено.':'Зараз: '+AREA[h.a.n].n+'.'),[['Грати далі',()=>{S=h;go_()}],['Почати акт спочатку, герой лишиться',()=>{S=h;S.done=0;newArea(0);S.p.fl=S.p.flm;S.p.ml=S.p.mlm;save();go_()}],['Назад',camp]])};$('hback').onclick=()=>{SN.ui();menu()};
 $('tale').onclick=()=>{SN.ui();cine('intro',menu)};$('msn').onclick=()=>{sound=!sound;store('gc_snd',sound?1:0);menu();SN.ui()};$('mln').onclick=()=>{setLang(LANG=='uk'?'en':'uk');menu();SN.ui()};if(/Electron/.test(navigator.userAgent)){$('mquit').hidden=false;$('mquit').onclick=()=>window.close()}const legend=()=>{SN.lvl();msg('Легенда про Даню','',[['Назад',menu]]);$('mp').innerHTML='<img class="dvi" alt="" src="'+$('dev').querySelector('img').src+'">'+LEG.map(t=>'<span class="dvt">'+t+'</span>').join('')};$('dev').onclick=legend;$('dev').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();legend()}};$('mhelp').onclick=()=>{SN.ui();msg('Керування',HELP,[['Назад',menu]])};
 let MG=null;const HX_=[[-184,12],[-136,-11],[-84,-28],[-29,-38],[29,-38],[84,-28],[136,-11],[184,12]];
-const selAn=(k,s,t,i)=>{const u=t%7.5,L=[['atk',0,.6],['atk2',.6,1.2],['slam',1.2,1.9],['shout',3.6,4.5],['drink',5.8,6.7]];if(s)for(const[a,x,y]of L)if(u>=x&&u<y){if(k=='ama'&&(a=='atk2'||a=='slam'))a='thr';return[a,Math.min(FR[a]-1,(u-x)/(y-x)*FR[a]|0)]}return['idle',(t*3+i|0)%4]};
+const selAn=(k,s,t,i)=>{const u=t%7.5,L=[['atk',0,.6],['atk2',.6,1.2],['slam',1.2,1.9],['shout',3.6,4.5],['drink',5.8,6.7]];if(s)for(let[a,x,y]of L)if(u>=x&&u<y){if(k=='ama'&&(a=='atk2'||a=='slam'))a='thr';return[a,Math.min(FR[a]-1,(u-x)/(y-x)*FR[a]|0)]}return['idle',(t*3+i|0)%4]};
 function drawMenu(t){const W=LW,H=LH,cx=W/2|0,cy=H*.57|0;if(!MG||MG.w!=W||MG.h!=H){MG=Object.assign(cnv(W,H),{w:W,h:H});const x=MG.getContext('2d'),s=scene(0);x.fillStyle='#040605';x.fillRect(0,0,W,H);for(let a=-40;a<60;a++)for(let b=-40;b<60;b++){const X=(a-b)*16+cx-16,Y=(a+b)*8+cy-8;if(X>-32&&X<W&&Y>H*.36&&Y<H)x.drawImage(s.f[(b&15)*16+(a&15)],X,Y)}const r=rng(5),tr=[];for(let i=0;i<46;i++)tr.push([r()*W,H*.4+r()*H*.1,r()*6|0]);tr.sort((a,b)=>a[1]-b[1]);for(const[a,b,k]of tr){const im=s.tr[k];x.drawImage(im,a-im.width/2|0,b-im.oy|0)}for(const[a,b,k]of[[.06,.8,0],[.95,.84,2],[.02,.97,1],[.985,1.02,3]]){const im=s.tr[k];x.drawImage(im,W*a-im.width/2|0,H*b-im.oy|0)}for(const[a,b,k]of[[.3,.8,'bones'],[.72,.77,'grave'],[.78,.8,'grave'],[.24,.74,'grave']]){const im=ob(k);x.drawImage(im,W*a|0,H*b-im.oy|0)}}
  g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(MG,0,0);if(calm)t=1;const mx=In.mx*dp/sc,my=In.my*dp/sc;mh=null;CK.forEach((k,i)=>{const x=cx+HX_[i][0]*Math.min(1,W/420)|0,y=cy+HX_[i][1]+(k==sel?10:0);HX_[i].p=[x,y];if(Math.abs(mx-x)<27&&my>y-62&&my<y+10)mh=k});
  CK.map((k,i)=>[k,i]).sort((a,b)=>HX_[a[1]].p[1]-HX_[b[1]].p[1]).forEach(([k,i])=>{const[x,y]=HX_[i].p,s=k==sel,f=frame(k,...selAn(k,s,t,i),s?2:[1,1,1,2,2,3,3,3][i],0,k==mh&&!s);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(x+2,y,17,7,0,0,TAU);g.fill();if(s){g.strokeStyle='#d8b04a';g.lineWidth=1.5;g.beginPath();g.ellipse(x,y,22,10,0,0,TAU);g.stroke()}g.drawImage(f,x-f.width/2|0,y-f.oy|0)});
@@ -6178,7 +6250,7 @@ const stF=step;step=function(dt){stF(dt);if(DEMO||!P||P.hp<=0||mode!='play')retu
  // дух з'являється, коли підходиш ближче
  if(S.tw==3){const o=M.obj.find(o=>o.n=='tin'&&!o.tmp);if(o&&!S.p.rg){const d=Math.hypot(o.x-P.x,o.y-P.y);if(o.ap==null)o.ap=0;if(d<7.5&&o.ap<1){if(!o.ap){kdDrone(70,3,.12);kdSnd(200,1400,1.6,.1)}o.ap=Math.min(1,o.ap+dt*.8);if(Math.random()<.8)puff(o.x+rnd(-.6,.6),o.y+rnd(-.6,.6),pick(['#2a2048','#6a50c0','#120e24']),2,1.6,50);if(o.ap>=1){ring(o.x,o.y,3,'#a890ff',.7);SN.zap()}}}}
  if(S.tw!=5)return;const o=M.obj.find(o=>o.k=='fgt');
- if(!KD){const d=Math.hypot(o.x-P.x,o.y+1-P.y);if(d<19&&!S.kdS){S.kdS=1;say(P,'О, табір! Зараз піду туди.','#f0e2c0',2.8)}if(d<11&&S.kdS==1){S.kdS=2;fx=fx.filter(f=>f.k!='t'||f.o!=P);say(P,'Стоп. Що за чортівня з ним?','#ffd0a0',2.8)}if(d<5.4){KD={t:0,x:P.x,y:P.y,tl:M.obj.filter(q=>q.k=='torch'&&Math.hypot(q.x-P.x,q.y-P.y)<16).sort((a,b)=>Math.hypot(b.x-P.x,b.y-P.y)-Math.hypot(a.x-P.x,a.y-P.y))};P.goal=null;P.mv=0;banner=null;for(const e of es)e.hp=0;document.body.classList.add('kd');kdDrone(82,3,.16)}return}
+ if(!KD){const d=Math.hypot(o.x-P.x,o.y+1-P.y);if(d<19&&!S.kdS){S.kdS=1;say(P,'О, табір! Зараз піду туди.','#f0e2c0',2.8)}if(d<11&&S.kdS==1){S.kdS=2;fx=fx.filter(f=>f.k!='t'||f.o!=P);say(P,'Стоп. Що за чортівня з ним?','#ffd0a0',2.8)}if(d<5.4&&!lockO(o,1)){KD={t:0,x:P.x,y:P.y,tl:M.obj.filter(q=>q.k=='torch'&&Math.hypot(q.x-P.x,q.y-P.y)<16).sort((a,b)=>Math.hypot(b.x-P.x,b.y-P.y)-Math.hypot(a.x-P.x,a.y-P.y))};P.goal=null;P.mv=0;banner=null;for(const e of es)e.hp=0;document.body.classList.add('kd');kdDrone(82,3,.16)}return}
  KD.t+=dt;const t=KD.t;P.inv=1;P.goal=null;P.mv=0;const X=o.x,Y=o.y+.5;
  KD.tl.forEach((q,i)=>once('l'+i,.35+i*.22,()=>{puff(q.x,q.y,'#5a5a60',12,.8,40);q.x=-50;SN.drop();kdSnd(900,200,.25,.12)}));
  once('a',.3,()=>{fx=fx.filter(f=>f.k!='t'||f.o!=P);P.dir=dirOf(X-P.x,Y-P.y)});once('b',.95,()=>say(P,'Хто погасив вогні?','#f0e2c0',1.5));
@@ -6726,7 +6798,7 @@ OBJ.cryp=()=>{const P=[],st=['#5e5c58','#524f4c','#6c6964','#474442'];for(const 
 QNR.went=.01;const qdW=qDraw;qDraw=function(e,a,b,put,lit){if(e.k!='went')return qdW(e,a,b,put,lit);if(e.n>2){lit(a,b-20,190,'#ffb060');put(ob('yurt0'));flame(a+46,b+6,22,T,16);labels.push({x:a,y:b-84,s:WLT[e.n][2],c:'#ffe8c0'});return 1}put(ob(e.n==1?'cryp':'bgate'));const c=e.n==1?'#6affc0':'#ff9a4a',y=e.n==1?40:90;lit(a,b-y,150+Math.sin(T*3)*12,c);for(let i=0;i<12;i++){const u=(T*.25+hash(i,3))%1;g.globalAlpha=(1-u)*.5;g.fillStyle=e.n==1?'#8adcc0':'#ffc080';g.fillRect(a+(hash(i,4)-.5)*60+Math.sin(T+i)*5|0,b-10-u*80|0,3,3)}g.globalAlpha=1;if(Math.hypot(e.x-P.x,e.y-P.y)<16)labels.push({x:a,y:b-(e.n==1?142:214),s:WLT[e.n][2],c:'#e8fff0'});return 1};
 // куди дух викидає після розмови
 const pkW0=pkEnd;pkEnd=function(){if(!PK||!PK.to)return pkW0();PK=null;document.body.classList.remove('kd','kt');S.tw=7;S.a.tpn=0;S.a.ret=null;enter();banner={t:3.4,a:WLT[S.a.n][0],b:'Дух викинув тебе посеред лісу'};P.fall=0;P.jz=300;flash=1.1;xAn('roll',.62);save();later(3.3,()=>note(FEM.includes(S.p.cls)?'Далі сама. Вхід десь попереду.':'Далі сам. Вхід десь попереду.','#c0a0ff'))};
-const stW=step;step=function(dt){stW(dt);if(DEMO||!P||S.tw!=7||mode!='play'||P.hp<=0||P.fall!=null)return;const o=M.obj.find(o=>o.k=='went');if(o&&Math.hypot(o.x-P.x,o.y+.8-P.y)<1.7){SN.boom();save();{const f=()=>{S.tw=1;S.a.ret=null;enter()};A2()?a2In():S.a.n?cine('a'+S.a.n,f):f()}}};
+const stW=step;step=function(dt){stW(dt);if(DEMO||!P||S.tw!=7||mode!='play'||P.hp<=0||P.fall!=null)return;const o=M.obj.find(o=>o.k=='went');if(o&&Math.hypot(o.x-P.x,o.y+.8-P.y)<1.7&&!lockO(o,1)){SN.boom();save();{const f=()=>{S.tw=1;S.a.ret=null;enter()};A2()?a2In():S.a.n?cine('a'+S.a.n,f):f()}}};
 const ptW=portal;portal=function(){if(S&&S.tw==7){need1('Спершу знайди вхід');return}return ptW()};
 const plW=qText;qText=function(){return S.tw==7?WLT[S.a.n][1]:plW()};
 const trW=qTrack;qTrack=function(){if(S&&P&&S.tw==7)return[{m:1,t:WLT[S.a.n][0],l:[{x:qText()}]}];return trW()};
@@ -7276,7 +7348,8 @@ const qdA3=qDraw;qDraw=function(e,a,b,put,lit){if(!A3())return qdA3(e,a,b,put,li
 const frA3=frame;frame=function(k,an,i,dir,tint,hit){return/^dn\d$/.test(k)&&BS[k]?frA3(k,'idle',(i|0)%8,dir,tint,hit):frA3(k,an,i,dir,tint,hit)};
 const pnA3=portal;portal=function(){if(A3()&&S.tw==3){need1('Спершу поговори з духом');return}if(A3()&&A3C&&S.tw==0){need1('Насіння не переживе портал. Біжи!');return}return pnA3()};
 /* --- повадки ворогів --- */
-const enA3=enter;enter=function(){A3C=null;A3P=[];A3Z=null;A3W=9;const r=enA3.apply(this,arguments);if(A3()&&S.tw==0)for(const e of es)if(e.nm_)e.nm=e.nm_;return r};
+// насіння, яке не донесли через смерть чи вихід, знову чекає у стручку
+const enA3=enter;enter=function(){A3C=null;if(S&&S.a&&S.a.ch3&&S.a.ib)S.a.ch3=S.a.ch3.slice(0,S.a.ib.filter(Boolean).length);A3P=[];A3Z=null;A3W=9;const r=enA3.apply(this,arguments);if(A3()&&S.tw==0)for(const e of es)if(e.nm_)e.nm=e.nm_;return r};
 FXD.pl3=(f,a,b,lit)=>{const k=Math.min(1,f.t*2,(f.m-f.t)*4);g.globalAlpha=k*.55;ell(f.x,f.y,f.r,'#c8480c');ell(f.x,f.y,f.r*.7,'#ff8a20');g.globalAlpha=k;for(let i=0;i<5;i++){const u=(T*.9+hash(i,f.x|0))%1,[x,y]=iso(f.x+(hash(i,7)-.5)*f.r*1.5,f.y+(hash(i,8)-.5)*f.r*1.5);g.fillStyle='#ffe090';g.globalAlpha=k*(1-u);g.beginPath();g.arc(x,y-u*7,1+u*2.4,0,TAU);g.fill()}g.globalAlpha=1;lit(a,b,f.r*34*k,'#ff7a20')};
 const pool3=(x,y,r,t,d)=>{if(sol(x,y))return;A3P.push({x,y,r,t,d,n:0});fx.push({k:'pl3',x,y,r,t,m:t})};
 FXD.zb3=(f,a,b)=>{const[p,q]=iso(f.x2,f.y2),n=7,k=f.t/f.m;g.globalAlpha=k;for(const[w,c]of[[4,'#4aa020'],[1.6,'#f0ffc0']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(a,b-42);for(let i=1;i<=n;i++)g.lineTo(mix(a,p,i/n)+(i<n?rnd(-5,5):0),mix(b-42,q-16,i/n)+(i<n?rnd(-5,5):0));g.stroke()}g.globalAlpha=1};
@@ -8058,10 +8131,10 @@ const tsA5=testP;testP=function(){const w=adT=='Акт V';if(w)adT='Сила';ts
  const q=(n,o,tw)=>()=>{SN.ui();const f=()=>{a3New(n);Object.assign(S.a,o||{});S.p.acts=Math.max(4,S.p.acts||0);S.p.rg=S.p.pr=S.p.kd=S.p.wk=1;S.a.inn=1;S.tw=tw||0;show('play');if(!tw)a2In();else enter()};a5Load(f);if(!a5Rd())note('Завантажую п’ятий акт: '+a5Pc()+'%')};
  for(const b of[...['Ключник','Лицар Дзеркал','Гнилий Король','Пустодраг'].map((s,i)=>mk(tr('Бос')+': '+tr(s),q(i+12,{st:2,bn:[1,1,1]},2),'#ff9a8a')),...[12,13,14].map(n=>mk(AREA[n].n,q(n),'#ffb0a0')),mk('Небесний вимір',()=>{SN.ui();show('play');a5Go(15)},'#ffe8c0'),mk('Дорога до замку',()=>{SN.ui();show('play');a5Go(12)},'#ff8a70'),mk('Утеча до воріт',()=>{SN.ui();a5Load(()=>{a3New(14);S.p.rg=S.p.pr=S.p.kd=S.p.wk=1;show('play');S.tw=3;enter();a5Esc()})},'#c8a8ff'),mk('Завдання виконано',()=>{SN.ui();if(!A5()){note('Спершу зайди в п’ятий акт');return}Object.assign(S.a,{bn:[1,1,1],ib:[1,1,1],mr:[1,1,1],st:2});save();show('play');note('Бос чекає. Дорогу видно на мапі.')}),mk('Вільний берег',q(15,{bd:1,pu:2,fin:1},7),'#a8e0ff')])box.append(b)};
 </script><script>// Вороги стають стіною, а боси б'ються по-справжньому: частіше, сильніше й зі своїми снарядами.
-/* --- крізь ворогів не пройти --- */
-const wallE=e=>e.hp>0&&!e.sleep&&!e.d.fly&&!(e.bu>0)&&!(e.dv>0)&&!(e.rz_>.3)&&!e.lp&&!(e.ri>0)&&!(e.jz>30);
-const mvH=move;move=function(o,dx,dy,r,fly){if(o!==P||DEMO||fly||!P||P.leap||!es.length||S.p.god&&self.GHOST)return mvH(o,dx,dy,r,fly);const rl=P.roll>0?.72:1;
- for(let k=0;k<2;k++)for(const e of es){const ax=e.x-P.x,ay=e.y-P.y;if(ax>4||ax<-4||ay>4||ay<-4||!wallE(e))continue;const m=(e.r*(e.d.boss?.8:1)+.27)*rl,d=Math.hypot(ax,ay)||.01,X=ax-dx,Y=ay-dy,n=Math.hypot(X,Y);if(n>=m||n>=d)continue;
+/* --- крізь ворогів не пройти: ні кроком, ні перекатом (боси лишилися, як були). Прислужники, люди таборів і «прорив» (chase.js) не заважають --- */
+const wallE=e=>e.hp>0&&!e.sleep&&!(e.bu>0)&&!(e.dv>0)&&!(e.rz_>.3)&&!e.lp&&!(e.ri>0)&&!(e.jz>30);
+const mvH=move;move=function(o,dx,dy,r,fly){if(o!==P||DEMO||fly||!P||P.leap||P.gh_>T||!es.length||S.p.god&&self.GHOST)return mvH(o,dx,dy,r,fly);
+ for(let k=0;k<3;k++)for(const e of es){const ax=e.x-P.x,ay=e.y-P.y;if(ax>4||ax<-4||ay>4||ay<-4||!wallE(e))continue;const m=e.d.boss?(e.r*.8+.27)*(P.roll>0?.72:1):e.r+.34,d=Math.hypot(ax,ay)||.01,X=ax-dx,Y=ay-dy,n=Math.hypot(X,Y);if(n>=m||n>=d)continue;
   // лишаємо тільки ковзання вздовж ворога
   const ux=ax/d,uy=ay/d,q=dx*ux+dy*uy,lim=Math.max(0,d-m);if(q>lim){dx-=ux*(q-lim);dy-=uy*(q-lim)}}
  return mvH(o,dx,dy,r,fly)};
@@ -8700,6 +8773,72 @@ const qdFr=qDraw;qDraw=function(e,a,b,put,lit){const lb=(y,s,c)=>labels.push({x:
   g.save();g.globalAlpha=on?.55+.45*v:.35;g.fillStyle=on?'#a8e8ff':'#3a4454';for(const[x,y,w,h]of[[-1,-66,2,10],[-5,-62,10,2],[-1,-50,2,12],[-5,-47,4,2],[1,-42,5,2],[-4,-32,2,8],[2,-32,2,8],[-4,-30,8,2]])g.fillRect(a+x|0,b+y|0,w,h);g.restore();
   if(on){lit(a,b-44,140+20*v,'#6ac8ff');if(!calm&&Math.random()<.12)fx.push({k:'p',x:e.x+rnd(-1,1),y:e.y+rnd(-1,1),z:2,vx:0,vy:0,vz:60,c:'#8ad8ff',t:1,b:2})}else lit(a,b-30,40,'#5a6a80');if(d<8)lb(92,on?'Камінь шляхів':'Камінь шляхів спить',on?'#a8dcff':'#8a8a90');return 1}
  return qdFr(e,a,b,put,lit)};
+</script><script>// Повз ворогів не пробігти: погоня, стіна з тіл, короткий стан і замкнені цілі, поки поруч є вороги.
+/* --- погоня: P.fl_ росте від 0 до 1, коли герой тікає й не б'ється, і спадає від кожного влучання --- */
+const CH={im:5,im0:7,st:.55,st0:.4,sq:1.5,sqc:6};let chX=0,chY=0,chVx=0,chVy=0,chL=0,chN=0,chSq=0,chLk=0;
+// хто справді може дістати героя: живий, не спить, і до нього є дорога
+const chFlow=e=>flow[(e.y|0)*N+(e.x|0)],chOk=e=>e.hp>0&&!e.sleep&&!e.d.boss&&!['bud','orb4','hrt'].includes(e.k),chArea=()=>S&&P&&S.a&&[0,4,5,7].includes(S.tw)&&!chCamp();
+// у таборі й біля багаття спокійно: ні погоні, ні стану, ні замків
+let chCt=-1,chCv=false,chCm=null;function chCamp(){if(chCt==T&&chCm==M)return chCv;chCt=T;chCm=M;return chCv=chCamp_()}
+function chCamp_(){if(M.cx>0&&Math.hypot(P.x-M.cx,P.y-M.cy)<11)return true;for(const o of M.obj)if(o.k=='cool'&&Math.hypot(P.x-o.x,P.y-o.y)<4)return true;return false}
+const htC=hit;hit=function(e,m,o){const h=e&&e.hp,r=htC(e,m,o);if(P&&!DEMO&&e&&e.hp<h){P.ht_=T;P.fl_=Math.max(0,(P.fl_||0)-(e.hp<=0?1:.4))}return r};
+function chFlee(dt){let n=0,b=null,bd=99;for(const e of es)if(e.st!='idle'&&chOk(e)){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<15){n++;if(d<bd){bd=d;b=e}}}
+ const v=Math.hypot(chVx,chVy),F=P.fl_||0;if(!n){P.fl_=Math.max(0,F-dt*.5);return}
+ const to=v>1&&((b.x-P.x)*chVx+(b.y-P.y)*chVy)/(bd*v||1)>.45,q=T-(P.ht_||-9);
+ // іти на ворога чи відступити на кілька кроків можна спокійно; довго бігти без жодного удару ні
+ P.fl_=clamp(F+(v>1.6&&q>(to?2.6:1.3)?dt/(S.a.n||S.p.lv>2?1:1.6):-dt/1.4),0,A3C||A4C?.45:1);// з ношею бігти можна: так задумано
+
+ if(P.fl_>=1&&!(S.p.chn>1)&&T>chN){chN=T+20;S.p.chn=(S.p.chn||0)+1;note('Від ворогів не втечеш. Бийся!','#ff9a7a')}}
+// переслідувач наздоганяє, а той, хто попереду, стає поперек дороги
+const goC=go;go=function(e,x,y,v,dt){const F=!DEMO&&P&&P.fl_>.05&&chArea()&&!e.d.boss&&e.d.v?P.fl_:0;if(!F)return goC(e,x,y,v,dt);
+ const ps=Math.hypot(chVx,chVy),w=Math.min(Math.max(e.v,ps*1.2),e.v*2.2+2.4);v*=mix(1,w/(e.v||1),F);
+ if(e.d.ai!='r'&&ps>1.2){const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1,L=Math.min(1,d/6.5)*F,ah=-(dx*chVx+dy*chVy)/(d*ps)>.35,s=ah?(((e.sd*97|0)%5)-2)*.7*Math.min(1,d/3):0,X=P.x+chVx*L-chVy/ps*s,Y=P.y+chVy*L+chVx/ps*s;
+  if(d>1.3&&!sol(X,Y)&&los(e.x,e.y,X,Y)){const a=X-e.x,b=Y-e.y,l=Math.hypot(a,b);if(l>.2){x=a/l;y=b/l}}}
+ return goC(e,x,y,v,dt)};
+// стрільці б'ють на випередження по тому, хто біжить
+const blC=bullet;bullet=function(e,a,v,o){if(!DEMO&&P&&P.fl_>.4&&chArea()&&e.d&&e.d.ai=='r'&&!e.d.boss){const d=Math.hypot(P.x-e.x,P.y-e.y);if(Math.abs(Math.atan2(P.y-e.y,P.x-e.x)-a)<.06){v*=1+.4*P.fl_;const t=Math.min(1,d/v);a=Math.atan2(P.y+chVy*t*.85-e.y,P.x+chVx*t*.85-e.x)}}return blC(e,a,v,o)};
+/* --- ривок навздогін: червоне коло попереджає, перекат рятує, влучання станить --- */
+function chLunge(e,dt){const L=e.lu;if(e.sn>0||e.fz>0||e.hp<=0){e.lu=null;if(e.st=='hit')e.st='chase';return}
+ e.st='hit';e.t=.2;L.t-=dt;if(L.w>0){L.w-=dt;e.mv=0;if(L.w<=0){const X=P.x+chVx*.22,Y=P.y+chVy*.22,l=Math.hypot(X-e.x,Y-e.y)||1;L.x=(X-e.x)/l;L.y=(Y-e.y)/l;L.t=Math.min(.42,l/12.5+.08);e.dir=dirOf(L.x,L.y);SN.atk()}return}
+ const d=Math.hypot(P.x-e.x,P.y-e.y);if(d>e.r+.42)move(e,L.x*12.5*dt,L.y*12.5*dt,.25,e.d.fly);e.mv=1;e.fr+=dt*18;
+ if(d<e.r+.75){const h=P.hp;hurt(e.dm*.5,e);if(P.hp<h)stunP(e);L.t=0}if(L.t<=0){e.lu=null;e.st='chase';e.cd=.5;e.lc=T+rnd(2.4,3.8)}}
+function chTry(e){if(e.lu||P.fl_<.5||T<chL||e.st!='chase'||T<(e.lc||0)||e.d.ai=='r'||!e.d.v||e.jp||e.bu>0||e.fl_>0||e.lz_>0||e.sn>0||e.fz>0||e.ri>0)return;const d=Math.hypot(P.x-e.x,P.y-e.y);if(d<1.4||d>5||!los(e.x,e.y,P.x,P.y))return;
+ chL=T+(S.a.n?.5:.9);e.lu={w:.34,t:1};e.st='hit';e.t=.3;ring(e.x,e.y,e.r+.7,'#ff5a40',.34)}
+/* --- стан. Один на всіх ворогів: після нього герой кілька секунд стійкий, скільки б їх не було --- */
+const stunned=()=>P&&P.sn_>T;
+function stunP(e){if(!P||DEMO||!chArea()||S.tw==5||P.hp<=0||P.im_>T||P.st4>T||P.roll>0||P.leap||P.hp<sf.life*.25)return false;const n0=!S.a.n&&S.p.lv<6;
+ P.sn_=T+(n0?CH.st0:CH.st);P.im_=P.sn_+(n0?CH.im0:CH.im);P.goal=null;P.spin=0;P.chg=null;P.vx=P.vy=0;P.fl_=Math.min(P.fl_||0,.5);xAn('hurt',.5);SN.boom();shake=Math.max(shake,.25);fx.push({k:'stc',x:P.x,y:P.y,t:P.sn_-T,m:P.sn_-T});
+ if(!(S.p.stn_>2)){S.p.stn_=(S.p.stn_||0)+1;note('Приголомшено! Після цього кілька секунд тебе не станять.','#ffe09a')}return true}
+// зірочки над головою, а потім тонке коло стійкості під ногами
+FXD.stc=()=>{if(!stunned())return;const[a,b]=iso(P.x,P.y);for(let i=0;i<4;i++){const w=T*7+i*PI/2,x=a+Math.cos(w)*13|0,y=b-52+Math.sin(w)*5|0;g.fillStyle='#1a1004';g.fillRect(x-3,y-1,7,3);g.fillRect(x-1,y-3,3,7);g.fillStyle=i&1?'#ffe070':'#fff6d0';g.fillRect(x-2,y,5,1);g.fillRect(x,y-2,1,5)}};
+const huC=hurt;hurt=function(d,src){if(DEMO||!P)return huC(d,src);if(stunned())d*=.4;const h=P.hp,r=huC(d,src);
+ // важкі вороги й ватажки можуть приголомшити і звичайним ударом
+ if(P.hp<h&&src&&src.d&&!src.lu&&!src.d.boss&&src.st=='hit'&&(src.el||src.d.r>=.45||src.d.h>=1.6)&&Math.hypot(src.x-P.x,src.y-P.y)<src.r+1.3&&(S.a.n||S.p.lv>2)&&Math.random()<.2)stunP(src);return r};
+const ctC=control;control=function(){if(stunned()){In.f=false;In.d=-1;In.fb=0;In.qb=null;In.la=0;P.goal=null;return null}return ctC()};
+const dgC=dodge;dodge=function(){if(P&&!DEMO&&stunned())return;const r0=P&&P.roll;dgC();
+ // у втечі перекат не можна повторювати без упину
+ if(P&&!DEMO&&P.roll>0&&!(r0>0)&&chArea())P.rcd+=.85*(P.fl_||0)};
+/* --- прорив: якщо вороги затисли з усіх боків, герой за півтори секунди розштовхує їх --- */
+function chSqz(dt,mv,st){let n=0;if(st&&mv<dt*1.1&&P.roll<=0&&!stunned())for(const e of es)if(wallE(e)&&!e.d.boss&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+.6)n++;chSq=n?chSq+dt:Math.max(0,chSq-dt*2);
+ if(chSq<CH.sq||P.sq_>T)return;chSq=0;P.sq_=T+CH.sqc;P.gh_=T+.7;ring(P.x,P.y,2.2,'#ffe9a8',.4);puff(P.x,P.y,'#8a7a62',14,3.4,10);SN.boom();shake=Math.max(shake,.2);for(const e of es)if(e.hp>0&&!e.d.boss&&!e.sleep){const x=e.x-P.x,y=e.y-P.y,l=Math.hypot(x,y)||.01;if(l<2){e.kx=x/l*9;e.ky=y/l*9;e.sn=Math.max(e.sn||0,.4);e.lu=null}}}
+/* --- цілі, скрині й виходи замкнені, поки поруч живі вороги --- */
+const LKO=new Set(['shard','den','bell','cage','alt','portal','went','chest','fgt','a2b','a2i','a2m','a2g','a3s','a3t','a4m','a4n','a5m','a5a']);
+function foesO(o){const L=[];if(!P||!Number.isFinite(o.x))return L;for(const e of es){if(!chOk(e)||e.k=='knot')continue;const f=chFlow(e);if(f<0||f>17)continue;const a=Math.hypot(e.x-P.x,e.y-P.y),b=Math.hypot(e.x-o.x,e.y-o.y);if(b<(e.d.v?7:4)||e.st!='idle'&&e.d.v&&a<9)L.push(e)}return L}
+function lockO(o,h){if(DEMO||self.BOT||!chArea()||!LKO.has(o.k)||P.lk_>T)return 0;const n=foesO(o).length;if(n&&h&&mode=='play'){chLk=T+.3;need1('Спершу здолай ворогів поруч: '+n)}return n}
+const nrC=qNear;qNear=function(o){const r=nrC(o);return r&&LKO.has(o.k)&&lockO(o,Math.hypot(o.x-P.x,o.y-P.y)<2.4)?0:r};
+const gbC=a5Grab;a5Grab=function(o){if(!(o.im>T)&&chArea()){const n=foesO(o).filter(e=>e.st!='idle').length;if(n){need1('Спершу здолай ворогів поруч: '+n);o.im=T+.8;return}}return gbC(o)};
+// стрілка веде до найближчого з них
+const glC=goal_;goal_=function(){const o=glC();if(!o||o.hp!=null||!P||!S||!chArea()||!LKO.has(o.k)||Math.hypot(o.x-P.x,o.y-P.y)>7||!lockO(o))return o;let b=null,d=1e9;for(const e of foesO(o)){const l=Math.hypot(e.x-P.x,e.y-P.y);if(l<d){d=l;b=e}}return b||o};
+/* --- усе разом --- */
+let chTk=0,chH=0;const stC=step;step=function(dt){if(!P||DEMO||!S||!S.a)return stC(dt);const p=P,x=P.x,y=P.y,h=P.hp;stC(dt);if(P!==p){chVx=chVy=chSq=0;return}if(P.hp<=0||mode!='play')return;
+ const mx_=P.x-x,my_=P.y-y,mv=Math.hypot(mx_,my_),k=Math.min(1,dt*7);if(mv<1.2){chVx=mix(chVx,mx_/dt,k);chVy=mix(chVy,my_/dt,k)}
+ if(P.hp<h||T-(P.ht_||-9)<.1)chH=T;if(!chArea()){P.fl_=0;return}
+ chSqz(dt,mv,In.wv||In.x||In.y||P.goal);chFlee(dt);
+ for(const e of es)if(e.lu)chLunge(e,dt);else if(P.fl_>.5&&e.hp>0&&!e.d.boss)chTry(e);
+ // біг і втечу чути здалеку; хто женеться, той не губить слід
+ if((chTk-=dt)<=0){chTk=.25;const loud=P.run>1.42||P.fl_>.6||P.roll>0;for(const e of es){if(!chOk(e))continue;if(e.st=='idle'){if(loud&&Math.hypot(e.x-P.x,e.y-P.y)<10.5){const f=chFlow(e);if(f>=0&&f<17)wake(e)}}else e.hu=P.fl_>.3?1:0}}
+ // запобіжник: якщо ворога не дістати, замок за чверть хвилини відпускає
+ if(chLk>T&&T-chH>15){P.lk_=T+12;chH=T}else if(!(chLk>T))chH=Math.max(chH,T-12)};
 </script><script>// Назва, що горить: літери з каменю й крові, а знизу по них лізе живий вогонь.
 function fireLogo(h,txt){const C=document.createElement('canvas'),g=C.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;C.setAttribute('aria-hidden','true');C.style.cssText='display:block;margin:0 auto;max-width:none;pointer-events:none';h.setAttribute('aria-label',txt);h.textContent='';h.append(C);h.style.cssText='background:none!important;filter:none!important;-webkit-text-fill-color:initial;padding:0;margin:0 auto;line-height:0;animation:none';
  let W=0,H=0,L=null,E=null,A=null,B=null,n=0,m=0,Z=4,ht,src,fc,fg,im,S0=0,emb=[];
