@@ -108,9 +108,8 @@ def job(a):
     try:RR
     except NameError:RR=Rr(3)
     k,an,i,m,d=a;return (k,an,i,d)+one(RR,k,an,i/m if an in('idle','walk') else i/(m-1),d)
-def port(k):
-    c=F_[k];sc=300;H=c['H'];W=180;dr=1.30;r=Rr(3);z=1.555*H;im=finish(r.go(guy(c,'idle',.1,.36).text(W,W,90,94+z*sc*.867,sc,dr),W,W));Y,X=np.mgrid[0:W,0:W];d=np.clip(1-np.hypot(X-80,Y-70)/130,0,1)[...,None];bg=(np.array([20,18,26])+np.array([90,72,60])*d**1.5).astype(np.uint8);r.p.kill()
-    return np.where(im[...,3:]>0,im[...,:3],bg)
+def port(k):# портрет для розмови малюється окремо, пласко
+    import ports;return ports.fin(ports.ALL[k]())
 def jobs(k):
     L=[('idle',i,8,d) for i in range(8) for d in((1,2) if k!='frsev' else(0,1,2,6,7))]
     if k=='frsev':L+=[(an,i,m,d) for an,m in(('walk',8),('cast',8),('die',7)) for i in range(m) for d in(0,1,2,6,7)]
@@ -120,7 +119,7 @@ if __name__=='__main__':
         with Pool(4) as p:o=p.map(job,[(k,'idle',0,8,d) for k in F_ for d in(1,2)]+[('frsev',an,i,m,1) for an,i,m in(('walk',1,8),('walk',5,8),('cast',3,8),('die',3,7),('die',6,7))]);P=p.map(port,F_)
         C=np.zeros((110,820,3),np.uint8)+np.uint8([70,60,56]);x=6
         for f in o:q=f[4];a,b=q.shape[:2];t=C[100-a:100,x:x+b];t[q[...,3]>0]=q[...,:3][q[...,3]>0];x+=b+8
-        C=cv2.resize(C,None,fx=2,fy=2,interpolation=0);Q=np.hstack(P);Z=np.zeros((180,1640,3),np.uint8);Z[:,:Q.shape[1]]=Q;Image.fromarray(np.vstack([C,Z])).save('/tmp/fr.png');sys.exit()
+        C=cv2.resize(C,None,fx=2,fy=2,interpolation=0);Q=np.hstack(P);Z=np.zeros((90,1640,3),np.uint8);Z[:,:Q.shape[1]]=Q;Image.fromarray(np.vstack([C,Z])).save('/tmp/fr.png');sys.exit()
     out=''
     for k in F_:
         with Pool(4) as p:o=p.map(job,jobs(k),chunksize=4)
@@ -134,6 +133,6 @@ if __name__=='__main__':
         if k!='frsev':
             for i in range(8):
                 for a,b in((0,1),(6,1),(7,1)):m[f'idle{i}_{a}']=m[f'idle{i}_{b}']
-        b=io.BytesIO();Image.fromarray(at).save(b,'WEBP',quality=88,method=6);fc='data:image/webp;base64,'+base64.b64encode(cv2.imencode('.webp',port(k)[...,::-1],[cv2.IMWRITE_WEBP_QUALITY,88])[1]).decode()
+        b=io.BytesIO();Image.fromarray(at).save(b,'WEBP',quality=88,method=6);fc='data:image/webp;base64,'+base64.b64encode(cv2.imencode('.webp',port(k)[...,::-1],[cv2.IMWRITE_WEBP_QUALITY,101])[1]).decode()
         out+="bossSet('%s',%s,'data:image/webp;base64,%s','%s');\n"%(k,json.dumps(m,separators=(',',':')),base64.b64encode(b.getvalue()).decode(),fc)
     open(HERE+'/../../boss/friends.js','w').write(out);print(len(out)//1024,'КБ')
