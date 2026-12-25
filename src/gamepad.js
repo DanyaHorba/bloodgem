@@ -76,7 +76,7 @@ const gpVis=e=>{const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&
 const gpId=e=>e.id||Object.entries(e.dataset).filter(a=>a[0]!='n').join()||e.textContent;
 const gpEl=e=>({el:e,k:gpId(e),p:()=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width,r.height]}});
 const gpNodes={fate:()=>{const FN=fTree(fcl());return FN.map(n=>({k:'n'+n.id,n,c:$('fcv'),p:()=>[innerWidth/2+(n.x-fv.x)*fv.z*2,innerHeight/2+(n.y-fv.y)*fv.z*2,[18,34,48,60,60][n.k]*fv.z*2+8,[18,34,48,60,60][n.k]*fv.z*2+8]}))},
- map:()=>(MV_.pts||[]).filter(p=>p[3]).map(p=>({k:'m'+p[3].x+','+p[3].y,c:$('mcv'),p:()=>{const q=(MV_.pts||[]).find(q=>q[3]&&q[3].x==p[3].x&&q[3].y==p[3].y)||p;return[q[0],q[1],34,34]}})),
+ map:()=>(MV_.pts||[]).filter(p=>p[3]).map(p=>({k:'m'+p[3].x+','+p[3].y,o:p[3],c:$('mcv'),p:()=>{const q=(MV_.pts||[]).find(q=>q[3]&&q[3].x==p[3].x&&q[3].y==p[3].y)||p;return[q[0],q[1],34,34]}})),
  wmap:()=>!DZT?[]:dzNodes().map(o=>({k:'w'+o.i,c:$('wcv'),w:1,p:()=>{const W=innerWidth,H=innerHeight,k=Math.max(W/WW,H/WH);return[(W-WW*k)/2+o.x*k,(H-WH*k)/2+o.y*k,k*22,k*22]}})),
  sel:()=>CK.map((c,i)=>({k:'h'+c,h:c,p:()=>{const q=HX_[i].p||[0,0],k=sc/dp;return[q[0]*k,(q[1]-26)*k,44*k,62*k]}}))};
 function gpPts(){const L=[],add=(r,s)=>{for(const e of(typeof r=='string'?$(r):r).querySelectorAll(s||GPQ))if(gpVis(e))L.push(gpEl(e))};if(GMP.kb){add(gpO);return L}if(NZ_z){add(nzE);return L}if(mode=='cine')return L;const c=gpCar();
@@ -139,7 +139,8 @@ let gpZt=0;function gpMenu(b,e,a,n){if(GMP.kb&&!GMP.kb.el.isConnected){GMP.kb=nu
  if(rx||ry){if(mode=='map'){const q=MV_.z,u=-rx*13,v=-ry*13;GMP.free=1;MV_.x=clamp(MV_.x-(u/q+v*2/q)/2,0,N);MV_.y=clamp(MV_.y-(v*2/q-u/q)/2,0,N)}else if(mode=='fate'){GMP.free=1;fv.x=clamp(fv.x+rx*9/fv.z,-1100,1100);fv.y=clamp(fv.y+ry*9/fv.z,-1100,1100);$('tt').hidden=true}
   else{let s=GMP.f&&GMP.f.el;const ok=q=>q.scrollHeight>q.clientHeight+2&&/auto|scroll/.test(getComputedStyle(q).overflowY);while(s&&s!=document.body&&!ok(s))s=s.parentNode;if(!s||s==document.body)s=SCR.includes(mode)?[$(mode),...$(mode).querySelectorAll('*')].find(ok):null;if(s)s.scrollTop+=ry*15}}
  gpKeep();const f=GMP.f;if(f&&f.n&&!GMP.free&&(Math.abs(f.n.x-fv.x)+Math.abs(f.n.y-fv.y))>1){fv.x=mix(fv.x,f.n.x,.22);fv.y=mix(fv.y,f.n.y,.22);const[x,y]=f.p();gpEv(f.c,'pointermove',x,y)}
- if(f&&!GMP.free&&!(mode=='talk'&&$('tkb').hidden)){const[x,y,w,h]=f.p();f.x=x;f.y=y;In.mx=x;In.my=y;gpF.hidden=!!f.h||gpCar()=='i';gpF.style.cssText=`left:${x-w/2|0}px;top:${y-h/2|0}px;width:${w|0}px;height:${h|0}px`}else gpF.hidden=true;gpS.className='gpx'+(mode=='pan'?' up':mode=='sel'?' rt':'');gpHint(gpHints())}
+ if(f&&f.o&&!GMP.free&&mode=='map'){const[x,y]=f.p();if(x<90||y<90||x>innerWidth-90||y>innerHeight-120){MV_.x=mix(MV_.x,f.o.x,.14);MV_.y=mix(MV_.y,f.o.y,.14)}}
+ if(f&&!GMP.free&&!(mode=='talk'&&$('tkb').hidden)){const[x,y,w,h]=f.p();f.x=x;f.y=y;In.mx=x;In.my=y;gpF.hidden=!!f.h||gpCar()=='i';gpF.style.cssText=`left:${x-w/2|0}px;top:${y-h/2|0}px;width:${w|0}px;height:${h|0}px`}else gpF.hidden=true;gpS.className='gpx'+(mode=='pan'||mode=='map'?' up':mode=='sel'?' rt':'');gpHint(gpHints())}
 
 /* --- стан джойстика --- */
 function gpSet(on){if(GMP.on==on)return;if(!on){gpRel();gpDrop();if(GMP.kb){GMP.kb=null;gpO.hidden=true}for(const e of[gpF,gpS,gpP,gpR])e.hidden=true;$('tt').hidden=true;GMP.f=null;GMP.cx='';GMP.grp=0}GMP.on=on;GMP.ui=null;document.body.classList.toggle('gp',on);gpText()}
