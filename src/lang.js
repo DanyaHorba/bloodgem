@@ -2905,6 +2905,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Нікого тут не було. Ходімо далі.|No one was here. Let us go on.
 Ніколи|Never
 Перстень Безіменного|Ring of the Nameless
+Росте разом із тобою до 15 рівня|Grows with you until level 15
 Розтиснути долоню|Open your hand
 СМЕРТЬ|DEATH
 Спершу зайди в табір|Enter a camp first
