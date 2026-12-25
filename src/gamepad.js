@@ -57,7 +57,8 @@ function gpHints(){const A=gpB(0),B=gpB(1),X=gpB(2),Y=gpB(3),LR=gpB(4)+' '+gpB(5
 function gpSp(){let l='',w='',y='';if(mode=='pan'){const a=PL?$(PL).getBoundingClientRect().right:0,b=PR?$(PR).getBoundingClientRect().left:innerWidth;if(b-a>220){l=(a+b)/2+'px';w=b-a-16+'px'}else{const q=$(PL||PR).getBoundingClientRect().bottom;if(q+116<innerHeight)y=q+'px'}}if(gpS.style.top!=y)gpS.style.top=y;if(gpS.style.left!=l)gpS.style.left=l;if(gpS.style.maxWidth!=w)gpS.style.maxWidth=w;document.body.classList.toggle('gpp',mode=='pan')}
 
 // підказка до речі чи вміння не закриває саму рамку
-const tpGp=tip;tip=function(h,el,side){tpGp(h,el,side);if(!GMP.on||!el)return;const t=$('tt'),r=el.getBoundingClientRect();gpSp();const y=parseFloat(gpS.style.top);if(y&&t.getBoundingClientRect().bottom>y-4)t.style.top=Math.max(6,y-4-t.offsetHeight)+'px';const q=t.getBoundingClientRect();if(q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top){const x=r.right+10+q.width<innerWidth-6?r.right+10:r.left-10-q.width;if(x>=6)t.style.left=x+'px'}};
+function gpTp(){const t=$('tt'),el=GMP.te;if(!GMP.on||!el||t.hidden||!el.isConnected)return;const r=el.getBoundingClientRect(),y=parseFloat(gpS.style.top);if(y&&t.getBoundingClientRect().bottom>y-3)t.style.top=Math.max(6,y-4-t.offsetHeight)+'px';const q=t.getBoundingClientRect();if(q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top){const x=r.right+10+q.width<innerWidth-6?r.right+10:r.left-10-q.width;if(x>=6)t.style.left=x+'px'}}
+const tpGp=tip;tip=function(h,el,side){tpGp(h,el,side);GMP.te=el;gpTp()};
 
 /* --- бій --- */
 let gpG=null;
@@ -146,7 +147,7 @@ let gpZt=0;function gpMenu(b,e,a,n){if(GMP.kb&&!GMP.kb.el.isConnected){GMP.kb=nu
   else{let s=GMP.f&&GMP.f.el;const ok=q=>q.scrollHeight>q.clientHeight+2&&/auto|scroll/.test(getComputedStyle(q).overflowY);while(s&&s!=document.body&&!ok(s))s=s.parentNode;if(!s||s==document.body)s=SCR.includes(mode)?[$(mode),...$(mode).querySelectorAll('*')].find(ok):null;if(s)s.scrollTop+=ry*15}}
  gpKeep();const f=GMP.f;if(f&&f.n&&!GMP.free&&(Math.abs(f.n.x-fv.x)+Math.abs(f.n.y-fv.y))>1){fv.x=mix(fv.x,f.n.x,.22);fv.y=mix(fv.y,f.n.y,.22);const[x,y]=f.p();gpEv(f.c,'pointermove',x,y)}
  if(f&&f.o&&!GMP.free&&mode=='map'){const[x,y]=f.p();if(x<90||y<90||x>innerWidth-90||y>innerHeight-120){MV_.x=mix(MV_.x,f.o.x,.14);MV_.y=mix(MV_.y,f.o.y,.14)}}
- if(f&&!GMP.free&&!(mode=='talk'&&$('tkb').hidden)){const[x,y,w,h]=f.p();f.x=x;f.y=y;In.mx=x;In.my=y;gpF.hidden=!!f.h||gpCar()=='i';gpF.style.cssText=`left:${x-w/2|0}px;top:${y-h/2|0}px;width:${w|0}px;height:${h|0}px`}else gpF.hidden=true;gpS.className='gpx'+(mode=='pan'||mode=='map'?' up':mode=='sel'?' rt':'');gpHint(gpHints());gpSp()}
+ if(f&&!GMP.free&&!(mode=='talk'&&$('tkb').hidden)){const[x,y,w,h]=f.p();f.x=x;f.y=y;In.mx=x;In.my=y;gpF.hidden=!!f.h||gpCar()=='i';gpF.style.cssText=`left:${x-w/2|0}px;top:${y-h/2|0}px;width:${w|0}px;height:${h|0}px`}else gpF.hidden=true;gpS.className='gpx'+(mode=='pan'||mode=='map'?' up':mode=='sel'?' rt':'');gpHint(gpHints());gpSp();gpTp()}
 
 /* --- стан джойстика --- */
 function gpSet(on){if(GMP.on==on)return;if(!on){gpRel();gpDrop();if(GMP.kb){GMP.kb=null;gpO.hidden=true}for(const e of[gpF,gpS,gpP,gpR])e.hidden=true;$('tt').hidden=true;GMP.f=null;GMP.cx='';GMP.grp=0}GMP.on=on;GMP.ui=null;document.body.classList.toggle('gp',on);gpText()}
