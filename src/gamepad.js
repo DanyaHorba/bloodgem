@@ -85,7 +85,7 @@ function gpPts(){const L=[],add=(r,s)=>{for(const e of(typeof r=='string'?$(r):r
  if(!$('pick').hidden){add('pick');return L}
  if(mode=='pan'){for(const p of PANS)if(!$(p).hidden)add(p);if(PL=='char'&&!S.p.ap)add('char','.at');add('hud','#sl,#sr,#q .sk,#mn button');if(S.p.rg)add('hud','#ds');return L}
  if(mode=='fate'){if(GMP.grp){add('fate');return L}return gpNodes.fate()}
- if(gpNodes[mode])L.push(...gpNodes[mode]());if(mode=='talk'){if(!$('tkb').hidden)add('tkb');return L}if(SCR.includes(mode))add(mode);if(mode=='menu')add(document,'#lgb');return L}
+ if(gpNodes[mode])L.push(...gpNodes[mode]());if(mode=='talk'){if(!$('tkb').hidden)add('tkb');return L}if(SCR.includes(mode))add(mode);if(L.some(p=>p.c)&&(mode=='map'||mode=='wmap'))return L.filter(p=>p.k!='mpc'&&p.k!='wcl');if(mode=='menu')add(document,'#lgb');return L}
 const gpCtx=()=>[mode,PL,PR,$('pick').hidden,gpCar(),!!GMP.kb,GMP.grp,mode=='msg'?$('mt').textContent+!!document.querySelector('#mp input'):'',mode=='talk'?$('tkb').hidden+'':mode=='map'?!!(MV_.pts||[]).length:'',NZ_z?NZ_z.i:'',mode=='feat'?$('feat').querySelector('h2').textContent:''].join('|');
 function gpDef(L){const by=q=>{const e=[...document.querySelectorAll(q)].find(gpVis);return e&&L.find(p=>p.el==e)};if(GMP.kb||NZ_z)return L[0];if(gpCar()=='s')return L.find(p=>p.k=='sr');if(gpCar())return null;
  if(mode=='menu')return by('#cont')||by('#play');if(mode=='sel')return L.find(p=>p.h==sel);if(mode=='fate'&&!GMP.grp)return L[0];if(mode=='msg')return $('mt').textContent==tr('Завантаження')||$('mt').textContent=='Завантаження'?null:by('#mp input')||by('#mp [data-ak]:not(.ts)')||by('#mb button');
