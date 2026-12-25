@@ -3,7 +3,7 @@ const A4=()=>!!(S&&S.a&&S.a.n>8&&S.a.n<12),A4I=()=>S.a.n-9,CR4=25;
 /* --- малюнки --- */
 let A4R=0,a4Q=null,a4St=0;const S4I={},W4I={};
 const A4F=['beetle','jackal','clay','worm','vult','eyef','orb4','scarab','blind','keeper','km0','km1','km2'],a4Rd=()=>A4R==7&&A4F.every(k=>BS[k]),a4Pc=()=>((A4R&1)+(A4R>>1&1)+(A4R>>2)+A4F.filter(k=>BS[k]).length)/(A4F.length+3)*100|0,a4Ok=()=>{if(a4Q&&a4Rd()){const f=a4Q;a4Q=null;setTimeout(f,60)}};setInterval(()=>a4Ok(),200);
-function a4Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnv(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}A4R|=1;a4Ok()};im.src=src}
+function a4Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnr(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}A4R|=1;a4Ok()};im.src=src}
 function a4Scn(m,w){for(const k in m){const i=new Image();i.src=m[k];S4I[k]=i}for(const k in w){W4I[k]=w[k]}A4R|=2;a4Ok()}
 const a4Mobs=()=>{A4R|=4;a4Ok()};
 function a4Load(cb){if(a4Rd()){cb&&cb();return}a4Q=cb||a4Q;if(a4St)return;a4St=1;for(const k of['a4','a4m','scarab','blind','keeper'])a4Get(k,0)}

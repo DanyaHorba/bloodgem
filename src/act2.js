@@ -2,7 +2,7 @@
 const A2=()=>!!(S&&S.a&&S.a.n>2),A2I=()=>S.a.n-3;
 /* --- малюнки --- */
 let A2R=0,a2Q=null;const SCI={};
-function a2Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnv(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}for(const i of[0,1,2,3])OBJ['mir'+i+'x']=OBJ['mir'+i];A2R|=1;a2Ok()};im.src=src}
+function a2Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnr(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}for(const i of[0,1,2,3])OBJ['mir'+i+'x']=OBJ['mir'+i];A2R|=1;a2Ok()};im.src=src}
 function a2Scn(m){for(const k in m){const i=new Image();i.src=m[k];SCI[k]=i}A2R|=2;a2Ok()}
 const A2F=['mrz','iwolf','sghl','iknt','igol','iwyr','bear','grimar','mord','stuj'],a2Rd=()=>A2R==3&&A2F.every(k=>BS[k]),a2Pc=()=>((A2R&1)+(A2R>>1)+A2F.filter(k=>BS[k]).length)/(A2F.length+2)*100|0,a2Ok=()=>{if(a2Q&&a2Rd()){const f=a2Q;a2Q=null;setTimeout(f,60)}};setInterval(()=>a2Ok(),200);
 let a2St=0;function a2Load(cb){if(a2Rd()){cb&&cb();return}a2Q=cb||a2Q;if(a2St)return;a2St=1;for(const k of['a2','grimar','mord','stuj']){const s=document.createElement('script');s.src='boss/'+k+'.js';s.onerror=()=>{a2St=0;if(k=='a2'&&a2Q){a2Q=null;msg('Не вдалося завантажити другий акт','Перевір інтернет і спробуй ще раз.',[['У меню',menu]])}};document.head.append(s)}}

@@ -3,7 +3,7 @@ const A3=()=>!!(S&&S.a&&S.a.n>5&&S.a.n<9),A3I=()=>S.a.n-6;
 /* --- малюнки --- */
 let A3R=0,a3Q=null,a3St=0;const S3I={};
 const A3F=['stump','trap','hornet','spitter','boar3','shroom','warden','knot','bud','toad','blekota','poloz','dn0','dn1','dn2'],a3Rd=()=>A3R==7&&A3F.every(k=>BS[k]),a3Pc=()=>((A3R&1)+(A3R>>1&1)+(A3R>>2)+A3F.filter(k=>BS[k]).length)/(A3F.length+3)*100|0,a3Ok=()=>{if(a3Q&&a3Rd()){const f=a3Q;a3Q=null;setTimeout(f,60)}};setInterval(()=>a3Ok(),200);
-function a3Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnv(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}A3R|=1;a3Ok()};im.src=src}
+function a3Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnr(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}A3R|=1;a3Ok()};im.src=src}
 function a3Scn(m){for(const k in m){const i=new Image();i.src=m[k];S3I[k]=i}A3R|=2;a3Ok()}
 const a3Mobs=()=>{A3R|=4;a3Ok()};
 function a3Load(cb){if(a3Rd()){cb&&cb();return}a3Q=cb||a3Q;if(a3St)return;a3St=1;for(const k of['a3','a3m','toad','blekota','poloz'])a3Get(k,0)}
