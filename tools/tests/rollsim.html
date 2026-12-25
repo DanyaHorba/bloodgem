@@ -4,7 +4,7 @@
 <script>
 const q=new URLSearchParams(location.search),f=document.getElementById('f'),n=+q.get('n')||0;if(q.get('w'))f.style.width=q.get('w')+'px';f.src='../../play.html?'+Date.now();
 f.onload=()=>setTimeout(()=>{const d=f.contentDocument,e=d.createElement('script');e.textContent=`
-save=()=>{};AK.cur='Т';${q.get('l')?`setLang('${q.get('l')}');`:''}window.ERR=[];addEventListener('error',e=>ERR.push(e.message));
+save=()=>{};AK.cur='Т';${q.get('l')?`setLang('${q.get('l')}');`:''}window.ERR=[];addEventListener('error',e=>{ERR.push(e.message);parent.document.title='ПОМИЛКА '+e.message+' '+(e.filename||'').slice(-20)+':'+e.lineno+':'+e.colno});
 ${q.get('pad')?`window.pad={axes:[0,0,0,0],buttons:Array.from({length:18},()=>({pressed:false,value:0})),id:'Xbox 360 Controller (STANDARD GAMEPAD)',index:0,connected:true,mapping:'standard'};navigator.getGamepads=()=>[window.pad];`:''}
 {S={v:2,p:newHero('bar'),a:null};Object.assign(S.p,{pr:1,kd:1,rg:1,wk:1,chr:1,lv:20,acts:${n<3?0:4},god:1});const G=()=>{${n}<3?newArea(${n}):${n}<6?a2New(${n}):a3New(${n});S.a.st=1;S.a.hi=1;S.a.kn=1;S.a.q=1;S.tw=0;enter();show('play');banner=null};const L=${n}<3?null:${n}<6?a2Load:${n}<9?a3Load:${n}<12?a4Load:a5Load;L?L(G):G()}`;d.body.append(e);
  const W=f.contentWindow,E=s=>W.eval(s),zz=t=>new Promise(r=>setTimeout(r,t)),R=window.R=[],log=(...a)=>{R.push(a.join(' '));document.title=R.length+' '+a.join(' ')};if(q.get('free'))return;
