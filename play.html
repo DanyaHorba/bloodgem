@@ -331,13 +331,13 @@ const ENT=`Здоров’я|Life
 Чоботи|Boots
 Перстень|Ring
 Амулет|Amulet
-Гнилець|Rotter
+Мохлак|Mosshulk
 Вовк|Wolf
 Павук|Spider
 Кістяний лучник|Bone archer
 Скелет|Skeleton
 Привид|Ghost
-Потопельник|Drowned one
+Твань|Mirehulk
 Культист|Cultist
 Лицар|Knight
 Арбалетник|Marksman
@@ -1687,7 +1687,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Невідома тінь|Unknown Shadow
 Портал відкриє лише тінь|Only the shadow can open the portal
 Портал у табір відкрито. Він за спиною тіні.|The portal to the camp is open, behind the shadow.
-Не бійся. Ті ворота були несправжні. Я мусив забрати тебе раніше, ніж це зробить гниль.|Do not be afraid. That gate was not real. I had to take you before the rot did.
+Ті ворота були несправжні. Я мусив забрати тебе раніше, ніж це зробить гниль.|That gate was not real. I had to take you before the rot did.
 Хто ти?|Who are you?
 Тінь. Більше тобі поки знати не треба.|A shadow. You need not know more for now.
 Гниль забирає кожного, кого торкнеться. А тебе не взяла. Отже, обрано тебе.|The rot takes everyone it touches. It did not take you. So you are the chosen one.
@@ -2416,7 +2416,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Попереду блимає вогник. Де вогонь, там і люди.|A light flickers ahead. Where there is fire, there are people.
 Крига за спиною тріщить і розходиться. Корабель Гримара нарешті пливе. На палубі ні душі.|The ice cracks and parts behind you. Grimar's ship sails at last. There is not a soul on deck.
 А попереду ліс. І дзвін. Він б’є рівно, наче чиєсь серце, і з кожним ударом хтось підіймається зі снігу.|Ahead lies a forest. And a bell. It beats evenly, like someone's heart, and with every stroke someone rises from the snow.
-Дзвін замовк. Мерзляки спинилися, склали руки на грудях і тихо розсипалися на сніг.|The bell fell silent. The frostbitten stopped, folded their arms on their chests and quietly crumbled into snow.
+Дзвін замовк. Крижані уламки спинилися й тихо розсипалися на сніг.|The bell fell silent. The ice shards stopped and quietly crumbled into snow.
 За лісом стоїть палац. Його ніхто не будував. Він виріс за одну ніч навколо жінки, яка не хотіла тікати від гнилі.|Beyond the forest stands a palace. No one built it. It grew in one night around a woman who would not flee from the rot.
 Сніг спиняється. Уперше за сто років чути власне дихання.|The snow stops. For the first time in a hundred years you can hear your own breath.
 Стужара не була його слугою. Вона морозила північ, бо мерзле не гниє.|Stuzhara was never his servant. She froze the north, because what is frozen does not rot.
@@ -3192,6 +3192,16 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Обидві одразу підпалити з двох кінців|Light both at both ends at once
 Першу підпалити з двох кінців, а коли вона згорить, другу теж із двох|Light the first at both ends and, when it burns out, the second at both ends too
 Розрізати одну навпіл і спалити півтори мотузки|Cut one in half and burn one and a half ropes
+Зайди в тріщину|Step into the crack
+Ого. Тихо як.|Wow. So quiet.
+Іди за теплом на південь|Follow the warmth south
+Сніг тане. Іди за теплом|The snow is melting. Follow the warmth
+Кільце тримає тебе міцніше: шкода менша на |The ring holds you tighter: damage reduced by 
+Дерева знову дихають. Чуєш?|The trees are breathing again. Can you hear it?
+Сорок років я не чув тут пташки.|I have not heard a bird here in forty years.
+Проходь, проходь. Тебе чекає Ясна.|Come through, come through. Yasna is waiting for you.
+Він живий! Старий ліс живий!|It is alive! The old forest is alive!
+Дай хоч глянути на того, хто це зробив.|Let me at least look at the one who did this.
 Кільця Відчаю немає|You have no Ring of Despair
 Кільце Відчаю|Ring of Despair
 Кільце прийняло тебе|The ring has accepted you
@@ -3635,10 +3645,10 @@ const LOOK={
  bear:['human',33,{b:1.7,hu:.7,skin:'#5b3c22',cl:'#543620',ar:'#5f4026',leg:'#4a3019',boot:'#3a2413',gl:'#5b3c22',belt:'#4a3019',he:'hair',hc:'#4a3019',snout:1.3,wp:'claw',eye:'#ffb03a',crown:1}],
  mea:['human',27,{b:.94,skin:'#b98a68',cl:'#7a2a24',ar:'#8a4a30',leg:'#4a3428',boot:'#35241a',skirt:'#7a2a24',gl:'#5b3c26',he:'hood',hh:'#7a2a24',wp:'bow',cape:'#5a1c1a'}],mek:['human',28,{b:1.16,skin:'#a87a58',cl:'#5b6470',cm:.7,ar:'#76808c',am:1,leg:'#4c535e',lm:.7,boot:'#3a3f48',gl:'#5b6470',gm:1,skirt:'#2f4a7a',he:'helm',hh:'#7e8894',crest:'#2f4a7a',wp:'sword',wc:'#b9c0c8',pau:'#76808c',sh:'#2f4a7a',sh2:'#c9a040'}],
  pet:['wolf',25,{cl:'#8a8474',dk:'#5b564a',eye:'#8affc0'}],ursa:['wolf',40,{cl:'#6b4526',dk:'#4a2e18',eye:'#ffe08a'}],trap:['trap',26,{eye:'#ff8a2a'}],
- zomb:['human',27,{b:1.05,hu:.7,skin:'#6d7a52',cl:'#4c3f30',leg:'#3b342a',boot:'#59634a',gl:'#6d7a52',he:'none',wp:'claw',eye:'#e8c23a'}],
+ zomb:['golem',27,{cl:'#5a6238',dk:'#33301f',eye:'#ffc23a'}],
  skel:['human',27,{bone:1,skin:'#b8ad90',leg:'#b8ad90',boot:'#a0957a',he:'skull',wp:'sword',wc:'#8a7a62',wl:.9,eye:'#ff3a22'}],
  bone:['human',27,{bone:1,skin:'#b8ad90',leg:'#b8ad90',boot:'#a0957a',he:'skull',wp:'bow',eye:'#ff8a2a'}],
- drown:['human',31,{b:1.35,hu:.9,skin:'#4f7a7e',cl:'#2f4a4c',ar:'#3b5c5a',leg:'#2b4042',boot:'#3f6468',gl:'#4f7a7e',he:'none',wp:'claw',eye:'#c8ffe8'}],
+ drown:['golem',34,{cl:'#3d686c',dk:'#1f3638',eye:'#c8ffe8'}],
  cult:['human',27,{skin:'#8f8474',cl:'#4a1420',robe:'#3c101a',trim:'#8a7038',leg:'#200a10',boot:'#200a10',gl:'#8f8474',he:'hood',hh:'#4a1420',wp:'staff',wc:'#c050ff',eye:'#ff5ad0'}],
  knig:['human',29,{b:1.22,skin:'#4a4a50',cl:'#4c5058',cm:.8,ar:'#5d626c',am:1,leg:'#454950',lm:.8,boot:'#3a3d44',gl:'#4c5058',gm:1,skirt:'#4a1420',he:'helm',hh:'#666c78',crest:'#7a1a24',wp:'sword',wc:'#aab0ba',pau:'#666c78',sh:'#5a1520',eye:'#ff3a22'}],
  xbow:['human',27,{skin:'#8a6a50',cl:'#46242a',ar:'#57402c',leg:'#33282a',boot:'#271c1a',gl:'#57402c',he:'hood',hh:'#46242a',wp:'bow',eye:'#ffb03a'}],
@@ -3864,8 +3874,8 @@ const IT_={
 const ST={life:['Здоров’я',''],mana:['Мана',''],flat:['Сила удару',''],dmg:['Шкода','%'],as:['Швидкість атаки','%'],crit:['Шанс криту','%'],cm:['Сила криту','%'],arm:['Броня',''],reg:['Відновлення',' /с'],ls:['Вампіризм','%'],spd:['Швидкість','%'],aoe:['Розмір умінь','%'],proj:['Додаткові снаряди',''],cdr:['Економія мани','%'],burn:['Підпал','%'],slow:['Холод','%'],chain:['Блискавка','%'],expl:['Вибух трупів','%'],thorn:['Шипи','%'],gold:['Золото','%'],dcd:['Швидший перекат','%'],blade:['Летючі клинки',''],skull:['Черепи-стрільці',''],trail:['Вогняний слід',''],rage:['Лють','%'],last:['Друге дихання',''],sk:['Рівень усіх умінь',''],dod:['Ухиляння','%'],mreg:['Відновлення мани',' /с'],min:['Сила прислужників','%'],str:['Сила',''],dex:['Спритність',''],vit:['Живучість',''],ene:['Енергія','']};
 // h життя, d шкода, v швидкість, ai: m ближній, r дальній
 const MOB={
- zomb:{n:'Гнилець',h:1.25,d:1,v:1.5,r:.35},wolf:{n:'Вовк',h:.75,d:.85,v:3.5,r:.4},spid:{n:'Павук',h:.6,d:.7,v:2.9,r:.35},bone:{n:'Кістяний лучник',h:.65,d:.8,v:1.7,r:.35,ai:'r',c:'#efe6d0'},
- skel:{n:'Скелет',h:1,d:1,v:2.3,r:.35},ghos:{n:'Привид',h:.7,d:.9,v:3,r:.35,fly:1},drown:{n:'Потопельник',h:1.9,d:1.3,v:1.35,r:.45,boom:1},cult:{n:'Культист',h:.8,d:1.1,v:1.7,r:.35,ai:'r',c:'#c65cff',orb:1},
+ zomb:{n:'Мохлак',h:1.25,d:1,v:1.5,r:.35},wolf:{n:'Вовк',h:.75,d:.85,v:3.5,r:.4},spid:{n:'Павук',h:.6,d:.7,v:2.9,r:.35},bone:{n:'Кістяний лучник',h:.65,d:.8,v:1.7,r:.35,ai:'r',c:'#efe6d0'},
+ skel:{n:'Скелет',h:1,d:1,v:2.3,r:.35},ghos:{n:'Привид',h:.7,d:.9,v:3,r:.35,fly:1},drown:{n:'Твань',h:1.9,d:1.3,v:1.35,r:.45,boom:1},cult:{n:'Культист',h:.8,d:1.1,v:1.7,r:.35,ai:'r',c:'#c65cff',orb:1},
  knig:{n:'Лицар',h:1.8,d:1.3,v:2,r:.4},xbow:{n:'Арбалетник',h:.75,d:1,v:2,r:.35,ai:'r',c:'#ffb35a'},garg:{n:'Гаргуйля',h:1.1,d:1.2,v:3.2,r:.45,fly:1},
  mb1:{n:'Лісник-упир',h:80,d:1.59,v:2.6,r:1.1,boss:1},mb2:{n:'Костоправ',h:100,d:1.85,v:2.4,r:1.1,boss:1},king:{n:'Ратмор Безкоронний',h:225,d:1.5,v:2.7,r:1.35,boss:2}};
 const AREA=[
@@ -3874,7 +3884,7 @@ const AREA=[
  {n:'Цитадель короля',lv:11,m:[['knig',4],['xbow',3],['garg',3],['cult',2],['skel',2]],mb:'king',t:'Третя локація'}];
 // другий акт
 AREA.push({n:'Замерзле море',lv:15,m:[['mrz',5],['iwolf',5],['iwyr',2],['sghl',2]],mb:'grimar',t:'Перша локація'},{n:'Ліс Мордзвона',lv:18,m:[['mrz',4],['sghl',4],['iwolf',3],['igol',2]],mb:'mord',t:'Друга локація'},{n:'Палац хуртовини',lv:21,m:[['iknt',5],['iwyr',3],['igol',2],['mrz',2]],mb:'stuj',t:'Третя локація'});
-const mHp=l=>60*1.225**(Math.min(l,16)-1)*1.115**Math.max(0,l-16),mDm=l=>10.4*1.152**(Math.min(l,16)-1)*1.075**Math.max(0,l-16),mXp=l=>11.5*1.16**(l-1),need=l=>Math.round(mXp(l)*(7+2.9*l)*(l<3?1.3:2)),LX=1.6;
+const mHp=l=>60*1.225**(Math.min(l,16)-1)*1.115**Math.max(0,l-16),mDm=l=>10.4*1.152**(Math.min(l,16)-1)*1.075**Math.max(0,l-16),mXp=l=>11.5*1.16**(l-1),need=l=>Math.round(mXp(l)*(7+2.9*l)*(l<4?.8:Math.min(1.75,.72+l*.036))),LX=1.6;
 // вирівнювання складності: шкода ворогів і босів за складністю, стійкість бійців ближнього бою
 const DFD=[1,1.33,1.3],DFB=[.67,.78,.73],DFH=[1,.92,.85],DFM=[1.35,1.4,1.55],DFC=[1.65,1.6,1.5],TOUGH={bar:.68,pal:.6,asa:.86,dru:.64,ama:.55,sor:.64,nec:.46,spe:.72};
 const ELITE=[['Прудкий','#ffe14a',{v:1.45}],['Лютий','#ff4a3a',{d:1.5}],['Кам’яний','#9aa6b5',{h:1.8}],['Крижаний','#6fd0ff',{ice:1}],['Гримучий','#c65cff',{bolt:1}]];
@@ -6290,8 +6300,7 @@ FXD.hrt=(f,a,b,lit)=>{const[p,q]=iso(P.x,P.y),k=1-f.t/f.m,u=k<.55?0:Math.pow((k-
 const gsA2=gsAft_=>0;
 function a2Next(){const p=S.p;S.a.pu=2;p.pt+=1;p.ap+=3;p.fl=p.flm;p.ml=p.mlm;stats();dots();save();gain('#b090ff',`<i class="ry"></i><h3>Сила серця</h3>`+knL(0,'','Очки вмінь: <b>+1</b>','K')+knL(1,'','Очки характеристик: <b>+3</b>','C'),2.6);later(1,()=>{if(S.a.n<5)nxPort();else a2Exit()})}
 /* --- палац без господині: порталу немає, вихід треба знайти самому --- */
-function a2Exit(){if(!M||!M.ar||S.tw!=2||S.a.n!=5||M.obj.some(o=>o.k=='a2x'))return;let x=M.ar.x,y=M.ar.y;for(let r=M.ar.R;r>4;r-=.5){const X=M.ar.x-r*.72,Y=M.ar.y+r*.62;if([[0,0],[.6,0],[-.6,0],[0,.6],[0,-.6],[0,1.2]].every(([a,b])=>!sol(X+a,Y+b))){x=X;y=Y;break}}
- if(Math.hypot(P.x-x,P.y-y)<6){x=M.ar.x*2-x;y=M.ar.y*2-y}S.a.xo=1;say(P,'Ого. Тихо як. І як звідси вибратися?','#cfe6ff',2.6);later(1.6,()=>{M.obj.push({k:'a2x',x,y,t:T});SN.boom();shake=.7;ring(x,y,4,'#ffb070',.9);puff(x,y,'#cfe8ff',40,5,40);later(1.2,()=>say(P,'Там щось тріснуло. І звідти тягне теплом.','#cfe6ff',2.8));note('Знайди вихід із палацу','#ffc080')})}
+function a2Exit(){if(!M||!M.ar||S.tw!=2||S.a.n!=5||M.obj.some(o=>o.k=='a2x'))return;let x=M.ar.x,y=M.ar.y,b_=1e9;for(let r=3;r<=7;r+=.5)for(let a=0;a<16;a++){const X=P.x+Math.cos(a*PI/8)*r,Y=P.y+Math.sin(a*PI/8)*r,c=Math.abs(r-4.5)+(Y>P.y?.6:0);if(c<b_&&[[0,0],[.6,0],[-.6,0],[0,.6],[0,-.6],[0,1.2]].every(([a,b])=>!sol(X+a,Y+b))&&los(P.x,P.y,X,Y)){b_=c;x=X;y=Y}}S.a.xo=1;say(P,'Ого. Тихо як.','#cfe6ff',2.6);later(1.6,()=>{M.obj.push({k:'a2x',x,y,t:T});SN.boom();shake=.7;ring(x,y,4,'#ffb070',.9);puff(x,y,'#cfe8ff',40,5,40);later(1.2,()=>say(P,'Там щось тріснуло. І звідти тягне теплом.','#cfe6ff',2.8));note('Зайди в тріщину','#ffc080')})}
 QNR.a2x=2.2;const qdX2=qDraw;qDraw=function(e,a,b,put,lit){if(e.k!='a2x')return qdX2(e,a,b,put,lit);const u=Math.min(1,(T-e.t)*2),p=.5+.5*Math.sin(T*2.2);ell(e.x,e.y,1.9*u,'rgba(255,150,70,.18)');const J=(k,c)=>{g.fillStyle=c;g.beginPath();[[-34,4],[-26,-34],[-31,-52],[-12,-78],[-4,-104],[8,-82],[24,-66],[20,-40],[33,-18],[30,6]].forEach(([x,y],i)=>{const X=a+x*k*u,Y=b-2+y*k*u;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath();g.fill()};J(1.22,'#0a1a38');J(1.12,'#9fd0f4');J(1,'#2a1420');J(.86,'#b8481c');J(.62,'#ff9a4a');J(.34,'#ffe0a0');for(let i=0;i<9;i++){const k=(T*.4+i/9)%1;g.globalAlpha=(1-k)*.8;g.fillStyle=i%3?'#ffb060':'#fff0c0';g.fillRect(a+Math.sin(i*2.3+T)*22|0,b-10-k*90|0,2,2)}g.globalAlpha=1;for(const[x,h]of[[-22,20],[-9,13],[10,17],[21,11]]){g.fillStyle='#d8f0ff';g.beginPath();g.moveTo(a+x-4,b-70+Math.abs(x));g.lineTo(a+x+4,b-70+Math.abs(x));g.lineTo(a+x,b-70+Math.abs(x)+h);g.fill()}lit(a,b-40,190+p*20,'#ff9a50');labels.push({x:a,y:b-128,s:'Вихід',c:'#ffd8a0'});return 1};
 setInterval(()=>{if(self.BOT||!S||!P||DEMO||mode!='play'||S.tw!=2||S.a.n!=5||!M)return;const o=M.obj.find(o=>o.k=='a2x');if(o&&T-o.t>.8&&P.hp>0&&Math.hypot(o.x-P.x,o.y-P.y)<1.7){M.obj=M.obj.filter(q=>q!=o);SN.boom();cine('a2end',a2End)}},120);
 function a2End(){S.done=1;S.p.acts=2;save();msg('Хуртовина стихла','Другий акт пройдено за '+Math.round(S.p.time/60)+' хв. Рівень '+S.p.lv+', убито ворогів: '+S.p.kills+'. Третій акт буде зеленим. Він уже росте.',[['Зібрати здобич',()=>show('play')],...((S.df||0)<2?[[DFN[(S.df||0)+1]+': пройти ще раз',()=>{S.df=(S.df||0)+1;S.done=0;newArea(0);S.p.fl=S.p.flm;S.p.ml=S.p.mlm;enter();note('Вороги стали сильніші, а здобич краща')}]]:[]),['У меню',menu]])}
@@ -6313,7 +6322,7 @@ const SHR={arr:['die',6,1,270,290],lamp:['idle',-1,1,280,304],sail:['idle',-1,3,
 for(const k of['arr','lamp','sail','bell','hush','pal','still','lull','wake'])SCN['x'+k]={draw(x,W,H,u,t){const i=SCI[k];x.fillStyle='#02040c';x.fillRect(0,0,W,H);if(!i||!i.width)return;const s=Math.max(W/640,H/360)*(1.02+Math.min(.05,u*.004)),ox=(W-640*s)/2,oy=(H-360*s)/2-46*s*(k=='wake'?0:1);x.save();x.translate(ox,oy);x.scale(s,s);x.drawImage(i,0,0,640,360);const h=SHR[k];if(h&&S){const f=frame(S.p.cls,h[0],h[1]<0?h[0]=='walk'?(t*7|0)%8:(t*2.4|0)%4:h[1],h[2]);x.fillStyle='rgba(0,0,0,.4)';x.beginPath();x.ellipse(h[3]+2,h[4],13,5,0,0,TAU);x.fill();x.drawImage(f,h[3]-f.width/2|0,h[4]-f.oy|0)}if(k!='wake'&&k!='still')for(let j=0;j<70;j++){const z=.5+hash(j,3);x.globalAlpha=.4+hash(j,5)*.5;x.fillStyle='#eef6ff';x.fillRect((hash(j,1)*640-t*40*z%640+640)%640,(hash(j,2)*360+t*36*z)%360,z>1.2?2:1,z>1.2?2:1)}x.globalAlpha=1;if(k!='wake'){const G=x.createLinearGradient(0,300,0,362);G.addColorStop(0,'rgba(2,4,12,0)');G.addColorStop(1,'#02040c');x.fillStyle=G;x.fillRect(0,300,640,64)}if(k=='wake'&&u<1.6){x.fillStyle=`rgba(0,0,0,${1-u/1.6})`;x.fillRect(0,0,640,360)}x.restore()}};
 Object.assign(TALE,{a3:()=>[{s:'xarr',x:'Портал ламається посеред дороги. Голос духа обривається на півслові, і лишається тільки вітер.'},{s:'xlamp',x:'Довкола лід і кораблі, що вмерзли в море сто років тому. А попереду блимає вогник. Де вогонь, там і люди.'}],
  a4:()=>[{s:'xsail',x:'Крига за спиною тріщить і розходиться. Корабель Гримара нарешті пливе. На палубі ні душі.'},{s:'xbell',x:'А попереду ліс. І дзвін. Він б’є рівно, наче чиєсь серце, і з кожним ударом хтось підіймається зі снігу.'}],
- a5:()=>[{s:'xhush',x:'Дзвін замовк. Мерзляки спинилися, склали руки на грудях і тихо розсипалися на сніг.'},{s:'xpal',x:'За лісом стоїть палац. Його ніхто не будував. Він виріс за одну ніч навколо жінки, яка не хотіла тікати від гнилі.'}],
+ a5:()=>[{s:'xhush',x:'Дзвін замовк. Крижані уламки спинилися й тихо розсипалися на сніг.'},{s:'xpal',x:'За лісом стоїть палац. Його ніхто не будував. Він виріс за одну ніч навколо жінки, яка не хотіла тікати від гнилі.'}],
  a2end:()=>[{s:'xstill',x:'Сніг спиняється. Уперше за сто років чути власне дихання.'},{s:'xlull',x:'Стужара не була його слугою. Вона морозила північ, бо мерзле не гниє.'},{s:'xlull',x:'Сто років його гниль стояла перед її снігом і не могла зайти.'},{s:'xwake',x:'Тепер сніг тане. А далеко на півдні світиться щось червоне.'},{s:'xwake',x:'Дякую, нащадку. Сам я сюди зайти не міг.',v:'dan'}]});
 if(!self.BOT)addEventListener('load',()=>setTimeout(()=>{if(Object.values(HR.h||{}).some(a2Can))a2Load()},3500));
 // лучниці в другому акті тісно серед натовпу, тож її трохи оберігає хутро
@@ -6490,10 +6499,10 @@ function a3Tin(){SN.ui();if(a3Ph()==2)return a3Sky();if(S.tw==3)return a3Found()
  if(a.st==1&&a3Dn())return a3Say(a3Q2[i],[['Я йду',()=>{a.st=2;S.p.pt+=1;S.p.gold+=1500+i*400;go('Нове завдання',[a3Obj(),'Нагорода: очко вміння й '+(1500+i*400)+' золота']);dots()}]]);
  a3Say([['b',a.st==1?['Вузли ще тримаються. Шукай там, де корінь виходить із води.','Насіння чекає у стручках. Старі пні позначено на мапі.','Вартові ще стоять. Без них він не прокинеться.'][i]:['Він на півночі, в найглибшій ямі.','Скляна альтанка посеред саду. Вона там.','Брама в кінці головного кореня.'][i]],['b','Я тут, у таборі. Тепер ти мене чуєш.',1]],[['Бувай',()=>{TK=null;show('play')}]])}
 const inA3=()=>A3()&&S.tw!=7&&S.tw!=3;
-const qtA3=qText;const a3Tx=()=>[0,W3N()>2?'Іди крізь арку на південь':'Знайди сліди тепла: '+W3N()+' / 3',S.a.ft>1?'':S.a.ft?'Поговори з духом':'Поговори з Ясною'][a3Ph()];qText=function(){if(a3Ph())return a3Tx();if(A3()&&S.tw==3)return JG&&JG.st==1?'Стрибай у портал':'Поговори з духом';return inA3()?S.tw==2?S.a.bd?'':'Здолай '+HRN[S.a.n]:a3Obj():qtA3()};
+const qtA3=qText;const a3Tx=()=>[0,'Іди за теплом на південь',S.a.ft>1?'':S.a.ft?'Поговори з духом':'Поговори з Ясною'][a3Ph()];qText=function(){if(a3Ph())return a3Tx();if(A3()&&S.tw==3)return JG&&JG.st==1?'Стрибай у портал':'Поговори з духом';return inA3()?S.tw==2?S.a.bd?'':'Здолай '+HRN[S.a.n]:a3Obj():qtA3()};
 const qkA3=qTrack;qTrack=function(){if(a3Ph()&&P)return a3Tx()?[{m:1,t:a3Pl(),l:[{x:a3Tx()}]}]:[];if(A3()&&S.tw==3)return[{m:1,t:'Голос із безодні',l:[{x:qText()}]}];if(!inA3()||!P)return qkA3();const i=A3I(),o=(x,d)=>({x,d}),a=S.a;if(a.bd)return[{m:1,t:A3T[1][i],l:[o('Здолай '+HRN[a.n],1)]}];if(S.tw==2)return[{m:1,t:A3T[1][i],l:[o('Здолай '+HRN[a.n])]}];return[{m:1,t:a.st>1?A3T[1][i]:A3T[0][i],l:[o(a3Obj())]},...(A3C?[{t:'Насіння слабшає',l:[o(Math.max(1,A3C.t/A3C.m*100|0)+'%')]}]:[])]};
 const jrA3=journal;journal=function(){if(!A3())return jrA3();msg('Журнал завдань','',[['Грати далі',()=>show('play')]]);const L=[];for(let i=0;i<=A3I();i++){const c=i==A3I();L.push([A3T[0][i],['Дух просить зрубати три вузли, якими корінь тримає болото.','Чисте насіння треба винести зі стручків і посадити в старі пні.','Троє вартових стережуть сон Першого Кореня.'][i],!c||S.a.st>1],[A3T[1][i],BTT[AREA[i+6].mb]+'.',!c||S.a.bd])}$('mp').innerHTML='<div class="jl">'+L.reverse().map(r=>`<div class="jq${r[2]?' dn':' cu'}"><b>${r[0]}</b><span>${r[1]}</span><small>${r[2]?'Виконано':''}</small></div>`).join('')+'</div>';msgK='p'};
-const glA3=goal_;goal_=function(){if(!A3()||JG)return glA3();if(a3Ph()==1){const L=M.obj.filter(o=>o.k=='a3w'&&!(S.a.w3||[])[o.i]).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y));return L[0]||M.obj.find(o=>o.k=='a3x')}if(a3Ph()==2)return S.a.ft>1?null:M.obj.find(o=>o.k=='npc'&&o.n==(S.a.ft?'tin':'dn1'));if(S.tw==7){const t=M.obj.find(o=>o.k=='a3t');return t&&P.y>t.y?t:M.obj.find(o=>o.k=='went')}if(S.tw==3)return M.obj.find(o=>o.k=='npc'&&o.n=='tin');if(S.tw)return null;const a=S.a,i=A3I(),n=f=>{let b=null,d=1e9;for(const o of f){const l=Math.hypot(o.x-P.x,o.y-P.y);if(l<d){d=l;b=o}}return b};if(!a.st||a.st==1&&a3Dn())return M.obj.find(o=>o.k=='npc'&&o.n=='tin');if(a.st==1){if(i==1)return n(M.obj.filter(o=>A3C?o.k=='a3p'&&!a.ib[o.i]:o.k=='a3s'&&!a.ch3.includes(o.i)));const L=es.filter(e=>e.hp>0&&e.k==(i?'warden':'knot'));return n(L)}return M.obj.find(o=>o.k=='a2g')};
+const glA3=goal_;goal_=function(){if(!A3()||JG)return glA3();if(a3Ph()==1)return M.obj.find(o=>o.k=='a3x');if(a3Ph()==2)return S.a.ft>1?null:M.obj.find(o=>o.k=='npc'&&o.n==(S.a.ft?'tin':'dn1'));if(S.tw==7){const t=M.obj.find(o=>o.k=='a3t');return t&&P.y>t.y?t:M.obj.find(o=>o.k=='went')}if(S.tw==3)return M.obj.find(o=>o.k=='npc'&&o.n=='tin');if(S.tw)return null;const a=S.a,i=A3I(),n=f=>{let b=null,d=1e9;for(const o of f){const l=Math.hypot(o.x-P.x,o.y-P.y);if(l<d){d=l;b=o}}return b};if(!a.st||a.st==1&&a3Dn())return M.obj.find(o=>o.k=='npc'&&o.n=='tin');if(a.st==1){if(i==1)return n(M.obj.filter(o=>A3C?o.k=='a3p'&&!a.ib[o.i]:o.k=='a3s'&&!a.ch3.includes(o.i)));const L=es.filter(e=>e.hp>0&&e.k==(i?'warden':'knot'));return n(L)}return M.obj.find(o=>o.k=='a2g')};
 /* --- карти --- */
 const a3Lz=(m,x,y,R,v)=>{for(let b=-R-2|0;b<=R+2;b++)for(let a=-R-2|0;a<=R+2;a++){const X=(x|0)+a,Y=(y|0)+b;if(X>0&&Y>0&&X<N&&Y<N&&Math.hypot(a,b)<R+Math.sin(Math.atan2(b,a)*5+R)*1.3)m.lz[Y*N+X]=v}};
 const CR3=27;function a3Camp(m,x,y,r,gates){const R=CR3;m.cx=x;m.cy=y;m.dig(x,y,R+.6,.2);a3Lz(m,x,y,R+10,1);const near=(a,t)=>gates.some(q=>Math.abs((a-q+PI*5)%TAU-PI)<t),P_=(im,a,b,w,h,ht)=>{if(near(Math.atan2(b,a),.2)&&Math.hypot(a,b)>6)return;m.add('prop',x+a,y+b,{im,ht});if(w)m.blk(x+a-(w>>1),y+b-(h>>1),w,h)};
@@ -6561,21 +6570,21 @@ const gnA3=genArena;genArena=function(n){if(n<6)return gnA3(n);const r=rng(S.a.s
  if(n==8){for(let i=0;i<9;i++){const a=i*TAU/9+.2;m.add('prop',C+Math.cos(a)*22.4,C+Math.sin(a)*22.4,{im:i%2?'rarc':'thn'+(i>>1&1),ht:1})}}
  m.cx=m.cy=-99;m.start={x:C,y:C+14};m.ex={x:C,y:C};const o=a3Fin(m,r,1,(i,r)=>{const x=i%N-C,y=(i/N|0)-C,d=Math.hypot(x,y);if(n==6){m.lz[i]=2;if(m.wl[i]&&m.wl[i]<4)m.wl[i]=r()<.3?m.wl[i]:4}if(n==8)m.wl[i]=0});o.arena=1;o.ar={x:C+.5,y:C+.5,R:R-.6,c:['#ffb030','#ff7a9a','#ff5a20'][n-6],n};o.dec=o.dec.filter(d=>!/^rl/.test(d[2])).slice(0,120);o.mobs=S.a.bd?[]:[{id:'b'+n,pk:-1,k:AREA[n].mb,x:C+.5,y:C-6,lv:lvA(n)+4,el:0}];return o};
 // дорога від снігу до аванпосту: стіну заростей проморожує серце Стужари
-function a3Wild(n){const r=rng(5200+(S.a.seed%97)),m=a3Base(n,r),sd=S.a.seed%2?1:-1,Y0=172,Y1=28,px=y=>98+sd*(Math.sin((y-Y1)*.048)*30+Math.sin((y-Y1)*.13)*6),TY=88;m.town=1;m.wd=n;m.cx=m.cy=-99;
- for(let y=Y0;y>=Y1;y-=.5)m.dig(px(y),y,n>7?4.3+Math.sin(y*.3)*.7:5.6+Math.sin(y*.34)*1.1,.9);if(n==7)for(let y=158;y>=46;y-=.5)m.dig(px(y)-sd*Math.sin((y-46)/112*PI*2)**2*26,y,4,.9);if(n==8)for(let y=150;y>44;y-=21)m.dig(px(y),y,9.6,.6);for(const y of[158,128,104,66,46])m.dig(px(y),y,10,1.4);const B=[[150,1],[136,-1],[116,1],[72,-1],[58,1],[44,-1]].map(([y,s],i)=>{const a=[px(y),y],p=[clamp(a[0]+s*(26+r()*10),18,N-19),y-3+r()*6];m.way(a,p,3.2,3);m.dig(...p,8.6,1.2);m.add(i%3==2?'shrine':'chest',p[0],p[1]-2,{i:90+i});m.add('prop',p[0]+3,p[1]-3,{im:['rhut0','rbel','rms0'][i%3],ht:1});return p});
+function a3Wild(n){const r=rng(5200+(S.a.seed%97)),m=a3Base(n,r),sd=S.a.seed%2?1:-1,Y0=n==6?122:172,Y1=28,px=y=>98+sd*(Math.sin((y-Y1)*.048)*30+Math.sin((y-Y1)*.13)*6),TY=88;m.town=1;m.wd=n;m.cx=m.cy=-99;
+ for(let y=Y0;y>=Y1;y-=.5)m.dig(px(y),y,n>7?4.3+Math.sin(y*.3)*.7:5.6+Math.sin(y*.34)*1.1,.9);if(n==7)for(let y=158;y>=46;y-=.5)m.dig(px(y)-sd*Math.sin((y-46)/112*PI*2)**2*26,y,4,.9);if(n==8)for(let y=150;y>44;y-=21)m.dig(px(y),y,9.6,.6);for(const y of[158,128,104,66,46])if(y<Y0)m.dig(px(y),y,10,1.4);const B=[[150,1],[136,-1],[116,1],[72,-1],[58,1],[44,-1]].filter(q=>q[0]<Y0).map(([y,s],i)=>{const a=[px(y),y],p=[clamp(a[0]+s*(26+r()*10),18,N-19),y-3+r()*6];m.way(a,p,3.2,3);m.dig(...p,8.6,1.2);m.add(i%3==2?'shrine':'chest',p[0],p[1]-2,{i:90+i});m.add('prop',p[0]+3,p[1]-3,{im:['rhut0','rbel','rms0'][i%3],ht:1});return p});
  for(let y=TY-3;y<=TY+3;y++)for(let x=4;x<N-4;x++)if(n==6&&!S.a.tw3&&Math.abs(x-px(TY))<22)m.g[y*N+x]=m.g[y*N+x]?2:0;const T3=[];for(let i=0;i<N*N;i++)if(m.g[i]==2){m.g[i]=1;T3.push(i)}m.T3=T3;if(n==6&&!S.a.tw3){m.add('a3t',px(TY),TY+3.4);for(const[a,b,k]of[[-6,1,0],[-2.4,-.6,1],[1.4,.8,0],[5,-.4,1],[8.6,1,0],[-9.6,0,1],[11.4,.4,0],[-12,.8,0],[-.4,2.2,0],[3.2,2.4,1],[-4.2,2.6,1]])m.obj.push({k:'prop',x:px(TY)+a,y:TY+b,im:'thn'+k,th:1})}
  a3Lz(m,px(Y1),Y1,18,1);const ex=[px(Y1),Y1];m.dig(...ex,7,1);m.blk(ex[0]-1,ex[1]-3,3,2);m.add('went',ex[0],ex[1]-1.5,{n});for(const s of[-3.4,3.4]){m.add('torch',ex[0]+s,ex[1]+1.5);m.add('drd',ex[0]+s*1.4,ex[1]+2,{v:s>0?2:0,dir:2})}for(const s of[-6,6])m.add('prop',ex[0]+s,ex[1]-2,{im:'dtow',ht:1});for(let k=-9;k<=9;k++)if(Math.abs(k)>2)m.add('prop',ex[0]+k*1.05,ex[1]-2.4,{im:'dpl'});
- m.start={x:(px(Y0)|0)+.5,y:Y0+.5};m.ex={x:ex[0],y:ex[1]};for(let y=160;y>38;y-=9)if(Math.abs(y-TY)>7)a2Pack(m,r,px(y),y,3+(r()*2|0),r()<.16,-1);for(const p of B)a2Pack(m,r,p[0],p[1]+2,4,0,-1);for(const o of m.mobs)o.id='w'+n+'_'+o.id;a3Fin(m,r,1,(i,r)=>{if(n==8&&m.lz[i]!=1){m.wl[i]=(m.g[i+1]||m.g[i-1]||m.g[i+N]||m.g[i-N])&&r()<.10?1:0;return}if(m.lz[i]==3&&m.wl[i]&&m.wl[i]<4&&r()<.8)m.wl[i]=4});
+ m.start={x:(px(Y0)|0)+.5,y:Y0+.5};m.ex={x:ex[0],y:ex[1]};for(let y=Y0-12;y>38;y-=9)if(Math.abs(y-TY)>7)a2Pack(m,r,px(y),y,3+(r()*2|0),r()<.16,-1);for(const p of B)a2Pack(m,r,p[0],p[1]+2,4,0,-1);for(const o of m.mobs)o.id='w'+n+'_'+o.id;a3Fin(m,r,1,(i,r)=>{if(n==8&&m.lz[i]!=1){m.wl[i]=(m.g[i+1]||m.g[i-1]||m.g[i+N]||m.g[i-N])&&r()<.10?1:0;return}if(m.lz[i]==3&&m.wl[i]&&m.wl[i]<4&&r()<.8)m.wl[i]=4});
  if(!S.a.tw3)for(const i of T3){m.g[i]=0;m.wl[i]=4}return m}
 const a3Ph=()=>!A3()||S.tw!=7?0:S.a.fin?2:S.a.n==6&&!S.a.ph?1:0,a3Pl=()=>A4()&&a4Ph()?'Караван у ребрах':[0,'Тала дорога','Аванпост друїдів'][a3Ph()],W3N=()=>(S.a.w3||[]).filter(Boolean).length;
-function a3Thaw(){const r=rng(7300+(S.a.seed%97)),m=a3Base(6,r),sd=S.a.seed%2?1:-1,px=y=>98+sd*(Math.sin((y-24)*.043)*28+Math.sin((y-24)*.12)*6),Y0=26,Y1=170;m.town=1;m.wd=6;m.cx=m.cy=-99;for(let y=Y0;y<=Y1;y+=.5)m.dig(px(y),y,6+Math.sin(y*.3)*1.2,.9);for(const y of[26,58,92,126,158,170])m.dig(px(y),y,10,1.4);
- const W=[[52,-1],[90,1],[128,-1]].map(([y,s])=>{const a=[px(y),y],p=[clamp(a[0]+s*(30+r()*8),20,N-21),y+4];m.way(a,p,4,3);m.dig(...p,9.4,1.2);return p});W.forEach((p,i)=>m.add('a3w',p[0],p[1],{i}));m.blk(W[1][0]-4,W[1][1]-4,3,3);m.add('prop',W[1][0]-2.6,W[1][1]-2.8,{im:'rhut0',ht:1});for(const[a,b,i]of[[2.4,-1.6,1],[-2.4,1.2,0],[1.4,2.4,1]])m.add('prop',W[2][0]+a,W[2][1]+b,{im:'rms'+i});
- for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(y+(fbm(x*.07,y*.07,77)-.5)*26<160)m.lz[y*N+x]=3;const ex=[px(Y1),Y1+4];m.dig(...ex,6);m.add('a3x',ex[0],ex[1],{});for(const s of[-4,4])m.add('torch',ex[0]+s,ex[1]-1);[[70,1],[110,-1],[150,1]].forEach(([y,s],i)=>{const p=[clamp(px(y)+s*24,20,N-21),y];m.way([px(y),y],p,3.2,2);m.dig(...p,7,1);m.add(i==1?'shrine':'chest',p[0],p[1],{i:80+i})});
- m.start={x:px(Y0),y:Y0+.5};m.ex={x:ex[0],y:ex[1]};for(let y=46;y<164;y+=11){const n=m.mobs.length;a2Pack(m,r,px(y),y,3+(r()*2|0),r()<.14,-2);if(y<140)for(const o of m.mobs.slice(n))o.k='wolf'}for(const o of m.mobs)o.id='t'+o.id;return a3Fin(m,r,1,(i,r)=>{if(m.lz[i]==3&&m.wl[i]==2&&r()<.35)m.wl[i]=1})}
+function a3Thaw(){const r=rng(7300+(S.a.seed%97)),m=a3Base(6,r),sd=S.a.seed%2?1:-1,px=y=>98+sd*(Math.sin((y-24)*.043)*28+Math.sin((y-24)*.12)*6),Y0=26,Y1=116;m.town=1;m.wd=6;m.cx=m.cy=-99;for(let y=Y0;y<=Y1;y+=.5)m.dig(px(y),y,6+Math.sin(y*.3)*1.2,.9);for(const y of[26,54,84,108,116])m.dig(px(y),y,10,1.4);
+ const W=[44,68,94].map(y=>{const p=[px(y),y];m.dig(...p,9.4,1.2);return p});W.forEach((p,i)=>m.add('a3w',p[0],p[1],{i}));m.blk(W[1][0]-4,W[1][1]-4,3,3);m.add('prop',W[1][0]-2.6,W[1][1]-2.8,{im:'rhut0',ht:1});for(const[a,b,i]of[[2.4,-1.6,1],[-2.4,1.2,0],[1.4,2.4,1]])m.add('prop',W[2][0]+a,W[2][1]+b,{im:'rms'+i});
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(y+(fbm(x*.07,y*.07,77)-.5)*26<106)m.lz[y*N+x]=3;const ex=[px(Y1),Y1+4];m.dig(...ex,6);m.add('a3x',ex[0],ex[1],{});for(const s of[-4,4])m.add('torch',ex[0]+s,ex[1]-1);[[56,1],[82,-1],[104,1]].forEach(([y,s],i)=>{const p=[clamp(px(y)+s*17,20,N-21),y];m.way([px(y),y],p,3.2,2);m.dig(...p,7,1);m.add(i==1?'shrine':'chest',p[0],p[1],{i:80+i})});
+ m.start={x:px(Y0),y:Y0+.5};m.ex={x:ex[0],y:ex[1]};for(let y=52;y<112;y+=11){const n=m.mobs.length;a2Pack(m,r,px(y),y,3+(r()*2|0),r()<.14,-2);if(y<96)for(const o of m.mobs.slice(n))o.k='wolf'}for(const o of m.mobs)o.id='t'+o.id;return a3Fin(m,r,1,(i,r)=>{if(m.lz[i]==3&&m.wl[i]==2&&r()<.35)m.wl[i]=1})}
 function a3Calm(){const r=rng(8800),m=a3Base(8,r),cp=[98,98];m.town=1;m.lz.fill(1);for(let k=0;k<4;k++){const a=k*PI/2+PI/4;m.way(cp,[cp[0]+Math.cos(a)*58,cp[1]+Math.sin(a)*58],3.6,3);m.dig(cp[0]+Math.cos(a)*56,cp[1]+Math.sin(a)*56,9,1.2)}a3Camp(m,...cp,r,[0,1,2,3].map(k=>k*PI/2+PI/4-(k>1?TAU:0)));for(let i=0;i<16;i++){const a=r()*TAU,R=6+r()*17,x=cp[0]+Math.cos(a)*R,y=cp[1]+Math.sin(a)*R;if(a2Free(m,x,y)&&m.obj.every(o=>Math.hypot(o.x-x,o.y-y)>2))m.add('drd',x,y,{v:i%3,dir:r()*8|0})}m.start={x:cp[0]+.5,y:cp[1]+16};m.ex={x:cp[0],y:cp[1]};a3Fin(m,r,1,(i,r)=>{if(m.wl[i]==4&&r()<.10)m.wl[i]=2});m.mobs=[];return m}
 const gtA3=genTown;genTown=function(){return A3()&&S.tw==7?[()=>a3Wild(S.a.n),a3Thaw,a3Calm][a3Ph()]():gtA3()};
 const THW=[['Квітка. Просто зі снігу.','І вона тепла. Наче всередині хтось живий.'],['Хата стоїть, піч холодна. А хліб на столі проріс.','Корінці тягнуться з нього до дверей. На південь.'],['Сліди. Босі. Багато.','Усі ведуть туди, звідки йде тепло. І жоден не повертається.']];
-function a3Find(o){const a=S.a;a.w3=a.w3||[0,0,0];if(a.w3[o.i])return;a.w3[o.i]=1;save();SN.lvl();P.goal=null;ring(o.x,o.y,3,'#ff9a50',.8);puff(o.x,o.y,'#ffb060',16,3,30);tkOpen({sp:S.p.cls,nm:CLS[S.p.cls].n,vx:hVox(),l:THW[o.i].map(t=>['h',t]),bt:[['Далі',()=>{TK=null;show('play');const n=W3N();if(n<3)note('Знайдено слідів тепла: '+n+' / 3','#ffc080');else{shake=.5;SN.boom();note('Тепло йде з півдня. Арка з коріння показує дорогу.','#ffd95e')}}]]})}
+function a3Find(o){const a=S.a;a.w3=a.w3||[0,0,0];if(a.w3[o.i])return;a.w3[o.i]=1;save();SN.know();ring(o.x,o.y,3,'#ff9a50',.8);puff(o.x,o.y,'#ffb060',16,3,30);THW[o.i].forEach((t,k)=>later(k*3,()=>S.tw==7&&say(P,t,'#ffe0c0',2.8)))}
 /* --- вигляд землі --- */
 TH.push({bg:'#140705',amb:[116,82,70],fog:'#1c0a06'},{bg:'#160606',amb:[120,84,76],fog:'#200a08'},{bg:'#1c0a06',amb:[112,78,66],fog:'#2a0e06'});
 const srA3=surf;surf=function(t,u,v){if(t<6)return srA3(t,u,v);const f=fb(u*5,v*5,80,14),n=fb(u*1.5,v*1.5,24,3),p=fb(u*.5,v*.5,8,9);
@@ -6597,7 +6606,7 @@ const aiA3=a2Air;a2Air=function(n,LG){n>5&&n<9?a3Fly(n,LG):aiA3(n,LG)};
 const flA3=floorDraw;floorDraw=function(n,t,L){if(n==8){const wr=(v,m)=>((v%m)+m)%m;for(let i=0;i<9;i++){const q=glow(150+i%3*40,i%3?'#c8380a':'#ff9a30'),x=wr(hash(i,41)*LW*1.6-cam[0]*.4,LW*1.5)-LW*.2,y=wr(hash(i,42)*LH*1.6-cam[1]*.4,LH*1.5)-LH*.2;g.globalAlpha=.20+.06*Math.sin(T+i);g.drawImage(q,x-q.width/2|0,y-q.height/4|0,q.width,q.height*.6|0)}g.globalAlpha=.5;g.strokeStyle='#5a1c0c';for(let i=0;i<5;i++){const y0=wr(i*150-cam[1]*.5,750)-180;g.lineWidth=16-i*2;g.beginPath();for(let x=-20;x<=LW+20;x+=40)g.lineTo(x,y0+Math.sin((x+cam[0]*.5)*.008+i*2)*46);g.stroke()}g.globalAlpha=1}flA3(n,t,L)};
 /* --- що стоїть на карті --- */
 let A3C=null,A3P=[],A3W=8,A3Z=null;Object.assign(QNR,{a3w:2.4,a3x:.01,a3s:2,a3p:2.4,a3t:3,drd:.01});
-const nrA3=qNear;qNear=function(o){if(!A3())return nrA3(o);const a=S.a;return o.k=='a3s'?a.st==1&&!A3C&&!a.ch3.includes(o.i):o.k=='a3p'?!!A3C&&!a.ib[o.i]:o.k=='a3t'?!S.a.tw3:o.k=='drd'?0:o.k=='a3w'?!(a.w3||[])[o.i]:nrA3(o)};
+const nrA3=qNear;qNear=function(o){if(!A3())return nrA3(o);const a=S.a;return o.k=='a3s'?a.st==1&&!A3C&&!a.ch3.includes(o.i):o.k=='a3p'?!!A3C&&!a.ib[o.i]:o.k=='a3t'?!S.a.tw3:o.k=='drd'?0:o.k=='a3w'?0:nrA3(o)};
 const acA3=act;act=function(){const o=near;if(!A3()||!o||!/^a3/.test(o.k))return acA3();if(!qNear(o))return;const a=S.a;if(o.k=='a3w'){a3Find(o);return}
  if(o.k=='a3t'){P.goal=null;SN.ice();shake=.3;const f=()=>{show('play');a.tw3=1;save();for(const i of M.T3){M.g[i]=1;M.wl[i]=0;M.lz[i]=3}M.obj=M.obj.filter(q=>!q.th&&q!=o);FLC.m=null;flash=.8;shake=.8;SN.boom();SN.ice();kdSnd(2600,200,1,.3);for(let i=0;i<7;i++)later(i*.12,()=>{const y=o.y+1-i*1.3;for(let k=-2;k<3;k++)fx.push({k:'q',s:'ice',x:o.x+k*1.7,y,r:1.2,t:.9,m:.9});puff(o.x,y,'#d8f0ff',14,4,30);SN.ice()});mapBase();flT=0;later(1.3,()=>say(P,'Дорога! Поки не розтала.','#d8f0ff',2.4))};cine('a6t',f);return}
  if(o.k=='a3s'){A3C={i:o.i,t:48,m:48};a.ch3.push(o.i);SN.lvl();ring(o.x,o.y,2.6,'#c8ff90',.7);puff(o.x,o.y,'#c8ff90',18,3,30);note('Чисте насіння в тебе. Біжи до старого пня!','#c8ff90');for(let k=0;k<4;k++)later(.4+k*.2,()=>a3Rise(o.x+rnd(-5,5),o.y+rnd(-5,5)));return}
@@ -6607,7 +6616,7 @@ const a3Rise=(x,y,k)=>{if(sol(x,y)||sol(x+.3,y+.3)||sol(x-.3,y-.3))return;const 
 const qdA3=qDraw;qDraw=function(e,a,b,put,lit){if(!A3())return qdA3(e,a,b,put,lit);const A=S.a,d=Math.hypot(e.x-P.x,e.y-P.y),lb=(y,s,c)=>labels.push({x:a,y:b-y,s,c,o:e});
  if(e.k=='drd'){shd(e.x,e.y,.5);sprite('dn'+e.v,'idle',(T*4+e.x|0)%8,e.fd!=null&&e.ft>T?e.fd:e.dir,e.x,e.y);lit(a,b-22,54,'#a0e070');return 1}
  if(e.k=='a3w'){const on=(A.w3||[])[e.i],v=.5+.5*Math.sin(T*3+e.i);if(e.i==0)put(ob('rfl1'));else if(e.i==2)put(ob('rfl0'));if(!on){lit(a,b-20,150+v*30,'#ff8a40');ell(e.x,e.y,1.2+v*.2,'#ffb060',2);for(let i=0;i<9;i++){const u=(T*.4+hash(i,e.i))%1;g.globalAlpha=1-u;g.fillStyle='#ffb060';g.fillRect(a+Math.sin(i*3+T)*18|0,b-10-u*60|0,2,2)}g.globalAlpha=1;if(d<12)lb(e.i==1?40:64,'Слід тепла','#ffc080')}return 1}
- if(e.k=='a3x'){put(ob('rarc'));const on=W3N()>2;lit(a,b-40,on?230:70,'#ff7a30');if(d<13)lb(140,on?'Дорога на південь':'Далі темно. Шукай сліди тепла',on?'#ffd090':'#b09a88');return 1}
+ if(e.k=='a3x'){put(ob('rarc'));const on=1;lit(a,b-40,on?230:70,'#ff7a30');if(d<13)lb(140,on?'Дорога на південь':'',on?'#ffd090':'#b09a88');return 1}
  if(e.k=='went'){put(ob('dgate'));lit(a,b-60,230,'#b0ff80');lit(a,b-20,120,'#ffd080');labels.push({x:a,y:b-128,s:'Аванпост друїдів',c:'#e0ffc0'});return 1}
  if(e.k=='a3t'){lit(a,b-20,130,'#ff7a30');if(d<9)lb(70,'Стіна заростей','#ffb080');return 1}
  if(e.k=='a3s'){if(A.ch3.includes(e.i))return 1;put(ob('pod'),Math.sin(T*2+e.i)*1.5);lit(a,b-22,120+Math.sin(T*3)*14,'#ffd060');for(let i=0;i<8;i++){const u=(T*.4+hash(i,e.i))%1;g.globalAlpha=1-u;g.fillStyle='#d8ff90';g.fillRect(a+Math.sin(i*3+T)*14|0,b-20-u*44|0,2,2)}g.globalAlpha=1;if(d<10)lb(54,'Стручок із насінням','#d8ff90');return 1}
@@ -6700,8 +6709,8 @@ function a3Bye(){tkOpen({sp:'dn1',nm:NPC.dn1.n,vx:'dn1',l:[['b','Тихо. Чу�
 function a3Sky(){const f=S.a.ft;if(!f)return a3Say([['b','Спершу поговори з нею. Вона чекала сорок років, я зачекаю хвилину.']],[['Гаразд',()=>{TK=null;show('play')}]]);if(f>1)return a3Say([['b','Далі шлях ще не відкрито. Відпочинь. Тут уперше є де.']],[['Бувай',()=>{TK=null;show('play')}]]);a3Say([['b','Гарно тут. Я вже й забув, що буває гарно.'],['h','Ти кажеш це так, наче зараз буде погана новина.'],['b','Він кричав, коли ти рубав корінь. А тепер замовк.'],['h','Може, здох?'],['b','Ні. Він шукає.'],['b','І щойно знайшов. Подивися вгору.',1]],[['Подивитися вгору',()=>{TK=null;show('play');P.goal=null;shake=1;flash=.4;SN.boom();kdDrone(38,5,.3);S.a.ft=2;save();later(1.4,()=>{shake=1;SN.boom()});later(2.6,()=>cine('a3end',a3End))}]])}
 function a3End(){S.done=1;S.p.acts=3;S.a.ft=2;save();msg('Він тебе побачив','Далі буде. Рівень '+S.p.lv+', убито ворогів: '+S.p.kills+'.',[['Лишитися в таборі',()=>show('play')],...((S.df||0)<2?[[DFN[(S.df||0)+1]+': пройти ще раз',()=>{S.df=(S.df||0)+1;S.done=0;newArea(0);S.p.fl=S.p.flm;S.p.ml=S.p.mlm;enter();note('Вороги стали сильніші, а здобич краща')}]]:[]),['У меню',menu]])}
 const a3New=n=>{S.done=0;newArea(n);Object.assign(S.a,{q:3,qx:1,sqd:0,st:0,bn:[0,0,0],ib:[0,0,0],mr:[0,0,0],ch3:[]});S.p.fl=S.p.flm;S.p.ml=S.p.mlm;S.a.ret=null};
-const goA3=a2Go;a2Go=function(n){if(n<6)return goA3(n);a3Load(()=>{a3New(n);if(self.BOT)S.tw=0;else S.tw=7;if(!S.tw){const m=genArea(n,S.a.seed);S.a.rs=self.BOT?[m.start.x,m.start.y]:[m.cx+.5,m.cy+2.4]}save();cine('a'+n,()=>{enter();if(self.BOT)return;if(n==6){banner={t:3.6,a:'Тала дорога',b:'Сніг тане. Знайди, звідки йде тепло'};later(1.6,()=>say(P,'Краплі. Тут справді тане.','#e0f0ff',3));later(6,()=>say(P,'Духу? Ні. Кільце досі мовчить.','#d8c8ff',2.6))}else{jgLand();later(5.4,()=>say(P,n==7?'Медом пахне. Дуже сильно пахне.':'Земля гойдається. Це не земля. Це корінь.','#ffe0c0',3))}})});if(!a3Rd())note('Завантажую третій акт: '+a3Pc()+'%')};
-setInterval(()=>{if(self.BOT||!P||!S||mode!='play'||a3Ph()!=1||W3N()<3||P.hp<=0||!M)return;const o=M.obj.find(o=>o.k=='a3x');if(!o||Math.hypot(o.x-P.x,o.y-P.y)>2.4)return;S.a.ph=1;S.a.dead=[];S.a.ch=[];save();SN.boom();cine('a6c',()=>{enter();banner={t:3.6,a:WLT[6][0],b:WLT[6][1]};later(1.6,()=>say(P,'Тепло. Уперше за весь шлях тепло. І це мені не подобається.','#ffe0c0',3.4))})},120);
+const goA3=a2Go;a2Go=function(n){if(n<6)return goA3(n);a3Load(()=>{a3New(n);if(self.BOT)S.tw=0;else S.tw=7;if(!S.tw){const m=genArea(n,S.a.seed);S.a.rs=self.BOT?[m.start.x,m.start.y]:[m.cx+.5,m.cy+2.4]}save();cine('a'+n,()=>{enter();if(self.BOT)return;if(n==6){banner={t:3.6,a:'Тала дорога',b:'Сніг тане. Іди за теплом'};later(1.6,()=>say(P,'Краплі. Тут справді тане.','#e0f0ff',3));later(6,()=>say(P,'Духу? Ні. Кільце досі мовчить.','#d8c8ff',2.6))}else{jgLand();later(5.4,()=>say(P,n==7?'Медом пахне. Дуже сильно пахне.':'Земля гойдається. Це не земля. Це корінь.','#ffe0c0',3))}})});if(!a3Rd())note('Завантажую третій акт: '+a3Pc()+'%')};
+setInterval(()=>{if(self.BOT||!P||!S||mode!='play'||a3Ph()!=1||P.hp<=0||!M)return;const w=M.obj.find(o=>o.k=='a3w'&&!(S.a.w3||[])[o.i]&&Math.hypot(o.x-P.x,o.y-P.y)<4.5);if(w)a3Find(w);const o=M.obj.find(o=>o.k=='a3x');if(!o||Math.hypot(o.x-P.x,o.y-P.y)>2.4)return;S.a.ph=1;S.a.dead=[];S.a.ch=[];save();SN.boom();cine('a6c',()=>{enter();banner={t:3.6,a:WLT[6][0],b:WLT[6][1]};later(1.6,()=>say(P,'Тепло. Уперше за весь шлях тепло. І це мені не подобається.','#ffe0c0',3.4))})},120);
 // у табір уперше: брама, друїди, а тоді дух
 const inA3_=a2In;a2In=function(){if(!A3()||S.a.inn||S.a.n>6){inA3_();if(A3()&&S.a.n>6)later(3.8,()=>note('Поговори з духом. Він уже знає, що далі.','#c0a0ff'));return}S.a.inn=1;cine('a6b',()=>{inA3_();later(3.8,()=>note('Дух чекає біля вогню.','#c0a0ff'))})};
 // за крок від аванпосту з порталу вилазить рука духа й забирає героя до безодні
@@ -6737,11 +6746,11 @@ const tsA3=testP;testP=function(){const w=adT=='Акт III';if(w)adT='Сила';
  const q=(n,o,tw)=>()=>{SN.ui();a3Load(()=>{a3New(n);Object.assign(S.a,o||{});S.p.acts=Math.max(2,S.p.acts||0);S.p.rg=S.p.pr=S.p.kd=S.p.wk=1;S.a.inn=1;S.tw=tw||0;show('play');if(!tw)a2In();else enter()});if(!a3Rd())note('Завантажую третій акт: '+a3Pc()+'%')};
  for(const b of[...['Жабород','Блекота','Полоз'].map((s,i)=>mk(tr('Бос')+': '+tr(s),q(i+6,{st:2},2),'#ff9a8a')),...[6,7,8].map(n=>mk(AREA[n].n,q(n),'#ffc090')),mk('Тала дорога',()=>{SN.ui();a2Go(6)},'#bfe6ff'),...[6,7,8].map(n=>mk(WLT[n][0],()=>{SN.ui();a3Load(()=>{a3New(n);S.a.ph=1;S.tw=7;enter()})},'#ffc090')),mk('Завдання виконано',()=>{SN.ui();if(!A3()){note('Спершу зайди в третій акт');return}Object.assign(S.a,{bn:[1,1,1],ib:[1,1,1],mr:[1,1,1],st:2});save();show('play');note('Бос чекає. Дорогу видно на мапі.')}),mk('Кінець акту',()=>{SN.ui();a3Load(()=>{a3New(8);S.a.bd=1;S.a.pu=2;S.a.fin=1;S.tw=7;show('play');enter()})})])box.append(b)};
 /* стрілка тримається однієї цілі, поки її не виконано: інакше на півдорозі вона стрибає між двома */
-const glX=goal_;goal_=function(){return S&&S.tw==2&&S.a.n==5&&S.a.bd&&M?M.obj.find(o=>o.k=='a2x')||null:S&&P&&M&&S.tw==2&&!S.a.bd&&!boss?es.find(e=>e.d.boss&&e.hp>0)||null:glX()};const qtX=qText;qText=function(){return S.tw==2&&S.a.n==5&&S.a.xo?'Знайди вихід із палацу':qtX()};
+const glX=goal_;goal_=function(){return S&&S.tw==2&&S.a.n==5&&S.a.bd&&M?M.obj.find(o=>o.k=='a2x')||null:S&&P&&M&&S.tw==2&&!S.a.bd&&!boss?es.find(e=>e.d.boss&&e.hp>0)||null:glX()};const qtX=qText;qText=function(){return S.tw==2&&S.a.n==5&&S.a.xo?'Зайди в тріщину':qtX()};
 let gKp=null,gKs='';const glK=goal_;goal_=function(){const c=glK();if(!S||!P||S.tw||!c||c.hp!=null||!/^(a2|a3|shard)/.test(c.k||'')){gKp=null;return c}const a=S.a,s=[a.n,a.seed,a.sh,a.bn,a.ib,a.mr,a.ch3,a.st,!!(typeof A3C!='undefined'&&A3C)].join('/');
  if(gKp&&gKs==s&&gKp!=c&&M.obj.includes(gKp)&&Math.hypot(gKp.x-P.x,gKp.y-P.y)<Math.hypot(c.x-P.x,c.y-P.y)+45)return gKp;gKp=c;gKs=s;return c};
 /* після боса в завданні завжди видно, що робити далі */
-const qkZ=qTrack;qTrack=function(){const R=qkZ();if(!S||!M||S.tw!=2||S.a.n<3||!S.a.bd||!R.length)return R;const x=JG?'Стрибай у портал':M.obj.some(o=>o.k=='a2x')?'Знайди вихід із палацу':'';if(x&&!R[0].l.some(q=>q.x==x))R[0].l.push({x});return R};
+const qkZ=qTrack;qTrack=function(){const R=qkZ();if(!S||!M||S.tw!=2||S.a.n<3||!S.a.bd||!R.length)return R;const x=JG?'Стрибай у портал':M.obj.some(o=>o.k=='a2x')?'Зайди в тріщину':'';if(x&&!R[0].l.some(q=>q.x==x))R[0].l.push({x});return R};
 // самоцвіт уже взято, а нагороду ще ні (гру закрили посеред сцени): просто йдемо далі
 const spZ=a2Spir;a2Spir=function(){if(S.a.pu==1&&S.a.gt==S.a.n+1){a2Next();return}return spZ()};
 
@@ -6749,6 +6758,16 @@ const spZ=a2Spir;a2Spir=function(){if(S.a.pu==1&&S.a.gt==S.a.n+1){a2Next();retur
 const bdK=body_;body_=function(i,sm){return bdK(i,sm)+(i&&!i.un?kbL(i):'')};
 const cvK=conv;conv=function(s){const r=cvK(s);if(r&&r.p&&!r.p.bv){const p=r.p;p.bv=2;const n=p.at.reduce((a,b)=>a+b,0)+p.ap;p.at=p.at.map(v=>Math.floor(v/2));p.ap=Math.max(0,Math.ceil(n/2)-p.at.reduce((a,b)=>a+b,0));p.pv=(p.pv||[]).slice(0,Math.max(0,p.lv-1));p.xp=Math.min(p.xp,need(p.lv)-1)}return r};
 const nhK=newHero;newHero=function(c){const h=nhK(c);h.bv=2;return h};
+
+/* --- кінець третього акту: ліс оживає під ногами, друїди озиваються, у небо летять ліхтарі --- */
+const FRL=['Дерева знову дихають. Чуєш?','Сорок років я не чув тут пташки.','Проходь, проходь. Тебе чекає Ясна.','Він живий! Старий ліс живий!','Дай хоч глянути на того, хто це зробив.'];
+let frT=0,frL=0;setInterval(()=>{if(self.BOT||!S||!P||!M||DEMO||mode!='play'||a3Ph()!=2||JG)return;frT++;
+ // за героєм розквітає земля
+ if(P.mv&&!calm&&frT%2==0)for(let i=0;i<5;i++){const a=rnd(0,TAU),r=rnd(.5,2.4);fx.push({k:'p',x:P.x+Math.cos(a)*r,y:P.y+Math.sin(a)*r,z:2,vx:0,vy:0,vz:rnd(14,34),c:pick(['#ffd95e','#a8f070','#ff9ac0','#e8ffc0']),t:1.4,b:3})}
+ if(P.mv&&frT%5==0){ring(P.x,P.y,1.7,'#a8f070',.7);(M.dec=M.dec||[]).push([P.x+rnd(-1.6,1.6),P.y+rnd(-1.6,1.6),pick(['tuft','fern']),0])}
+ for(const o of M.obj)if(o.k=='drd'&&Math.hypot(o.x-P.x,o.y-P.y)<4.6){o.dir=dirOf(P.x-o.x,P.y-o.y);if(!o.sd_&&frT>frL){o.sd_=1;frL=frT+22;say(o,FRL[S.a.fl_=((S.a.fl_==null?-1:S.a.fl_)+1)%5],'#e8ffc0',3)}}
+ // після розмови з Ясною: ліхтарі
+ if(S.a.ft&&fx.length<260)for(let i=0;i<(calm?1:3);i++)fx.push({k:'p',x:P.x+rnd(-11,11),y:P.y+rnd(-9,9),z:rnd(0,20),vx:rnd(-.2,.2),vy:0,vz:rnd(30,60),c:pick(['#ffb040','#ffe080','#ff8a30']),t:3.2,b:4})},130);
 </script><script>// Четвертий акт, Hollow Dawn: пустеля, де згнив навіть пісок. Замість сонця над нею його око.
 const A4=()=>!!(S&&S.a&&S.a.n>8),A4I=()=>S.a.n-9,CR4=25;
 /* --- малюнки --- */
@@ -7107,7 +7126,7 @@ const mvH=move;move=function(o,dx,dy,r,fly){if(o!==P||DEMO||fly||!P||P.leap||!es
 const goH=go;go=function(e,x,y,v,dt){if(!DEMO&&P&&!e.d.boss&&e.d.ai!='r'&&!e.d.fly){const d=Math.hypot(P.x-e.x,P.y-e.y);if(d<5&&d>e.r+.6){for(const z of es){if(z==e||z.hp<=0||z.st=='idle')continue;const a=z.x-e.x,b=z.y-e.y,l=Math.hypot(a,b);if(l<(e.r+z.r)*1.35&&(a*x+b*y)/(l||1)>.55&&Math.hypot(P.x-z.x,P.y-z.y)<d){const s=(e.sd*10|0)&1?1:-1,c=Math.cos(1.05),q=Math.sin(1.05)*s;[x,y]=[x*c-y*q,x*q+y*c];v*=1.12;break}}}}return goH(e,x,y,v,dt)};
 /* --- боси --- */
 const HB={dm:1.45,cd:.65,mob:1.12};
-const mkH=mkMob;mkMob=function(m){const e=mkH(m);if(!DEMO){if(e.d.boss)e.dm*=S&&S.a&&S.a.n<3&&S.tw!=8?1.25:HB.dm;else if(!['knot','orb4','bud','hrt'].includes(e.k)){e.dm*=HB.mob;e.v*=1.06}}return e};
+const mkH=mkMob;mkMob=function(m){const e=mkH(m);if(!DEMO){if(e.d.boss)e.dm*=S&&S.a&&S.a.n<3&&S.tw!=8?1.25:HB.dm;else if(!['knot','orb4','bud','hrt'].includes(e.k)){if(S&&S.a&&S.a.n>2){e.dm*=HB.mob;e.v*=1.06}else e.dm*=.86}}return e};
 const HP_={mb1:['fan','rain','ring'],mb2:['ring','seek','cross'],king:['spiral','wall','fan','cross'],grimar:['wall','fan','split'],mord:['ring','ring2','cross'],stuj:['spiral','split','wall','seek'],toad:['split','rain','fan'],blekota:['cross','seek','ring2'],poloz:['wall','rain','split','fan'],scarab:['ring','split','rain'],blind:['seek','cross','spiral'],keeper:['wall','ring2','split','spiral']},HC={mb1:'#b8f040',mb2:'#7affd0',king:'#ff5a7a',grimar:'#8ad8ff',mord:'#ffd070',stuj:'#d8f0ff',toad:'#ffb040',blekota:'#ffb0c0',poloz:'#ff8a40',scarab:'#ff7a50',blind:'#ff5a58',keeper:'#ffb070'};
 function volley(e,k,ph){const c=HC[e.k]||'#ff6a50',D=e.dm*.42,A=M.ar||{x:e.x,y:e.y,R:16},o=(q,x)=>({c:x||c,d:D,r:.28,...q}),aim=()=>Math.atan2(P.y-e.y,P.x-e.x),ok=()=>e.hp>0&&!(e.tr>0)&&mode=='play'&&pr_.length<170;SN.atk();
  // кожен візерунок має прогалину: від нього можна ухилитися
@@ -7124,6 +7143,13 @@ const bsH=bossAI;bossAI=function(e,dt,dx,dy,d,sl,dm){const r=bsH(e,dt,dx,dy,d,sl
  if(e.tr>0||e.stn>0||e.sn>0||e.dv>0||e.gz>0||e.bm>0||e.sr>0||e.gu>0||e.sp3>0||e.hz||e.al&&e.al<.4||e.vu>T)return r;
  if((e.vq=(e.vq==null?2.4:e.vq)-dt)<=0){const L=HP_[e.k];if(L){e.vn=((e.vn==null?-1:e.vn)+1)%L.length;volley(e,L[e.vn],ph);e.vq=(ph?2.4:3.1)*rnd(.9,1.15)}else e.vq=9}
  return r};
+
+/* --- застряг і гинеш? смерть дає трохи міцності, доки не здолаєш боса цього краю --- */
+const htH=hurt;hurt=function(d,src){return htH(DEMO||!S.a||!S.a.dt_?d:d*(1-Math.min(.45,S.a.dt_*.09)),src)};
+let dtW=0;setInterval(()=>{if(!S||!P||DEMO||!S.a)return;if(S.a.bd){S.a.dt_=0;return}if(P.hp<=0){if(!dtW){dtW=1;S.a.dt_=(S.a.dt_||0)+1}}else{if(dtW&&S.a.dt_>1&&mode=='play')note('Кільце тримає тебе міцніше: шкода менша на '+Math.round(Math.min(.45,S.a.dt_*.09)*100)+'%','#c0a0ff');if(mode=='play')dtW=0}},200);
+
+/* --- жодних живих мерців: на півночі замість них крижані уламки й вовки --- */
+const mkZ=mkMob;mkMob=function(m){if(m.k=='mrz'){const e=mkZ({...m,k:'sgol'});e.hp=e.mx=e.mx*1.8;e.dm*=1.15;return e}return mkZ(m.k=='sghl'?{...m,k:'iwolf'}:m)};BSC.sgol=35;
 </script><script>// «Хто я?» Після третього акту в розмові з духом інколи збоїть одне питання. Воно веде туди, де нема ні кольору, ні імен.
 const WHO_ON=0;// 1: питання з'являється у всіх; 0: лише з адмінки, поки завдання не схвалено
 // перша відповідь правильна, на екрані вони перемішані
