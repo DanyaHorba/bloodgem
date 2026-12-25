@@ -26,7 +26,7 @@ const drJ=draw;draw=function(){if(JG&&JG.tn&&!DEMO){const u=JG.t-JT[3],ice=JG.ic
   const br=clamp((u-1.3)/.9,0,1);KTC=br>.3?'#5ab0f0':null;KTT=()=>jgText(u);kdTunnel(u<2.6?u%1.7:1+(u-2.6)*.05);KTC=KTT=null;return}drJ()};
 function jgText(u){const W=tx.width,H=tx.height,k=tx.k;q.textAlign='center';const line=(s,y,F,c,a,sh)=>{if(a<=0)return;q.globalAlpha=Math.min(1,a);q.font=`${F}px ${FNT}`;const x=W/2+(sh?rnd(-sh,sh)*k:0);q.lineWidth=F*.2;q.strokeStyle='#000';q.strokeText(tr(s),x,y);q.fillStyle=c;q.fillText(tr(s),x,y)};
  const win=(a,b)=>Math.min((u-a)*5,(b-u)*5);
- line('Тримайся мого голосу. Я поруч.',H*.2,24*k,'#d8c8ff',win(.15,1.25));line('Щось не так... я тебе не...',H*.2,24*k,'#c8b8ff',win(1.35,2.1),3);line('Нащад',H*.2,24*k,'#a8c8ff',win(2.15,2.5),7);
+ line('Тримайся мого голосу. Я поруч.',H*.2,24*k,'#d8c8ff',win(.15,1.25));line('Щось не так... я тебе не...',H*.2,24*k,'#c8b8ff',win(1.35,2.1),3);line('Не відпус',H*.2,24*k,'#a8c8ff',win(2.15,2.5),7);
  // зв'язок рветься: екран тріскає, наче лід
  if(u>2.2){const z=clamp((u-2.2)*4,0,1);q.globalAlpha=clamp((3.6-u)*1.2,0,1);q.strokeStyle='#e8f8ff';for(let i=0;i<13;i++){let a=i/13*TAU+hash(i,3)*.4,x=W/2,y=H/2;q.lineWidth=(3-i%3)*k;q.beginPath();q.moveTo(x,y);for(let j=0;j<8*z;j++){a+=(hash(i,j+9)-.5)*.7;const L=W*.09*(.6+hash(i,j+20));x+=Math.cos(a)*L;y+=Math.sin(a)*L*.7;q.lineTo(x,y)}q.stroke()}}
  if(u>2.7){const a=clamp((u-2.7)*2,0,1)*clamp((JL_-u)*2.4,0,1);q.globalAlpha=a*.3;q.fillStyle='#020610';q.fillRect(0,0,W,H);q.globalAlpha=a*.9;q.fillStyle='#fff';for(let i=0;i<60;i++){const X=(hash(i,1)*W+T*30*k*(1+hash(i,3)))%W,Y=(hash(i,2)*H+T*70*k*(1+hash(i,4)))%H,z=(1+hash(i,5)*2)*k;q.fillRect(X,Y,z,z)}}

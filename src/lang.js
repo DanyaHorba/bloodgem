@@ -1223,7 +1223,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 «Чую кров того, хто мене поховав. Отже, лишився нащадок.»|“I smell the blood of the one who buried me. So there is a descendant left.”
 «Лісник просив пробачення в дерев. Вони його вже не чують, вони гниють. А ти чомусь ні.»|“The Forester begged the trees for forgiveness. They no longer hear him, they are rotting. And you, somehow, are not.”
 «Ти досі не гниєш. Кров твого предка була такою ж упертою.»|“Still you do not rot. Your ancestor’s blood was just as stubborn.”
-Осколки сходяться, і корона знову ціла. На ній проступають літери. Це ім’я твого предка.|The shards come together and the crown is whole again. Letters rise upon it. It is the name of your ancestor.
+Осколки сходяться, і корона знову ціла. На ній проступають літери. Це ім’я короля.|The shards come together and the crown is whole again. Letters rise upon it. It is the king’s name.
 «Мої брами тут зачинено. Що ж, почуй ім’я, яке твій рід забув.»|“My gates here are shut. Very well. Hear the name your bloodline forgot.”
 «Я Морґраан, Отець Гнилі. Я згноїв сотню світів, і твій буде наступним.»|“I am Morgraan, Father of Rot. I have rotted a hundred worlds, and yours is next.”
 «Три камені тримають мою могилу відкритою. Один згас. Спробуй дістатися до решти, нащадку.»|“Three stones hold my grave open. One has gone out. Try to reach the others, descendant.”
@@ -1231,10 +1231,10 @@ K: вивчити перше вміння.|K: learn your first skill.
 Крізь кожен розлом він дихає на ліс. А тримає їх відкритими осколок корони, що сидить усередині.|He breathes on the forest through every rift. A shard of the crown inside each one holds it open.
 Лісника більше немає. Але гниль пішла у воду під лісом.|The Forester is gone. But the rot has seeped into the water under the forest.
 А бог?|And the god?
-Лежить і слухає. Хай чує, що нащадок іде.|He lies there and listens. Let him hear that the descendant is coming.
+Лежить і слухає. Хай чує, що ти йдеш.|He lies there and listens. Let him hear that you are coming.
 Щоб згнило все. Тоді він уже не буде сам.|For everything to rot. Then he will no longer be alone.
 Сотня світів до нашого вже згнила. Його треба вбити, а не поховати вдруге.|A hundred worlds before ours have already rotted. He must be killed, not buried a second time.
-Гниль тебе не бере. Ти нащадок того, хто його поховав, і другого такого немає.|The rot cannot take you. You are the descendant of the one who buried him, and there is no other.
+Гниль тебе не бере. Ритуал тебе не вбив, і другого такого немає.|The rot cannot take you. The ritual did not kill you, and there is no other like you.
 Розломи згаснуть. А з осколків коваль викує зброю, якої бог не чекає.|The rifts will die. And from the shards the blacksmith will forge a weapon the god does not expect.
 Бог, кажуть. Я з богами не торгую, вони не платять.|A god, they say. I do not trade with gods, they never pay.
 А гниль?|And the rot?
@@ -1243,9 +1243,9 @@ K: вивчити перше вміння.|K: learn your first skill.
 Ми тримали міст, нас було три сотні. А потім звідти дихнуло.|We held a bridge, three hundred of us. And then something breathed out of there.
 Залізо взялося іржею, а люди чорніли просто на очах.|The iron turned to rust, and men went black before my eyes.
 Той, хто лежить під нами. Цей камінь то шматок його серця.|The one who lies beneath us. That stone is a piece of his heart.
-Закрий брами. Погаси всі три камені. А тоді спустися до нього й доверши те, що почав твій предок.|Close the gates. Put out all three stones. Then go down to him and finish what your ancestor began.
+Закрий брами. Погаси всі три камені. А тоді спустися до нього й доверши те, що колись почав дух.|Close the gates. Put out all three stones. Then go down to him and finish what the spirit once began.
 Чому саме я?|Why me?
-Бо гниль тебе не бере. Ти нащадок того, хто поховав бога.|Because the rot cannot take you. You are the descendant of the one who buried the god.
+Бо гниль тебе не бере. Навіть ритуал тебе не вбив.|Because the rot cannot take you. Even the ritual did not kill you.
 А якщо я не впораюся?|And if I fail?
 Тоді згниє все. Іди вже, не лякай старого.|Then everything rots. Off you go, do not scare an old man.
 Бог під землею прокинувся, і світ гниє. Але гниль тебе не взяла. Ти нащадок того, хто його поховав.|The god beneath the earth has woken, and the world is rotting. But the rot did not take you. You are the descendant of the one who buried him.
@@ -1265,7 +1265,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Лігво гнилі|The Den of Rot
 Мертве лігво|The Dead Den
 Літописець|The Chronicler
-Молот предка|The Ancestor’s Hammer
+Старий молот|The Old Hammer
 Мідний дзвін|The Copper Bell
 Срібний дзвін|The Silver Bell
 Чорний дзвін|The Black Bell
@@ -1283,23 +1283,23 @@ K: вивчити перше вміння.|K: learn your first skill.
 Його ім’я я записав і одразу з’їв сторінку. Такі імена краще не залишати на столі.|I wrote down his name and ate the page at once. Names like that are best not left on a desk.
 То ти знаєш, як його звати?|So you know what he is called?
 Знаю. І він знає, що я знаю. Тому й клітка.|I do. And he knows that I know. Hence the cage.
-Розкажи про мого предка.|Tell me about my ancestor.
-Він не був героєм. Він був могильником. Просто одного разу яма виявилася завеликою.|He was no hero. He was a gravedigger. It is just that once the hole turned out too big.
-Твоя рука тримає зброю так само. Трохи криво.|Your hand holds a weapon the same way. A little crooked.
+Що ти пишеш про мене?|What do you write about me?
+Поки що мало. Ритуал тебе не вбив, і це вже цікаво.|Not much yet. The ritual did not kill you, and that is already interesting.
+І ще: зброю тримаєш трохи криво. Але сторінок у мене багато.|Also: you hold your weapon a little crooked. But I have plenty of pages.
 Як убити бога?|How do you kill a god?
 Так само, як і всіх: спершу забери в нього серце. У нього їх три. Одне в королівських грудях.|The same way as anyone: first take his heart. He has three. One is in the king’s chest.
 Нагорода: 2 очки вмінь|Reward: 2 skill points
 Нагорода: Літописець у таборі задарма впізнає всі речі|Reward: the Chronicler identifies all items in camp for free
-Нагорода: коваль викує зброю предка|Reward: the blacksmith forges your ancestral weapon
+Нагорода: коваль викує зброю печаті|Reward: the blacksmith forges the seal weapon
 Десь у Мертвому лісі гниль народжує потвор. Знайди лігво й убий усіх до останнього.|Somewhere in the Dead Forest the rot is breeding monsters. Find the den and kill every last one.
 У катакомбах замкнено Літописця. Клітку відчинять три дзвони, якщо вдарити в них у правильному порядку.|The Chronicler is locked in the catacombs. Three bells will open his cage if struck in the right order.
-Тюремник стереже молот твого предка в цитаделі. Здолай його й забери молот.|The Jailer guards your ancestor’s hammer in the citadel. Defeat him and take the hammer.
+Тюремник стереже в цитаделі старий молот. Здолай його й забери молот.|The Jailer guards an old hammer in the citadel. Defeat him and take the hammer.
 І ще одне. Десь у лісі є лігво, де гниль народжує потвор. Поки воно живе, ліс не очистити.|One more thing. Somewhere in the forest is a den where the rot breeds monsters. While it lives, the forest cannot be cleansed.
 Увійди туди й убий усіх. До останнього.|Go in and kill them all. Every last one.
 І ще одне. Десь там замкнено Літописця. Він єдиний, хто знає, як убити бога.|One more thing. The Chronicler is locked up down there. He alone knows how to kill a god.
 Клітку тримають три дзвони. Бий у такому порядку|Three bells hold the cage shut. Strike them in this order
 Помилишся, і прокинуться мертві.|Get it wrong and the dead will wake.
-І останнє. Коваль просить молот твого предка. Ним колись викували печать на могилі.|One last thing. The blacksmith asks for your ancestor’s hammer. It once forged the seal on the grave.
+І останнє. Коваль просить старий молот. Ним колись викували печать на могилі.|One last thing. The blacksmith asks for an old hammer. It once forged the seal on the grave.
 Молот стереже Тюремник. Він більший за двері, тож не розминетеся.|The Jailer guards the hammer. He is bigger than the door, so you will not miss him.
 Лігво вичищено|The den is cleared
 Убий усіх у лігві. Лишилося: |Kill everything in the den. Left: 
@@ -1307,8 +1307,8 @@ K: вивчити перше вміння.|K: learn your first skill.
 Літописця звільнено|The Chronicler is free
 Звільни Літописця з клітки|Free the Chronicler from the cage
 Звільни Літописця|Free the Chronicler
-Молот предка в тебе|You have the ancestor’s hammer
-Забери молот предка|Take the ancestor’s hammer
+Старий молот у тебе|You have the old hammer
+Забери старий молот|Take the old hammer
 Здолай Тюремника й забери молот|Defeat the Jailer and take the hammer
 Завдання виконано|Quest complete
 Нагорода старійшини|The Elder’s reward
@@ -1321,7 +1321,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Нарешті. Я вже почав писати на стіні пальцем.|At last. I had started writing on the wall with my finger.
 Ти Літописець?|Are you the Chronicler?
 Був. Тепер я ще й людина, яка дуже хоче супу.|I was. Now I am also a man who really wants soup.
-Ти маєш очі того, хто поховав бога. Я піду з тобою. Хтось мусить це записати.|You have the eyes of the one who buried the god. I will come with you. Someone has to write this down.
+Ритуал тебе не вбив. Я піду з тобою. Хтось мусить це записати.|The ritual did not kill you. I will come with you. Someone has to write this down.
 Ходімо в табір|Let us go to the camp
 Літописець чекатиме в таборі. Він задарма впізнає всі твої речі.|The Chronicler will wait in the camp. He identifies all your items for free.
 Тюремник ще живий. Молот не зрушити.|The Jailer still lives. The hammer will not budge.
@@ -1353,10 +1353,10 @@ K: вивчити перше вміння.|K: learn your first skill.
 Здолай короля Ратмора на його троні.|Defeat King Ratmor on his throne.
 Дійди до короля Ратмора.|Reach King Ratmor.
 IV. Прогнилий трон|IV. The Rotten Throne
-Коваль викував зброю предка|The blacksmith forged your ancestral weapon
+Коваль викував зброю печаті|The blacksmith forged the seal weapon
 Усі властивості сильніші на третину. Гнізд для каменів: |All properties are a third stronger. Gem sockets: 
-Викувати зброю предка|Forge the ancestral weapon
-«Нащадок»|“Descendant”
+Викувати зброю печаті|Forge the seal weapon
+«Печать»|“Seal”
 Закрий розлом|Close the rift
 Закрий розломи: |Close the rifts: 
 Закрий три розломи й забери осколки корони|Close three rifts and take the crown shards
@@ -1467,7 +1467,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Тримай. Мертвим фляги ні до чого.|Take this. The dead have no use for flasks.
 Літописець на волі. Тепер буде кому записати, чим усе скінчиться.|The Chronicler is free. Now someone can write down how it all ends.
 А тобі знадобиться більше сили.|And you will need more strength.
-Молот знову в руках твого роду. Добре.|The hammer is back in the hands of your bloodline. Good.
+Молот знову в руках, які знають, що з ним робити. Добре.|The hammer is back in hands that know what to do with it. Good.
 Останній подарунок перед королем.|The last gift before the king.
 Узяти подарунок|Take the gift
 Подарунок духа|Gift of the spirit
@@ -2164,7 +2164,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Має. Тримайся мого голосу, поки летиш. Не губи його.|It should. Hold on to my voice as you fall. Do not lose it.
 Мертвий берег|The Dead Shore
 Найсильніша зброя|Strongest weapon
-Нащад|Descend
+Не відпус|Don’t let g
 Не знаю. Мій погляд туди не сягає. Наче хтось зачинив двері зсередини.|I do not know. My sight does not reach there. As if someone had shut the door from inside.
 Ні. Там сто років зима. І там нічого не гниє.|No. It has been winter there for a hundred years. And nothing there rots.
 Ось він, палац. Міст до нього ледь тримається.|There it is, the palace. The bridge to it barely holds.
