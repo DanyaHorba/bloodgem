@@ -1,18 +1,18 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Перевірка перекату</title>
-<!-- ?n=0 край &l=en &w=642 вузьке вікно &pad=1 джойстик &free=1 без сценарію. Грає тимчасовим героєм у зібраній грі, збереження не чіпає. Підсумок у window.R і в заголовку -->
+<!-- ?n=0 край &l=en &w=642 вузьке вікно &pad=1 джойстик &free=1 без сценарію &stop=2 завмерти посеред другого перекату. Грає тимчасовим героєм у зібраній грі, збереження не чіпає. Підсумок у window.R і в заголовку -->
 <style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}</style><iframe id="f"></iframe>
 <script>
 const q=new URLSearchParams(location.search),f=document.getElementById('f'),n=+q.get('n')||0;if(q.get('w'))f.style.width=q.get('w')+'px';f.src='../../play.html?'+Date.now();
 f.onload=()=>setTimeout(()=>{const d=f.contentDocument,e=d.createElement('script');e.textContent=`
 save=()=>{};AK.cur='Т';${q.get('l')?`setLang('${q.get('l')}');`:''}window.ERR=[];addEventListener('error',e=>ERR.push(e.message));
 ${q.get('pad')?`window.pad={axes:[0,0,0,0],buttons:Array.from({length:18},()=>({pressed:false,value:0})),id:'Xbox 360 Controller (STANDARD GAMEPAD)',index:0,connected:true,mapping:'standard'};navigator.getGamepads=()=>[window.pad];`:''}
-{S={v:2,p:newHero('bar'),a:null};Object.assign(S.p,{pr:1,kd:1,rg:1,wk:1,chr:1,lv:20,acts:4,god:1});const G=()=>{${n}<3?newArea(${n}):${n}<6?a2New(${n}):a3New(${n});S.a.st=1;S.a.hi=1;S.a.kn=1;S.a.q=1;S.tw=0;enter();show('play');banner=null};const L=${n}<3?null:${n}<6?a2Load:${n}<9?a3Load:${n}<12?a4Load:a5Load;L?L(G):G()}`;d.body.append(e);
+{S={v:2,p:newHero('bar'),a:null};Object.assign(S.p,{pr:1,kd:1,rg:1,wk:1,chr:1,lv:20,acts:${n<3?0:4},god:1});const G=()=>{${n}<3?newArea(${n}):${n}<6?a2New(${n}):a3New(${n});S.a.st=1;S.a.hi=1;S.a.kn=1;S.a.q=1;S.tw=0;enter();show('play');banner=null};const L=${n}<3?null:${n}<6?a2Load:${n}<9?a3Load:${n}<12?a4Load:a5Load;L?L(G):G()}`;d.body.append(e);
  const W=f.contentWindow,E=s=>W.eval(s),zz=t=>new Promise(r=>setTimeout(r,t)),R=window.R=[],log=(...a)=>{R.push(a.join(' '));document.title=R.length+' '+a.join(' ')};if(q.get('free'))return;
  const press=async()=>{if(W.pad){W.pad.buttons[1]={pressed:true,value:1};await zz(60);W.pad.buttons[1]={pressed:false,value:0}}else{for(const t of['keydown','keyup'])d.body.dispatchEvent(new W.KeyboardEvent(t,{code:'Space',bubbles:true,cancelable:true}))}};
  (async()=>{await zz(2500);if(W.pad){W.pad.buttons[0]={pressed:true,value:1};await zz(80);W.pad.buttons[0]={pressed:false,value:0};await zz(200)}
   // стіна з ворогів попереду, котимося крізь неї
   E("es=[];{let a=0,b=1;for(const[x,y]of[[1,0],[0,1],[-1,0],[0,-1]]){let k=0;while(k<12&&!sol(P.x+x*k,P.y+y*k)&&!sol(P.x+x*k+y,P.y+y*k+x))k++;if(k>a){a=k;self.dv=[x,y]}}for(let i=-2;i<3;i++){const e=mkMob({id:null,k:'knig',x:P.x+dv[0]*2+dv[1]*i*.8,y:P.y+dv[1]*2+dv[0]*i*.8,lv:20,pk:9,el:0});e.v=0;e.hp=e.mx=1e6;e.st='chase';e.cd=1e9;es.push(e)}self.x0=P.x;self.y0=P.y;P.rc_=3}");
-  if(W.pad){const[x,y]=E('dv');const a=(x-y),b=(x+y)/2,l=Math.hypot(a,b);W.pad.axes[0]=a/l;W.pad.axes[1]=b/l}else E('P.lx=dv[0];P.ly=dv[1];In.wv=dv');
-  await zz(60);log('зарядів',E('P.rc_'));for(let i=0;i<4;i++){await press();await zz(30);const c=E('P.rc_');await zz(520);log('натиск',i+1,'зарядів',c.toFixed(2),'пройшов',E('((P.x-x0)*dv[0]+(P.y-y0)*dv[1])').toFixed(1))}
+  if(q.get('stop'))E("P.rc_=2;{const L=es.slice();for(const o of L)for(const r of[1.1,2.3]){const e=mkMob({id:null,k:r>2?'xbow':'zomb',x:o.x+dv[0]*r+Math.random()*.4,y:o.y+dv[1]*r+Math.random()*.4,lv:20,pk:9,el:0});e.v=0;e.st='chase';e.cd=1e9;es.push(e)}}");if(W.pad){const[x,y]=E('dv');const a=(x-y),b=(x+y)/2,l=Math.hypot(a,b);W.pad.axes[0]=a/l;W.pad.axes[1]=b/l}else E('P.lx=dv[0];P.ly=dv[1];In.wv=dv');
+  await zz(60);log('зарядів',E('P.rc_'));for(let i=0;i<4;i++){await press();if(+q.get('stop')==i+1){while(!(E('P.roll')<.3))await zz(5);E('step=()=>{}');document.title='ЗНІМОК';return}await zz(30);const c=E('P.rc_');await zz(520);log('натиск',i+1,'зарядів',c.toFixed(2),'пройшов',E('((P.x-x0)*dv[0]+(P.y-y0)*dv[1])').toFixed(1))}
   if(W.pad)W.pad.axes=[0,0,0,0];else E('In.wv=null');window.shot=1;const t=performance.now();while(E('P.rc_')<3&&performance.now()-t<12e3)await zz(50);log('усі повернулися за',((performance.now()-t)/1000).toFixed(1),'с');log('помилок',E('ERR.length'),E('ERR.join()'));log('бій',E('rlF'));document.title='КІНЕЦЬ '+R.join(' / ')})()},2500);
 </script>
