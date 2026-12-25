@@ -18,6 +18,7 @@
 @media(max-width:700px){#lvu .lc{gap:2px}#lvu .lc div{width:32vw;padding:6px 6px 4px 12px;background-size:100% 72px;column-gap:4px;grid-template-columns:auto}#lvu .lc i{display:none}#lvu .lc span,#lvu .lc small{grid-column:1}#lvu .lc span{font-size:16px;line-height:15px}#lvu .lc kbd{top:auto;bottom:-22px;right:calc(50% - 20px);height:32px;line-height:12px}}
 @media(max-height:640px){#lvu{transform-origin:50% 100%;scale:.82}}
 
+body.gp #lvu .lc div{width:236px;padding-right:72px;background-size:236px 72px}body.gp #lvu .lc .la{width:262px;background-size:262px 72px}
 /* нагороди й завдання: залізна табличка на двох ланцюгах */
 #kn{top:64px;width:max-content;min-width:min(380px,92vw);max-width:min(640px,94vw);padding:6px 18px 8px;border:24px solid #2a2624;border-image:var(--lvf) 13 fill/26px round;image-rendering:pixelated;animation:lvK .42s steps(8) both}
 #kn::before,#kn::after{content:"";position:absolute!important;bottom:calc(100% + 18px);width:16px;height:120px;background:var(--lvc) 0 100%/16px 28px repeat-y;image-rendering:pixelated}#kn::before{left:14px}#kn::after{right:14px}
@@ -34,7 +35,8 @@
 @media(max-height:640px){#kn{top:40px}#kn:has(>.ic)>.ic{width:60px;height:60px}}
 
 /* вікна героя й умінь: очки на пергаменті, без неонового сяйва */
-#cha+.hint,#pts{width:max-content;min-width:212px;height:46px;margin:6px auto 0!important;padding:0 30px;line-height:46px;color:#2e1509!important;font-size:19px;background:var(--lvp2) 0 0/100% 46px no-repeat;image-rendering:pixelated}#cha+.hint b,#pts b{color:#8c1216!important;font-size:22px!important}
+#cha+.hint,#pts{width:max-content;min-width:212px;height:40px;margin:4px auto 0!important;padding:0 30px;line-height:40px;color:#2e1509!important;font-size:19px;background:var(--lvp2) 0 0/100% 40px no-repeat;image-rendering:pixelated}#cha+.hint b,#pts b{color:#8c1216!important;font-size:22px!important}
+#trb{height:min(480px,calc(100vh - 350px))!important}#fsm{padding:4px 12px 8px;border:22px solid #2a2624;border-image:var(--lvf) 13 fill/26px round;background:none;box-shadow:none;image-rendering:pixelated}#fsm h3{color:#e0b050}#fpt{color:#e2d6b8}.fz{background:#0e0c0b;border-left-color:var(--c)}
 .at b{background:#0e0c0b!important;box-shadow:inset 2px 2px #000,inset -1px -1px #5a544a;color:#e2d6b8}.at button:not(:disabled){color:#f0b848}
 .nd .sk{box-shadow:0 0 0 2px #000,0 0 0 5px #4a4640,0 0 0 6px #000!important}.nd.has .sk{box-shadow:0 0 0 2px #000,0 0 0 4px #8a8070,0 0 0 6px #000!important}.nd.can .sk{box-shadow:0 0 0 2px #000,0 0 0 4px #e0a040,0 0 0 6px #6a2a0c,0 0 0 7px #000!important}@keyframes cn{50%{filter:brightness(1.3)}}
 
