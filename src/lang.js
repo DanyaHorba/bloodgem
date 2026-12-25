@@ -596,6 +596,40 @@ Shift додає одразу п’ять.|Shift adds five at once.
 Перетягни на річ із порожнім гніздом|Drag onto an item with an empty socket
 Права кнопка: у корону. Або перетягни в гніздо речі|Right-click: into the crown. Or drag into an item socket
 Права кнопка: одягти|Right-click: equip
+Права кнопка: випити|Right-click: drink
+Права кнопка: з’їсти|Right-click: eat
+Права кнопка: притулити до серця|Right-click: press to your heart
+Права кнопка: стиснути в кулаці|Right-click: clench in your fist
+Настоянка довгих літ|Draught of Long Years
+Незгасна вуглинка|Undying Ember
+Перший чистий плід|First Clean Fruit
+Іскра мертвого сонця|Spark of a Dead Sun
+Дзеркальна роса|Mirror Dew
+Подарунок від Літописця|A gift from the Chronicler
+Подарунок від людей із криги|A gift from the people in the ice
+Подарунок від саду Одужання|A gift from the Garden of Recovery
+Подарунок від голодної землі|A gift from the hungry earth
+Подарунок від твоїх відображень|A gift from your reflections
+Літописець сто років ховав її в чоботі й пив по краплі. Останній ковток лишив тобі.|For a hundred years the Chronicler hid it in his boot and drank it drop by drop. He left the last sip for you.
+Троє в кризі гріли об неї руки по черзі. Тепер вона проситься тобі за пазуху.|Three people in the ice took turns warming their hands on it. Now it wants to nestle under your shirt.
+Перше, що виросло в саду без гарячки. Дуже кисле.|The first thing to grow in the garden without the fever. Very sour.
+Земля проковтнула три сонця, а цю іскру виплюнула. Вона досі шукає, кого б обпекти.|The earth swallowed three suns and spat out this spark. It is still looking for someone to burn.
+Витекла з останнього дзеркала. Твій двійник умів усе, що й ти, тільки краще.|It ran out of the last mirror. Your double could do everything you can, only better.
+Максимум здоров’я|Maximum life
+Здоров’я щосекунди|Life every second
+Фляги здоров’я й мани сильніші на|Life and mana flasks are stronger by
+Шанс критичного удару|Critical hit chance
+Сила фляг|Flask strength
+Нагорода за завдання|Quest reward
+Нагороди за виконані завдання|Rewards for finished quests
+Росте разом із твоїм рівнем|Grows with your level
+Діє назавжди|Permanent
+Це з тобою назавжди|This stays with you forever
+Назавжди з тобою|With you forever
+Річ у сумці. Подіє назавжди, щойно її вжити.|It is in your bag. Use it once and the effect is permanent.
+Вони в сумці. Кожна діє назавжди, щойно її вжити.|They are in your bag. Use each one once and its effect is permanent.
+Сумка повна. Звільни клітинку, на тебе чекає нагорода.|Your bag is full. Free one cell, a reward is waiting for you.
+Цю річ не продаси, не сховаєш і не загубиш. Її можна лише вжити.|This item cannot be sold, stored or lost. It can only be used.
 Зараз одягнено|Currently equipped
 Спершу впізнай цю річ|Identify this item first
 Немає місця для знятої речі|No room for the item you took off
