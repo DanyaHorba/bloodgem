@@ -3170,7 +3170,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Чому ти так на мене дивишся?|Why are you looking at me like that?
 Чорна постать|Black Figure
 Що це було? Усе стало білим, а ти говорив чужим голосом.|What was that? Everything went white, and you spoke in someone else’s voice.
-Я нічого не говорив. Ти мариш. Мабуть, це від спеки.|I said nothing. You are raving. It must be the heat.
+Я нічого не говорив. Ти мариш. У безодні таке буває.|I said nothing. You are raving. That happens in the abyss.
 Я ще нічого не казав.|I have not said anything yet.
 Воно лишилося в тебе|It stayed with you
 він бачить тебе моїми очима|he sees you through my eyes
@@ -3202,6 +3202,11 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Проходь, проходь. Тебе чекає Ясна.|Come through, come through. Yasna is waiting for you.
 Він живий! Старий ліс живий!|It is alive! The old forest is alive!
 Дай хоч глянути на того, хто це зробив.|Let me at least look at the one who did this.
+Знову ти. Тут тихо, як завжди.|You again. It is quiet here, as always.
+Тут нас ніхто не чує. Питай, що хотів.|No one can hear us here. Ask what you wanted.
+До табору|To camp
+Портал веде назад до табору|The portal leads back to camp
+Безодня духа|The spirit’s abyss
 Кільця Відчаю немає|You have no Ring of Despair
 Кільце Відчаю|Ring of Despair
 Кільце прийняло тебе|The ring has accepted you
@@ -7151,7 +7156,7 @@ let dtW=0;setInterval(()=>{if(!S||!P||DEMO||!S.a)return;if(S.a.bd){S.a.dt_=0;ret
 /* --- жодних живих мерців: на півночі замість них крижані уламки й вовки --- */
 const mkZ=mkMob;mkMob=function(m){if(m.k=='mrz'){const e=mkZ({...m,k:'sgol'});e.hp=e.mx=e.mx*1.8;e.dm*=1.15;return e}return mkZ(m.k=='sghl'?{...m,k:'iwolf'}:m)};BSC.sgol=35;
 </script><script>// «Хто я?» Після третього акту в розмові з духом інколи збоїть одне питання. Воно веде туди, де нема ні кольору, ні імен.
-const WHO_ON=0;// 1: питання з'являється у всіх; 0: лише з адмінки, поки завдання не схвалено
+const WHO_ON=1;// 1: питання з'являється у всіх; 0: лише з адмінки, поки завдання не схвалено
 // перша відповідь правильна, на екрані вони перемішані
 // перша відповідь правильна, на екрані вони перемішані. Умови схвалені автором гри
 const WHQ=[[
@@ -7173,8 +7178,8 @@ function nzN(v){const N=NZ_z,x=N.l[N.i];if(x.q&&v==null)return;if(!x.q&&performa
 VX.nul=[38,.4,.55,.2,.9];
 addEventListener('keydown',e=>{if(!NZ_z)return;e.stopImmediatePropagation();const q=NZ_z.l[NZ_z.i].q;if(!q&&(e.code=='Space'||e.code=='Enter')){e.preventDefault();if(!e.repeat)nzN()}},true);addEventListener('keyup',e=>{if(NZ_z)e.stopImmediatePropagation()},true);nzE.onclick=e=>{e.stopPropagation();if(NZ_z&&!NZ_z.l[NZ_z.i].q)nzN()};for(const k of['mousedown','pointerdown'])nzE.addEventListener(k,e=>e.stopPropagation());
 /* --- питання, яке збоїть --- */
-const wCan=()=>WHO_ON&&S&&S.p&&S.p.acts>=1&&!S.p.wd&&(S.tw==0||S.tw==7||S.tw==3)&&!self.BOT;
-const tkW=tkOpen;tkOpen=function(o){if(o.sp=='tin'&&wCan()&&o.bt&&(/^(Бувай|Гаразд|Іду)$/.test(o.bt[o.bt.length-1][0])||S.tw==3))o={...o,bt:[...o.bt,['Хто я?',whoGo]]};return tkW(o)};
+const wCan=()=>WHO_ON&&S&&S.p&&S.p.acts>=1&&!S.p.wd&&S.tw==3&&!self.BOT;
+const tkW=tkOpen;tkOpen=function(o){if(o.sp=='tin'&&wCan()&&o.bt)o={...o,bt:[...o.bt,['Хто я?',whoGo]]};return tkW(o)};
 const btW=talkBt;talkBt=function(){btW();if(!TK||TK.sp!='tin')return;[...$('tkb').children].forEach((b,i)=>{if(TK.bt[i]&&TK.bt[i][1]==whoGo){b.className='glx';b.dataset.t=b.textContent}})};
 let WG=null;function whoGo(){TK=null;show('play');const o=M.obj.find(o=>o.k=='npc'&&o.n=='tin')||{x:P.x+1,y:P.y-1};WG={t:0,x:o.x,y:o.y};S.a.wt=S.tw;S.a.wp4=[P.x,P.y];document.body.classList.add('gz0');kdDrone(31,5,.34);kdSnd(3000,60,.5,.3);shake=.5;
  const W=(s,w)=>({c:ciph(s),w});setTimeout(()=>{SN.boom();S.a.ws=0;S.a.wst0=1;S.tw=8;enter();WG={t:0};const f={k:'wfg',st:1,x:P.x-1.5,y:P.y-4.2};M.obj.push(f);es.forEach(e=>e.sleep=true);
@@ -7217,7 +7222,7 @@ function whoEnd(){es=[];pr_=[];tel=[];const n=S.p.wv=S.p.wv==null?0:S.p.wv,Q=WHQ
 const whoBack=()=>{S.a.wend=0;S.a.wfall=0;S.a.wz=S.a.wb=0;S.tw=S.a.wt||0;S.a.rs=null;const q=S.a.wp4;enter();if(q&&!sol(...q)){P.x=q[0];P.y=q[1]}banner=null;flash=1.4;save()};
 const whoTin=(l,bt)=>later(1.4,()=>tkW({sp:'tin',nm:NPC.tin.n,vx:'tin',l,bt}));
 // спроба лише одна: не вгадав, і питання зникає назавжди
-function whoLose(){S.p.wd=1;nzOpen([{c:ciph('ні',wKnow),w:'ТИ НЕ ЗНАЄШ'}],()=>{whoBack();whoTin([['b','Агов! Ти мене чуєш? Стоїш і мовчиш уже хвилину.'],['h','Що це було? Усе стало білим, а ти говорив чужим голосом.'],['b','Я нічого не говорив. Ти мариш. Мабуть, це від спеки.'],['h','Були якісь перешкоди. І там стояв хтось чорний...'],['b','Нікого тут не було. Ходімо далі.']],[['Мабуть, здалося',()=>{TK=null;show('play');save()}]])})}
+function whoLose(){S.p.wd=1;nzOpen([{c:ciph('ні',wKnow),w:'ТИ НЕ ЗНАЄШ'}],()=>{whoBack();whoTin([['b','Агов! Ти мене чуєш? Стоїш і мовчиш уже хвилину.'],['h','Що це було? Усе стало білим, а ти говорив чужим голосом.'],['b','Я нічого не говорив. Ти мариш. У безодні таке буває.'],['h','Були якісь перешкоди. І там стояв хтось чорний...'],['b','Нікого тут не було. Ходімо далі.']],[['Мабуть, здалося',()=>{TK=null;show('play');save()}]])})}
 function whoWin(){S.p.wd=2;S.a.wfall=T;SN.boom();nzOpen([{c:ciph('ти не мав цього згадати',wKnow),w:'ДОСИТЬ'},{c:tr('Гниль не бере тебе не тому, що ти сильний.')},{c:tr('Вона не бере тебе, бо ти вже'),big:1,f:()=>{shake=1.2;flash=1}}],()=>{whoBack();const p=S.p,L=lvA(S.a.n)+4,i=mkI0(L,0,'ri',p.cls);i.r=3;i.nr=1;i.th='shade';i.n='Перстень Безіменного';i.s={dmg:45,crit:12,cm:50,as:14,life:90,ls:1.2,sk:1};i.so=[];const g_=mkDs('nul',1);for(const o of[i,g_])if(!put(o))drop({k:'item',i:o},P.x,P.y);save();whoTin([['b','Чому ти так на мене дивишся?'],['h','Ти щойно не договорив.'],['b','Я ще нічого не казав.',1],['h','А що в мене в руці?']],[['Розтиснути долоню',()=>{TK=null;show('play');SN.loot(5);gain('#ffffff',`<i class="ry"></i><h3>Воно лишилося в тебе</h3><img class="ic" alt="" src="${dsIcon('nul',1)}"><h2>${tr('Перстень Безіменного')}</h2><div class="bx">${tr('І самоцвіт «Чорна постать». Обидва лежать у сумці.')}</div>`,5)}]])})}
 /* --- нагорода: чорна постать б'ється за тебе --- */
 const nulA=(t,m,h)=>{const o=al.filter(a=>a.id=='nulf');if(o.length>1)o[0].hp=0;let x=P.x+1,y=P.y-.6;if(sol(x,y)){x=P.x;y=P.y}al.push({id:'nulf',k:'nul',x,y,hp:sf.life*h,mx:sf.life*h,m,d:{},st:'chase',mv:0,fr:0,sd:2,dir:P.dir,v:6.4,r:.42,cd:.2,t:0,hit:0,ttl:t,sl:1});ring(x,y,2.6,'#fff',.5);puff(x,y,'#000',30,3,60);kdSnd(50,30,.9,.24)};
@@ -7225,6 +7230,18 @@ DSP.nul={n:'Чорна постать',g:'eye',c:'#d8d8d8',co:38,s:{dmg:14,crit:
 const dsN=dsIcon,DSN={};dsIcon=function(k,big){if(k!='nul')return dsN(k,big);const id='n'+(big||0);if(DSN[id])return DSN[id];const c=cnv(160,160),x=c.getContext('2d'),G=x.createRadialGradient(80,80,10,80,80,74);G.addColorStop(0,'#fff');G.addColorStop(.72,'#d8d8d8');G.addColorStop(1,'#555');x.fillStyle=G;x.beginPath();for(let i=0;i<8;i++){const w=i*TAU/8+PI/8;x.lineTo(80+Math.cos(w)*72,80+Math.sin(w)*72)}x.fill();x.fillStyle='#000';x.beginPath();x.ellipse(80,48,13,16,0,0,TAU);x.fill();x.beginPath();x.moveTo(72,62);x.lineTo(50,76);x.lineTo(56,140);x.lineTo(104,140);x.lineTo(110,76);x.lineTo(88,62);x.fill();return DSN[id]=c.toDataURL()};
 const qtN=qText;qText=function(){return S.tw==8?'':qtN()};const qkN=qTrack;qTrack=function(){return S&&S.tw==8?[]:qkN()};const glN=goal_;goal_=function(){return S&&S.tw==8?null:glN()};const pnN=portal;portal=function(){if(S.tw==8){need1('...');return}return pnN()};const mwN=mWant;mWant=function(){return S&&P&&(S.tw==8||WG)?'doom':mwN()};
 const tsW=testP;testP=function(){tsW();const bar=document.querySelector('#mb .adt');if(!bar||adT!='Акт IV')return;const b=document.createElement('button');b.textContent=tr('Хто я?');b.style.color='#fff';b.onclick=()=>{SN.ui();S.p.wd=0;S.p.wv=null;if(S.tw!=0&&S.tw!=7){note('Спершу зайди в табір');return}show('play');whoGo()};$('mb').append(b)};
+
+/* --- безодня духа відчинена з табору: лише там він відповідає на все --- */
+const abC=m=>{if(!m||self.BOT||!(m.cx>0)||m.obj.some(o=>o.k=='abp'))return m;let b=null,bd=1e9;for(let r=6;r<=15;r+=.75)for(let i=0;i<24;i++){const x=m.cx+Math.cos(i*TAU/24)*r,y=m.cy+Math.sin(i*TAU/24)*r;if(![[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[0,2]].every(([u,v])=>m.g[(y+v|0)*N+(x+u|0)]))continue;let q=9;for(const o of m.obj)if(!['torch','drd'].includes(o.k))q=Math.min(q,Math.hypot(o.x-x,o.y-y));if(q<2.6)continue;const c=Math.abs(r-9)+(y>m.cy?2:0);if(c<bd){bd=c;b=[x,y]}}if(b)m.obj.push({k:'abp',x:b[0],y:b[1]});return m};
+const gaB=genArea;genArea=function(n,seed){const m=gaB(n,seed);return n>5?abC(m):m};
+const gtB=genTown;genTown=function(){const m=gtB();if(S.tw==7&&S.a.fin)return abC(m);return m};
+const gcB=genCult;genCult=function(){const m=gcB();if(S.a.abr){m.obj=m.obj.filter(o=>o.k!='tp');m.obj.push({k:'abp',x:53.5,y:60.5})}return m};
+QNR.abp=1.9;const nrB=qNear;qNear=function(o){return o.k=='abp'?!JG:nrB(o)};
+const abOut=()=>{const r=S.a.abr;S.a.abr=null;TK=null;SN.zap();S.tw=r[0];S.a.rs=r[0]?null:[r[1],r[2]];enter();if(r[0]&&!sol(r[1],r[2])){P.x=r[1];P.y=r[2]}banner=null;flash=.7;save()};
+const acB=act;act=function(){const o=near;if(!o||o.k!='abp'&&!(o.k=='tp'&&S.tw==3&&S.a.abr))return acB();if(S.tw==3)return abOut();S.a.abr=[S.tw,P.x,P.y];SN.zap();S.tw=3;S.a.ret=null;enter();banner=null;P.x=56.5;P.y=60;flash=.7;save()};
+const tlB=talk;talk=function(k){if(k!='tin'||S.tw!=3||!S.a.abr)return tlB(k);SN.ui();tkOpen({sp:'tin',nm:NPC.tin.n,vx:'tin',l:[['b',S.p.wd?'Знову ти. Тут тихо, як завжди.':'Тут нас ніхто не чує. Питай, що хотів.']],bt:[['До табору',()=>{show('play');abOut()}],['Бувай',()=>{TK=null;show('play')}]]})};
+const qtB=qText;qText=function(){return S&&S.tw==3&&S.a.abr?'Портал веде назад до табору':qtB()};const qkB=qTrack;qTrack=function(){return S&&P&&S.tw==3&&S.a.abr?[{m:1,t:'Безодня',l:[{x:qText()}]}]:qkB()};const glB=goal_;goal_=function(){return S&&S.tw==3&&S.a.abr&&M?M.obj.find(o=>o.k=='abp'):glB()};
+const qdB=qDraw;qDraw=function(e,a,b,put,lit){if(e.k!='abp')return qdB(e,a,b,put,lit);lit(a,b-50,170,'#7a4ae0');jgPort(a,b,46+Math.sin(T*2)*2,88,0,1);if(Math.hypot(e.x-P.x,e.y-P.y)<11)labels.push({x:a,y:b-104,s:S.tw==3?'До табору':'Безодня духа',c:'#d8c8ff',o:e});return 1};
 </script><script>// Назва, що горить: літери з каменю й крові, а знизу по них лізе живий вогонь.
 function fireLogo(h,txt){const C=document.createElement('canvas'),g=C.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;C.setAttribute('aria-hidden','true');C.style.cssText='display:block;margin:0 auto;max-width:none;pointer-events:none';h.setAttribute('aria-label',txt);h.textContent='';h.append(C);h.style.cssText='background:none!important;filter:none!important;-webkit-text-fill-color:initial;padding:0;margin:0 auto;line-height:0;animation:none';
  let W=0,H=0,L=null,E=null,A=null,B=null,n=0,m=0,Z=4,ht,src,fc,fg,im,S0=0,emb=[];
