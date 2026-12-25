@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Перевірка нагород назавжди</title>
+<!-- ?t=give|all|bag|use|char  &l=en  Грає окремим тимчасовим героєм, збереження не чіпає -->
+<style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block;background:#000}</style><iframe id="f" src="../../play.html"></iframe>
+<script>
+const q=new URLSearchParams(location.search),t=q.get('t')||'bag',f=document.getElementById('f');
+f.onload=()=>setTimeout(()=>{const s=f.contentDocument.createElement('script');s.textContent=`
+save=()=>{};AK.cur='Т';${q.get('l')?`setLang('${q.get('l')}');`:''}
+S={v:2,p:newHero('bar'),a:null};Object.assign(S.p,{pr:1,kd:1,rg:1,wk:1,chr:1,lv:${t=='all'||t=='char'?42:16},acts:${t=='all'||t=='char'?5:0}});newArea(1);S.a.sqd=1;S.tw=1;enter();show('play');
+const T_='${t}';if(T_=='bag')later(3,()=>{KQ=[];knT=0;$('kn').hidden=true;panels(null,'inv');const e=document.querySelector('[data-b="qr_lit"]');tip(itTip(S.p.bag.find(i=>i.qr),null),e,'l')});
+if(T_=='use')later(3,()=>{KQ=[];knT=0;rwUse(S.p.bag.find(i=>i.qr))});
+if(T_=='char')later(3,()=>{for(const i of S.p.bag.filter(i=>i.qr))rwUse(i);KQ=[];knT=0;$('kn').hidden=true;panels('char',null)});`;f.contentDocument.body.append(s)},2500);
+</script>
