@@ -1,8 +1,8 @@
 // Вороги стають стіною, а боси б'ються по-справжньому: частіше, сильніше й зі своїми снарядами.
-/* --- крізь ворогів не пройти --- */
-const wallE=e=>e.hp>0&&!e.sleep&&!e.d.fly&&!(e.bu>0)&&!(e.dv>0)&&!(e.rz_>.3)&&!e.lp&&!(e.ri>0)&&!(e.jz>30);
-const mvH=move;move=function(o,dx,dy,r,fly){if(o!==P||DEMO||fly||!P||P.leap||!es.length||S.p.god&&self.GHOST)return mvH(o,dx,dy,r,fly);const rl=P.roll>0?.72:1;
- for(let k=0;k<2;k++)for(const e of es){const ax=e.x-P.x,ay=e.y-P.y;if(ax>4||ax<-4||ay>4||ay<-4||!wallE(e))continue;const m=(e.r*(e.d.boss?.8:1)+.27)*rl,d=Math.hypot(ax,ay)||.01,X=ax-dx,Y=ay-dy,n=Math.hypot(X,Y);if(n>=m||n>=d)continue;
+/* --- крізь ворогів не пройти: ні кроком, ні перекатом (боси лишилися, як були). Прислужники, люди таборів і «прорив» (chase.js) не заважають --- */
+const wallE=e=>e.hp>0&&!e.sleep&&!(e.bu>0)&&!(e.dv>0)&&!(e.rz_>.3)&&!e.lp&&!(e.ri>0)&&!(e.jz>30);
+const mvH=move;move=function(o,dx,dy,r,fly){if(o!==P||DEMO||fly||!P||P.leap||P.gh_>T||!es.length||S.p.god&&self.GHOST)return mvH(o,dx,dy,r,fly);
+ for(let k=0;k<3;k++)for(const e of es){const ax=e.x-P.x,ay=e.y-P.y;if(ax>4||ax<-4||ay>4||ay<-4||!wallE(e))continue;const m=e.d.boss?(e.r*.8+.27)*(P.roll>0?.72:1):e.r+.34,d=Math.hypot(ax,ay)||.01,X=ax-dx,Y=ay-dy,n=Math.hypot(X,Y);if(n>=m||n>=d)continue;
   // лишаємо тільки ковзання вздовж ворога
   const ux=ax/d,uy=ay/d,q=dx*ux+dy*uy,lim=Math.max(0,d-m);if(q>lim){dx-=ux*(q-lim);dy-=uy*(q-lim)}}
  return mvH(o,dx,dy,r,fly)};

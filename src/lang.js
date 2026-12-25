@@ -3930,7 +3930,10 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Латинські|Latin
 Пробіл|Space
 Стерти|Erase
-Готово|Done`;
+Готово|Done
+Від ворогів не втечеш. Бийся!|You can’t outrun them. Fight!
+Приголомшено! Після цього кілька секунд тебе не станять.|Stunned! You can’t be stunned again for a few seconds.
+Спершу здолай ворогів поруч|First defeat the enemies nearby`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}

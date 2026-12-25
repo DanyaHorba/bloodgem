@@ -184,7 +184,8 @@ const qdA3=qDraw;qDraw=function(e,a,b,put,lit){if(!A3())return qdA3(e,a,b,put,li
 const frA3=frame;frame=function(k,an,i,dir,tint,hit){return/^dn\d$/.test(k)&&BS[k]?frA3(k,'idle',(i|0)%8,dir,tint,hit):frA3(k,an,i,dir,tint,hit)};
 const pnA3=portal;portal=function(){if(A3()&&S.tw==3){need1('Спершу поговори з духом');return}if(A3()&&A3C&&S.tw==0){need1('Насіння не переживе портал. Біжи!');return}return pnA3()};
 /* --- повадки ворогів --- */
-const enA3=enter;enter=function(){A3C=null;A3P=[];A3Z=null;A3W=9;const r=enA3.apply(this,arguments);if(A3()&&S.tw==0)for(const e of es)if(e.nm_)e.nm=e.nm_;return r};
+// насіння, яке не донесли через смерть чи вихід, знову чекає у стручку
+const enA3=enter;enter=function(){A3C=null;if(S&&S.a&&S.a.ch3&&S.a.ib)S.a.ch3=S.a.ch3.slice(0,S.a.ib.filter(Boolean).length);A3P=[];A3Z=null;A3W=9;const r=enA3.apply(this,arguments);if(A3()&&S.tw==0)for(const e of es)if(e.nm_)e.nm=e.nm_;return r};
 FXD.pl3=(f,a,b,lit)=>{const k=Math.min(1,f.t*2,(f.m-f.t)*4);g.globalAlpha=k*.55;ell(f.x,f.y,f.r,'#c8480c');ell(f.x,f.y,f.r*.7,'#ff8a20');g.globalAlpha=k;for(let i=0;i<5;i++){const u=(T*.9+hash(i,f.x|0))%1,[x,y]=iso(f.x+(hash(i,7)-.5)*f.r*1.5,f.y+(hash(i,8)-.5)*f.r*1.5);g.fillStyle='#ffe090';g.globalAlpha=k*(1-u);g.beginPath();g.arc(x,y-u*7,1+u*2.4,0,TAU);g.fill()}g.globalAlpha=1;lit(a,b,f.r*34*k,'#ff7a20')};
 const pool3=(x,y,r,t,d)=>{if(sol(x,y))return;A3P.push({x,y,r,t,d,n:0});fx.push({k:'pl3',x,y,r,t,m:t})};
 FXD.zb3=(f,a,b)=>{const[p,q]=iso(f.x2,f.y2),n=7,k=f.t/f.m;g.globalAlpha=k;for(const[w,c]of[[4,'#4aa020'],[1.6,'#f0ffc0']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(a,b-42);for(let i=1;i<=n;i++)g.lineTo(mix(a,p,i/n)+(i<n?rnd(-5,5):0),mix(b-42,q-16,i/n)+(i<n?rnd(-5,5):0));g.stroke()}g.globalAlpha=1};
