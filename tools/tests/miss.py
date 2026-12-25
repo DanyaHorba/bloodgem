@@ -1,7 +1,7 @@
 import asyncio,re,json
 from playwright.async_api import async_playwright
 L=set()
-for f in ['folk.js','title.js','who.js','act4.js','act5.js','act3.js','way.js','act2.js','wild.js','field.js','map.js','ui.js','gemfx.js']:
+for f in ['folk.js','title.js','who.js','act4.js','act5.js','act3.js','way.js','act2.js','wild.js','field.js','map.js','ui.js','gemfx.js','friends.js']:
     s=re.sub(r'//[^\n]*','',open('/home/claude/gc2/'+f).read())
     for q in re.findall(r"'((?:[^'\\\n]|\\.)*)'",s):
         if re.search('[а-яіїєґА-ЯІЇЄҐ]',q) and '<' not in q and '${' not in q: L.add(q)

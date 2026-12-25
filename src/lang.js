@@ -3815,7 +3815,60 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Вийди за ворота й закрий розломи|Leave the gate and close the rifts
 Закрий розломи|Close the rifts
 Увійди у вогняну браму: там|Enter the burning gate: there waits
-Лишилося розломів|Rifts left`;
+Лишилося розломів|Rifts left
+Табір друзів|Camp of friends
+Данило|Danylo
+Дмитро|Dmytro
+Вова|Vova
+Сєва|Sieva
+Данилом|Danylo
+Сєву|Sieva
+Стежка до друзів|Path to friends
+Стежка до табору вигнанців|Path to the outcasts’ camp
+З табору на північ веде стежка. Там теж горить вогонь.|A path leads north from the camp. A fire burns there too.
+Хтось палить вогонь на півночі|Someone keeps a fire in the north
+Тут тобі раді|You are welcome here
+Поговори з Данилом|Talk to Danylo
+Я знайду Сєву|I will find Sieva
+Не зараз|Not now
+Сєва поцупив кубок і зник у лісі|Sieva swiped the goblet and vanished in the forest
+Іди за порожніми пляшками|Follow the empty bottles
+Іди за пляшками|Follow the bottles
+Порожня пляшка|Empty bottle
+Слід веде далі.|The trail goes on.
+Остання пляшка ще холодна. Він десь поруч.|The last bottle is still cold. He is close by.
+Знайди Сєву|Find Sieva
+Він міцно спить. Спитай про нього в таборі.|He is fast asleep. Ask about him in the camp.
+Спершу віджени від нього звірів.|Drive the beasts away from him first.
+Кубок знайдено|Goblet found
+Сєва йде за тобою|Sieva is following you
+Повернися до Данила (T)|Return to Danylo (T)
+Відведи Сєву в табір|Bring Sieva back to the camp
+Сєва вдома. Віднеси кубок Данилові.|Sieva is home. Take the goblet to Danylo.
+Віднеси кубок Данилові|Take the goblet to Danylo
+Тримай кубок|Here is the goblet
+Кубок повернуто|Goblet returned
+Кубок на місці|The goblet is back in place
+Кубок і Сєва|The goblet and Sieva
+Сєва поцупив кубок і зник у лісі на півночі.|Sieva swiped the goblet and vanished in the northern forest.
+Фляг здоров’я тепер на одну більше.|You now carry one more health flask.
+Гик!|Hic!
+Хр-р...|Zzz...
+Камінь шляхів|Waystone
+Камінь шляхів спить|The waystone sleeps
+Камінь холодний. Він прокинеться, коли перший акт буде позаду.|The stone is cold. It will wake once act one is behind you.
+Камінь прокидається|The stone is waking
+Камінь шляхів поверне назад|The waystone will take you back
+Обери місце на карті|Choose a place on the map
+Повернутися|Return
+Перенестись|Travel
+До табору й багаття|To the camp and its fire
+На арену боса|To the boss arena
+Лишитися тут|Stay here
+Знайоме місце|A familiar place
+Похід триває|The journey goes on
+Тут безпечно|It is safe here
+У гостях|Visiting`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
