@@ -1242,8 +1242,8 @@ K: вивчити перше вміння.|K: learn your first skill.
 Що там, за брамами?|What is behind the gates?
 Ми тримали міст, нас було три сотні. А потім звідти дихнуло.|We held a bridge, three hundred of us. And then something breathed out of there.
 Залізо взялося іржею, а люди чорніли просто на очах.|The iron turned to rust, and men went black before my eyes.
-Той, хто лежить під нами. Цей камінь то шматок його серця.|The one who lies beneath us. That stone is a piece of his heart.
-Закрий брами. Погаси всі три камені. А тоді спустися до нього й доверши те, що колись почав дух.|Close the gates. Put out all three stones. Then go down to him and finish what the spirit once began.
+Той, хто спав під землею. Цей камінь то шматок його серця.|The one who slept beneath the earth. That stone is a piece of his heart.
+Закрий брами. Погаси три камені в нашому краї. А далі йди за духом і доверши те, що він колись почав.|Close the gates. Put out the three stones in our land. Then follow the spirit and finish what he once began.
 Чому саме я?|Why me?
 Бо гниль тебе не бере. Навіть ритуал тебе не вбив.|Because the rot cannot take you. Even the ritual did not kill you.
 А якщо я не впораюся?|And if I fail?
@@ -1287,7 +1287,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Поки що мало. Ритуал тебе не вбив, і це вже цікаво.|Not much yet. The ritual did not kill you, and that is already interesting.
 І ще: зброю тримаєш трохи криво. Але сторінок у мене багато.|Also: you hold your weapon a little crooked. But I have plenty of pages.
 Як убити бога?|How do you kill a god?
-Так само, як і всіх: спершу забери в нього серце. У нього їх три. Одне в королівських грудях.|The same way as anyone: first take his heart. He has three. One is in the king’s chest.
+Так само, як і всіх: спершу забери серце. Свої він роздав сторожам. Три з них у цьому краї, одне в королівських грудях.|The same way as anyone: first take the heart. He gave his away to his guards. Three of them are in this land, one in the king’s chest.
 Нагорода: 2 очки вмінь|Reward: 2 skill points
 Нагорода: Літописець у таборі задарма впізнає всі речі|Reward: the Chronicler identifies all items in camp for free
 Нагорода: коваль викує зброю печаті|Reward: the blacksmith forges the seal weapon
@@ -1420,7 +1420,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Далі. За холодом. Туди ще треба дійти.|Further. Beyond the cold. You still have to get there.
 Цей самоцвіт сильніший за попередні. Обирай.|This gem is stronger than the others. Choose.
 П’ять тисяч років тому люди здолали бога. Але вбити його не змогли.|Five thousand years ago people defeated a god. But they could not kill him.
-Тоді його приспали особливим сувоєм. Рівно на п’ять тисяч років.|So they put him to sleep with a special scroll. For exactly five thousand years.
+Тоді дух приспав його особливим сувоєм. Рівно на п’ять тисяч років.|Then a spirit put him to sleep with a special scroll. For exactly five thousand years.
 Він спав під землею, і всі забули, що він там.|He slept beneath the earth, and everyone forgot he was there.
 П’ять тисяч років минуло. Він прокинувся.|Five thousand years have passed. He has awakened.
 Його слуги правлять ритуали. Кожен новий робить його сильнішим.|His servants perform rituals. Each new one makes him stronger.
@@ -2018,7 +2018,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Увійди в палацову браму|Enter the palace gate
 Дихає. Чуєш, Гурте? Воно ходить і воно живе!|It breathes. Hear that, Gurt? It walks and it lives!
 На дні моря. Точніше, на його кришці. Це все був відкритий океан.|On the bottom of the sea. Or rather, on its lid. All this was open ocean.
-А тепер слухай. Десь тут стоїть корабель Гримара. Він виходить лише на світло.|Now listen. Somewhere here stands Grimar's ship. He only comes out to the light.
+Тоді слухай. Десь тут стоїть корабель Гримара. Його серце чути крізь усю кригу.|Then listen. Somewhere here stands Grimar’s ship. His heart can be heard through all the ice.
 На кризі є три сигнальні вогні. Запали їх, і він сам нас знайде.|There are three signal fires on the ice. Light them, and he will find us himself.
 Тільки бережи полум’я, поки розгориться. Тутешні його ненавидять.|Just guard the flame until it burns up. The locals hate it.
 Чуєш? Бом. Бом. Кожен удар підіймає когось зі снігу.|Hear that? Bom. Bom. Every stroke raises someone from the snow.
@@ -2187,7 +2187,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Три серця мерзнуть у торбі. Віддати їх нікому: дух так і не озвався. Лишається йти самотужки, туди, де закінчується сніг.|Three hearts freeze in the bag. There is no one to give them to: the spirit never answered. All that is left is to walk on alone, to where the snow ends.
 Тримайся мого голосу. Я поруч.|Hold on to my voice. I am near.
 Чому?|Why?
-Чуєш? Далеко на півночі б’ється ще одне серце.|Do you hear? Far to the north another heart is beating.
+Чуєш? Далеко на півночі б’ються ще три серця.|Do you hear? Far to the north three more hearts are beating.
 Що сталося?|What happened?
 Щось не так... я тебе не...|Something is wrong... I can't... you...
 Ратмор|Ratmor
@@ -2202,7 +2202,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 І тебе сховаю.|I will hide you too.
 І ще дехто чує. У нього бурчить у животі на все болото.|And someone else hears it. His stomach is rumbling across the whole swamp.
 А десь дуже далеко той, головний, уперше скрикнув.|And somewhere very far away the one who rules it all cried out for the first time.
-А жарти?|And the jokes?
+Жарти вціліли.|The jokes survived.
 А за болотом починається сад. Пахне медом. І на кожній гілці квітка, яка повертається тобі вслід.|Beyond the swamp a garden begins. It smells of honey. And on every branch a flower turns to watch you pass.
 А коли зрубаю, що буде?|And when I cut it, what then?
 А люди?|And the people?
@@ -2277,7 +2277,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Жаборода|Toadbeard
 Жабород|Toadbeard
 Жаб’ячий камінь|Frog Stone
-Жарти, на жаль, вціліли.|The jokes, sadly, survived.
+Отже, пісні не брешуть.|Then the songs do not lie.
 З нього росте вся гарячка|All the fever grows from him
 За брамою ліс такий, яким він був до гарячки. Тут живуть, сплять і їдять усі, хто ще тримається.|Beyond the gate the forest is as it was before the fever. Everyone who still holds out lives, sleeps and eats here.
 Заболить не йому. Заболить тому, до кого він тягнеться.|It will not hurt him. It will hurt the one he reaches for.
@@ -2300,7 +2300,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Квіти мої, лікуйте мене!|My flowers, heal me!
 Кидає пелюстки, пускає коріння й горщики з отрутою. На половині здоров’я садить цілющі квіти: зрубай їх, бо вона лікується.|Throws petals, roots and pots of poison. At half health she plants healing flowers: cut them down, or she recovers.
 Кладка через топ|Bog Crossing
-Колись він був високий, з мечем і поганими жартами. Меча вже нема.|He was tall once, with a sword and bad jokes. The sword is gone.
+Ніхто з нас його не бачив. Але в старих піснях він високий, з мечем і поганими жартами.|None of us has ever seen him. But in the old songs he is tall, with a sword and bad jokes.
 Корчун|Stumpling
 Коріння стискає арену. Тримайся середини!|The roots are closing in. Keep to the middle!
 Коріння стискає арену|The roots close in
@@ -2480,8 +2480,8 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Послухай. Там не було гнилі. Стужара морозила все, щоб вона не зайшла. Ти знав?|Listen. There was no rot there. Stuzhara froze everything to keep it out. Did you know?
 Знав, що там холод. Що то був щит, не знав.|I knew it was cold there. That it was a shield, I did not know.
 І що тепер?|And now what?
-Те саме. План не змінився: збираємо серця, годуємо сувій і йдемо до нього.|The same as before. The plan has not changed: we gather hearts, feed the scroll and go to him.
-Сувій їсть твої три. Дивися, як горить. А наступні три серця тут, у цьому лісі.|The scroll is eating your three. See how it burns. And the next three hearts are here, in this forest.
+Отже, треба встигти раніше за гниль. План не змінився: збираємо серця, годуємо сувій і йдемо до нього.|Then we must be faster than the rot. The plan has not changed: we gather hearts, feed the scroll and go to him.
+Сувій їсть твої три. Горить якось дивно, але горить. А наступні три серця тут, у цьому лісі.|The scroll is eating your three. It burns a little strangely, but it burns. And the next three hearts are here, in this forest.
 Ти стояв за крок від аванпосту друїдів. Вони тримаються вже сорок років. Там і почнемо.|You were a step away from the druid outpost. They have held out for forty years. We start there.
 Цього разу перенесу просто до них. Більше так не звикай, далі знову ходитимеш сам.|This time I will take you straight to them. Do not get used to it, after this you walk on your own again.
 До друїдів|To the druids
@@ -2543,7 +2543,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 до гілки|to branch
 до вміння|to skill
 Як тебе звати?|What is your name?
-Пустодраг. Запам’ятай, як звати твою смерть.|Hollowmire. Remember the name of your death.
+Імені не скажу. Воно відчиняє забагато дверей.|I will not tell you my name. It opens too many doors.
 Пустодраг|Hollowmire
 «Мертве сонце теж метал. Треба лише сильніше бити.»|“A dead sun is still metal. You just have to hit it harder.”
 «Пий. Тут кожен ковток останній, тож пий як слід.»|“Drink. Every sip here is the last one, so drink it properly.”
@@ -2557,7 +2557,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Іди за кістками до каравану|Follow the bones to the caravan
 Ім’я бога|The God’s Name
 Ім’я бога розбите на три таблиці. Їх треба знести до вівтаря.|The god’s name is broken into three tablets. They must be carried to the altar.
-Ім’я складено. Не читай його вголос.|The name is whole. Do not read it aloud.
+Ім’я складено: Пустодраг. Не читай його вголос.|The name is whole: Hollowmire. Do not read it aloud.
 Їхній батько ліпить друге сонце. Три перші вже викотив і залишив дозрівати.|Their father is moulding a second sun. He has already rolled out the first three and left them to ripen.
 Її очі ростуть знову. І дивиться ними не вона|Her eyes grow back. And it is not she who looks through them
 А він прийде питати, хто чіпав його дітей.|And he will come to ask who touched his children.
@@ -2687,7 +2687,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Ми йдемо вже одинадцять років. І нікуди не прийшли.|We have been walking for eleven years. And we have arrived nowhere.
 Ми нарешті можемо спинитися. Поставимо намети по-справжньому, з кілками.|We can finally stop. We will pitch the tents properly, with pegs.
 Могила порожня. Де він?|The tomb is empty. Where is he?
-Могилу не ламали. Він просто встав і вийшов. Уперше за весь час на своїх ногах.|No one broke the tomb. He simply got up and walked out. On his own feet, for the first time ever.
+Могилу не ламали. Він просто встав і вийшов. Уперше власним тілом.|No one broke the tomb. He simply got up and walked out. For the first time in his own body.
 Мушлева западина|Shell Hollow
 Мушлі. Тут справді було море. Куди воно поділося?|Shells. There really was a sea here. Where did it go?
 Місто, що не дивиться|The City That Does Not Look
@@ -2719,7 +2719,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Печатка стекла, як віск.|The seal ran like wax.
 Печатки стекли, як віск. Храм відчинено.|The seals ran like wax. The temple is open.
 Печатку розплавлено: |Seals melted: 
-Повертай дзеркала (E), доки промінь не дійде до печатки|Turn the mirrors (E) until the beam reaches the seal
+Повертай дзеркала (G), доки промінь не дійде до печатки|Turn the mirrors (G) until the beam reaches the seal
 Пов’язки на вікнах розв’язалися самі. Вітер носить їх порожніми вулицями.|The bandages on the windows came undone by themselves. The wind carries them down empty streets.
 Поговори з Сетою|Talk to Seta
 Покочу їх у ями|I will roll them into the pits
@@ -2803,9 +2803,9 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Увійди в храм Амат|Enter Amat’s temple
 Угорі заплющилося око. І вперше за одинадцять років над пустелею зійшов справжній світанок. Блідий, тихий, але справжній.|Above, the eye closed. And for the first time in eleven years a real dawn rose over the desert. Pale, quiet, but real.
 Удар у спину палить зсередини.|A strike in the back burns from within.
-Упирайся в кулю плечем або бий її ногою (E), щоб покотилася далеко|Push the ball with your shoulder or kick it (E) to send it rolling far
+Упирайся в кулю плечем або бий її ногою (G), щоб покотилася далеко|Push the ball with your shoulder or kick it (G) to send it rolling far
 Усі вікна замуровані. Навіть двері відвернулися.|All the windows are bricked up. Even the doors have turned away.
-Усі ми так думали. Бери самоцвіт, поки пісок не забрав.|We all thought so. Take the gem before the sand does.
+Тут і не буде. Свої серця бог ховав якнайдалі від себе. Бери самоцвіт, поки пісок не забрав.|There will be none here. The god hid his hearts as far from himself as he could. Take the gem before the sand does.
 Холодно. Уперше в цій пустелі холодно.|Cold. For the first time in this desert, it is cold.
 Храм Амат|Temple of Amat
 Храм замкнено трьома живими печатками. Залізо їх не візьме. Візьме його власне світло.|The temple is locked by three living seals. Iron will not break them. His own light will.
@@ -2817,7 +2817,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Це Сторож. Я поставив його тут п’ять тисяч років тому. Він мав мене розбудити, якщо щось станеться.|That is the Watcher. I placed him here five thousand years ago. He was supposed to wake me if anything happened.
 Це місто навмисно осліпло. Люди замурували вікна, щоб він не бачив, як вони живуть.|This city went blind on purpose. People bricked up their windows so he could not see how they live.
 Це не сонце. Воно кліпнуло.|That is not a sun. It blinked.
-Це не сонце. Справжнє згасло в той день, коли він прокинувся.|That is not the sun. The real one went out the day he woke.
+Це не сонце. Справжнє згасло одинадцять років тому, коли він уперше розплющив око.|That is not the sun. The real one went out eleven years ago, when he first opened his eye.
 Це ненадовго.|It will not last.
 Це ти його вкрав.|It was you who stole him.
 Цей велет помер задовго до неї. Він урятував нас, бо вчасно вмер.|This giant died long before it came. He saved us by dying in time.
@@ -2995,7 +2995,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Гнилого Короля|the Rotten King
 Далі зали. Дзеркал там більше, ніж дверей.|Next come the halls. More mirrors there than doors.
 Де ключ?|Where is the key?
-Дев’ять моїх сердець. Ти носиш їх у кишені, як горіхи.|Nine of my hearts. You carry them in your pocket like nuts.
+Дев’ять сердець. І не всі мої. Ти носиш їх у кишені, як горіхи.|Nine hearts. And not all of them mine. You carry them in your pocket like nuts.
 Дев’ять сердець|Nine Hearts
 Дев’ять сердець! Згадайте, чиї ви!|Nine hearts! Remember whose you are!
 Дев’ять сердець. Нумо.|Nine hearts. Come on.
@@ -3023,7 +3023,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Дорога до замку|Road to the castle
 Дорога йде повз хрести. Ти впізнаєш тих, хто на них.|The road passes the crosses. You will recognise those on them.
 Дорога хрестів|Road of Crosses
-Дух кинув сувій. Прочитай його! (E)|The spirit threw you the scroll. Read it! (E)
+Дух кинув сувій. Прочитай його! (G)|The spirit threw you the scroll. Read it! (G)
 Дух сказав: пакуй ковадло. Я й спакував.|The spirit said: pack the anvil. So I packed it.
 Дякую, дуже зворушливо.|Thanks, very touching.
 Дім духа|The spirit’s home
@@ -3058,7 +3058,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Злови живі ключі: |Catch the living keys: 
 Зловлю їх|I will catch them
 Знайди дзеркальну залу|Find the Mirror Hall
-Знаєш, я обрав тебе випадково. Просто до тебе було найближче.|You know, I chose you by accident. You were simply the closest.
+Знаєш, я уявляв того, кого шукаю, трохи вищим.|You know, I pictured the one I was looking for a little taller.
 Знову ти. Двері ті самі. Замкнені.|You again. Same door. Locked.
 Зоряник|Starling Thorn
 Його немає?|Is he gone?
@@ -3107,10 +3107,10 @@ IV. Прогнилий трон|IV. The Rotten Throne
 НІ-І-І-І!|NO-O-O-O!
 НЕ РОЗБИВАЙ МЕНЕ!|DO NOT BREAK ME!
 На міст. Далі вже сам.|Onto the bridge. From there you walk.
-На острів, де колись стояв його замок. Він знову стоїть.|To the island where his castle once stood. It stands again.
-Найкраща випадковість у моєму житті.|The best accident of my life.
+На своєму острові, у замку. Тепер він сидить там сам.|On his island, in the castle. Now he sits there himself.
+Нічого. Кращої знахідки я не мав за всі п’ять тисяч років.|Never mind. In five thousand years I have not had a better find.
 Нарешті... один...|At last... alone...
-Натисни E біля вівтаря й тримайся в колі|Press E at the altar and stay in the circle
+Натисни G біля вівтаря й тримайся в колі|Press G at the altar and stay in the circle
 Не вдалося завантажити п’ятий акт|Could not load Act V
 Не зараз! Бий!|Not now! Strike!
 Не стій на місці. Ніколи. Навіть коли здається, що все скінчилося.|Never stand still. Ever. Even when it seems to be over.
@@ -3138,12 +3138,12 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Портал ти запалив, а зачинити забув. От ми всі й пройшли.|You lit the portal and forgot to close it. So we all walked through.
 Поріг|Threshold
 Посидіти біля вогню|Sit by the fire
-Прочитай сувій (E)|Read the scroll (E)
-Пустодраг, Гнилий Король|Pustodrag, the Rotten King
-Пустодрага|Pustodrag
+Прочитай сувій (G)|Read the scroll (G)
+Пустодраг, Гнилий Король|Hollowmire, the Rotten King
+Пустодрага|Hollowmire
 Піднімися до трону|Climb to the throne
-Підійди до дзеркала й натисни E. Готуйся до бою|Approach a mirror and press E. Be ready to fight
-Підійди до кола й натисни E|Go to the circle and press E
+Підійди до дзеркала й натисни G. Готуйся до бою|Approach a mirror and press G. Be ready to fight
+Підійди до кола й натисни G|Go to the circle and press G
 Підійди. Я покажу.|Come closer. I will show you.
 П’ять тисяч років.|For five thousand years.
 Розбитий храм|Broken Temple
@@ -3299,7 +3299,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Вище голову!|Chin up!
 Вона каже, що ти гарно пахнеш. Для жаби це комплімент.|She says you smell nice. From a frog, that is a compliment.
 Вона не палиця. Вона мій учитель. Просто дуже мовчазний.|It is not a stick. It is my teacher. Just a very quiet one.
-Вони були його бранцями. Кожен твій удар розбивав не їх, а його замок на них.|They were his captives. Every blow of yours broke not them, but his lock on them.
+Одних тримав бог, інших їхнє ж горе. Кожен твій удар розбивав не їх, а замок на них.|Some were held by the god, others by their own grief. Every blow of yours broke not them, but the lock on them.
 Вони ліпляться самі. Уночі. Я бачив.|They build themselves. At night. I have seen it.
 Відвезеш нас додому?|Will you take us home?
 Відпустив. Замала.|I let it go. Too small.
@@ -3332,7 +3332,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 За всіх нас!|For all of us!
 За мою річку!|For my river!
 За табором стоїть стара арка. Розпали три чаші, поклади в неї серця, і вона відчиниться.|An old arch stands beyond the camp. Light three bowls, place the hearts in it, and it will open.
-Запали арку (E)|Light the arch (E)
+Запали арку (G)|Light the arch (G)
 Запали арку серцями|Light the arch with the hearts
 Зараз, доки він сидить! Читай!|Now, while he is sitting! Read!
 Заходить гниль до цитаделі. А варта їй: ви до кого? А вона: я вже тут.|The rot walks up to the citadel. The guards ask: who are you here to see? And it says: I am already in.
@@ -3379,7 +3379,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 На кого ти полюєш?|What do you hunt?
 На сніговиків. Смієшся? Вони теж сміялися. Вуглинками.|Snowmen. Laughing? They laughed too. With lumps of coal.
 Навіщо тобі палиця?|What is the stick for?
-Не бийся з ним. Батько казав: хто підняв на нього меч, той стає його частиною.|Do not fight him. Father used to say: whoever raises a sword against him becomes a part of him.
+Не бийся з ним. Батько казав: доки його лати цілі, жоден меч їх не візьме.|Do not fight him. Father used to say: while his armour is whole, no sword will bite it.
 Не бийся з ним. Підійди до самого трону. Там я гукну, і ти прочитаєш.|Do not fight him. Walk right up to the throne. There I will call out, and you will read.
 Не вимовляй нічого вголос. Стіни тут записують.|Say nothing aloud. The walls here take notes.
 Не дми. Кожна з них пам’ятає, хто її запалив.|Do not blow. Each of them remembers who lit it.
@@ -3422,7 +3422,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Сфен, читець імен|Sphen, the Reader of Names
 Сідай. Спершу їси, потім рятуєш світ.|Sit. First you eat, then you save the world.
 Так. Вона не вміла зупинитися. Приходиш із подряпиною, а йдеш квіткою.|Yes. She could not stop. You came with a scratch and left as a flower.
-Так. Він замкнув мене надворі тієї ночі, коли король загнив. Сказав: так безпечніше.|Yes. He locked me outside the night the king rotted. He said it was safer that way.
+Так. Він замкнув мене надворі тієї ночі, коли на трон сіла тінь. Сказав: так безпечніше.|Yes. He locked me outside the night a shadow sat down on the throne. He said it was safer that way.
 Так. Йому три тисячі років. Або я дуже старий, або дуже повторююсь.|Yes. It is three thousand years old. Either I am very old, or I am very repetitive.
 Там же пісок.|But that is sand.
 Темно. Моя власна темрява.|Darkness. My very own.
@@ -3935,7 +3935,32 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Готово|Done
 Від ворогів не втечеш. Бийся!|You can’t outrun them. Fight!
 Приголомшено! Після цього кілька секунд тебе не станять.|Stunned! You can’t be stunned again for a few seconds.
-Спершу здолай ворогів поруч|First defeat the enemies nearby`;
+Спершу здолай ворогів поруч|First defeat the enemies nearby
+Сувій майже вбив його. А тоді згас.|The scroll almost killed him. And then it went out.
+Я бачила згори. Три серця в ньому були з півночі, а вони ніколи йому не належали.|I saw it from above. Three of the hearts in it came from the north, and those never belonged to him.
+Але лати він розколов. Тепер його дістане й твоя зброя.|But it cracked his armour. Now your weapon can reach him too.
+Сувій горів дивно ще в лісі. Треба було здогадатися.|The scroll burned strangely back in the forest. I should have guessed.
+А хто ж тоді тримав мене в ланцюгах?|Then who held me in chains?
+Його тінь. Доки він лежав, вона ходила замість нього й сиділа на його троні.|His shadow. While he lay there, it walked in his place and sat on his throne.
+Тому вона тебе й відпустила. Тінь лякає, але вбити не може.|That is why it let you go. A shadow can frighten, but it cannot kill.
+То де він тепер?|So where is he now?
+Ім’я складено.|The name is whole.
+Не вголос!|Not out loud!
+Відтоді тут ніщо не гниє й не старіє. Навіть ми.|Since then nothing here rots or grows old. Not even us.
+Нам він заборонив умирати. От я й досі тут. Смішно, правда?|He forbade us to die. So here I still am. Funny, isn’t it?
+Усі ми так думали.|We all thought so.
+А серця в ньому немає.|But there is no heart in him.
+Тепер щита немає.|Now the shield is gone.
+Я шукаю серце. Воно б’ється десь у цій кризі.|I am looking for a heart. It beats somewhere in this ice.
+Він виходить лише на світло. На кризі є три сигнальні вогні. Запали їх, і він сам нас знайде.|He only comes out to the light. There are three signal fires on the ice. Light them, and he will find us himself.
+Кільце саме давало мені камені.|The ring gave me the stones by itself.
+Я сховав їх у ньому наперед. На випадок, якщо загублю тебе.|I hid them in it beforehand. In case I lost you.
+Його слуги хапають перших, хто трапиться на дорозі, і годують ними бога. Тобою він удавився.|His servants grab the first people they meet on the road and feed them to the god. On you, he choked.
+На півночі тане. Гниль ще не дійшла, але поспішай!|The north is melting. The rot is not there yet, but hurry!
+Крига зійшла. Можна пливти додому!|The ice is gone. We can sail home!
+Я все це записую!|I am writing all of this down!
+Останній розділ. Не зіпсуй!|The last chapter. Do not spoil it!
+Книгу дописано. Кінець вийшов гарний.|The book is finished. The ending turned out well.`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
