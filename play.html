@@ -897,6 +897,40 @@ Shift додає одразу п’ять.|Shift adds five at once.
 Перетягни на річ із порожнім гніздом|Drag onto an item with an empty socket
 Права кнопка: у корону. Або перетягни в гніздо речі|Right-click: into the crown. Or drag into an item socket
 Права кнопка: одягти|Right-click: equip
+Права кнопка: випити|Right-click: drink
+Права кнопка: з’їсти|Right-click: eat
+Права кнопка: притулити до серця|Right-click: press to your heart
+Права кнопка: стиснути в кулаці|Right-click: clench in your fist
+Настоянка довгих літ|Draught of Long Years
+Незгасна вуглинка|Undying Ember
+Перший чистий плід|First Clean Fruit
+Іскра мертвого сонця|Spark of a Dead Sun
+Дзеркальна роса|Mirror Dew
+Подарунок від Літописця|A gift from the Chronicler
+Подарунок від людей із криги|A gift from the people in the ice
+Подарунок від саду Одужання|A gift from the Garden of Recovery
+Подарунок від голодної землі|A gift from the hungry earth
+Подарунок від твоїх відображень|A gift from your reflections
+Літописець сто років ховав її в чоботі й пив по краплі. Останній ковток лишив тобі.|For a hundred years the Chronicler hid it in his boot and drank it drop by drop. He left the last sip for you.
+Троє в кризі гріли об неї руки по черзі. Тепер вона проситься тобі за пазуху.|Three people in the ice took turns warming their hands on it. Now it wants to nestle under your shirt.
+Перше, що виросло в саду без гарячки. Дуже кисле.|The first thing to grow in the garden without the fever. Very sour.
+Земля проковтнула три сонця, а цю іскру виплюнула. Вона досі шукає, кого б обпекти.|The earth swallowed three suns and spat out this spark. It is still looking for someone to burn.
+Витекла з останнього дзеркала. Твій двійник умів усе, що й ти, тільки краще.|It ran out of the last mirror. Your double could do everything you can, only better.
+Максимум здоров’я|Maximum life
+Здоров’я щосекунди|Life every second
+Фляги здоров’я й мани сильніші на|Life and mana flasks are stronger by
+Шанс критичного удару|Critical hit chance
+Сила фляг|Flask strength
+Нагорода за завдання|Quest reward
+Нагороди за виконані завдання|Rewards for finished quests
+Росте разом із твоїм рівнем|Grows with your level
+Діє назавжди|Permanent
+Це з тобою назавжди|This stays with you forever
+Назавжди з тобою|With you forever
+Річ у сумці. Подіє назавжди, щойно її вжити.|It is in your bag. Use it once and the effect is permanent.
+Вони в сумці. Кожна діє назавжди, щойно її вжити.|They are in your bag. Use each one once and its effect is permanent.
+Сумка повна. Звільни клітинку, на тебе чекає нагорода.|Your bag is full. Free one cell, a reward is waiting for you.
+Цю річ не продаси, не сховаєш і не загубиш. Її можна лише вжити.|This item cannot be sold, stored or lost. It can only be used.
 Зараз одягнено|Currently equipped
 Спершу впізнай цю річ|Identify this item first
 Немає місця для знятої речі|No room for the item you took off
@@ -8943,6 +8977,55 @@ const qdFr=qDraw;qDraw=function(e,a,b,put,lit){const lb=(y,s,c)=>labels.push({x:
   g.save();g.globalAlpha=on?.55+.45*v:.35;g.fillStyle=on?'#a8e8ff':'#3a4454';for(const[x,y,w,h]of[[-1,-66,2,10],[-5,-62,10,2],[-1,-50,2,12],[-5,-47,4,2],[1,-42,5,2],[-4,-32,2,8],[2,-32,2,8],[-4,-30,8,2]])g.fillRect(a+x|0,b+y|0,w,h);g.restore();
   if(on){lit(a,b-44,140+20*v,'#6ac8ff');if(!calm&&Math.random()<.12)fx.push({k:'p',x:e.x+rnd(-1,1),y:e.y+rnd(-1,1),z:2,vx:0,vy:0,vz:60,c:'#8ad8ff',t:1,b:2})}else lit(a,b-30,40,'#5a6a80');if(d<8)lb(92,on?'Камінь шляхів':'Камінь шляхів спить',on?'#a8dcff':'#8a8a90');return 1}
  return qdFr(e,a,b,put,lit)};
+</script><script>// Нагороди, що діють назавжди: по одній за завдання в кожному акті. Герой сам вживає річ, і бонус лишається з ним.
+// S.p.qr[k]: 1 річ видано, 2 ужито. Правда саме тут, а річ у сумці лише її вигляд: зникла чи подвоїлась, rwFix виправить.
+ST.flk=['Сила фляг','%'];
+const RWD={
+ lit:{ac:1,ar:1,n:'Настоянка довгих літ',c:'#ff5a5a',fr:'Подарунок від Літописця',do:'випити',an:'drink',lore:'Літописець сто років ховав її в чоботі й пив по краплі. Останній ковток лишив тобі.',s:l=>({life:10+l}),t:s=>'Максимум здоров’я: +'+s.life,gr:1},
+ vug:{ac:2,ar:4,n:'Незгасна вуглинка',c:'#ff9a40',fr:'Подарунок від людей із криги',do:'притулити до серця',an:'cast',lore:'Троє в кризі гріли об неї руки по черзі. Тепер вона проситься тобі за пазуху.',s:l=>({reg:+(1+l*.05).toFixed(1)}),t:s=>'Здоров’я щосекунди: +'+fmt(s.reg),gr:1},
+ plid:{ac:3,ar:7,n:'Перший чистий плід',c:'#a8e060',fr:'Подарунок від саду Одужання',do:'з’їсти',an:'drink',lore:'Перше, що виросло в саду без гарячки. Дуже кисле.',s:()=>({flk:20}),t:s=>'Фляги здоров’я й мани сильніші на '+s.flk+'%'},
+ isk:{ac:4,ar:9,n:'Іскра мертвого сонця',c:'#ffd040',fr:'Подарунок від голодної землі',do:'стиснути в кулаці',an:'cast',lore:'Земля проковтнула три сонця, а цю іскру виплюнула. Вона досі шукає, кого б обпекти.',s:()=>({crit:4}),t:s=>'Шанс критичного удару: +'+s.crit+'%'},
+ rosa:{ac:5,ar:13,n:'Дзеркальна роса',c:'#b0c8ff',fr:'Подарунок від твоїх відображень',do:'випити',an:'drink',lore:'Витекла з останнього дзеркала. Твій двійник умів усе, що й ти, тільки краще.',s:()=>({sk:1}),t:s=>'Рівень усіх умінь: +'+s.sk}},RWK=Object.keys(RWD);
+/* --- малюнки --- */
+const rwF=(x,d,c)=>{x.fillStyle=c;x.fill(new Path2D(d))},RWA={
+ lit:(S,L,R,J,x)=>{S('M11 9L17 9 17 13Q23 16 23 21 23 27 14 27 5 27 5 21 5 16 11 13z','#5a6a58',{b:[5,9,23,27]});S('M6.6 18Q10 16.6 14 18 18 19.2 21.4 17.6 22.6 25.8 14 25.9 5.4 25.8 6.6 18z','#e8242c',{b:[4,14,24,30]});L('M8.4 17.4Q7 19.6 7.4 22.4','#f0ffe8',1.3,.8);S('M10.2 8h7.6v3h-7.6z',GOLD,{m:1,b:[10,8,18,11]});S('M11.6 2.6h4.8v5.6h-4.8z','#8a5a30',{t:TX.wood,b:[11,2,17,9]});L('M17.6 11.4Q22 12 21.4 16','#d0b483',1);S('M19.4 15.4L24 16.4 22.8 21 18.4 19.8z','#cfc5a6',{b:[18,15,24,21]});L('M20.4 17.4L22.6 18M20 19L22 19.4','#4a3420',.7)},
+ vug:(S,L,R,J,x)=>{S('M7 9L13 5.6 19 7 24 12.6 23 19 25 23 18 26.6 9 26 3.4 21 4.4 14z','#362c2a',{b:[3,5,25,27],t:TX.etch});rwF(x,'M12.6 9L17.6 11 16.4 15 20.4 18 16 23.4 10.6 22 8 17 11.4 14z','#e85010');rwF(x,'M13 10.6L16 12 15 15.6 18.6 18 15.4 22 11.4 20.8 9.6 17 12.6 14.6z','#ff9a28');rwF(x,'M14 13.6L15.6 16.4 16.6 18.4 14.6 20.2 12.2 18.4 13.4 16z','#ffe070');L('M11.4 14L6 13.4M8 17L5.4 20M10.6 22L9.6 25M16 23.4L18.4 25.6M20.4 18L23 17.6M17.6 11L20.6 9.4M12.6 9L12 6.6','#ff8a30',1.4);L('M14.2 14L15.2 17','#fffbe0',1.3);L('M8 5Q6.4 3.4 8.4 1.4M16 3.8Q18 2.4 16.6 .8','#ff9a40',1.2)},
+ plid:(S,L,R,J,x)=>{S('M14 9Q20 5 23.4 10 26 16 21 23 17.6 27.4 14 25.6 10.4 27.4 7 23 2 16 4.6 10 8 5 14 9z','#7ab030',{b:[4,6,25,27]});S('M17 8Q23 7 23.6 13 23 20 18 24.6 21 16 17 8z','#d8a030',{b:[16,7,25,25]});L('M8 11.6Q6 15 8 19','#f4ffc8',1.6,.85);L('M14 9.4Q13.4 5 15.4 2','#4a3018',2);S('M15 5Q19 0 25 2.4 22 8 15 5z','#4a8a2a',{b:[15,1,25,7]});L('M16 4.8Q20 3.8 23.4 2.8','#a8e070',.7)},
+ isk:(S,L,R,J,x)=>{for(let i=0;i<8;i++){const a=i*TAU/8+.2,r=i%2?13:10.6,q=.34;S(`M${14+Math.cos(a-q)*6} ${14+Math.sin(a-q)*6}L${14+Math.cos(a)*r} ${14+Math.sin(a)*r} ${14+Math.cos(a+q)*6} ${14+Math.sin(a+q)*6}z`,i%2?'#ffc030':'#e07820',{b:[-14,-14,44,44]})}const p=new Path2D();p.arc(14,14,7.6,0,TAU);S(p,'#3c2c34',{b:[6,6,22,22],t:TX.etch});rwF(x,'M14 7L18.4 11.4 16 14 19.4 19.6 12 16.8 13.6 14 9.4 11.4z','#ffb020');L('M14.2 9.6L16.2 11.6 14.4 14 16.6 17.4','#fffbe0',1.5)},
+ rosa:(S,L,R,J,x)=>{S('M14 2Q15 8 20 14 24 19 21 23.6 18.6 27 14 27 9.4 27 7 23.6 4 19 8 14 13 8 14 2z','#a8b4cc',{m:1,b:[5,2,23,27]});S('M14 13.6Q18 14 18 18 17.8 21 16 23.4H12Q10.2 21 10 18 10 14 14 13.6z','#3a4668',{b:[10,13,18,24]});R(12.4,18,.9,'#e8f0ff');R(15.6,18,.9,'#e8f0ff');L('M9 16Q7 19.6 8.6 22.6','#fff',1.5,.95);L('M14.6 5Q15.4 8.6 17.6 11.6','#fff',.9,.7)}};
+const RWI={},rwIc=(k,big)=>{const q=(big?'B':'')+k;if(RWI[q])return RWI[q];if(big)IK=1.6;const c=paint(1,1,RWA[k]);IK=1;return RWI[q]=c.toDataURL()};
+const icRw=icon;icon=function(i){return i&&i.qr?rwIc(i.qr):icRw(i)};const bgRw=bigIc;bigIc=function(i){return i&&i.qr?rwIc(i.qr,1):bgRw(i)};
+/* --- бонус --- */
+const rwOn=k=>!!(S.p.qr&&S.p.qr[k]==2),rwS=k=>RWD[k].s(S.p.lv),rwT=k=>RWD[k].t(rwS(k));
+// ужите додається як невидимий талісман, тож здоров'я рахується до того, як гра обріже його за межею
+const stRw=stats;stats=function(){const p=S.p;if(!p.qr||DEMO)return stRw();const v=RWK.filter(rwOn).map(k=>({sl:'ch',s:rwS(k)})),b=p.bag;p.bag=[...b,...v];try{return stRw()}finally{p.bag=b}};
+const flRw=flask;flask=function(m){const k=m?'hm':'heal',a=P[k]>0?P[k]:0,r=flRw(m);if(sf.flk>0&&P[k]>a)P[k]+=2.6*sf.flk/100;return r};
+/* --- видача: щойно завдання виконано, а тим, хто пройшов його раніше, при першому вході --- */
+const rwDue=k=>{const R=RWD[k],p=S.p,v=S.vs||S,a=v.a,n=a.n;return(p.acts||0)>=R.ac||n>R.ar||k=='lit'&&!!p.chr||n==R.ar&&!!(v.done||a.bd||(n<3?a.sqd:a.st>1))};
+const rwMk=k=>({sl:'ch',r:3,il:1,w:1,h:1,b:0,c:'x',s:{},qr:k,n:RWD[k].n,id:'qr_'+k});
+function rwFix(){const p=S.p,q=p.qr;if(!q||D&&D.i.qr)return;const no=l=>l.some(i=>i.qr);if(no(HR.st))HR.st=HR.st.filter(i=>!i.qr);if(no(p.cube))p.cube=p.cube.filter(i=>!i.qr);const h={};if(no(p.bag))p.bag=p.bag.filter(i=>!i.qr||q[i.qr]==1&&!h[i.qr]&&(h[i.qr]=1));for(const k of RWK)if(q[k]==1&&!h[k])put(rwMk(k))}
+let rwC=0,rwN=0;
+function rwGive(){if(boss||win||knT>0||JG||PK||KD||GS||WG||A5Z||A5K||S.a.esc||P.fall!=null||![0,1,3,4,7].includes(S.tw))return;const p=S.p,q=p.qr=p.qr||{};rwFix();const L=RWK.filter(k=>!q[k]&&rwDue(k));if(!L.length)return;const G=[];for(const k of L)if(put(rwMk(k))){q[k]=1;G.push(k)}
+ if(G.length<L.length&&T>rwN){rwN=T+40;note('Сумка повна. Звільни клітинку, на тебе чекає нагорода.','#ff8a7a')}if(!G.length)return;save();dots();SN.loot(4);xAn('pick',.34);
+ if(G.length>1)gain('#ffd060',`<i class="ry"></i><h3>Нагороди за виконані завдання</h3>`+G.map((k,i)=>knL(i,rwIc(k),RWD[k].n)).join('')+'<div class="bx">Вони в сумці. Кожна діє назавжди, щойно її вжити.</div>',6);
+ else{const k=G[0],R=RWD[k];gain(R.c,`<i class="ry"></i><h3>${R.fr}</h3><img class="ic" alt="" src="${rwIc(k,1)}"><h2>${R.n}</h2><div class="bx">${rwT(k)}<br>Річ у сумці. Подіє назавжди, щойно її вжити.</div>`,5)}}
+const spRw=step;step=function(dt){spRw(dt);if(!P||DEMO||!S||!S.a||mode!='play'||P.hp<=0)return;if((rwC-=dt)<=0){rwC=.7;rwGive()}};const enRw=enter;enter=function(){rwC=1.8;return enRw.apply(this,arguments)};
+/* --- ужити --- */
+function rwUse(i){const p=S.p,k=i.qr,R=RWD[k];if(!P||P.hp<=0||!R)return;if(!p.qr||p.qr[k]!=1){rwFix();redraw();return}p.qr[k]=2;p.bag=p.bag.filter(z=>z.qr!=k);const h=sf.life;stats();P.hp=Math.min(sf.life,P.hp+Math.max(0,sf.life-h));save();panels(null,null);slots();dots();xAn(R.an,.62);if(R.an=='drink')SN.drop();
+ later(.55,()=>{SN.lvl();flash=Math.max(flash,.3);fx.push({k:'lp',x:P.x,y:P.y,t:2.1,m:2.1},{k:'u',x:P.x,y:P.y,c:R.c,t:1.4,m:1.4,s:2});ring(P.x,P.y,2.2,'#fff',.5);later(.16,()=>ring(P.x,P.y,4,R.c,.8));for(let j=0;j<(calm?0:34);j++){const w=j/34*TAU;fx.push({k:'p',x:P.x+Math.cos(w)*2.6,y:P.y+Math.sin(w)*2.6,z:4,vx:-Math.cos(w)*3.4,vy:-Math.sin(w)*3.4,vz:110,c:j%3?R.c:'#fff',t:.9,b:3})}});
+ gain(R.c,`<i class="ry"></i><h3>Це з тобою назавжди</h3><img class="ic" alt="" src="${rwIc(k,1)}"><h2>${rwT(k)}</h2><div class="bx">${R.n}</div>`,4.2)}
+/* --- сумка: ужити можна, а продати, сховати, викинути ні --- */
+const rwNo=()=>note('Цю річ не продаси, не сховаєш і не загубиш. Її можна лише вжити.','#ffd95e');
+const slRw=sell;sell=function(i){return i.qr?rwNo():slRw(i)};const toRw=tossOut;tossOut=function(o){if(o.i&&o.i.qr){rwNo();return}return toRw(o)};
+addEventListener('contextmenu',e=>{if(!S||!P||D)return;const h=pickI(e.target),i=h&&h.i;if(!i||!i.qr)return;e.preventDefault();e.stopImmediatePropagation();$('tt').hidden=true;if(SIDE.includes(PL))rwNo();else rwUse(i)},true);
+addEventListener('pointerup',()=>{const d=D;if(!d||!d.on||!d.i.qr)return;const s=cell(d);if(s&&s.c=='bag')return;const el=document.elementFromPoint(d.cx,d.cy);D=null;$('ghost').hidden=$('mark').hidden=true;if(!el||!el.closest('#inv'))rwNo();redraw()},true);
+const rdRw=redraw;redraw=function(){if(S&&S.p&&S.p.qr)rwFix();return rdRw()};
+const dtRw=dots;dots=function(){dtRw();if(S&&S.p.bag.some(i=>i.qr))$('bI').classList.add('new')};
+const bdRw=body_;body_=function(i,sm){if(!i||!i.qr)return bdRw(i,sm);const k=i.qr,R=RWD[k];return`${pic(i)}<h3 style="color:${R.c}">${R.n}</h3><p>Нагорода за завдання</p><div class="m">${rwT(k)}</div>${R.gr?'<p>Росте разом із твоїм рівнем</p>':''}<p class="rwq">${R.lore}</p><div class="g">Діє назавжди</div>`};
+const itRw=itTip;itTip=function(i,k,plain){if(!i||!i.qr)return itRw(i,k,plain);return`<div class="cmp"><div>${body_(i)}${plain||SIDE.includes(PL)?'':`<p class="ac">Права кнопка: ${RWD[i.qr].do}</p>`}</div></div>`};
+/* --- вікно героя --- */
+const dcRw=drawChar;drawChar=function(){dcRw();const L=RWK.filter(rwOn);let e=$('chr_');if(!e){e=document.createElement('div');e.id='chr_';$('chf').after(e)}e.hidden=!L.length;e.innerHTML=L.length?`<h3>Назавжди з тобою: ${L.length} / ${RWK.length}</h3>`+L.map(k=>`<div><img alt="" src="${rwIc(k)}"><span><b>${rwT(k)}</b><small>${RWD[k].n}</small></span></div>`).join(''):''};
+{const s=document.createElement('style');s.textContent='#chr_{margin-top:10px;background:#00000060;padding:8px 12px;font-size:18px;line-height:1.1}#chr_ h3{margin:0 0 6px;font-size:18px;font-weight:400;color:var(--gold)}#chr_ div{display:flex;align-items:center;gap:10px;padding:4px 0;border-top:1px solid #0008}#chr_ img{width:36px;height:36px;flex:none;image-rendering:pixelated;background:#0b1040;box-shadow:0 0 0 1px #000,0 0 0 2px #c8803a}#chr_ b{display:block;font-weight:400;color:var(--blue)}#chr_ small{font-size:inherit;color:#b0a588}#tt .rwq{color:#c8a868;max-width:290px;margin:5px auto}';document.head.append(s)}
 </script><script>// Повз ворогів не пробігти: погоня, стіна з тіл, короткий стан і замкнені цілі, поки поруч є вороги.
 /* --- погоня: P.fl_ росте від 0 до 1, коли герой тікає й не б'ється, і спадає від кожного влучання --- */
 const CH={im:5,im0:7,st:.55,st0:.4,sq:1.5,sqc:6};let chX=0,chY=0,chVx=0,chVy=0,chL=0,chN=0,chSq=0,chLk=0;
