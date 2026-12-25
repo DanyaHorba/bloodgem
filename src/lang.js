@@ -3868,7 +3868,69 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Знайоме місце|A familiar place
 Похід триває|The journey goes on
 Тут безпечно|It is safe here
-У гостях|Visiting`;
+У гостях|Visiting
+Джойстик|Gamepad
+Миша й клавіатура|Mouse and keyboard
+Джойстик від’єднано|Gamepad disconnected
+цілитися|aim
+звичайний удар|basic attack
+сильне вміння|main skill
+вміння 1|skill 1
+вміння 2|skill 2
+вміння 3|skill 3
+вміння 4|skill 4
+вміння 5|skill 5
+Відчай, сила кільця|Despair, the power of the ring
+перекат, утримуй: біг|roll, hold to run
+підняти, говорити, відчинити|pick up, talk, open
+фляга здоров’я|health flask
+фляга мани|mana flask
+портал у табір|portal to the camp
+прозора мапа|overlay map
+сумка, а далі сторінки|bag, then pages
+пауза|pause
+літера|letter
+стерти|erase
+мова|language
+готово|done
+закрити|close
+покласти|put down
+викинути|throw away
+скасувати|cancel
+далі|next
+пропустити|skip
+обрати|choose
+назад|back
+купити|buy
+взяти|take
+зняти|take off
+продати|sell
+перекласти|move
+одягти|equip
+вивчити|learn
+на кнопку|to a button
+додати|add
+додати п’ять|add five
+скласти|tidy up
+інший бік|other side
+сторінки|pages
+до древа|to the tree
+повернути|return
+кнопки|buttons
+масштаб|zoom
+перенестись|travel
+увімкнути звук|turn the sound on
+Говорити|Talk
+Відчинити|Open
+Читати|Read
+Підняти|Pick up
+Зайти|Go in
+Торкнутися|Touch
+Українські|Ukrainian
+Латинські|Latin
+Пробіл|Space
+Стерти|Erase
+Готово|Done`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
