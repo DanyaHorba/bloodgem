@@ -157,7 +157,7 @@ const RDM={},rDim=(im,d)=>{const q=d>4?1:0,id=im.rid||(im.rid='d'+Math.random())
 /* --- тіні живих: лягають від найближчого вогню, а без нього від місяця --- */
 let RLG=[];const rDir=(a,b)=>{let x=RSD[0]*.9,y=RSD[1]*.9,w=.9;for(const l of RLG){const X=a-l[0],Y=(b-12-l[1])*1.7,d=Math.hypot(X,Y);if(d<14||d>l[2]*1.15)continue;const k=(1-d/(l[2]*1.15))*2.6;x+=X/d*.95*k;y+=Y/d*.5*k;w+=k}return[x/w,y/w]};
 function richShadows(){if(S.tw==8)return;richMarks();g.imageSmoothingEnabled=true;const al_=S.a.n>14?.36:.5,put=(im,x,y,z,k)=>{if(!im||im.width<3)return;const[a,b]=iso(x,y);if(a<-90||a>LW+90||b<-20||b>LH+90)return;const[dx,dy]=rDir(a,b);rShd(g,im,a+(z||0)*.5,b-1,dx,dy,al_*(k||1))};
- for(const e of es)if(e.hp>0&&!(e.al&&e.al<.3)&&!(e.rz_>0)&&!(e.ri>0)&&e.k!='ghos'){const[a,b]=iso(e.x,e.y);if(a<-90||a>LW+90||b<-20||b>LH+120)continue;const[an,i]=fix(...anim(e));put(frame(e.k,an,i,e.dir||0),e.x,e.y,e.jz||(e.d&&e.d.fly?9:0),e.d&&e.d.fly?.6:1)}
+ for(const e of es)if(e.hp>0&&(FQ.l<2||e.d&&e.d.boss)&&!(e.al&&e.al<.3)&&!(e.rz_>0)&&!(e.ri>0)&&e.k!='ghos'){const[a,b]=iso(e.x,e.y);if(a<-90||a>LW+90||b<-20||b>LH+120)continue;const[an,i]=fix(...anim(e));put(frame(e.k,an,i,e.dir||0),e.x,e.y,e.jz||(e.d&&e.d.fly?9:0),e.d&&e.d.fly?.6:1)}
  for(const e of al)if(!e.gh){const[an,i]=fix(...anim(e));put(frame(e.k,an,i,e.dir||0),e.x,e.y,0,.8)}
  for(const o of M.obj){if(o.k!='npc'&&o.k!='guard'&&o.k!='merch'||o.n=='tin'||Math.abs(o.x-P.x)+Math.abs(o.y-P.y)>40)continue;put(o.k=='npc'?frame(o.n,...npcAn(o),2):o.k=='merch'?frame('merch','idle',(T*3|0)%4,2):frame(o.sk||'mek','idle',(T*2.4+o.x|0)%4,o.dir==null?2:o.dir),o.x,o.y)}
  if(!P.hid&&P.hp>0&&!(P.fall!=null&&P.fall>0)){const f=richP();put(frame(P.form||S.p.cls,f[0],f[1],f[2]),P.x,P.y,P.jz||0)}
@@ -174,7 +174,7 @@ function richVoid(n){const v=RVD[n];if(!v||calm)return;rTile(rFog(v[0],.30,1.1),
 const RVGS={};function richVig(d,W,H){const id=W+'_'+H;let c=RVGS[id];if(!c){if(Object.keys(RVGS).length>6)for(const k in RVGS)delete RVGS[k];c=RVGS[id]=cnv(W,H);const x=c.getContext('2d'),G=x.createRadialGradient(W/2,H*.45,H*.5,W/2,H*.45,Math.hypot(W,H)*.60);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'rgba(0,0,6,.3)');x.fillStyle=G;x.fillRect(0,0,W,H)}d.drawImage(c,0,0)}
 const RBM={};function rBeam(c){if(RBM[c])return RBM[c];const o=cnv(150,260),x=o.getContext('2d'),I=x.createImageData(150,260),q=hx(c);for(let y=0;y<260;y++)for(let X=0;X<150;X++){const u=X-(260-y)*.34,w=24+y*.12,k=1-Math.abs(u-w)/w;if(k<=0)continue;const i=(y*150+X)*4;I.data[i]=q[0];I.data[i+1]=q[1];I.data[i+2]=q[2];I.data[i+3]=255*k*k*(1-Math.abs(y/260-.55)*1.6>0?1-Math.abs(y/260-.55)*1.6:0)}x.putImageData(I,0,0);return RBM[c]=o}
 const RBMC={0:'#9ab8c8',4:'#c0d4f0',6:'#e89a58',7:'#f0a070',33:'#fff0d0'};
-const aiR=air;air=function(n,LG){aiR(n,LG);if(calm||S.tw==8||S.tw==3&&n==20)return;const f=RAF[n];if(f){rTile(rFog(f[0],.44,1.35),-cam[0]*1.08+T*10,-cam[1]*1.08+T*2,f[1]*1.7)}
+const aiR=air;air=function(n,LG){aiR(n,LG);if(calm||FQ.l||S.tw==8||S.tw==3&&n==20)return;const f=RAF[n];if(f){rTile(rFog(f[0],.44,1.35),-cam[0]*1.08+T*10,-cam[1]*1.08+T*2,f[1]*1.7)}
  const b=RBMC[n];if(b){g.globalCompositeOperation='lighter';const im=rBeam(b),wr=(v,m)=>((v%m)+m)%m;for(let i=0;i<5;i++){const x=wr(hash(i,71)*900-cam[0],LW+320)-170,y=wr(hash(i,72)*620-cam[1],LH+320)-190;g.globalAlpha=(.10+.05*Math.sin(T*.5+i*2))*(n==33?1.5:1);g.drawImage(im,x|0,y|0)}g.globalAlpha=1;g.globalCompositeOperation='source-over'}};
 /* --- світло: купа спалахів в одному місці більше не засліплює --- */
 function richGlow(LG){const B=new Map();g.globalCompositeOperation='lighter';for(const l of LG){if(l[2]>150)continue;const k=(l[0]/30|0)*999+(l[1]/22|0),c=B.get(k)||0;B.set(k,c+1);if(c>3)continue;const r=Math.round(l[2]*.45/8)*8||8,i=glow(r,l[3]);g.globalAlpha=[.3,.14,.08,.05][c];g.drawImage(i,l[0]-r|0,l[1]-i.height/2|0)}g.globalAlpha=1;g.globalCompositeOperation='source-over';RLG=LG.filter(l=>l[2]>=58&&l[2]<=170).slice(0,40)}
@@ -197,6 +197,8 @@ function richMarks(){if(DEMO)return;if(RMM!==M){RMM=M;RMK=[]}for(const f of fx)i
  for(const c of corp)if(!/^(skel|bone|mb2|ghos|igol|sgol|iknt|orb4|mirr)$/.test(c.k)&&c.age>.25)put('b'+((c.x*7|0)%3),c.x,c.y,Math.min(1,(c.age-.25)*2.5)*(c.boss?2.6:1.05),.8);g.globalAlpha=1}
 // дим здіймається над місцем вибуху вже поверх постатей
 function richSmoke(){if(calm||DEMO)return;const im=rMark('smk');for(const m of RMK){const q=T-m.t;if(q<.12||q>1.7)continue;const k=(q-.12)/1.58,[a,b]=iso(m.x,m.y);for(let i=0;i<3;i++){const w=(16+m.r*9)*(.6+k*1.1)*(1-i*.16)|0;g.globalAlpha=.5*(1-k)*(1-i*.2);g.drawImage(im,a-w/2+Math.sin(i*2.6+m.t)*m.r*9|0,b-10-k*(26+i*13)-w*.4|0,w,w*.8|0)}}g.globalAlpha=1}
+/* --- гра сама стежить за плавністю: якщо комп'ютер кілька секунд поспіль не встигає, прибирає спершу серпанок і промені, потім тіні натовпу --- */
+const FQ={l:0,p:0,s:0,n:0,b:0};function fqTick(){const t=performance.now(),d=t-FQ.p;FQ.p=t;if(mode!='play'||RW.fd||!(d<250)||document.hidden){FQ.s=FQ.n=0;return}FQ.s+=d;FQ.n++;if(FQ.s<2500)return;const a=FQ.s/FQ.n;FQ.s=FQ.n=0;if(a<23){FQ.b=0;return}if(++FQ.b>1&&FQ.l<2){FQ.l++;FQ.b=0}}
 /* --- земля наперед і без затримок --- */
 // RW.k: 1 рахують окремі потоки, 2 потоків нема, тож по кілька рядків за кадр тут само, 0 усе одразу (без браузера)
 const RW={k:typeof Worker=='undefined'||self.BOT?0:1,w:null,j:new Map(),id:0,dn:[],sl:[],seen:new WeakSet(),fd:0,t0:0,t1:0,u:0};
@@ -216,7 +218,7 @@ const FGR={c:null,x:null,m:null,F:null,ox:0,oy:0,w:0,h:0,k:0,mx:112,my:72};
 const fgPut=(k,f)=>{const cx=k&31,cy=k>>5,a=(cx-cy)*128-128-FGR.ox,b=(cx+cy)*64-FGR.oy;if(f.o&&b<FGR.h&&b>-130&&a<FGR.w&&a>-256)FGR.x.drawImage(f.o,a,b)},fgAdd=(F,k,f)=>{if(FGR.F===F&&FGR.k)fgPut(k,f)};
 function fgDraw(){const w=LW+FGR.mx*2,h=LH+FGR.my*2;if(!FGR.k||FGR.F!==FLC||FGR.w!=w||FGR.h!=h||cam[0]<FGR.ox||cam[1]<FGR.oy||cam[0]>FGR.ox+FGR.mx*2||cam[1]>FGR.oy+FGR.my*2){if(!FGR.c||FGR.w!=w||FGR.h!=h){FGR.c=cnv(w,h);FGR.x=FGR.c.getContext('2d',{willReadFrequently:!GPU_});FGR.w=w;FGR.h=h}else FGR.x.clearRect(0,0,w,h);FGR.F=FLC;FGR.ox=cam[0]-FGR.mx;FGR.oy=cam[1]-FGR.my;FGR.k=1;for(const[k,f]of FLC.c)fgPut(k,f)}g.drawImage(FGR.c,cam[0]-FGR.ox,cam[1]-FGR.oy,LW,LH,0,0,LW,LH)}
 const flWet=W=>{for(let i=0;i<W.length;i+=2){const x=W[i],y=W[i+1],p=(x-y)*16-cam[0]-16,q_=(x+y)*8-cam[1];if(p<-32||p>LW||q_<-16||q_>LH)continue;const z=(T*.35+hash(x,y))%1;g.globalAlpha=Math.sin(z*PI)*.5;g.fillStyle='#a8dce8';g.fillRect(p+6+hash(x,y+3)*16+z*5|0,q_+5+hash(x+5,y)*6|0,4,1)}g.globalAlpha=1};
-const flR=floorDraw;floorDraw=function(n,t,L){flR(n,t,L);if(FLC.m!==M){const o=RFC.get(M);FLC=o&&o.m===M?o:{m:M,c:new Map()};RFC.set(M,FLC)}
+const flR=floorDraw;floorDraw=function(n,t,L){flR(n,t,L);if(!DEMO&&RW.k)fqTick();if(FLC.m!==M){const o=RFC.get(M);FLC=o&&o.m===M?o:{m:M,c:new Map()};RFC.set(M,FLC)}
  if(RW.k==1&&!RW.w&&!DEMO)rwInit();const now=DEMO||!RW.k,K=Math.ceil(N/8),u=++RW.u,C=FLC.c,nw=!now&&!RW.seen.has(M);let raw=0,ask=0;const WT=[];
  if(!now){if(nw)RW.seen.add(M);
   // готові шматки: один-два за кадр, а поки екран ще темний, більше

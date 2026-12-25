@@ -1,7 +1,8 @@
 // Графіка у дусі 90-х: тіла складені з об'ємних капсул, освітлені, зведені до малої палітри й відрендерені у 8 напрямках.
 const TAU=Math.PI*2,PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},HX={};
+// CNW.r: гра малює процесором, тоді й усі допоміжні полотна тримаємо там само, бо інакше кожне довелося б читати назад із відеокарти
+const CNW={r:false},cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;if(CNW.r)c.getContext('2d',{willReadFrequently:true});return c},HX={};
 // полотно, з якого гра потім читає пікселі: живе в пам'яті процесора, тож читання не зупиняє відеокарту
 const cnr=(w,h)=>{const c=cnv(w,h);c.getContext('2d',{willReadFrequently:true});return c};
 // силует удвічі менший, рахується одразу з пікселів: тіні беруть його готовим і не читають малюнок назад із відеокарти
