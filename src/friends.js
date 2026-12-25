@@ -112,12 +112,12 @@ function dzSay(k,l,mn){const t=dzTm(k),L=DZL[k].ask.filter(q=>!q[3]||q[3].includ
 const dzTalk=k=>{const D=DZL[k],r=dzLt.k==k&&performance.now()-dzLt.t<4e4;dzLt.q=null;dzSay(k,r?D.more:dzBag(k,D.camp||[...(dzQ()>3?D.after:D.before),...D.any]))};
 const btFr=talkBt;talkBt=function(){btFr();const k=TK,b=$('tkb'),on=!!k&&k.dz!=null;b.classList.toggle('dzl',on);$('tkx').classList.toggle('dzx',on);if(!on)return;const C=[...b.children];C.forEach((e,i)=>{e.className=k.bt[i][2]||'';e.id=i==k.dz?'tkg':''});b.scrollTop=0;C[k.dz].focus({preventScroll:true});C[k.dz].scrollIntoView({block:'nearest'})};
 const tlFr=talkL;talkL=function(){tlFr();$('tkx').classList.remove('dzx');$('talk').classList.toggle('dzt',!!TK&&TK.dz!=null);const l=TK&&TK.l[TK.i];if(l&&TK.sp=='frsev'&&l[0]=='b'&&l[2])dzDo(l[2])};
-const ttFr=talkTick;talkTick=function(dt){ttFr(dt);if(TK&&TK.sp=='frsev'){const o=dzSv();if(o)o.a=(o.a||0)+dt}};
+const ttFr=talkTick;talkTick=function(dt){ttFr(dt);if(TK&&TK.sp=='frsev'){const o=dzSv()||svC;if(o)o.a=(o.a||0)+dt}};
 // стрілками по списку тем
 addEventListener('keydown',e=>{if(mode!='talk'||!TK||TK.dz==null||$('tkb').hidden)return;const d={ArrowDown:[0,1],KeyS:[0,1],ArrowUp:[0,-1],KeyW:[0,-1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]}[e.code];if(!d)return;e.preventDefault();
  const C=[...$('tkb').children],f=C.includes(document.activeElement)?document.activeElement:C[0],r=f.getBoundingClientRect();let b=null,bd=1e9;for(const c of C){if(c==f)continue;const q=c.getBoundingClientRect(),x=(q.left+q.right-r.left-r.right)/2,y=(q.top+q.bottom-r.top-r.bottom)/2,m=x*d[0]+y*d[1];if(d[0]?m<8||Math.abs(y)>4:m<8)continue;const v=d[0]?m:m*4+Math.max(0,Math.max(q.left-r.right,r.left-q.right))+Math.abs(x)*.2;if(v<bd){bd=v;b=c}}if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});SN.tick()}});
 // що робить Сєва посеред фрази
-function dzDo(a){const o=dzSv();if(!o)return;const m={sway:'sway',hic:'sway',drink:'drink',fall:'fall',sleep:'fall',up:'up',stand:'idle'}[a];if(!m)return;if(m=='sway'&&o.m=='sway');else{o.m=m;o.a=0}o.t=1;if(a=='hic')dzHic();if(m=='fall'){puff(o.x,o.y,'#6a6048',8,2,8);SN.hit()}if(a=='sleep')say(o,'Хр-р...','#c8d8f0',2)}
+function dzDo(a){const o=dzSv()||svC;if(!o)return;const m={sway:'sway',hic:'sway',drink:'drink',fall:'fall',sleep:'fall',up:'up',stand:'idle'}[a];if(!m)return;if(m=='sway'&&o.m=='sway');else{o.m=m;o.a=0}o.t=1;if(a=='hic')dzHic();if(m=='fall'){puff(o.x,o.y,'#6a6048',8,2,8);SN.hit()}if(a=='sleep')say(o,'Хр-р...','#c8d8f0',2)}
 const tkFr=talk;talk=function(k){if(!DZN[k])return tkFr(k);SN.ui();const F=dzP(),D=DZL[k];if(k!='frdan')return dzTalk(k);dzLt.q=null;
  if(F.q==0)return dzSay(k,D.start,[['Я знайду Сєву',()=>{dzByeF();F.q=1;save();qNote('Нове завдання',['Сєва поцупив кубок і зник у лісі','Іди за порожніми пляшками'])}]]);
  if(F.q==3)return dzHome()?dzSay(k,D.done,[['Тримай кубок',dzWin]]):dzSay(k,D.lead);

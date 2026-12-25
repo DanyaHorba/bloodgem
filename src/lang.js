@@ -3856,6 +3856,59 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Дмитро|Dmytro
 Вова|Vova
 Сєва|Sieva
+Чуєш? Бом.|Hear that? Bong.
+Обережно!|Careful!
+Що з ним?|What’s wrong with him?
+Подарунок від Сєви|A gift from Sieva
+Здача від Сєви|Change from Sieva
+Світ трохи хитається, зате сил удвічі|The world sways a little, but you feel twice as strong
+Люся виплюнула щось блискуче|Liusia spat out something shiny
+Люся|Liusia
+Шматок дзеркала на щастя|A lucky piece of mirror
+Збери три ягоди кислиці для Сєви|Gather three sourberries for Sieva
+Вони ростуть поруч, на болоті|They grow nearby, in the swamp
+Кислиця|Sourberry
+Збери кислицю|Gather sourberries
+Усі ягоди в тебе. Віднеси їх Сєві.|You have all the berries. Take them to Sieva.
+Віднеси ягоди Сєві|Take the berries to Sieva
+Болото гикнуло саме по собі.|The swamp hiccuped all by itself.
+Десь на півночі гикнув хтось дуже великий.|Somewhere in the north, someone very big hiccuped.
+Стій біля ополонки. Поплавець пірне, і тоді тягни (G).|Stay by the ice hole. When the float dips, pull (G).
+Ти витягуєш старий чобіт.|You pull out an old boot.
+Щось виплигнуло з ополонки!|Something leapt out of the ice hole!
+Витягни пляшку з ополонки|Pull the bottle out of the ice hole
+Поплавець|Float
+Тягни!|Pull!
+Хтось поруч бурмоче до себе.|Someone nearby is muttering to himself.
+Спершу розберися з ворогами. Сєва почекає.|Deal with the enemies first. Sieva can wait.
+Це четвертий. Про нього Рута не казала.|That makes four. Ruta never mentioned him.
+Хтось у кризі лається|Someone in the ice is swearing
+Шинок|Tavern
+Саркофаг, що хропе|A snoring sarcophagus
+Сєва, що хитається|Sieva who sways
+Сєва, що стоїть рівно|Sieva who stands straight
+Портвейн|Portwine
+Гав!|Woof!
+Портвейн приніс чийсь чобіт. Лівий.|Portwine brought someone’s boot. A left one.
+Портвейн приніс кістку. Краще не питати, чию.|Portwine brought a bone. Better not ask whose.
+Портвейн приніс порожню пляшку й дуже пишається.|Portwine brought an empty bottle and is very proud.
+Портвейн приніс твою ж рукавицю.|Portwine brought you your own glove.
+Каша Дмитра|Dmytro’s porridge
+Гаряче!!!|Hot!!!
+Смачно. Підозріло смачно.|Tasty. Suspiciously tasty.
+Вона моргнула.|It blinked.
+Лютня без однієї струни|Lute with a missing string
+Пляшковий тир|Bottle range
+Приціл ходить над пляшками. Кидай (G), коли він над цілою.|The marker moves over the bottles. Throw (G) when it is over a whole one.
+Дзень!|Clink!
+Влучно|Hits
+Рекорд|Best
+Кидків|Throws left
+Три кухлі Сєви|Sieva’s three mugs
+Хазяїн кухлів десь у лісі.|The owner of the mugs is somewhere in the forest.
+Злий Сєва|Evil Sieva
+Бочка|Barrel
+Ще раз|Again
 Данилом|Danylo
 Сєву|Sieva
 Стежка до друзів|Path to friends

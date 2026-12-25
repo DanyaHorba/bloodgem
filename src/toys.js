@@ -1,0 +1,38 @@
+// Штучки в таборі друзів: пес, каша, лютня, тир, кухлі Сєви, опудало й бочка. Нічого не дають і не забирають, лише розважають.
+// Репліки лежать у sieva_lines.js (SVK). Кожна штучка це svk із назвою t; друзі озиваються через tyRe.
+let tyL=[],tyG=null,tyD=0,tyDT=0,tyM=0,tyU=0;
+for(const k in SVK){const D=SVK[k];for(const q of[...(D.re||[]),...(D.miss||[]),...(D.win||[]),...(D.all||[])])if(q[0]=='frsev')DZR.add(q[1]);for(const q of['talk','yes','no'])(D[q]||[]).forEach(l=>l.forEach(z=>z[0]=='b'&&DZR.add(z[1])))}
+OBJ.tybn=()=>pr([[[-1,0,.36],[1,0,.36],.15,.15,'#6e4a28'],[[-1.02,0,.36],[-1,0,.36],.17,.17,'#c89a60'],[[1,0,.36],[1.02,0,.36],.17,.17,'#c89a60'],[[-.7,0,0],[-.7,0,.3],.09,.08,'#4a3018'],[[.7,0,0],[.7,0,.3],.09,.08,'#4a3018']],100,44,34,40,PI/2);
+OBJ.tylu=()=>pr([[[0,0,0],[0,0,.3],.26,.24,'#6a4a2c'],[[.05,.1,.36],[.05,.14,.5],.17,.2,'#a8622a'],[[.05,.14,.56],[.06,.1,.72],.16,.1,'#b87034'],[[.06,.1,.72],[.1,0,1.22],.035,.03,'#5a3418'],[[.1,0,1.22],[.18,0,1.3],.05,.03,'#3a2010'],[[.05,.31,.46],[.05,.32,.46],.06,.06,'#1c0e08']],40,64,54,38,PI/2);
+// кухоль на 7 точок: темний обвід, клепки, залізний обруч
+const tyCup=(x,y,f)=>{for(const[c,a,b,w,h]of[['#120c08',0,0,8,9],['#120c08',8,2,3,5],['#7a4e28',1,1,6,7],['#a87440',2,1,2,7],['#8a8e98',1,5,6,1],['#120c08',8,3,2,3],...(f?[['#f4e8c8',1,-1,6,2]]:[])]){g.fillStyle=c;g.fillRect(x+a|0,y+b|0,w,h)}};
+const tyA=(t,x,y)=>{const o={k:'svk',t,x:DZC[0]+x+.5,y:DZC[1]+y+.5,s:SVK[t].n};M.obj.push(o);tyL.push(o);return o},tyF=k=>k=='frsev'?dzHome()?dzSv():null:M.obj.find(o=>o.k=='frn'&&o.n==k);
+const enTy=enter;enter=function(){tyL=[];tyG=null;const x=enTy.apply(this,arguments);if(self.BOT||DEMO||!S||!P||!M||!dzOn())return x;
+ const put=(x,y)=>{const i=(DZC[1]+Math.round(y))*N+DZC[0]+Math.round(x);M.g[i]=0;M.wl[i]=4};
+ tyA('dog',2.4,2.62);tyA('pot',2.4,5.42);tyA('dum',-2.6,8.62);for(const[t,x,y]of[['lute',-2,-6],['keg',6.6,-1],['mugs',-.4,6.2]]){tyA(t,x,y);put(x,y)}tyA('shot',4,-5.2);put(3,-5.2);put(4,-5.2);put(5,-5.2);return x};
+// хтось із друзів озивається; якщо Сєви немає вдома, за нього говорить інший
+function tyRe(id,L){const q=dzBag('ty'+id,L.filter(q=>tyF(q[0])));if(!q)return;const o=tyF(q[0]);dzCut(o,q.slice(1));vox(q[0],4);dzCt=Math.max(dzCt,rnd(6,9));if(o.k=='frs')o.c=Math.max(o.c||0,7)}
+const tyTr=(x,y,s,c)=>say({x,y},s,c||'#ffe9b0',1.4),TY={
+ dog(o){SN.hit();vox('frsev',1);kdSnd(260,140,.12,.14);tyTr(o.x,o.y,SVK.dog.bark,'#e8d0a0');for(let i=0;i<(calm?2:7);i++)fx.push({k:'p',x:o.x,y:o.y,z:rnd(18,34),vx:rnd(-.5,.5),vy:rnd(-.5,.5),vz:rnd(30,60),c:pick(['#ff8aa0','#ffc0d0']),t:rnd(.6,1),b:3});if(++tyD%4==0)note(dzBag('tyg',SVK.dog.got),'#ffd95e');else later(.8,()=>tyRe('dog',SVK.dog.re))},
+ pot(o){const D=SVK.pot,q=dzBag('typ',[0,1,2]);SN.drop();xAn('drink',.6);puff(o.x,o.y,'#d8c890',10,1.6,30);later(.7,()=>{if(!q){tyTr(P.x,P.y,D.hot,'#ff9a5a');SN.fire();const a=P.dir*PI/4,c=(Math.cos(a)+Math.sin(a))/2,s=(Math.sin(a)-Math.cos(a))/2;for(let i=0;i<(calm?6:26);i++)fx.push({k:'p',x:P.x+c*.4,y:P.y+s*.4,z:44,vx:c*rnd(2,6)+rnd(-.6,.6),vy:s*rnd(2,6)+rnd(-.6,.6),vz:rnd(-8,26),c:pick(['#ff6a20','#ffb040','#ffe890']),t:rnd(.3,.7),b:4})}else{P.hp=sf.life;tyTr(P.x,P.y,q==1?D.ok:D.odd);if(q>1)kdSnd(120,300,.25,.12)}});later(2.2,()=>tyRe('pot',D.re))},
+ lute(o){const D=SVK.lute,K=[62,65,67,69,72,74,77];xAn('cast',.6);rich('lut',.3,(c,b,t)=>{let i=Math.random()*4|0;for(let k=0;k<7;k++){mBell(c,b,t+k*.19,K[clamp(i,0,6)]-12,k==5?.02:.06);i+=pick([-1,1,1,2,-2])}});for(let i=0;i<5;i++)later(i*.25,()=>fx.push({k:'p',x:o.x,y:o.y,z:40,vx:rnd(-.4,.4),vy:rnd(-.4,.4),vz:44,c:pick(['#ffe9a0','#ffc870','#fff']),t:1,b:3}));
+  if(++tyU%3==0){dzCt=12;D.all.forEach((q,i)=>later(1.2+i*1.5,()=>{const f=dzOn()&&tyF(q[0]);if(f){dzCut(f,q.slice(1));vox(q[0],7)}}))}else later(1.5,()=>tyRe('lute',D.re))},
+ dum(o){xAn('slam',.4);later(.2,()=>{SN.hit();SN.atk();puff(o.x,o.y,'#d8b860',calm?3:14,2.6,44);const c=Math.random()<.25,v=Math.round((sf.dmg||40)*rnd(.8,1.3)*(c?3:1));num(o.x,o.y,v,c?'#ffe070':'#fff',c?1.5:1);o.wb=T+.5;if(c)shake=.15});if(++tyM%3==1)later(.8,()=>tyRe('dum',SVK.dum.re))},
+ keg(o){if(T-tyDT>45)TY.n=0;tyDT=T;const n=TY.n=(TY.n||0)%3+1;xAn('drink',.7);SN.drop();svDz=T+5+n*3;P.hp=sf.life;later(.9,()=>{const D=SVK.keg;tyTr(P.x,P.y,dzT(...[D.one,D.two,D.three][n-1]));vox(hVox(),4);if(n>1)dzHic()});later(2.8,()=>tyRe('keg',SVK.keg.re))},
+ mugs(){if(!dzHome()||dzQ()<3){note(SVK.mugs.away,'#ffd95e');return}tyMug(0)},
+ shot(o){if(!tyG){tyG={up:[1,1,1,1,1],n:0,h:0,t0:T};note(SVK.shot.how,'#a8dcff');SN.ui();return}const G=tyG,D=SVK.shot,v=tyAim();if(G.n>4||T<(G.lk||0))return;G.lk=T+.45;G.n++;xAn('slam',.35);SN.atk();const i=Math.round(v),ok=Math.abs(v-i)<.27&&G.up[i+2];
+  later(.16,()=>{const x=o.x+v*.4,y=o.y-v*.4;if(ok){G.up[i+2]=0;G.h++;SN.ice();shards(x,y,['#5a9a50','#a8e080','#e8ffd8'],calm?3:9,3,3);tyTr(x,y,D.hit,'#c8f0a0')}else{puff(x,y,'#6a6048',5,2,10);if(v<-2.05&&dzQ()>3){SN.zap();const f=tyF(D.cup[0]);if(f){dzCut(f,D.cup.slice(1));vox('frdan',5)}}}
+   if(G.n>4){const r=G.h;later(1,()=>{const V=S.p.sv||(S.p.sv={}),b=V.rec||0;if(r>b){V.rec=r;save()}note('Влучно: '+r+' / 5. Рекорд: '+Math.max(r,b)+' / 5',r>4?'#ffd95e':'#d8cfb4');if(r>4){SN.lvl();ring(o.x,o.y,3,'#ffd860',.7);tyRe('win',D.win)}else tyRe(r>2?'sh':'mi',r>2?D.re:D.miss);tyG=null})}else if(Math.random()<.5&&!(v<-2.05))later(.5,()=>tyRe(ok?'sh':'mi',ok?D.re:D.miss))})}};
+// приціл гуляє трохи ширше за колоду, лівий край дивиться просто на кубок
+const tyAim=()=>Math.sin((T-tyG.t0)*1.7)*2.5;
+function tyMug(i){const D=SVK.mugs,o=dzSv(),y=(tyU*7+(Math.random()*3|0))%3;o.m='idle';o.t=9;dzLt.q=null;tkOpen({sp:'frsev',nm:'Сєва',vx:'frsev',l:dzL('frsev',D.talk[Math.min(i,2)]),bt:D.c.map((q,c)=>[dzT(...q),()=>{const w=c==y;if(w){SN.lvl();ring(P.x,P.y,1.8,'#ffd860',.5)}else SN.hit();tkOpen({sp:'frsev',nm:'Сєва',vx:'frsev',l:dzL('frsev',dzBag(w?'tyy':'tyn',w?D.yes:D.no)),bt:[['Ще раз',()=>tyMug(i+1)],['Бувай',dzByeF]]})}])})}
+const stTy=step;step=function(dt){stTy(dt);if(tyG&&tyL.length){const o=tyL.find(o=>o.t=='shot');if(Math.hypot(P.x-o.x,P.y-o.y)>4.5)tyG=null}};
+QNR.svk=2;const nrTy=qNear;qNear=function(o){return o.k=='svk'?1:nrTy(o)};
+const acTy=act;act=function(){const o=near;if(!o||o.k!='svk')return acTy();P.goal=null;P.dir=dirOf(o.x-P.x,o.y-P.y);if(T<(TY.lk||0)&&o.t!='shot')return;TY.lk=T+.9;TY[o.t](o)};
+svD.svk=(e,a,b,put,lit,lb)=>{const t=e.t,y={dog:36,pot:40,dum:66,lute:62,keg:46,mugs:46,shot:tyG?72:56}[t];
+ if(t=='lute')put(ob('tylu'));else if(t=='keg'){put(ob('bar'));tyCup(a-4,b-30,1)}else if(t=='mugs'){put(ob('bar'));for(const[u,v]of[[-14,-27],[-4,-25],[6,-27]])tyCup(a+u,b+v);lit(a,b-20,46,'#ffc070')}
+ else if(t=='dum'){const w=e.wb>T?Math.sin(T*50)*2|0:0;g.fillStyle='#14100a';g.fillRect(a-6+w|0,b-44|0,12,6);g.fillStyle='#d8b850';g.fillRect(a-5+w|0,b-43|0,10,4);g.fillStyle='#f0dc90';g.fillRect(a-3+w|0,b-43|0,4,2)}
+ else if(t=='shot'){put(ob('tybn'));const im=ob('frbt');for(let i=-2;i<3;i++)if(!tyG||tyG.up[i+2])g.drawImage(im,a+i*13-im.width/2|0,b-im.oy-17|0);if(tyG&&tyG.n<5){const x=a+tyAim()*13|0,c=T<(tyG.lk||0)?'#8a7a60':'#ffe070';g.fillStyle='#14100a';g.fillRect(x-4,b-52|0,9,4);g.fillRect(x-2,b-49|0,5,5);g.fillStyle=c;g.fillRect(x-3,b-51|0,7,2);g.fillRect(x-1,b-49|0,3,3);g.fillStyle='rgba(255,224,112,.35)';g.fillRect(x,b-44|0,1,18)}lit(a,b-20,70,'#ffd890')}
+ lb(e,y,t=='shot'&&tyG?'Кидків: '+(5-tyG.n):e.s,'#e8d8a8',near==e?9:4.2)};
+/* --- люди таборів згадують Сєву, якщо він уже траплявся в їхньому краї --- */
+const noTy=npcOpen;npcOpen=function(k){const X=SVN[k],D=NQ[k];if(X&&D){D.sq=D.sq||D.q;D.q=X[0].some(r=>svG(r)==9)?[...D.sq,[dzT(X[1],X[2]),X[3].map(([w,u,e])=>[w,dzT(u,e)])]]:D.sq}return noTy.apply(this,arguments)};
