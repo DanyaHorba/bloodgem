@@ -917,7 +917,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Легенда про Даню|The Legend of Danya
 Жив собі Даня, який любив Diablo 2 і Path of Exile 2. Одного грудня він вирішив: чужі підземелля добре, але своє буде краще.|Once there was Danya, who loved Diablo 2 and Path of Exile 2. One December he decided: other people’s dungeons are fine, but his own will be better.
 Він попросив ліс, і виріс ліс. Попросив катакомби, і під лісом піднялася вода. Попросив боса, і на трон сів король.|He asked for a forest, and a forest grew. He asked for catacombs, and water rose beneath it. He asked for a boss, and a king sat on the throne.
-Герої чекали між ударами. Даня сказав: «Жодних перезарядок». Відтоді ніхто не чекає. Героїв було троє. Даня сказав: «Мало». Стало семеро.|The heroes had to wait between blows. Danya said: “No cooldowns.” No one has waited since. There were three heroes. Danya said: “Not enough.” Now there are seven.
+Герої чекали між ударами. Даня сказав: «Жодних перезарядок». Відтоді ніхто не чекає. Героїв було троє. Даня сказав: «Мало». Стало восьмеро.|The heroes had to wait between blows. Danya said: “No cooldowns.” No one has waited since. There were three heroes. Danya said: “Not enough.” Now there are eight.
 Він сам обрав ім’я Bloodgem, сам дивився кожен скрін і відправляв броню на перекування, поки вона не стала такою, як треба.|He chose the name Bloodgem himself, checked every screenshot himself and sent the armour back to the forge until it was right.
 А в третьому акті на тебе чекатиме фінальний бос. Його звати Даня. Він уже знає, як ти граєш.|And in Act III the final boss will be waiting for you. His name is Danya. He already knows how you play.
 Ідея, сюжетні забаганки й останнє слово: Даня. Код і малюнки: Claude.|Idea, story wishes and the final word: Danya. Code and art: Claude.
@@ -1253,7 +1253,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Колись нас було ціле місто. Потім прийшла гниль, і воно почорніло за одну зиму.|Once we were a whole city. Then the rot came, and it turned black in a single winter.
 Лишилися ті, кому вже нічого втрачати. Так і з’явився культ.|Only those with nothing left to lose remained. That is how the cult began.
 Ні. Ти. Ми лише берегли кільце, доки не знайдеться нащадок.|No. You will. We only kept the ring until the descendant was found.
-А в четвертому, останньому акті на тебе чекатиме бог, який гноїть світи. Він уже знає, як ти граєш.|And in the fourth and final act a god who rots worlds will be waiting for you. He already knows how you play.
+А в кінці дороги на тебе чекатиме бог, який гноїть світи. Він уже знає, як ти граєш.|And at the end of the road a god who rots worlds will be waiting for you. He already knows how you play.
 Спершу гра звалася Bloodgem. Потім була Descendant. А потім він вирішив назвати її іменем самого бога: Hollowmire, Пустодраг. І все стало на свої місця. Він сам дивився кожен скрін і відправляв броню на перекування, поки вона не стала такою, як треба.|At first the game was called Bloodgem. Then it was Descendant. Then he decided to name it after the god himself: Hollowmire. And everything fell into place. He checked every screenshot himself and sent the armour back to be reforged until it was just right.
 Скоро: Чорна кров|Soon: Black Blood
 Акт IV|Act IV
@@ -1513,6 +1513,8 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Брама відчинена. Костоправ за нею. Принеси мені його серце.|The gate is open. The Bonesetter is behind it. Bring me his heart.
 Брама відчинена. Ратмор за нею. Принеси мені його серце.|The gate is open. Ratmor is behind it. Bring me his heart.
 Портал до мене завжди стоїть у таборі.|The portal to me always stands in the camp.
+Серце вже в сувої. Зараз відправлю тебе далі.|The heart is already in the scroll. I will send you on in a moment.
+Тримайся.|Hold on.
 Тебе мав убити ритуал. А ти дихаєш. Тому я тебе й забрав.|The ritual was meant to kill you. Yet you breathe. That is why I took you.
 Той, хто приспав бога. Це мій сувій тримав його п’ять тисяч років.|The one who put the god to sleep. It was my scroll that held him for five thousand years.
 Тепер сувій ослаб. Але якщо його посилити, він забере в бога силу. І тоді бога можна буде вбити.|Now the scroll has weakened. But if we strengthen it, it will take the god's power away. Then he can be killed.
@@ -2132,7 +2134,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Стужара не була його слугою. Вона морозила північ, бо мерзле не гниє.|Stuzhara was never his servant. She froze the north, because what is frozen does not rot.
 Сто років його гниль стояла перед її снігом і не могла зайти.|For a hundred years his rot stood before her snow and could not enter.
 Тепер сніг тане. І з-під нього лізе щось зелене.|Now the snow is melting. And something green is crawling out from under it.
-Дякую, нащадку. Сам я сюди зайти не міг.|Thank you, descendant. I could not get in here on my own.
+Дякую. Сам я сюди зайти не міг.|Thank you. I could not get in here on my own.
 Кінець другого акту.|End of Act II.
 Далі другий акт: Cold Blood.|Next is Act II: Cold Blood.
 Акт II, бос |Act II, boss 
@@ -2469,7 +2471,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Кільце ожило?!|The ring is alive?!
 Є! Тримаю! Нарешті.|Got you! I have you! At last.
 Я тебе знайшов. Я обшукав усе, куди дотягується мій погляд. Де ти був? Що з тобою сталося?|I found you. I searched everywhere my sight can reach. Where have you been? What happened to you?
-Портал зламався. Мене викинуло в кригу, і кільце замовкло.|The portal broke. I was thrown into the ice, and the ring went silent.
+Портал зламався. Мене викинуло в кригу, і твій голос обірвався.|The portal broke. I was thrown into the ice, and your voice was cut off.
 Я кричав тобі. Весь час кричав. А чув тільки вітер.|I called out to you. The whole time. And all I heard was the wind.
 На півночі сто років зима. Гримар, Мордзвон, Стужара. Усі троє мертві. Ось їхні серця.|In the north it has been winter for a hundred years. Grimar, Mordzvon, Stuzhara. All three are dead. Here are their hearts.
 Три серця... Ти зробив це сам? Без мене?|Three hearts... You did this on your own? Without me?
