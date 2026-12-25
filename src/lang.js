@@ -21,6 +21,12 @@ const ENT=`Здоров’я|Life
 Шипи|Thorns
 Золото|Gold
 Швидший перекат|Faster roll
+Перекати скінчилися. Вони повертаються по одному.|Out of rolls. They come back one at a time.
+Перекат|Roll
+Герой прокочується крізь ворогів, і їхні удари його не дістають.|You roll through enemies, and their blows do not reach you.
+Три перекати поспіль, далі вони повертаються по одному.|Three rolls in a row, then they come back one at a time.
+У бою на один треба|In a fight one takes
+Поки тікаєш і не б’єшся, перекати не повертаються.|While you run without fighting, rolls do not come back.
 Летючі клинки|Flying blades
 Черепи-стрільці|Shooting skulls
 Вогняний слід|Fire trail
@@ -3707,7 +3713,7 @@ F: випустити Відчай.|F: release Despair.
 F: Відчай. Q, E, R, V, B: вміння.|F: Despair. Q, E, R, V, B: skills.
 M: велика мапа з телепортами. N: карта світу. J: завдання. Tab: прозора мапа.|M: big map with teleports. N: world map. J: quests. Tab: overlay map.
 На весь екран: F11, вийти: тричі швидко Escape.|Full screen: F11, to leave: press Escape three times quickly.
-WASD: ходити. Ліва кнопка: завжди бити в бік курсора (перемикається в меню). Права: сильне вміння. F: Відчай. Q, E, R, V, B: вміння. Shift: бити з місця. Пробіл: перекат, утримуй: біг. 1 і 2: фляги, заряди дають убиті вороги. G: підняти або говорити. C, K, I: герой, уміння, сумка. P: древо долі. T: портал у табір. M: велика мапа з телепортами. N: карта світу. J: завдання. Tab: прозора мапа. Коліщатко або + і −: ближче й далі. На весь екран: F11, вийти: тричі швидко Escape.|WASD: walk. Left button: always attack toward the cursor (switch it in the menu). Right: main skill. F: Despair. Q, E, R, V, B: skills. Shift: attack in place. Space: roll, hold: run. 1 and 2: flasks, kills refill them. G: pick up or talk. C, K, I: hero, skills, bag. P: Tree of Fate. T: portal to the camp. M: big map with teleports. N: world map. J: quests. Tab: overlay map. Wheel or + and −: zoom. Full screen: F11, to leave: press Escape three times quickly.
+WASD: ходити. Ліва кнопка: завжди бити в бік курсора (перемикається в меню). Права: сильне вміння. F: Відчай. Q, E, R, V, B: вміння. Shift: бити з місця. Пробіл: перекат крізь ворогів, три поспіль, утримуй: біг. 1 і 2: фляги, заряди дають убиті вороги. G: підняти або говорити. C, K, I: герой, уміння, сумка. P: древо долі. T: портал у табір. M: велика мапа з телепортами. N: карта світу. J: завдання. Tab: прозора мапа. Коліщатко або + і −: ближче й далі. На весь екран: F11, вийти: тричі швидко Escape.|WASD: walk. Left button: always attack toward the cursor (switch it in the menu). Right: main skill. F: Despair. Q, E, R, V, B: skills. Shift: attack in place. Space: roll through enemies, three in a row, hold: run. 1 and 2: flasks, kills refill them. G: pick up or talk. C, K, I: hero, skills, bag. P: Tree of Fate. T: portal to the camp. M: big map with teleports. N: world map. J: quests. Tab: overlay map. Wheel or + and −: zoom. Full screen: F11, to leave: press Escape three times quickly.
 Того вечора падав перший сніг.|That evening the first snow was falling.
 У замку святкували. Хтось надіслав королю подарунок без підпису.|The castle was celebrating. Someone had sent the king a gift without a name.
 Уночі подарунок розплющив око.|In the night the gift opened its eye.
@@ -3972,7 +3978,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 вміння 4|skill 4
 вміння 5|skill 5
 Відчай, сила кільця|Despair, the power of the ring
-перекат, утримуй: біг|roll, hold to run
+перекат крізь ворогів, утримуй: біг|roll through enemies, hold to run
 підняти, говорити, відчинити|pick up, talk, open
 фляга здоров’я|health flask
 фляга мани|mana flask

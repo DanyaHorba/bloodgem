@@ -8,7 +8,7 @@ const gpKey=(c,d)=>{document.body.dispatchEvent(new KeyboardEvent(d?'keydown':'k
 const gpEv=(el,t,x,y,o)=>el.dispatchEvent(new (/^pointer/.test(t)?PointerEvent:t=='wheel'?WheelEvent:MouseEvent)(t,{bubbles:!/enter$|leave$/.test(t),cancelable:true,clientX:x,clientY:y,button:0,...(/^pointer/.test(t)?{pointerId:1,pointerType:'mouse',isPrimary:true}:{}),...o}));
 
 /* --- підписи кнопок --- */
-const GPH={'ЛКМ':7,'ПКМ':6,'Права кнопка':6,Q:2,E:3,R:5,V:4,B:12,F:11,1:14,2:15,K:8,P:8,C:8},GPX={T:13,G:0,E:0,K:8,M:17,P:8,C:8};
+const GPH={'ЛКМ':7,'ПКМ':6,'Права кнопка':6,Q:2,E:3,R:5,V:4,B:12,F:11,1:14,2:15,K:8,P:8,C:8,'Пробіл':1},GPX={T:13,G:0,E:0,K:8,M:17,P:8,C:8};
 const gpL=c=>c=='M'?gpB(10)+', '+gpB(9):gpB(GPX[c]);
 const GPT={uk:[
  [/^Натисни K, щоб вивчити вміння, P.*$/,()=>`Натисни ${gpB(8)}, щоб витратити очки. ${gpB(4)} і ${gpB(5)} гортають сторінки.`],
@@ -39,7 +39,7 @@ const trGp=tr;tr=function(s){const r=trGp(s);return GMP.on&&r&&typeof r=='string
 const lnGp=lNode;lNode=function(n){const p=n.nodeType==3&&n.parentNode;if(!p||p.nodeName!='KBD'&&!(p.nodeName=='EM'&&p.parentNode&&p.parentNode.classList.contains('rs')))return lnGp(n);if(p.closest('.gpx'))return;
  const o=LO.get(n),b=o&&n.data===o.t?o.b:n.data,t=GMP.on&&GPH[b]!=null?gpB(GPH[b]):trGp(b);LO.set(n,{b,t,l:LANG});if(n.data!==t)n.data=t};
 function gpText(){GPC.clear();const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const o=LO.get(n);if(o)o.l=''}$('hwd').innerHTML=(GMP.on?'<kbd class="gpx">L</kbd>':'<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>')+' <span>ходити</span>';lNode(document.body)}
-const gpHelp=()=>{const n=i=>GMP.on?gpB(i):GPN[i][0]==GPN[i][1]?GPN[i][0]:GPN[i][0]+' / '+GPN[i][1];return[['L','ходити, лівий стік'],['R','цілитися, правий стік'],[n(7),'звичайний удар'],[n(6),'сильне вміння'],[n(2),'вміння 1'],[n(3),'вміння 2'],[n(5),'вміння 3'],[n(4),'вміння 4'],['↑','вміння 5'],['R3','Відчай, сила кільця'],[n(1),'перекат, утримуй: біг'],[n(0),'підняти, говорити, відчинити'],['←','фляга здоров’я'],['→','фляга мани'],['↓','портал у табір'],['L3','прозора мапа'],[n(8),'сумка, а далі сторінки: '+n(4)+', '+n(5)],[n(9),'пауза']]};
+const gpHelp=()=>{const n=i=>GMP.on?gpB(i):GPN[i][0]==GPN[i][1]?GPN[i][0]:GPN[i][0]+' / '+GPN[i][1];return[['L','ходити, лівий стік'],['R','цілитися, правий стік'],[n(7),'звичайний удар'],[n(6),'сильне вміння'],[n(2),'вміння 1'],[n(3),'вміння 2'],[n(5),'вміння 3'],[n(4),'вміння 4'],['↑','вміння 5'],['R3','Відчай, сила кільця'],[n(1),'перекат крізь ворогів, утримуй: біг'],[n(0),'підняти, говорити, відчинити'],['←','фляга здоров’я'],['→','фляга мани'],['↓','портал у табір'],['L3','прозора мапа'],[n(8),'сумка, а далі сторінки: '+n(4)+', '+n(5)],[n(9),'пауза']]};
 const msGp=msg;msg=function(t,p,bs){if(t!='Керування'||p!=HELP)return msGp(t,p,bs);
  const kb=()=>{msGp(t,p,[['Джойстик',pd],...bs])},pd=()=>{msGp(t,'',[['Миша й клавіатура',kb],...bs]);$('mp').innerHTML='<span class="gpl gpx">'+gpHelp().map(([k,s])=>`<span><kbd>${k}</kbd><span>${s}</span></span>`).join('')+'</span>'};GMP.on?pd():kb()};
 

@@ -40,9 +40,7 @@ const huC=hurt;hurt=function(d,src){if(DEMO||!P)return huC(d,src);if(stunned())d
  // важкі вороги й ватажки можуть приголомшити і звичайним ударом
  if(P.hp<h&&src&&src.d&&!src.lu&&!src.d.boss&&src.st=='hit'&&(src.el||src.d.r>=.45||src.d.h>=1.6)&&Math.hypot(src.x-P.x,src.y-P.y)<src.r+1.3&&(S.a.n||S.p.lv>2)&&Math.random()<.2)stunP(src);return r};
 const ctC=control;control=function(){if(stunned()){In.f=false;In.d=-1;In.fb=0;In.qb=null;In.la=0;P.goal=null;return null}return ctC()};
-const dgC=dodge;dodge=function(){if(P&&!DEMO&&stunned())return;const r0=P&&P.roll;dgC();
- // у втечі перекат не можна повторювати без упину
- if(P&&!DEMO&&P.roll>0&&!(r0>0)&&chArea())P.rcd+=.85*(P.fl_||0)};
+const dgC=dodge;dodge=function(){if(P&&!DEMO&&stunned())return;dgC()};// заряди й те, що у втечі вони майже не повертаються, в roll.js
 /* --- прорив: якщо вороги затисли з усіх боків, герой за півтори секунди розштовхує їх --- */
 function chSqz(dt,mv,st){let n=0;if(st&&mv<dt*1.1&&P.roll<=0&&!stunned())for(const e of es)if(wallE(e)&&!e.d.boss&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+.6)n++;chSq=n?chSq+dt:Math.max(0,chSq-dt*2);
  if(chSq<CH.sq||P.sq_>T)return;chSq=0;P.sq_=T+CH.sqc;P.gh_=T+.7;ring(P.x,P.y,2.2,'#ffe9a8',.4);puff(P.x,P.y,'#8a7a62',14,3.4,10);SN.boom();shake=Math.max(shake,.2);for(const e of es)if(e.hp>0&&!e.d.boss&&!e.sleep){const x=e.x-P.x,y=e.y-P.y,l=Math.hypot(x,y)||.01;if(l<2){e.kx=x/l*9;e.ky=y/l*9;e.sn=Math.max(e.sn||0,.4);e.lu=null}}}

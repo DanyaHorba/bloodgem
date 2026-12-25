@@ -1,0 +1,5 @@
+/* перекати: залізна планка над смугою досвіду, біля кулі здоров'я. Малює roll.js */
+#rl{position:absolute;left:146px;bottom:95px;display:flex;align-items:center;gap:8px;pointer-events:auto}#rl canvas{display:block;width:196px;height:34px;image-rendering:pixelated}
+#rl kbd{font:400 18px/16px "Gemcrown Pixel",monospace;color:#d8cfb4;background:#000000b8;padding:1px 6px}
+#lvu{bottom:136px}@media(max-width:1000px){#lvu{bottom:176px}}@media(max-width:700px){#lvu{bottom:192px}}
+@media(max-height:640px){#rl canvas{width:147px;height:25.5px}}
