@@ -54,7 +54,7 @@ function gpHints(){const A=gpB(0),B=gpB(1),X=gpB(2),Y=gpB(3),LR=gpB(4)+' '+gpB(5
  const L=[[A,'обрати']];if(mode=='msg'&&document.querySelector('.jl'))L.push([LR,'сторінки']);if(mode!='menu'&&mode!='feat'&&!(mode=='msg'&&$('mb').children.length<1))L.push([B,'назад']);if(mode=='menu'&&sound&&(!AC||AC.state!='running'))L.push(['Enter','увімкнути звук']);return L}
 
 // у панелях підказка стає у вільне місце між ними
-function gpSp(){let l='',w='',y='';if(mode=='pan'){const a=PL?$(PL).getBoundingClientRect().right:0,b=PR?$(PR).getBoundingClientRect().left:innerWidth;if(b-a>220){l=(a+b)/2+'px';w=b-a-16+'px'}else{const q=$(PL||PR).getBoundingClientRect().bottom;if(q+130<innerHeight)y=q+'px'}}if(gpS.style.top!=y)gpS.style.top=y;if(gpS.style.left!=l)gpS.style.left=l;if(gpS.style.maxWidth!=w)gpS.style.maxWidth=w;document.body.classList.toggle('gpp',mode=='pan')}
+function gpSp(){let l='',w='',y='';if(mode=='pan'){const a=PL?$(PL).getBoundingClientRect().right:0,b=PR?$(PR).getBoundingClientRect().left:innerWidth;if(b-a>220){l=(a+b)/2+'px';w=b-a-16+'px'}else{const q=$(PL||PR).getBoundingClientRect().bottom;if(q+116<innerHeight)y=q+'px'}}if(gpS.style.top!=y)gpS.style.top=y;if(gpS.style.left!=l)gpS.style.left=l;if(gpS.style.maxWidth!=w)gpS.style.maxWidth=w;document.body.classList.toggle('gpp',mode=='pan')}
 
 // підказка до речі чи вміння не закриває саму рамку
 const tpGp=tip;tip=function(h,el,side){tpGp(h,el,side);if(!GMP.on||!el)return;const t=$('tt'),r=el.getBoundingClientRect(),q=t.getBoundingClientRect();if(q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top){const x=r.right+10+q.width<innerWidth-6?r.right+10:r.left-10-q.width;if(x>=6)t.style.left=x+'px'}};
