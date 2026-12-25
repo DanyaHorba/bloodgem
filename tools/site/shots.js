@@ -1,0 +1,10 @@
+// node shots.js <out> k n x y w h [crop y] ; сцени для сайту
+const G=require('./gx.js'),NC=require('@napi-rs/canvas'),fs=require('fs');
+exports.mk=async(o)=>{const g=G.load(o.w*2,(o.h+(o.pad||0))*2);await g.boss();const r=c=>g.run(c);
+r(`zoomV=2-baseSc;AK.cur='Т';S={v:2,p:newHero('${o.c||'bar'}'),a:null};Object.assign(S.p,{pr:1,kd:1,rg:1,wk:1,acts:4,lv:${o.lv||30}});self.ER=null;
+for(let i=0;i<${o.nogear?0:40};i++){const q=mk2(S.p.lv,Math.random()<.3?2:1,'${o.c||'bar'}');q.un=0;if(better(q))equip(q)}S.p.bag=[];
+${o.n<3?'newArea':'a3New'}(${o.n});S.a.seed=77;S.a.inn=1;S.a.st=1;S.a.kn=1;S.tw=0;S.a.rs=[${o.x},${o.y}];stats();enter();es=[];show('play');banner=null;KQ=[];knT=0;P.inv=1e9;P.mp=9999;M.obj=M.obj.filter(o=>!['merch','npc','chr','frn'].includes(o.k));goal_=()=>null;P.dir=${o.dir??1}`);
+g.w.FLR=()=>{G.FL.length=0};const tick=n=>{for(let i=0;i<n;i++){g.w.__sim+=.033;g.tick();r("T+=.033;try{step(.033)}catch(e){self.ER=e.stack}")}};
+tick(110);if(!o.keep)r("es=[];nums=[];corp=[];banner=null");r(o.pre||'');for(const[c,n]of o.act||[]){r(c);tick(n)}if(o.fl)r("{const fo=fireS;self.fO=fo;const FB={};fireS=(s,p)=>{const i=s+p;if(FB[i])return FB[i];const c=cnv(Math.max(7,Math.round(s*2)),Math.max(9,Math.round(s*2.9)));c.__fs=[s,p];return FB[i]=[c]}}");G.FL.length=0;r((o.post||'')+";shake=0;flash=0;nums=[];self.__z=1;try{FLR();draw()}catch(e){self.ER=e.stack}");
+const E=r('self.ER');if(E)console.log(o.f,E.slice(0,400));const b=G.back(g.w.document.getElementById('c'));const cv=NC.createCanvas(o.w,o.h),x=cv.getContext('2d');x.drawImage(b,0,-(o.cy||0));fs.writeFileSync('/tmp/s/'+o.f+'.png',cv.toBuffer('image/png'));if(o.fl)fs.writeFileSync('/tmp/s/'+o.f+'.json',JSON.stringify(G.FL.map(q=>[q[0],q[1]-(o.cy||0),q[2],q[3]]).filter(q=>q[0]>-20&&q[0]<o.w+5&&q[1]>-40&&q[1]<o.h)));return r('[LW,LH,P.x,P.y,es.length].join()')};
+if(require.main===module){const L=require(process.argv[2]);(async()=>{const o=L.find(q=>q.f==process.argv[3]);console.log(o.f,await exports.mk(o));process.exit()})()}
