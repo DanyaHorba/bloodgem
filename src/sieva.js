@@ -42,6 +42,8 @@ const svBn=()=>svZ()-1-svB.length,svBd=()=>svB.length==0;
 /* --- розмова --- */
 const svLn=l=>l.map(([w,u,e,z])=>w=='b'?[w,u,e||null,z]:[w,dzT(u,e)]),svBy=['Бувай',dzByeF],
  svSay=(l,bt)=>{P.dir=dirOf(svC.x-P.x,svC.y-P.y);tkOpen({sp:'frsev',nm:'Сєва',vx:'frsev',l:svLn(l),bt:(bt||[svBy]).map(([q,f])=>[Array.isArray(q)?dzT(...q):q,f])})};
+// у розмові час стоїть, тому вигук друзів над головою прибирається одразу
+const tkSv=tkOpen;tkOpen=function(o){fx=fx.filter(f=>f.k!='t'||!f.o||!['svo','frs','frn'].includes(f.o.k));return tkSv(o)};
 // хто саме говорить, коли їх двоє
 const tlSv=talkL;talkL=function(){tlSv();const l=TK&&TK.l[TK.i];if(l&&l[3]&&svC&&TK.sp=='frsev'&&l[0]=='b')$('tkn').textContent=l[3]=='b'?SVL.two.b:SVL.two.a};
 // перше знайомство вставляється в розмову: at рядків сцени, потім знайомство, потім решта
