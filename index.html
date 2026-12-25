@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><title>Descendant</title>
-<meta name="claude:search" content="Сайт гри Descendant. Грати можна просто в браузері на комп'ютері.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Descendant. Бог прокинувся, і світ почав гнити.">
+<html lang="uk"><head><meta charset="utf-8"><title>Hollowmire</title>
+<meta name="claude:search" content="Сайт гри Hollowmire. Грати можна просто в браузері на комп'ютері.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Hollowmire. Бог прокинувся, і світ почав гнити.">
 <link rel="icon" href="img/icon.png">
 <style>
-@font-face{font-family:RuneT;src:url(img/text.woff2) format("woff2");font-display:swap}@font-face{font-family:Rune;src:url(img/rune.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mire;src:url(img/title.woff2) format("woff2");font-display:swap}@font-face{font-family:RuneT;src:url(img/text.woff2) format("woff2");font-display:swap}@font-face{font-family:Rune;src:url(img/rune.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--ink:#f0e2cc;--gold:#e0b45a;--hot:#d8202c}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:#07060a;color:var(--ink);font:20px/1.45 RuneT,Georgia,serif;overflow-x:clip}a{color:var(--gold)}img{max-width:100%;height:auto;display:block}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #top{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px max(5vw,16px) 90px;overflow:hidden;background:#0a0c1e}#top>*{position:relative;z-index:2}#sky{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;image-rendering:pixelated}#top::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#07060a99,#07060a33 60%,#0000),linear-gradient(#0000 62%,#07060a);z-index:1}
-h1{font:400 clamp(52px,13vw,190px)/1 Rune,serif;margin:0}h1 span{display:inline-block;background:linear-gradient(#fff0c4 12%,#e0a848 44%,#7a3a10 58%,#c8842c 74%,#ffd98a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:#0000;filter:drop-shadow(0 5px 0 #000);animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}@keyframes drop{from{opacity:0;transform:translateY(-70px) scale(1.5)}}
+h1{font:400 clamp(58px,16.5vw,280px)/1 Mire,Rune,serif;margin:0;white-space:nowrap;padding:0 .06em .12em}h1 span{display:inline-block;padding:0 .02em .14em;margin:0 -.02em -.14em;background:linear-gradient(#ffe4d6 14%,#ff6242 40%,#c81420 60%,#5c040c 86%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:#0000;filter:drop-shadow(0 5px 0 #000) drop-shadow(0 0 34px #d8101a88);animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}@keyframes drop{from{opacity:0;transform:translateY(-70px) scale(1.5)}}
 #story{max-width:34ch;margin:22px auto 34px;font-size:clamp(20px,2vw,27px);line-height:1.4;color:#f4ead6;text-shadow:0 2px 8px #000,0 0 3px #000;animation:up 1s .7s both}@keyframes up{from{opacity:0;transform:translateY(24px)}}
 .btn{position:relative;overflow:hidden;display:inline-block;min-width:200px;padding:16px 40px 18px;font:400 30px/1.1 Rune,serif;text-decoration:none;color:#fff4e0;background:var(--hot);box-shadow:inset 0 2px #ff7a72,inset 0 -4px #7a0a14,0 0 0 3px #000;transition:transform .15s;animation:up 1s .95s both}.btn:hover{transform:translateY(-3px) scale(1.04);background:#ee3340}.btn::after{content:"";position:absolute;top:0;bottom:0;width:44px;left:-90px;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);transform:skewX(-20deg);animation:shine 3.4s infinite}@keyframes shine{45%,100%{left:115%}}
 #lg{position:absolute!important;right:18px;top:16px;font:inherit;font-size:17px;color:#fff;background:#0009;border:1px solid #c9a856;padding:5px 14px;cursor:pointer}
@@ -23,21 +23,22 @@ footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#a89c88}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header id="top"><canvas id="sky" aria-hidden="true"></canvas><button id="lg" type="button">English</button>
-<h1 aria-label="Descendant"></h1>
+<h1>Hollowmire</h1>
 <p id="story">П’ять тисяч років тому люди приспали бога. Тепер він прокинувся, і світ почав гнити. Після ритуалу мали загинути всі. Вижив лише ти.</p>
 <a class="btn" href="play.html">Грати</a></header>
-<main id="acts"><a class="act" id="a1" href="play.html"><canvas aria-hidden="true"></canvas><small>Descendant. Акт I</small><h2>Прогнилий трон</h2><p>Грати</p></a><a class="act" id="a2" href="play.html"><canvas aria-hidden="true"></canvas><small>Descendant. Акт II</small><h2 lang="en">Cold Blood</h2><p>Грати</p></a><a class="act" id="a3" href="play.html"><canvas aria-hidden="true"></canvas><small>Descendant. Акт III</small><h2 lang="en">Red Fever</h2><p>Грати</p></a></main>
+<main id="acts"><a class="act" id="a1" href="play.html"><canvas aria-hidden="true"></canvas><small>Hollowmire. Акт I</small><h2>Прогнилий трон</h2><p>Грати</p></a><a class="act" id="a2" href="play.html"><canvas aria-hidden="true"></canvas><small>Hollowmire. Акт II</small><h2 lang="en">Cold Blood</h2><p>Грати</p></a><a class="act" id="a3" href="play.html"><canvas aria-hidden="true"></canvas><small>Hollowmire. Акт III</small><h2 lang="en">Red Fever</h2><p>Грати</p></a></main>
 <section id="shots" aria-label="Скріни"><a href="img/gates.jpg"><img src="img/gates.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a><a href="img/forest.jpg"><img src="img/forest.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a><a href="img/refuge.jpg"><img src="img/refuge.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a><a href="img/citadel.jpg"><img src="img/citadel.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a><a href="img/sea.jpg"><img src="img/sea.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a><a href="img/wood.jpg"><img src="img/wood.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a><a href="img/outpost.jpg"><img src="img/outpost.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a><a href="img/garden.jpg"><img src="img/garden.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a><a href="img/roots.jpg"><img src="img/roots.jpg" width="1280" height="720" alt="Кадр із гри" loading="lazy"></a></section>
 <footer>Розробник: Даня. Код і малюнки: Claude.</footer>
 <script src="wide.js"></script>
+<script src="logo.js"></script>
 <script>{
-document.querySelector('h1').innerHTML=[...'Descendant'].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*.07}s">${c}</span>`).join('');
+fireLogo(document.querySelector('h1'),'Hollowmire');
 // мова
 const E=new Map(`П’ять тисяч років тому люди приспали бога. Тепер він прокинувся, і світ почав гнити. Після ритуалу мали загинути всі. Вижив лише ти.|Five thousand years ago people put a god to sleep. Now he has awakened, and the world has begun to rot. Everyone was meant to die in the ritual. Only you survived.
 Грати|Play
-Descendant. Акт I|Descendant. Act I
-Descendant. Акт II|Descendant. Act II
-Descendant. Акт III|Descendant. Act III
+Hollowmire. Акт I|Hollowmire. Act I
+Hollowmire. Акт II|Hollowmire. Act II
+Hollowmire. Акт III|Hollowmire. Act III
 Прогнилий трон|The Rotten Throne
 Розробник: Даня. Код і малюнки: Claude.|Developer: Danya. Code and art: Claude.`.split('\n').map(l=>l.split('|'))),B=document.getElementById('lg'),N=[],w=document.createTreeWalker(document.body,4);let n,en=false;while(n=w.nextNode()){const t=n.data.trim();if(E.has(t))N.push([n,t,E.get(t)])}
 const set=v=>{en=v;for(const[n,a,b]of N)n.data=v?b:a;document.documentElement.lang=v?'en':'uk';B.textContent=v?'Українська':'English';try{localStorage.setItem('bg_lang',JSON.stringify(v?'en':'uk'))}catch(e){}};B.onclick=()=>set(!en);try{if(JSON.parse(localStorage.getItem('bg_lang'))=='en')set(true)}catch(e){}
