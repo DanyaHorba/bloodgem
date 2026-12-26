@@ -1,0 +1,2 @@
+const fs=require('fs');const R={};for(const t of process.argv.slice(2))for(const f of fs.readdirSync('out').filter(f=>f.startsWith(t+'.'))){const j=JSON.parse(fs.readFileSync('out/'+f));if(!j.L)continue;const c=j.spec.split(':')[1];const a=[0,0,0,0,0,0];let b=0;for(const w in j.L){const[n,q]=w.split('/');a[n/3|0]+=j.L[w].d;if(q=='2')b+=j.L[w].d}(R[c]=R[c]||{})[t]=((R[c]||{})[t]||[]).concat(a.join('/')+' = '+a.reduce((x,y)=>x+y)+' (боси '+b+')')}
+console.log('смерті за актами I/II/III/IV/V/фінал');for(const c in R)console.log(c,JSON.stringify(R[c]))

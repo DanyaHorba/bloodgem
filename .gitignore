@@ -3,3 +3,5 @@ src/dev.jpg
 __pycache__/
 tools/tests/bot4d.py
 img/dev.jpg
+tools/tests/threat/out/
+tools/tests/threat/bot4.json
