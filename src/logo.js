@@ -29,4 +29,4 @@ function fireLogo(h,txt){const C=document.createElement('canvas'),g=C.getContext
   if(emb.length<34&&Math.random()<.5&&src.length){const[i,j]=src[Math.random()*src.length|0];emb.push([i*Z,j*Z,Math.random()*1.2+.7,Math.random()*7,1])}g.globalCompositeOperation='lighter';emb=emb.filter(e=>{e[1]-=e[2]*S0*.009;e[0]+=Math.sin(t*3+e[3])*S0*.004;e[4]-=.011;if(e[4]<=0||e[1]<0)return false;g.globalAlpha=e[4];g.fillStyle=e[4]>.6?'#ffd070':'#ff5a1c';const s=Math.max(2,Z*.6|0);g.fillRect(e[0]|0,e[1]|0,s,s);return true});g.globalAlpha=1;g.globalCompositeOperation='source-over'};
  const go=()=>{if(!build())return;for(let i=0;i<70;i++)sim();tex();draw()};let last=0;const loop=q=>{requestAnimationFrame(loop);if(still||q-last<42||!L||document.hidden||!C.offsetParent)return;last=q;sim();tex();draw()};
  document.fonts.load('80px Mire',txt).then(()=>{go();requestAnimationFrame(loop)});let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(go,120)})}
-for(const h of document.querySelectorAll('#menu h1'))fireLogo(h,'Hollowmire');
+for(const h of document.querySelectorAll('#menu h1'))fireLogo(h,'Vesperith');

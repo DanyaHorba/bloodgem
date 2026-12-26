@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><title>Hollowmire</title>
-<meta name="claude:search" content="Сайт гри Hollowmire. Грати можна просто в браузері на комп'ютері.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Hollowmire. Бог прокинувся, і світ почав гнити.">
+<html lang="uk"><head><meta charset="utf-8"><title>Vesperith</title>
+<meta name="claude:search" content="Сайт гри Vesperith. Грати можна просто в браузері на комп'ютері.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Vesperith. Бог прокинувся, і світ почав гнити.">
 <link rel="icon" href="img/icon.png"><link rel="preload" as="image" href="img/w/forest.webp">
 <style>
 @font-face{font-family:Mire;src:url(img/title.woff2) format("woff2");font-display:swap}@font-face{font-family:RuneT;src:url(img/text.woff2) format("woff2");font-display:swap}@font-face{font-family:Rune;src:url(img/rune.woff2) format("woff2");font-display:swap}
@@ -35,7 +35,7 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 /* розробник */
 #dev{padding-block:var(--pad) clamp(50px,6vw,90px)}#me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,5vw,76px);align-items:center}#me figure{margin:0;width:clamp(230px,27vw,356px)}#me figure img{width:100%;height:auto}#me figcaption{padding:10px 8px 12px;text-align:center;font:400 25px/1.1 Rune,serif;color:#f0cf80;background:linear-gradient(#2a1d14,#140d0a);border-top:2px solid #6e5228}#me p{max-width:46ch;margin:16px 0 0;font-size:clamp(20px,1.6vw,24px);text-wrap:pretty}#me .big{font:400 clamp(24px,2.3vw,34px)/1.25 Rune,serif;color:#ffb070}
 #say{margin:clamp(48px,6vw,84px) auto 0;padding:clamp(24px,3vw,42px) clamp(20px,3.6vw,54px);background:linear-gradient(#1c1411,#100b0a)}#say blockquote{margin:0;font-size:clamp(20px,1.75vw,26px);line-height:1.55}#say footer{all:unset;display:block;margin-top:18px;color:var(--gold);font-size:18px}
-#dev h3{margin:clamp(50px,6vw,84px) 0 26px;font:400 clamp(26px,2.6vw,38px)/1.1 Rune,serif;color:#f6e6c4;text-align:center}#nm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}#nm li{position:relative;padding:30px 22px 0 0;border-top:2px solid #6e5228}#nm li::before{content:"";position:absolute;left:0;top:-8px;width:13px;height:13px;background:#8a6428;transform:rotate(45deg);box-shadow:0 0 0 2px #0a0706}#nm li:last-child::before{background:#ff6a2a;box-shadow:0 0 0 2px #0a0706,0 0 18px #ff5a1a}#nm b{display:block;font:400 27px/1.1 Rune,serif;color:var(--gold);margin-bottom:8px}#nm li:last-child b{color:#ff8a4a}#nm span{display:block;font-size:19px;color:#cfc2a6}#hl{text-align:center;margin:38px 0 0}
+#dev h3{margin:clamp(50px,6vw,84px) 0 26px;font:400 clamp(26px,2.6vw,38px)/1.1 Rune,serif;color:#f6e6c4;text-align:center}#nm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}#nm li{position:relative;padding:30px 22px 0 0;border-top:2px solid #6e5228}#nm li::before{content:"";position:absolute;left:0;top:-8px;width:13px;height:13px;background:#8a6428;transform:rotate(45deg);box-shadow:0 0 0 2px #0a0706}#nm li:last-child::before{background:#ff6a2a;box-shadow:0 0 0 2px #0a0706,0 0 18px #ff5a1a}#nm b{display:block;font:400 27px/1.1 Rune,serif;color:var(--gold);margin-bottom:8px}#nm li:last-child b{color:#ff8a4a}#nm span{display:block;font-size:19px;color:#cfc2a6}#hl{text-align:center;margin:38px 0 0}
 body>footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#9c8f78;border-top:1px solid #2a1f14}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:800px){#acts{flex-direction:column;height:auto;min-height:0}.act{flex:none;height:56svh;min-height:350px;padding-bottom:26px}.act+.act{box-shadow:0 -2px #6e5228,0 -5px #0a0706}.act p{min-height:0}.act canvas{width:100%;filter:none}#nums{grid-template-columns:repeat(2,minmax(0,1fr))}#nums div:nth-child(3){box-shadow:0 -1px #3c2c16}#nums div:nth-child(4){box-shadow:-1px 0 #3c2c16,0 -1px #3c2c16}#shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#shots button:first-child{grid-area:auto/span 2;aspect-ratio:16/9}#shots button:last-child{grid-column:span 2}#me{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}#nm{grid-template-columns:minmax(0,1fr)}#nm li{border-top:0;border-left:2px solid #6e5228;padding:0 0 28px 26px}#nm li::before{left:-8px;top:6px}#nm li:last-child{border-color:#0000;padding-bottom:0}}
@@ -43,7 +43,7 @@ body>footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#9c8f7
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header id="top"><canvas id="c0" aria-hidden="true"></canvas><nav id="nv"><a href="index.html" aria-current="page">Гра</a><a href="history.html">Історія</a></nav><button id="lg" type="button">English</button>
-<h1>Hollowmire</h1>
+<h1>Vesperith</h1>
 <p id="story">П’ять тисяч років тому бога приспали. Тепер він прокинувся, і світ почав гнити. Після ритуалу мали загинути всі. Вижив лише ти.</p>
 <a class="btn" href="play.html">Грати</a>
 <p id="how">Повна версія. На комп’ютері, просто в браузері.</p></header>
@@ -61,12 +61,12 @@ body>footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#9c8f7
 <section id="rel"><canvas id="rd" aria-hidden="true"></canvas><div class="wrap"><h2>Від першого вогнища до останньої брами</h2><p>Усі п’ять актів відкрито. Грай мишею й клавіатурою або геймпадом, безкоштовно й без завантаження.</p><a class="btn" href="play.html">Почати дорогу</a></div></section>
 <section id="dev" class="wrap" aria-label="Розробник"><div id="me"><figure class="fr"><img class="px" src="img/w/danya.webp" width="180" height="180" alt="Намальований портрет: усміхнений кучерявий хлопець у темному худі, з бірюзовими котячими вушками й широкими жовто-зеленими окулярами з написом «ЗСУ - котики»" loading="lazy"><figcaption>Даня</figcaption></figure><div><h2>Хто це зробив</h2><p>Даня хотів пограти в Diablo 2. Гра коштувала 1500 гривень.</p><p class="big">Тож він зробив свою.</p><p>Він вигадав цей світ, його героїв і босів, а кожну сцену затверджує особисто. Код і малюнки за його задумом робить Claude.</p></div></div>
 <figure id="say" class="fr"><blockquote>«Ти все фіксиш швидко, б***ь, 50 ботів, б***ь, і проганяєш… я ще ні разу ще не доходив до боса жодного… і перехід зробив між другим і третім нормально… там ходив, шукав щось, б**, ходив, б**, шукав, ну, б**, зроби це, пожалуйста, тупий чи що, не розумію… дуже часто якийсь ап має бути так само, така має бути частота, як і в Diablo 2, поняв?»</blockquote><footer>Даня пояснює Claude, що треба виправити. Справжнє повідомлення.</footer></figure>
-<h3>Як змінювалася назва</h3><ol id="nm"><li><b>Gemcrown</b><span>Темний ліс, замок і корона з самоцвітами.</span></li><li><b>Bloodgem</b><span>За криваво-червоним самоцвітом над троном.</span></li><li><b>Descendant</b><span>Головною стала історія того, хто вижив після ритуалу.</span></li><li><b>Hollowmire</b><span>Чому саме так, дізнаєшся в грі.</span></li></ol><p id="hl"><a href="history.html">Подивитися, як гра виглядала раніше</a></p></section>
-</main><footer>Hollowmire</footer>
+<h3>Як змінювалася назва</h3><ol id="nm"><li><b>Gemcrown</b><span>Темний ліс, замок і корона з самоцвітами.</span></li><li><b>Bloodgem</b><span>За криваво-червоним самоцвітом над троном.</span></li><li><b>Descendant</b><span>Головною стала історія того, хто вижив після ритуалу.</span></li><li><b>Hollowmire</b><span>Світ виріс до п’яти актів, а літери загорілися.</span></li><li><b>Vesperith</b><span>З цією назвою Даня хоче додати гру в Steam. Чому саме так, дізнаєшся в грі.</span></li></ol><p id="hl"><a href="history.html">Подивитися, як гра виглядала раніше</a></p></section>
+</main><footer>Vesperith</footer>
 <dialog id="zm" aria-label="Кадр із гри"><img class="px" alt="Кадр із гри" width="512" height="288"></dialog>
 <script src="logo.js"></script>
 <script>{
-fireLogo(document.querySelector('h1'),'Hollowmire');
+fireLogo(document.querySelector('h1'),'Vesperith');
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TA=Math.PI*2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),hs=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
 // кадри з гри
 const SH=[['fight1','Чаклунка б’є ланцюгом блискавок у нічному лісі','A sorceress strikes with chain lightning in the night forest'],['fight3','Бій із крижаними потворами в засніженому лісі','A fight with ice beasts in a snowy forest'],['fight4','Ходячі гриби в червоному саду','Walking mushrooms in the red garden'],['fight2','Молот світла в цитаделі','A hammer of light in the citadel'],['fight5','Битва в мертвій пустелі','A battle in the dead desert'],['fight6','Бій серед прапорів на кривавому острові','A fight among banners on the island of blood']],ZM=$('zm'),ZI=ZM.querySelector('img');
@@ -106,7 +106,8 @@ const E=new Map(`П’ять тисяч років тому бога присп�
 Темний ліс, замок і корона з самоцвітами.|A dark forest, a castle and a crown with gems.
 За криваво-червоним самоцвітом над троном.|After the blood-red gem above the throne.
 Головною стала історія того, хто вижив після ритуалу.|The story of the one who survived the ritual came first.
-Чому саме так, дізнаєшся в грі.|You will learn why in the game.
+Світ виріс до п’яти актів, а літери загорілися.|The world grew to five acts, and the letters caught fire.
+З цією назвою Даня хоче додати гру в Steam. Чому саме так, дізнаєшся в грі.|This is the name Danya wants to add the game to Steam with. You will learn why it is called that in the game.
 Подивитися, як гра виглядала раніше|See how the game used to look`.split('\n').map(l=>l.split('|'))),B=$('lg'),N=[],w=document.createTreeWalker(document.body,4);let n,en=false;while(n=w.nextNode()){const t=n.data.trim();if(E.has(t))N.push([n,t,E.get(t)])}
 const set=v=>{en=v;for(const[n,a,b]of N)n.data=v?b:a;document.documentElement.lang=v?'en':'uk';B.textContent=v?'Українська':'English';document.querySelectorAll('#shots img').forEach((m,i)=>m.alt=SH[i][v?2:1]);if(fi)fact(1);try{localStorage.setItem('bg_lang',JSON.stringify(v?'en':'uk'))}catch(e){}};
 // факти

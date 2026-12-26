@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><title>Історія Hollowmire</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Якою була гра на самому початку і як вона стала Hollowmire.">
+<html lang="uk"><head><meta charset="utf-8"><title>Історія Vesperith</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Якою була гра на самому початку і як вона стала Vesperith.">
 <link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:Mire;src:url(img/title.woff2) format("woff2");font-display:swap}@font-face{font-family:RuneT;src:url(img/text.woff2) format("woff2");font-display:swap}@font-face{font-family:Rune;src:url(img/rune.woff2) format("woff2");font-display:swap}
@@ -8,7 +8,7 @@
 .era,#same{scroll-margin-top:56px}.im>*,#fr{border:2px solid #0a0706;box-shadow:0 0 0 2px #6e5228,0 0 0 4px #1a120c,0 0 0 5px #3c2c16,0 18px 50px #0009}
 nav{position:sticky;top:0;z-index:9;display:flex;gap:4px 22px;align-items:center;padding:10px max(3vw,14px);background:#07060af2;font-size:19px}nav a{color:#d8c8ac;text-decoration:none;padding:6px 2px;border-bottom:2px solid #0000}nav a:hover{color:#fff}nav a[aria-current]{color:#ffd68a;border-color:#d8202c}#lg{margin-left:auto;font:inherit;font-size:17px;color:#fff;background:#0009;border:1px solid #c9a856;padding:5px 14px;cursor:pointer}
 header{padding:clamp(48px,9vw,120px) 6vw clamp(30px,5vw,64px);text-align:center}h1{font:400 clamp(40px,7.4vw,118px)/1 Rune,serif;margin:0 0 18px;text-wrap:balance;color:#fff0d4}header p{max-width:44ch;margin:0 auto;font-size:clamp(20px,1.9vw,26px)}
-/* один табір у чотирьох часах */
+/* один табір у різні часи */
 #same{padding:clamp(50px,7vw,100px) 4vw clamp(50px,8vw,110px);text-align:center}#fr{position:relative;max-width:1180px;margin:0 auto;aspect-ratio:16/9;overflow:hidden;background:#000}#fr img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}#fr img.on{opacity:1}#fr output{position:absolute;left:0;bottom:0;padding:10px 20px;background:#000c;font:400 clamp(22px,2.6vw,38px)/1.1 Rune,serif;color:#ffd68a}
 #sl{width:min(1180px,100%);margin:20px auto 0;display:block;accent-color:#d8202c;height:34px;cursor:pointer}#same p{margin:6px 0 0;color:#d8c8ac}
 section.era{padding:clamp(56px,8vw,120px) 5vw;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,64px);align-items:center;max-width:none}section.era.r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.r .tx{order:2}.tx{max-width:40ch}.r .tx{justify-self:start}.tx{justify-self:end}.r .im{justify-self:end}.im{width:100%;max-width:900px;display:grid;gap:12px}
@@ -17,7 +17,7 @@ section.era{padding:clamp(56px,8vw,120px) 5vw;display:grid;grid-template-columns
 #g{--bg:#1c0f22;background:radial-gradient(ellipse at 30% 50%,#4a2140,#160b1a 70%);color:#ffeedc}#g h2,#g p{font-family:"Courier New",Consolas,monospace}#g h2{font-weight:700;color:#ffd84a;text-shadow:0 5px 0 #8a5a10}
 #b{--bg:#12060a;background:radial-gradient(ellipse at 70% 50%,#4a0a12,#12060a 70%)}#b h2{color:#ff4a50}
 #d{--bg:#0c0c18;background:radial-gradient(ellipse at 30% 40%,#24264a,#0c0c18 70%)}#d h2{color:#f0c878}
-#h{--bg:#140508;background:linear-gradient(#0c0c18,#2a060c 40%,#140508)}#h h2{font-family:Mire,Rune,serif;color:#ff4a30;font-size:clamp(52px,6vw,104px);white-space:nowrap}
+#h{--bg:#140508;background:linear-gradient(#0c0c18,#2a060c 40%,#140508)}#v{--bg:#140508;background:radial-gradient(ellipse at 30% 60%,#4a0c10,#140508 70%)}#h h2,#v h2{font-family:Mire,Rune,serif;color:#ff4a30;font-size:clamp(52px,6vw,104px);white-space:nowrap}
 .btn{display:inline-block;margin-top:14px;padding:15px 44px 17px;font:400 30px/1.1 Rune,serif;text-decoration:none;color:#ffeccc;text-shadow:0 2px 0 #3a0508;background:linear-gradient(#c4282c,#8a1218 55%,#5e0a10);box-shadow:inset 0 2px #f0807066,inset 0 -3px #3a0508,0 0 0 2px #0a0605,0 0 0 4px #a07a3c,0 0 0 6px #0a0605}.btn:hover{filter:brightness(1.25)}
 footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#a89c88}
 .im,.tx{transition:opacity .8s,transform .8s}.wait .im{opacity:0;transform:translateY(46px)}.wait .tx{opacity:0;transform:translateY(24px)}
@@ -25,11 +25,11 @@ footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#a89c88}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <nav><a href="index.html">Гра</a><a href="history.html" aria-current="page">Історія</a><a href="play.html">Грати</a><button id="lg" type="button">English</button></nav>
-<header><h1>Як Gemcrown став Hollowmire</h1><p>Кадри гри тут справжні: їх знято з кожної версії, яка збереглася.</p></header>
+<header><h1>Як Gemcrown став Vesperith</h1><p>Кадри гри тут справжні: їх знято з кожної версії, яка збереглася.</p></header>
 
 
 <section class="era" id="o"><div class="tx"><h2>1500 гривень</h2><p>Даня хотів пограти в Diablo 2. Гра коштувала 1500 гривень.</p><p>Тож він зробив свою.</p></div><div class="im"><canvas id="oc" width="160" height="90" role="img" aria-label="Хлопець у каптурі сидить перед екраном із ціною 1500 гривень"></canvas></div></section>
-<section id="same" aria-label="Головне меню в різні часи"><div id="fr"><img class="on" src="img/past/g1.webp" width="1280" height="720" alt="Головне меню Gemcrown"><img src="img/past/b1.webp" width="1280" height="720" alt="Головне меню Bloodgem"><img src="img/past/d1.webp" width="1280" height="720" alt="Головне меню Descendant"><img src="img/past/h1.webp" width="1280" height="720" alt="Головне меню Hollowmire"><output for="sl">Gemcrown</output></div><input id="sl" type="range" min="0" max="3" step="1" value="0" aria-label="Версія гри"><p>Потягни повзунок: так зустрічала кожна версія.</p></section>
+<section id="same" aria-label="Головне меню в різні часи"><div id="fr"><img class="on" src="img/past/g1.webp" width="1280" height="720" alt="Головне меню Gemcrown"><img src="img/past/b1.webp" width="1280" height="720" alt="Головне меню Bloodgem"><img src="img/past/d1.webp" width="1280" height="720" alt="Головне меню Descendant"><img src="img/past/h1.webp" width="1280" height="720" alt="Головне меню Hollowmire"><img src="img/past/v1.webp" width="1280" height="720" alt="Головне меню Vesperith"><output for="sl">Gemcrown</output></div><input id="sl" type="range" min="0" max="4" step="1" value="0" aria-label="Версія гри"><p>Потягни повзунок: так зустрічала кожна версія.</p></section>
 
 <section class="era r" id="g"><div class="tx"><h2>Gemcrown 1</h2><p>Найперша версія: темний ліс, замок, корона з самоцвітами й три герої: воїн, лучниця та чаклунка.</p><p>Кнопки були великі, під палець. Герой сам бив того, хто поруч, а мертвий ліс уже називався Мертвим лісом.</p></div><div class="im"><img src="img/past/g2.webp" width="1280" height="720" alt="Бій у лісі Gemcrown 1" loading="lazy"></div></section>
 
@@ -37,13 +37,15 @@ footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#a89c88}
 
 <section class="era r" id="d"><div class="tx"><h2>Descendant</h2><p>Головною стала історія: бог, якого приспали п’ять тисяч років тому, прокинувся, і світ почав гнити. А ти вижив після ритуалу.</p><p>Прийшла Копійниця, восьма героїня, а за темним лісом відкрилися замерзла північ і червоний ліс.</p></div><div class="im"><img src="img/past/d3.webp" width="760" height="428" alt="Чаклунка на уламках каменю посеред темряви" loading="lazy"></div></section>
 
-<section class="era" id="h"><div class="tx"><h2>Hollowmire</h2><p>Остання назва, і вже назавжди. Літери загорілися, а світ виріс до п’яти актів: додалися мертва пустеля й кривавий острів.</p><p>Земля, тіні й туман стали детальнішими, меню змінюється разом із твоїм героєм, а грати можна й геймпадом.</p><a class="btn" href="play.html">Грати</a></div><div class="im"><img src="img/w/fight2.webp" width="512" height="288" style="image-rendering:pixelated" alt="Бій у цитаделі Hollowmire" loading="lazy"></div></section>
-<footer>Hollowmire</footer>
+<section class="era" id="h"><div class="tx"><h2>Hollowmire</h2><p>Літери загорілися, а світ виріс до п’яти актів: додалися мертва пустеля й кривавий острів. Тоді здавалося, що ця назва вже назавжди.</p><p>Земля, тіні й туман стали детальнішими, меню змінюється разом із твоїм героєм, а грати можна й геймпадом.</p></div><div class="im"><img src="img/w/fight2.webp" width="512" height="288" style="image-rendering:pixelated" alt="Бій у цитаделі Hollowmire" loading="lazy"></div></section>
+
+<section class="era r" id="v"><div class="tx"><h2>Vesperith</h2><p>Даня захотів додати гру в Steam. І тут виявилося, що гра з майже такою самою назвою вже є.</p><p>Над новою назвою думали дуже довго. Перебрали цілу купу, і все було не те. А тоді придумали Vesperith.</p><p>Літери горять, як і горіли. Гра та сама, просто тепер у неї своє ім’я.</p><a class="btn" href="play.html">Грати</a></div><div class="im"><img src="img/past/v2.webp" width="960" height="540" alt="Напис Vesperith горить над порожнім троном" loading="lazy"></div></section>
+<footer>Vesperith</footer>
 <script>{
 const E=new Map(`Гра|The game
 Історія|History
 Грати|Play
-Як Gemcrown став Hollowmire|How Gemcrown became Hollowmire
+Як Gemcrown став Vesperith|How Gemcrown became Vesperith
 Кадри гри тут справжні: їх знято з кожної версії, яка збереглася.|The game shots here are real: they were taken from every version that survived.
 Потягни повзунок: так зустрічала кожна версія.|Drag the slider: this is how each version greeted you.
 Найперша версія: темний ліс, замок, корона з самоцвітами й три герої: воїн, лучниця та чаклунка.|The very first version: a dark forest, a castle, a crown with gems and three heroes: a warrior, an archer and a sorceress.
@@ -55,11 +57,14 @@ const E=new Map(`Гра|The game
 Назву дав криваво-червоний самоцвіт над троном. Тоді ж у гри з’явилися музика, кільце Відчаю та власний сайт.|The blood-red gem above the throne gave it its name. This is also when the game got music, the ring of Despair and a website of its own.
 Головною стала історія: бог, якого приспали п’ять тисяч років тому, прокинувся, і світ почав гнити. А ти вижив після ритуалу.|The story came first: a god put to sleep five thousand years ago woke up, and the world began to rot. And you survived the ritual.
 Прийшла Копійниця, восьма героїня, а за темним лісом відкрилися замерзла північ і червоний ліс.|The Spearwoman came as the eighth hero, and beyond the dark forest the frozen north and the red forest opened.
-Остання назва, і вже назавжди. Літери загорілися, а світ виріс до п’яти актів: додалися мертва пустеля й кривавий острів.|The final name, here to stay. The letters caught fire, and the world grew to five acts: a dead desert and an island of blood were added.
+Літери загорілися, а світ виріс до п’яти актів: додалися мертва пустеля й кривавий острів. Тоді здавалося, що ця назва вже назавжди.|The letters caught fire, and the world grew to five acts: a dead desert and an island of blood were added. Back then this name seemed here to stay.
+Даня захотів додати гру в Steam. І тут виявилося, що гра з майже такою самою назвою вже є.|Danya wanted to add the game to Steam. And then it turned out that a game with almost the same name already existed.
+Над новою назвою думали дуже довго. Перебрали цілу купу, і все було не те. А тоді придумали Vesperith.|The new name took a very long time. A whole pile of them went by, and none was right. And then came Vesperith.
+Літери горять, як і горіли. Гра та сама, просто тепер у неї своє ім’я.|The letters burn as they always did. It is the same game, only now it has a name of its own.
 Земля, тіні й туман стали детальнішими, меню змінюється разом із твоїм героєм, а грати можна й геймпадом.|The ground, shadows and mist gained detail, the menu changes along with your hero, and you can play with a gamepad too.`.split('\n').map(l=>l.split('|'))),B=document.getElementById('lg'),N=[],w=document.createTreeWalker(document.body,4);let n,en=false;while(n=w.nextNode()){const t=n.data.trim();if(E.has(t))N.push([n,t,E.get(t)])}
-const set=v=>{en=v;for(const[n,a,b]of N)n.data=v?b:a;document.documentElement.lang=v?'en':'uk';document.title=v?'History of Hollowmire':'Історія Hollowmire';B.textContent=v?'Українська':'English';try{localStorage.setItem('bg_lang',JSON.stringify(v?'en':'uk'))}catch(e){}};B.onclick=()=>set(!en);try{if(JSON.parse(localStorage.getItem('bg_lang'))=='en')set(true)}catch(e){}
-const S=document.getElementById('sl'),I=[...document.querySelectorAll('#fr img')],O=document.querySelector('#fr output'),NM=['Gemcrown','Bloodgem','Descendant','Hollowmire'];const go=()=>{I.forEach((e,i)=>e.classList.toggle('on',i==S.value));O.textContent=NM[S.value];S.setAttribute('aria-valuetext',NM[S.value])};let hand=0;S.oninput=()=>{hand=1;go()};go();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(()=>{if(!hand&&!document.hidden){S.value=(+S.value+1)%4;go()}},2600);const V=new IntersectionObserver(l=>{for(const a of l)if(a.isIntersecting){a.target.classList.remove('wait');V.unobserve(a.target)}},{threshold:.12});document.querySelectorAll('.era').forEach(e=>{e.classList.add('wait');V.observe(e)})}
+const set=v=>{en=v;for(const[n,a,b]of N)n.data=v?b:a;document.documentElement.lang=v?'en':'uk';document.title=v?'History of Vesperith':'Історія Vesperith';B.textContent=v?'Українська':'English';try{localStorage.setItem('bg_lang',JSON.stringify(v?'en':'uk'))}catch(e){}};B.onclick=()=>set(!en);try{if(JSON.parse(localStorage.getItem('bg_lang'))=='en')set(true)}catch(e){}
+const S=document.getElementById('sl'),I=[...document.querySelectorAll('#fr img')],O=document.querySelector('#fr output'),NM=['Gemcrown','Bloodgem','Descendant','Hollowmire','Vesperith'];const go=()=>{I.forEach((e,i)=>e.classList.toggle('on',i==S.value));O.textContent=NM[S.value];S.setAttribute('aria-valuetext',NM[S.value])};let hand=0;S.oninput=()=>{hand=1;go()};go();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(()=>{if(!hand&&!document.hidden){S.value=(+S.value+1)%5;go()}},2600);const V=new IntersectionObserver(l=>{for(const a of l)if(a.isIntersecting){a.target.classList.remove('wait');V.unobserve(a.target)}},{threshold:.12});document.querySelectorAll('.era').forEach(e=>{e.classList.add('wait');V.observe(e)})}
 }</script><script>{// кімната, екран із ціною й порожній гаманець, з якого вилітає міль
 const c=document.getElementById('oc'),g=c.getContext('2d'),R=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(x|0,y|0,w,h)},D={1:['010','110','010','010','111'],5:['111','100','111','001','111'],0:['111','101','101','101','111'],h:['01110','00001','11111','00000','11111','10000','01110']},num=(s,x,y,z,k)=>{for(const q of s){D[q].forEach((l,j)=>[...l].forEach((v,i)=>{if(v=='1')R(x+i*z,y+j*z,z,z,k)}));x+=4*z}};
 function draw(t){R(0,0,160,90,'#0d090d');for(let y=0;y<62;y+=8)for(let i=-1;i<11;i++){const x=i*16+(y/8%2)*8;R(x+1,y+1,14,6,(i*7+y)%5?'#171016':'#1b131a')}R(0,62,160,28,'#1a0f0c');for(let i=0;i<160;i+=20)R(i,62,1,28,'#0e0806');

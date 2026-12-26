@@ -2502,7 +2502,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 до вміння|to skill
 Як тебе звати?|What is your name?
 Імені не скажу. Воно відчиняє забагато дверей.|I will not tell you my name. It opens too many doors.
-Пустодраг|Hollowmire
+Весперіт|Vesperith
 «Мертве сонце теж метал. Треба лише сильніше бити.»|“A dead sun is still metal. You just have to hit it harder.”
 «Пий. Тут кожен ковток останній, тож пий як слід.»|“Drink. Every sip here is the last one, so drink it properly.”
 І вирвала собі очі.|And she tore out her own eyes.
@@ -2515,7 +2515,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Іди за кістками до каравану|Follow the bones to the caravan
 Ім’я бога|The God’s Name
 Ім’я бога розбите на три таблиці. Їх треба знести до вівтаря.|The god’s name is broken into three tablets. They must be carried to the altar.
-Ім’я складено: Пустодраг. Не читай його вголос.|The name is whole: Hollowmire. Do not read it aloud.
+Ім’я складено: Весперіт. Не читай його вголос.|The name is whole: Vesperith. Do not read it aloud.
 Їхній батько ліпить друге сонце. Три перші вже викотив і залишив дозрівати.|Their father is moulding a second sun. He has already rolled out the first three and left them to ripen.
 Її очі ростуть знову. І дивиться ними не вона|Her eyes grow back. And it is not she who looks through them
 А він прийде питати, хто чіпав його дітей.|And he will come to ask who touched his children.
@@ -3087,8 +3087,8 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Портал ти запалив, а зачинити забув. От ми всі й пройшли.|You lit the portal and forgot to close it. So we all walked through.
 Поріг|Threshold
 Прочитай сувій (G)|Read the scroll (G)
-Пустодраг, Гнилий Король|Hollowmire, the Rotten King
-Пустодрага|Hollowmire
+Весперіт, Гнилий Король|Vesperith, the Rotten King
+Весперіта|Vesperith
 Піднімися до трону|Climb to the throne
 Підійди до дзеркала й натисни G. Готуйся до бою|Approach a mirror and press G. Be ready to fight
 Підійди до кола й натисни G|Go to the circle and press G

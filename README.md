@@ -1,4 +1,4 @@
-# Hollowmire
+# Vesperith
 
 Темна піксельна action-RPG. Розробник: Даня. Код і малюнки: Claude.
 
