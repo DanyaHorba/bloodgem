@@ -9976,10 +9976,10 @@ for(let i=0;i<3;i++){OBJ['fzst'+i]=()=>pr([[[0,0,0],[.03-i*.05,0,1+i*.3],.24,.19
  OBJ['fzgr'+i]=()=>{const s=ob('tuft'+i),c=cnv(s.width,s.height),x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=['rgba(110,190,170,.55)','rgba(140,140,200,.5)','rgba(90,170,150,.55)'][i];x.fillRect(0,0,c.width,c.height);c.oy=s.oy;return c}}
 OBJ.fzash=()=>{const c=cnv(40,20),x=c.getContext('2d'),r=rng(8);for(let i=0;i<150;i++){const a=r()*TAU,q=Math.sqrt(r()),h=(1-q)*5;x.fillStyle=pickR(r,['#5a5452','#6e6866','#48423f','#8a8480']);x.fillRect(20+Math.cos(a)*q*15|0,13+Math.sin(a)*q*4-h|0,2,1)}c.oy=14;return c};
 // вогнище без вогню: ті самі поліна, лише попіл
-OBJ.fzcool=()=>{const s=ob('cool'),c=cnv(s.width,s.height),x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(58,54,56,.72)';x.fillRect(0,0,c.width,c.height);c.oy=s.oy;return c};
+OBJ.fzcool=()=>{const s=ob('cool'),c=cnv(s.width,s.height),x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(70,64,64,.35)';x.fillRect(0,0,c.width,c.height);c.oy=s.oy;return c};
 OBJ.fzbk=()=>ob('r_book')||ob('fzash');
 /* --- попіл: постать розсипається згори вниз --- */
-const FZG={},fzGray=k=>{if(FZG[k])return FZG[k];const s=frame(k,'idle',0,2),c=cnv(s.width,s.height),x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(112,104,102,.82)';x.fillRect(0,0,c.width,c.height);c.oy=s.oy;return FZG[k]=c};
+const FZG={},fzGray=k=>{if(FZG[k])return FZG[k];const s=frame(k,'idle',0,2),c=cnv(s.width,s.height),x=c.getContext('2d');x.drawImage(s,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(74,68,68,.5)';x.fillRect(0,0,c.width,c.height);c.oy=s.oy;return FZG[k]=c};
 function fzDie(o,d){if(o.fd)return;o.fd=T+(d||0)}
 const fzGo=o=>{const i=M.obj.indexOf(o);if(i<0)return;M.obj[i]={k:'fzd',n:o.n||'guard',im:o.k=='guard'?o.sk:o.n,x:o.x,y:o.y,t:T};SN.drop();kdSnd(420,120,.9,.07)};
 const qdFz=qDraw;qDraw=function(e,a,b,put,lit){
@@ -10007,7 +10007,7 @@ function fzRift(x,y,f){if(JG)return;const o={k:'jgt',x,y,ice:2,fz:1,t0:T};M.obj.
 const fzTo=(z,s,f)=>{S.a.fz=z;S.a.fs=s;S.tw=7;enter();P.x=M.start.x;P.y=M.start.y;P.dir=dirOf(0,-1);P.fall=null;P.jz=0;P.inv=2;flash=1;banner=null;xAn('roll',.5);save();f&&f()};
 const fzNext=()=>{const s=S.a.fs|0;if(S.a.fz==1)fzTo(2,0);else if(s<2)fzTo(2,s+1);else fzTo(3,0)};
 // слова духа в польоті: він замовкає посередині
-const ktFz=kdTunnel;kdTunnel=function(u){const O=JG;if(O&&O.tin&&KTT)KTT=()=>{const W=tx.width,H=tx.height,k=tx.k;q.textAlign='center';for(const[s,a,b]of[['Тримайся мого голосу. Я по',.1,1.5]]){const v=Math.min((u-a)*5,(b-u)*9);if(v<=0)continue;q.globalAlpha=Math.min(1,v);q.font=`${24*k}px ${FNT}`;q.lineWidth=24*k*.2;q.strokeStyle='#000';q.strokeText(tr(s),W/2,H*.2);q.fillStyle='#d8c8ff';q.fillText(tr(s),W/2,H*.2)}q.globalAlpha=1};return ktFz(u)};
+const ktFz=kdTunnel;kdTunnel=function(u){const O=JG;if(O&&O.o&&O.o.fz)KTC='#e8742a';if(O&&O.tin&&KTT)KTT=()=>{const W=tx.width,H=tx.height,k=tx.k;q.textAlign='center';for(const[s,a,b]of[['Тримайся мого голосу. Я по',.1,1.5]]){const v=Math.min((u-a)*5,(b-u)*9);if(v<=0)continue;q.globalAlpha=Math.min(1,v);q.font=`${24*k}px ${FNT}`;q.lineWidth=24*k*.2;q.strokeStyle='#000';q.strokeText(tr(s),W/2,H*.2);q.fillStyle='#d8c8ff';q.fillText(tr(s),W/2,H*.2)}q.globalAlpha=1};return ktFz(u)};
 /* --- вхід і хід подій --- */
 function fzArt(){for(const[k,o]of[['a2','tower'],['a4','rar0']])if(!OBJ[o]&&!FZG['_'+k]){FZG['_'+k]=1;const s=document.createElement('script');s.src='boss/'+k+'.js';document.head.append(s)}}
 const enFz=enter;enter=function(){
@@ -10026,7 +10026,7 @@ const spFz=step;step=function(dt){spFz(dt);if(!P||DEMO||!M||mode!='play')return;
   // юрба зникає по одному, а знайомі встигають щось сказати
   const L=M.obj.filter(o=>!o.fd&&(o.k=='chr'||o.k=='guard'||o.k=='npc'&&o.n!='tin'));if(L.length&&T-FZT>3&&(FZL-=dt)<=0){FZL=.62;const far=L.filter(o=>o.k!='npc'),o=far.length?pick(far):L[0];if(o.k=='npc')fzBye(o);else{if(Math.random()<.55)say(o,pick(FZX),'#e8d0c8',1.6);fzDie(o,.7)}}
   for(const o of L)if(o.k=='npc'&&Math.hypot(o.x-P.x,o.y-P.y)<4.6)fzBye(o);
-  for(const z of al)if(z.id=='merc'&&T-FZT>9){M.obj.push({k:'fzd',n:'guard',im:'capt',x:z.x,y:z.y,t:T});al=al.filter(q=>q!=z);break}
+  for(const z of al)if(z.id=='merc'&&T-FZT>9){M.obj.push({k:'fzd',n:'guard',im:LOOK[z.k]?z.k:'capt',x:z.x,y:z.y,t:T});al=al.filter(q=>q!=z);break}
   const t=M.obj.find(o=>o.k=='npc'&&o.n=='tin');if(JG&&JG.st==1&&t&&!t.fw_){t.fw_=1;later(.7,()=>say(t,'Кращої знахідки я не мав. Стрибай.','#d8c8ff',2.6));vox('tin',5);later(3.2,()=>{if(M.obj.includes(t))fzDie(t)})}
  }
  if(f==2&&FZO[0]&&!JG&&T-FZO[0]>3.2){const c=M.fzc,p=dzFree(c[0],c[1],5,2)||[c[0],c[1]-5];fzRift(p[0],p[1],fzNext)}
