@@ -4132,7 +4132,86 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Браузер вважає відеокарту заслабкою.|The browser finds the graphics card too weak.
 Гра пригальмовує. Увімкнути найлегшу графіку?|The game is slow. Turn on the lightest graphics?
 Увімкнути|Turn on
-Змінити можна в меню: Графіка|You can change it in the menu: Graphics`;
+Змінити можна в меню: Графіка|You can change it in the menu: Graphics
+Хмара не відповідає. Перевір інтернет або спробуй пізніше.|The cloud isn’t answering. Check your internet or try again later.
+Нік або пароль не підходить|Wrong nickname or password
+Нік або код не підходить|Wrong nickname or code
+Забагато спроб. Зачекай 15 хвилин.|Too many attempts. Wait 15 minutes.
+У хмарі скінчилося місце. Герої лишаються на цьому пристрої.|The cloud is full. Your heroes stay on this device.
+У хмарі скінчилося місце|The cloud is full
+Хмара не прийняла ці дані|The cloud didn’t accept this
+Увійди в хмару ще раз|Sign in to the cloud again
+У хмарі інший сейв. Обереш у головному меню.|The cloud has a different save. You can choose in the main menu.
+Тут і в хмарі різні сейви|This device and the cloud have different saves
+Хмара не відповідає, герої збережено тут|The cloud isn’t answering, heroes are saved here
+Браузеру бракує місця|The browser is out of space
+Браузеру бракує місця, тож нічого не змінено.|The browser is out of space, so nothing was changed.
+Сейв у хмарі пошкоджено, герої збережено тут|The cloud save is damaged, heroes are saved here
+Ще не в хмарі|Not in the cloud yet
+У хмарі. |In the cloud. 
+У хмарі|In the cloud
+Звіряю сейв|Checking your save
+Чи немає в хмарі новішого?|Is there a newer one in the cloud?
+Грати без хмари|Play without the cloud
+Який сейв лишити?|Which save do you keep?
+Вирішу пізніше|Decide later
+Герої на цьому пристрої й у хмарі різні. Другий сейв не зникне: гра відкладе його, і в акаунті його можна повернути.|The heroes on this device and in the cloud differ. The other save won’t be lost: the game sets it aside, and you can bring it back from your account.
+На цьому пристрої|On this device
+Лишити цей|Keep this one
+Відкладені сейви|Saves set aside
+Повернеш один із них, і теперішній сейв ляже на його місце.|Bring one back, and the current save takes its place.
+Був у хмарі|Was in the cloud
+Був на цьому пристрої|Was on this device
+Пароль: щонайменше 6 знаків і не надто простий|Password: at least 6 characters and not too simple
+Пошти гра не питає, тому забутий пароль листом не повернути. Для цього гра дасть код порятунку.|The game never asks for an e-mail, so it can’t mail you a forgotten password. It gives you a rescue code instead.
+У хмару йдуть лише нікнейм, відбиток пароля й герої.|Only your nickname, a password fingerprint and your heroes go to the cloud.
+Герої в хмару|Heroes to the cloud
+Акаунт у хмарі|Cloud account
+Пароль для хмари|Password for the cloud
+Віднести в хмару|Take to the cloud
+Віднести героїв у хмару|Take heroes to the cloud
+Нікнейм: від 3 до 16 українських чи латинських літер, цифр, _ або -|Nickname: 3 to 16 Latin or Ukrainian letters, digits, _ or -
+На цьому пристрої такий нікнейм уже є|This nickname is already on this device
+На цьому пристрої такий нікнейм уже є. Зайди в нього.|This nickname is already on this device. Sign in to it.
+На цьому пристрої є інший акаунт із таким ніком. Спершу зайди в нього.|This device has another account with this nickname. Sign in to that one first.
+Я вже маю акаунт у хмарі|I already have a cloud account
+Увійти з хмари|Sign in from the cloud
+Увійти в хмару знову|Sign in to the cloud again
+Той самий нікнейм і пароль, що на іншому пристрої.|The same nickname and password as on your other device.
+Не пам’ятаю пароль|Forgot password
+Код порятунку|Rescue code
+Код діє один раз. Після нього гра дасть новий, а решта пристроїв вийде з акаунта.|The code works once. Then the game gives you a new one, and your other devices are signed out.
+Поставити новий пароль|Set a new password
+Код записано|I wrote it down
+Запиши його на папері або сфотографуй. Якщо забудеш пароль, повернути акаунт зможе тільки цей код. Більше гра його не покаже.|Write it down on paper or take a photo. If you forget your password, only this code can bring the account back. The game won’t show it again.
+Перепиши код рукою|Copy it by hand
+Теперішній пароль|Current password
+Теперішній пароль не підходить|Wrong current password
+Решта пристроїв вийде з акаунта, доки не введеш там новий пароль.|Your other devices are signed out until you enter the new password there.
+Новий код порятунку|New rescue code
+Старий код одразу перестане діяти.|The old code stops working at once.
+Отримати код|Get the code
+Хмара|Cloud
+Зберігаю героїв…|Saving your heroes…
+Зачекай…|Wait…
+З цього пристрою: герої лишаться в хмарі, і до них можна ввійти знову.|From this device: your heroes stay in the cloud, and you can sign in to them again.
+Увага: останні зміни ще не в хмарі, вони зникнуть.|Warning: the latest changes aren’t in the cloud yet and will be lost.
+З хмари: там не лишиться нічого, а герої на цьому пристрої залишаться.|From the cloud: nothing stays there, but the heroes on this device do.
+Прибрати з цього пристрою|Remove from this device
+Видалити з хмари назавжди|Delete from the cloud forever
+Видалити з хмари|Delete from the cloud
+Сейв, нікнейм і код порятунку зникнуть із хмари назавжди. Інші пристрої лишаться зі своїми копіями.|The save, nickname and rescue code disappear from the cloud forever. Other devices keep their own copies.
+Видалити назавжди|Delete forever
+Де житимуть герої?|Where will your heroes live?
+Лише тут|Only here
+Заходиш за нікнеймом і паролем із будь-якого пристрою, і герої вже там. Без інтернету гра теж працює.|Sign in with a nickname and password on any device, and your heroes are there. The game works offline too.
+Усе лишається в цьому браузері. На інший пристрій герої переходять кодом.|Everything stays in this browser. Heroes move to another device with a code.
+Обрати сейв|Choose a save
+Герої на кожному пристрої|Your heroes on every device
+Можна тримати героїв у хмарі: заходиш за нікнеймом і паролем деінде, і вони вже там. Якщо ні, усе лишиться в цьому браузері, як було.|You can keep your heroes in the cloud: sign in anywhere with a nickname and password, and they are there. If not, everything stays in this browser as before.
+Лишити тут|Keep them here
+ год | h 
+ хв| min`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}

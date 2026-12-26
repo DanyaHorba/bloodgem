@@ -379,6 +379,19 @@ body.gp #msg:has(#dvw) #mb{visibility:hidden}
 .gfl{display:block}.gfl+.gfl{margin-top:4px}.gfx_{color:#8f836a;font-size:18px}#mb .gfon{color:#ffe9a0;box-shadow:inset 0 0 0 2px #c9a030,0 0 0 2px #000}
 body.lo *,body.lo *::before,body.lo *::after{animation:none!important;transition:none!important;text-shadow:none}
 #msg:not(:has(.tp)) #mb:has(>:nth-child(10)){grid-template-columns:repeat(2,1fr);width:min(620px,94vw)}
+</style><style>/* хмарний акаунт: залізна рама, вирізьблені поля, сейви на плитах, код на пергаменті */
+.clm{display:block;color:#9db4c4}#menu .clm{font-size:17px;line-height:1.1}
+#msg:has(.acs) #mb{grid-template-columns:1fr 1fr;width:min(680px,94vw)}#msg:has(.acs) #mb.odd>:last-child{grid-column:1/3;justify-self:center;width:calc(50% - 5px)}#msg:has(.acs) #mb button{font-size:23px}
+.clf{width:min(480px,94vw)!important;padding:2px 10px 6px;border:24px solid #2a2624;border-image:var(--lvf) 13 fill/26px round;image-rendering:pixelated;gap:9px!important}
+.clf label{color:#cbbd9c}#mp .clf input{border:0;padding:9px 12px;background:#080706;box-shadow:inset 3px 3px #000,inset -2px -2px #4a443c,0 0 0 1px #000}#mp .clf input:focus{outline:2px solid #a87a34;outline-offset:1px}
+.cln{font-family:var(--rn);font-size:30px;line-height:1.1;color:#e0b050}.clf small{font-size:17px;line-height:1.2;color:#a89a7c;padding-top:7px;border-top:2px solid #000;box-shadow:inset 0 1px #5a5048}.clf .er{min-height:1.2em;line-height:1.2}
+#msg:has(.clp) #mp{max-width:820px;width:100%}.clp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,90vw),1fr));gap:18px;text-align:left}#msg:has(.clp) .er{min-height:1.2em;color:#ff8a7a}
+#msg .clv{display:flex;flex-direction:column;align-items:stretch;width:100%;padding:4px 12px 8px;border:24px solid #2a2624;border-image:var(--lvf) 13 fill/26px round;image-rendering:pixelated;background:none;box-shadow:none;text-align:left;max-height:52vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#5a4a34 #0c0a09}
+.clv b{font-weight:400;font-size:29px;line-height:1.1;color:#e0b050}.clv i{height:4px;margin:7px 0;border-top:2px solid #000;box-shadow:inset 0 1px #5a5048}.clv small{font-size:19px;line-height:1.25;color:#cbbf9c}.clv u{text-decoration:none;color:#ece2c6}.clv em{margin-top:auto;padding-top:10px;font-style:normal;font-size:23px;color:#d8564a;text-align:center}
+#msg .clv:hover,#msg .clv:focus-visible{filter:brightness(1.25);outline:none}#msg .clv:hover em,#msg .clv:focus-visible em{color:#ff9a70}
+.clr{display:grid;place-items:center;width:min(560px,94vw);height:150px;margin:0 auto;background:var(--lvp2) 0 0/100% 100% no-repeat;image-rendering:pixelated}.clr b{font:400 31px/1 "Gemcrown Pixel",monospace;color:#2e1509;letter-spacing:.03em;user-select:all;text-shadow:none!important;white-space:nowrap}#msg:has(.clr) #mp{max-width:620px}#msg:has(.clr) #akb{justify-self:center}
+@media(max-width:620px){.clr b{font-size:22px}}
+@media(max-height:680px){.clf{gap:5px!important}#mp .clf input{padding:6px 10px}.clf small{font-size:16px}#msg:has(.clf) h2{font-size:34px}#msg:has(.acs) #mb{gap:6px}#msg:has(.acs) #mb button{font-size:20px}.acs{max-height:36vh}}
 </style>
 </head><body>
 <canvas id="c" aria-label="Ігрове поле"></canvas><canvas id="t"></canvas>
@@ -4535,7 +4548,86 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Браузер вважає відеокарту заслабкою.|The browser finds the graphics card too weak.
 Гра пригальмовує. Увімкнути найлегшу графіку?|The game is slow. Turn on the lightest graphics?
 Увімкнути|Turn on
-Змінити можна в меню: Графіка|You can change it in the menu: Graphics`;
+Змінити можна в меню: Графіка|You can change it in the menu: Graphics
+Хмара не відповідає. Перевір інтернет або спробуй пізніше.|The cloud isn’t answering. Check your internet or try again later.
+Нік або пароль не підходить|Wrong nickname or password
+Нік або код не підходить|Wrong nickname or code
+Забагато спроб. Зачекай 15 хвилин.|Too many attempts. Wait 15 minutes.
+У хмарі скінчилося місце. Герої лишаються на цьому пристрої.|The cloud is full. Your heroes stay on this device.
+У хмарі скінчилося місце|The cloud is full
+Хмара не прийняла ці дані|The cloud didn’t accept this
+Увійди в хмару ще раз|Sign in to the cloud again
+У хмарі інший сейв. Обереш у головному меню.|The cloud has a different save. You can choose in the main menu.
+Тут і в хмарі різні сейви|This device and the cloud have different saves
+Хмара не відповідає, герої збережено тут|The cloud isn’t answering, heroes are saved here
+Браузеру бракує місця|The browser is out of space
+Браузеру бракує місця, тож нічого не змінено.|The browser is out of space, so nothing was changed.
+Сейв у хмарі пошкоджено, герої збережено тут|The cloud save is damaged, heroes are saved here
+Ще не в хмарі|Not in the cloud yet
+У хмарі. |In the cloud. 
+У хмарі|In the cloud
+Звіряю сейв|Checking your save
+Чи немає в хмарі новішого?|Is there a newer one in the cloud?
+Грати без хмари|Play without the cloud
+Який сейв лишити?|Which save do you keep?
+Вирішу пізніше|Decide later
+Герої на цьому пристрої й у хмарі різні. Другий сейв не зникне: гра відкладе його, і в акаунті його можна повернути.|The heroes on this device and in the cloud differ. The other save won’t be lost: the game sets it aside, and you can bring it back from your account.
+На цьому пристрої|On this device
+Лишити цей|Keep this one
+Відкладені сейви|Saves set aside
+Повернеш один із них, і теперішній сейв ляже на його місце.|Bring one back, and the current save takes its place.
+Був у хмарі|Was in the cloud
+Був на цьому пристрої|Was on this device
+Пароль: щонайменше 6 знаків і не надто простий|Password: at least 6 characters and not too simple
+Пошти гра не питає, тому забутий пароль листом не повернути. Для цього гра дасть код порятунку.|The game never asks for an e-mail, so it can’t mail you a forgotten password. It gives you a rescue code instead.
+У хмару йдуть лише нікнейм, відбиток пароля й герої.|Only your nickname, a password fingerprint and your heroes go to the cloud.
+Герої в хмару|Heroes to the cloud
+Акаунт у хмарі|Cloud account
+Пароль для хмари|Password for the cloud
+Віднести в хмару|Take to the cloud
+Віднести героїв у хмару|Take heroes to the cloud
+Нікнейм: від 3 до 16 українських чи латинських літер, цифр, _ або -|Nickname: 3 to 16 Latin or Ukrainian letters, digits, _ or -
+На цьому пристрої такий нікнейм уже є|This nickname is already on this device
+На цьому пристрої такий нікнейм уже є. Зайди в нього.|This nickname is already on this device. Sign in to it.
+На цьому пристрої є інший акаунт із таким ніком. Спершу зайди в нього.|This device has another account with this nickname. Sign in to that one first.
+Я вже маю акаунт у хмарі|I already have a cloud account
+Увійти з хмари|Sign in from the cloud
+Увійти в хмару знову|Sign in to the cloud again
+Той самий нікнейм і пароль, що на іншому пристрої.|The same nickname and password as on your other device.
+Не пам’ятаю пароль|Forgot password
+Код порятунку|Rescue code
+Код діє один раз. Після нього гра дасть новий, а решта пристроїв вийде з акаунта.|The code works once. Then the game gives you a new one, and your other devices are signed out.
+Поставити новий пароль|Set a new password
+Код записано|I wrote it down
+Запиши його на папері або сфотографуй. Якщо забудеш пароль, повернути акаунт зможе тільки цей код. Більше гра його не покаже.|Write it down on paper or take a photo. If you forget your password, only this code can bring the account back. The game won’t show it again.
+Перепиши код рукою|Copy it by hand
+Теперішній пароль|Current password
+Теперішній пароль не підходить|Wrong current password
+Решта пристроїв вийде з акаунта, доки не введеш там новий пароль.|Your other devices are signed out until you enter the new password there.
+Новий код порятунку|New rescue code
+Старий код одразу перестане діяти.|The old code stops working at once.
+Отримати код|Get the code
+Хмара|Cloud
+Зберігаю героїв…|Saving your heroes…
+Зачекай…|Wait…
+З цього пристрою: герої лишаться в хмарі, і до них можна ввійти знову.|From this device: your heroes stay in the cloud, and you can sign in to them again.
+Увага: останні зміни ще не в хмарі, вони зникнуть.|Warning: the latest changes aren’t in the cloud yet and will be lost.
+З хмари: там не лишиться нічого, а герої на цьому пристрої залишаться.|From the cloud: nothing stays there, but the heroes on this device do.
+Прибрати з цього пристрою|Remove from this device
+Видалити з хмари назавжди|Delete from the cloud forever
+Видалити з хмари|Delete from the cloud
+Сейв, нікнейм і код порятунку зникнуть із хмари назавжди. Інші пристрої лишаться зі своїми копіями.|The save, nickname and rescue code disappear from the cloud forever. Other devices keep their own copies.
+Видалити назавжди|Delete forever
+Де житимуть герої?|Where will your heroes live?
+Лише тут|Only here
+Заходиш за нікнеймом і паролем із будь-якого пристрою, і герої вже там. Без інтернету гра теж працює.|Sign in with a nickname and password on any device, and your heroes are there. The game works offline too.
+Усе лишається в цьому браузері. На інший пристрій герої переходять кодом.|Everything stays in this browser. Heroes move to another device with a code.
+Обрати сейв|Choose a save
+Герої на кожному пристрої|Your heroes on every device
+Можна тримати героїв у хмарі: заходиш за нікнеймом і паролем деінде, і вони вже там. Якщо ні, усе лишиться в цьому браузері, як було.|You can keep your heroes in the cloud: sign in anywhere with a nickname and password, and they are there. If not, everything stays in this browser as before.
+Лишити тут|Keep them here
+ год | h 
+ хв| min`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
@@ -6010,10 +6102,14 @@ let sel='bar',sure=0,mh=null;
 function conv(s){if(!s||!s.p||!s.a)return null;if(s.p.at){const p=s.p;if(s.a.fog&&s.a.fog.length==1369){s.a.fog='0'.repeat(FG*FG);s.a.rs=s.a.ret=s.a.den=null;s.a.dead=[]}if(!s.a.fog||s.a.fog.length!=FG*FG)s.a={n:s.a.n,seed:Math.random()*1e9|0,dead:[],sh:[0,0,0],ch:[],sr:[],cp:0,fog:'0'.repeat(FG*FG),wp:[]},s.tw=1;p.cube=p.cube||[];p.pv=(p.pv||[]).slice(0,p.lv-1);p.ft={};p.fp=0;if(p.sc==null){p.sc=3;p.tp=2;p.mc=null;s.a.shop=null}s.a.br=s.a.br||[];return CLS[p.cls]?s:null}const o=s.p,cls={war:'bar',arc:'ama',mag:'sor'}[o.cls];if(!cls)return null;const h=newHero(cls);h.lv=o.lv;h.xp=o.xp||0;h.gold=o.gold||0;h.ap=(o.lv-1)*5;h.pt=o.lv;h.time=o.time||0;h.kills=o.kills||0;h.ft=o.sp||{};h.cr=o.cr||h.cr;const fx_=i=>{if(!i||i.gem||!i.sl)return i;i.c=cls;const d=i.sl=='wp'?DIM.wp[cls]:DIM[i.sl];i.w=d[0];i.h=d[1];if(i.b==null)i.b=Math.min(2,i.il/6|0);if(i.sl=='wp'&&i.r<3)i.n=BASE.wp[cls][i.b]+i.n.replace(/^(Меч|Клинок|Палаш|Лук|Довгий лук|Ясеновий лук|Посох|Жезл|Костур)/,'');return i};
  for(const k in o.eq)h.eq[k]=fx_(o.eq[k]);const keep=S;S={p:h,a:s.a};for(const i of o.bag||[])put(fx_(i));S=keep;s.a.shop=null;return{v:2,p:h,a:s.a,done:s.done}}
 function heroes(){const v=load(akey());if(v&&v.h){HR.st=v.st||[];for(const k of CK){const h=conv(v.h[k]);if(h&&h.p.cls==k)HR.h[k]=h}HR.last=HR.h[v.last]?v.last:null}else{const o=conv(load('gemcrown1'));if(o){HR.h[o.p.cls]=o;HR.last=o.p.cls}}if(S&&S.p){HR.h[S.p.cls]=S;HR.last=S.p.cls}}
-/* акаунти: ім'я, свої герої, код перенесення. Усе живе в цьому браузері */
+/* акаунти: ім'я, свої герої, код перенесення. Живуть у цьому браузері, хмарну копію носить cloud.js */
 const b64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
 const pack=async o=>'BG1.'+b64(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
-const unpack=async s=>{s=s.replace(/\s/g,'');if(!s.startsWith('BG1.'))throw 0;const u=Uint8Array.from(atob(s.slice(4)),c=>c.charCodeAt(0));const o=JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());if(!o||!o.h||typeof o.h!='object')throw 0;for(const k in o.h)if(!CLS[k]||!o.h[k].p||!o.h[k].a)throw 0;return o};
+// Рядок сейву приходить від гравця, тож це лише дані: обмежений розмір, без розмітки в рядках і без службових ключів
+const unzip=async s=>{s=String(s).replace(/\s/g,'');if(!s.startsWith('BG1.')||s.length>4e6)throw 0;const u=Uint8Array.from(atob(s.slice(4)),c=>c.charCodeAt(0)),r=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),d=new TextDecoder();let o='',n=0;for(;;){const{done,value}=await r.read();if(done)break;if((n+=value.length)>8e6){r.cancel().catch(()=>{});throw 0}o+=d.decode(value,{stream:true})}return o+d.decode()};
+function svClean(v,d=0,q={n:0}){if(++q.n>4e5||d>40)throw 0;if(typeof v=='string')return/[<>&"`]/.test(v)?v.replace(/[<>&"`]/g,''):v;if(!v||typeof v!='object')return v;if(Array.isArray(v))return v.map(x=>svClean(x,d+1,q));const o={};for(const k of Object.keys(v))if(!/^(__proto__|constructor|prototype)$/.test(k))o[svClean(k,d+1,q)]=svClean(v[k],d+1,q);return o}
+const svOpen=j=>{const v=svClean(JSON.parse(j)),o={last:null,h:{},st:Array.isArray(v&&v.st)?v.st:[]};if(!v||!v.h||typeof v.h!='object')throw 0;for(const k in v.h){const h=v.h[k];if(!CLS[k]||!h||!h.p||!h.a||h.p.cls!=k||!(h.p.lv>=1&&h.p.lv<1000)||!Number.isInteger(h.a.n)||!AREA[h.a.n])throw 0;o.h[k]=h}o.last=o.h[v.last]?v.last:Object.keys(o.h)[0]||null;return o};
+const unpack=async s=>svOpen(await unzip(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Акаунти: нікнейм і пароль. Пароль не зберігається, лише його солений відбиток.
 // чистий початок для всіх: старі профілі відкладаються вбік, гра їх більше не показує
@@ -6024,7 +6120,7 @@ const akSave=()=>store('bg_accs',AK),akIs=n=>AK.list.find(x=>x.toLowerCase()==n.
 function akSet(n){if(S)save();if(n&&n!=TST&&!AK.list.includes(n)){AK.list.push(n);if(AK.list.length==1){const o=load('bloodgem');if(o&&o.h){store('bloodgem@'+n,o);try{localStorage.removeItem('bloodgem')}catch(e){}}}}AK.cur=n;akSave();S=null;P=null;HR.h={};HR.last=null;HR.st=[];heroes()}
 async function hash_(p,s){const e=new TextEncoder();if(self.crypto&&crypto.subtle){const k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']);return'p'+b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(s),iterations:120000},k,256))}let a=0xdeadbeef,b=0x41c6ce57;for(let r=0;r<4000;r++)for(const c of p+s+r){a=Math.imul(a^c.charCodeAt(0),2654435761);b=Math.imul(b^c.charCodeAt(0),1597334677)}return'f'+(a>>>0).toString(36)+(b>>>0).toString(36)}
 async function pwSet(n,p){const s=Math.random().toString(36).slice(2)+Date.now().toString(36);AK.pw[n]={s,h:await hash_(p,s)};akSave()}
-let accNext=null;const accHome=()=>account(accNext),accIn=n=>{akSet(n);SN.lvl();const f=accNext;accNext=null;(f||menu)()};
+let accNext=null;const accHome=()=>account(accNext);function accIn(n){akSet(n);SN.lvl();const f=accNext;accNext=null;(f||menu)()}
 const accSum=n=>{const v=load(akey(n)),h=v&&v.h?Object.values(v.h).filter(x=>x&&x.p&&CLS[x.p.cls]).sort((a,b)=>b.p.lv-a.p.lv):[];return{h,t:v&&v.ts}};
 const ago=t=>{if(!t)return'';const m=(Date.now()-t)/6e4|0;return m<1?'Збережено щойно':m<60?'Збережено '+m+' хв тому':m<1440?'Збережено '+(m/60|0)+' год тому':'Збережено '+(m/1440|0)+' дн тому'};
 function account(next){accNext=next||null;const bs=[['Створити акаунт',()=>accForm(null)]];if(AK.cur&&AK.cur!=TST)bs.push(['Перенести на інший пристрій',code],[AK.pw[AK.cur]?'Змінити пароль':'Поставити пароль',()=>accForm(AK.cur,1)]);if(AK.cur)bs.push(['Ввести код перенесення',incode],['Вийти з акаунта',()=>{akSet(null);accHome()}]);if(AK.cur&&AK.cur!=TST)bs.push(['Видалити цей акаунт',accDel]);bs.push(['Назад',menu]);
@@ -10759,7 +10855,7 @@ function gpA(){if(NZ_z&&!NZ_z.l[NZ_z.i].q){nzN();return}if(mode=='cine'){cNext()
 function gpXb(){const f=GMP.f;if(GMP.kb){gpKbDo('del');return}if(!f||gpCar())return;const[x,y]=f.p(),d=f.el&&f.el.dataset;if(f.n){gpEv(f.c,'contextmenu',x,y,{button:2});return}if(!d||mode!='pan')return;if(d.a!=null&&f.el.closest('#cha'))gpEv(f.el,'click',x,y,{shiftKey:true});else if(d.b||d.e||d.c||d.s)gpEv(f.el,'contextmenu',x,y,{button:2})}
 function gpY(){const f=GMP.f;if(GMP.kb){gpKbDo('lang');return}if(gpCar()=='i'){for(const[u,v]of[[.5,.4],[.2,.4],[.8,.4],[.5,.12],[.5,.75]]){const x=innerWidth*u,y=innerHeight*v,e=document.elementFromPoint(x,y);if(e&&e.id=='c'){gpEv(document.body,'pointermove',x,y);gpEv(document.body,'pointerup',x,y);return}}return}
  if(mode=='fate'){GMP.grp=GMP.grp?0:1;return}if(mode!='pan'||gpCar()||!$('pick').hidden)return;const e=f&&f.el;if(e&&(e.dataset.s&&S.p.sk[e.dataset.s]&&SKL[e.dataset.s].k!='pas'||/^(sl|sr|q\d)$/.test(e.id))){gpTake(e);return}if(e&&e.dataset.s){note(S.p.sk[e.dataset.s]?'Це вміння діє само':'Спершу вивчи це вміння');return}if(PR=='inv')$('tidy').click()}
-const gpBk=/^(Назад|Back|Лишитися тут|Stay here|Грати далі|Keep playing|Continue|Закрити|Close)$/;
+const gpBk=/^(Назад|Back|Ні, лишити|No, keep it|Вирішу пізніше|Decide later|Лишити тут|Keep them here|Лишитися тут|Stay here|Грати далі|Keep playing|Continue|Закрити|Close)$/;
 function gpBack(){if(GMP.kb){gpKbDo('ok');return}if(gpCar()){gpDrop();return}if(!$('pick').hidden){$('pick').hidden=true;$('tt').hidden=true;return}if(NZ_z||mode=='cine'||mode=='menu')return;if(mode=='sel'){$('hback').click();return}if(mode=='pan'){SN.ui();panels(null,null);return}if(mode=='feat'){if($('fbk'))$('fbk').click();return}
  if(mode=='msg'){if(msgK=='p'){show('play');return}const b=[...$('mb').children].reverse().find(b=>gpBk.test(b.textContent.trim()));if(b)b.click();return}gpKey('Escape',1);gpKey('Escape',0)}
 function gpStart(){if(GMP.kb){gpKbDo('ok');return}if(mode=='menu'){const b=$('cont').hidden?$('play'):$('cont');b.click()}else if(mode=='cine')$('cskip').click();else if(['pan','map','fate','wmap','book'].includes(mode)||mode=='msg'&&msgK=='p')gpBack()}
@@ -10939,6 +11035,113 @@ async function dvPut(n,f){try{const m=await createImageBitmap(f),k=Math.min(1,11
 const tbDv=gpTab;gpTab=function(d){if(AUW.on&&mode=='msg'&&$('dvw')&&!GMP.kb){dvGo(AUW.i+d);const b=$('dvn').children[AUW.i],p=gpPts().find(p=>p.el==b);if(p)gpFocus(p,1);return}return tbDv(d)};
 const dfDv=gpDef;gpDef=function(L){return AUW.on&&mode=='msg'&&L.find(p=>p.el&&p.el.classList.contains('on')&&p.el.dataset.dv)||dfDv(L)};
 const hnDv=gpHints;gpHints=function(){const L=hnDv();return AUW.on&&mode=='msg'&&$('dvw')?[L[0],[gpB(4)+' '+gpB(5),'розділи'],...L.slice(1)]:L};
+</script><script>// Хмара: той самий акаунт на будь-якому пристрої. Нік і пароль, сейв лежить рядком BG1 у Supabase (tools/cloud/schema.sql).
+// Гра завжди грає з localStorage, хмара лише носить копію: без інтернету, без акаунта й коли база спить, усе працює як раніше.
+// Запис у браузері: bg_cloud = {нік:{t жетон, r версія в хмарі, h відбиток останнього спільного сейву, at, sent, cf}}, bg_keep@нік = відкладені сейви.
+const CLU='https://skzdjmujndhnnviiqabk.supabase.co/rest/v1/rpc/vs_',CLK='sb_publishable_SeBYUYkqJpO0gH6IYrrphA__5kfxzqQ'; // ключ відкритий за задумом: сам він нічого не відчиняє
+const CLX={ok:0,bad:0,k:0,dt:0,up:0,later:0,s:'',d:null,told:0};
+const clCan=()=>!self.BOT&&!!(self.crypto&&crypto.subtle&&self.CompressionStream&&self.fetch);
+const clAll=()=>load('bg_cloud')||{},clOf=n=>n&&n!=TST&&Object.hasOwn(clAll(),n)?clAll()[n]:null,clOn=n=>!!clOf(n);
+const clPut=(n,o)=>{const a=clAll();if(o)a[n]=Object.assign(Object.hasOwn(a,n)?a[n]:{},o);else delete a[n];return store('bg_cloud',a)};
+async function clApi(f,a,keep){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const b=JSON.stringify(a),r=await fetch(CLU+f,{method:'POST',headers:{apikey:CLK,'Content-Type':'application/json'},body:b,signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:!!keep&&b.length<6e4});const j=r.ok&&await r.json();if(!j||typeof j!='object')return{ok:false,e:'net'};return j}catch(e){return{ok:false,e:'net'}}finally{clearTimeout(t)}}
+// пароль не залишає браузера: у хмару йде його PBKDF2, а там іще раз солиться bcrypt
+const clKey=(n,p)=>hash_(p.normalize('NFC'),'vesperith/'+n.normalize('NFKC').toLowerCase());
+const CLE={net:'Хмара не відповідає. Перевір інтернет або спробуй пізніше.',wrong:'Нік або пароль не підходить',slow:'Забагато спроб. Зачекай 15 хвилин.',taken:'Такий нікнейм уже зайнятий',full:'У хмарі скінчилося місце. Герої лишаються на цьому пристрої.',bad:'Хмара не прийняла ці дані',auth:'Увійди в хмару ще раз'};
+
+// ---------- сейв ----------
+const clRaw=n=>{try{return localStorage.getItem(akey(n))||''}catch(e){return''}},clCut=s=>s.replace(/,"ts":\d+\}$/,'}');
+const clHas=s=>{try{const v=JSON.parse(s);return!!(v.h&&Object.keys(v.h).length||v.st&&v.st.length)}catch(e){return false}};
+const clSum=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(clCut(s))))].map(v=>v.toString(16).padStart(2,'0')).join('');
+const clZip=async s=>'BG1.'+b64(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+const clStr=o=>JSON.stringify({last:o.last,h:o.h,st:o.st,ts:o.ts||Date.now()});
+const clSave=(n,j)=>{try{localStorage.setItem(akey(n),j);return true}catch(e){return false}};
+const clFresh=n=>{if(AK.cur!=n||S)return;HR.h={};HR.last=null;HR.st=[];heroes();if(mode=='menu')menu();else if(mode=='sel')cls()};
+// відкладені сейви: три останні, щоб жоден вибір не був остаточним
+const clKept=n=>load('bg_keep@'+n)||[],clKeep=(n,j,w)=>store('bg_keep@'+n,[{j,w,t:Date.now()},...clKept(n)].slice(0,3));
+const clLess=(a,b)=>{const x=JSON.parse(a).h||{},y=JSON.parse(b).h;return Object.keys(x).some(k=>x[k]&&x[k].p&&(!y[k]||(y[k].p.lv||0)<(x[k].p.lv||0)))};
+let CLQ=Promise.resolve();
+function clSync(){const n=AK.cur;if(!clOn(n))return Promise.resolve('off');return CLQ=CLQ.catch(()=>{}).then(()=>clDo(n).catch(e=>{console.error(e);return'net'}).then(r=>{const t=Date.now();if(r=='net'||r=='slow'||r=='full')CLX.bad=t+Math.min(3e5,3e4*2**CLX.k++);else{CLX.k=0;CLX.bad=0;if(r=='ok')CLX.ok=t}if(AK.cur==n){CLX.s=r;clMark()}return r}))}
+async function clDo(n){for(let i=0;i<4;i++){const c=clOf(n);if(!c)return'off';if(!c.t)return'auth';const raw=clRaw(n),has=clHas(raw),h=has?await clSum(raw):'';
+ if(has&&h!=c.h){const d=await clZip(raw);if(d.length>131072)return'full';const t0=Date.now();clPut(n,{sent:[h,...(c.sent||[])].slice(0,6)});const r=await clApi('push',{token:c.t,base:c.r||0,data:d},document.hidden);
+  if(r.ok){clPut(n,{h,r:r.rev,at:r.at,cf:0,sent:[]});CLX.up=Date.now();if(CLX.dt<t0)CLX.dt=0;return'ok'}
+  if(r.e=='auth'){clPut(n,{t:null});return'auth'}if(r.e!='differs')return r.e;if(!r.data){clPut(n,{r:0,sent:[]});continue}
+  let j;try{j=await unzip(r.data)}catch(e){j=''}const q=j&&await clSum(j);
+  if(q&&(q==h||(c.sent||[]).includes(q))){clPut(n,{h:q,r:r.rev,at:r.at,sent:[]});continue}
+  CLX.d={n,rev:r.rev,at:r.at,data:r.data};clPut(n,{cf:1,sent:[]});return'cf'}
+ const r=await clApi('pull',{token:c.t,have:has?c.r||0:-1});if(r.e=='auth'){clPut(n,{t:null});return'auth'}if(!r.ok)return r.e;
+ if(!r.rev){clPut(n,{r:0,h:'',cf:0});if(has)continue;return'ok'}if(r.data==null){clPut(n,{at:r.at,cf:0});return'ok'}
+ // тут новішого немає, у хмарі є: просто беремо
+ let j,q;try{const z=await unzip(r.data);j=clStr({...svOpen(z),ts:r.at});q=await clSum(j)}catch(e){return'bad'}
+ // у хмарі бракує героя або він там слабший (акаунт створено наново, почато заново): спитати, а не міняти мовчки
+ if(has&&clLess(raw,j)){CLX.d={n,rev:r.rev,at:r.at,data:r.data};clPut(n,{cf:1});return'cf'}
+ if(AK.cur==n&&S)return'late';if(clRaw(n)!=raw)continue;if(!clSave(n,j))return'quota';clPut(n,{h:q,r:r.rev,at:r.at,cf:0,sent:[]});clFresh(n);return'ok'}return'net'}
+
+// ---------- коли відправляти: у меню, коли вкладку сховано, і зрідка під час гри, коли браузер вільний ----------
+const svCl=save;save=function(){const r=svCl.apply(this,arguments);if(S&&!DEMO)CLX.dt=Date.now();return r};
+setInterval(()=>{const t=Date.now();if(!CLX.dt||document.hidden||t<CLX.bad||t-CLX.up<9e4||navigator.onLine===false)return;const c=clOf(AK.cur);if(!c||!c.t||c.cf)return;CLX.up=t;(self.requestIdleCallback||setTimeout)(()=>clSync().then(r=>{if(r=='cf'&&S&&!CLX.told){CLX.told=1;note('У хмарі інший сейв. Обереш у головному меню.')}}),{timeout:3000})},5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(CLX.dt&&clOn(AK.cur))clSync()}else if(mode=='menu'&&clOn(AK.cur))clLook()});addEventListener('online',()=>{CLX.bad=0;CLX.k=0;if(clOn(AK.cur))mode=='menu'?clLook():clSync()});
+const clLook=()=>clSync().then(r=>{if(r=='cf'&&mode=='menu'&&!CLX.later)clPick()});
+const clSay=n=>{const c=clOf(n);if(!c)return'';if(!c.t)return CLE.auth;if(c.cf)return'Тут і в хмарі різні сейви';if(n==AK.cur&&/net|slow/.test(CLX.s))return'Хмара не відповідає, герої збережено тут';if(n==AK.cur&&CLX.s=='full')return'У хмарі скінчилося місце';if(n==AK.cur&&CLX.s=='quota')return'Браузеру бракує місця';if(n==AK.cur&&CLX.s=='bad')return'Сейв у хмарі пошкоджено, герої збережено тут';if(n==AK.cur&&CLX.dt)return'Ще не в хмарі';return c.at?'У хмарі. '+ago(c.at):'У хмарі'};
+function clMark(){const b=$('macc');if(mode!='menu'||!AK.cur||AK.cur==TST)return;const s=clSay(AK.cur);if(!s)return;b.textContent='Акаунт: '+AK.cur;const m=document.createElement('small');m.className='clm';m.textContent=s;b.append(m)}
+const mnCl=menu;menu=function(){const r=mnCl.apply(this,arguments);if(clOn(AK.cur)){clMark();const t=Date.now();if(t>CLX.bad&&(CLX.dt||t-CLX.ok>6e4)&&!(clOf(AK.cur).cf&&CLX.later)&&navigator.onLine!==false&&!CLX.w){CLX.w=1;clLook().finally(()=>CLX.w=0)}}return r};
+const psCl=pause;pause=function(){psCl.apply(this,arguments);if(mode=='msg'&&msgK=='p'&&clOn(AK.cur))$('mp').textContent+=' '+clSay(AK.cur)+'.'};
+// перед грою: чи немає в хмарі новішого. Не відповіла швидко: граємо зі своїм
+function clGate(f){const n=AK.cur,c=clOf(n),t=Date.now();if(!c||!c.t||navigator.onLine===false||t<CLX.bad||c.cf&&CLX.later||!c.cf&&t-CLX.ok<3e4)return f();let end=0;const m0=mode,go=()=>{if(end)return;end=1;clearTimeout(a);clearTimeout(b);f()},a=setTimeout(()=>{if(!end&&mode==m0)msg('Звіряю сейв','Чи немає в хмарі новішого?',[['Грати без хмари',go],['Назад',()=>{end=1;clearTimeout(b);menu()}]])},180),b=setTimeout(go,6000);
+ clSync().then(r=>{if(end)return;if(r=='cf'&&!CLX.later){end=1;clearTimeout(a);clearTimeout(b);clPick(f)}else go()})}
+$('cont').onclick=()=>{SN.ui();clGate(()=>{const h=HR.h[HR.last];if(!h){menu();return}S=h;go_()})};$('play').onclick=()=>{SN.ui();AK.cur?clGate(()=>camp()):account(()=>camp())};
+accIn=function(n){akSet(n);SN.lvl();CLX.s='';CLX.ok=CLX.bad=CLX.k=CLX.later=CLX.told=0;const f=accNext;accNext=null;clGate(f||menu)};
+
+// ---------- різні сейви: показати обидва ----------
+const clHrs=o=>Object.values(o.h).filter(h=>h&&h.p&&CLS[h.p.cls]).sort((a,b)=>b.p.lv-a.p.lv),clTm=t=>{const m=(+t||0)/60|0;return(m>=60?(m/60|0)+' год ':'')+m%60+' хв'};
+const clAct=h=>{const n=h.a.n;return n<15?'Акт '+['I','II','III','IV','V'][n/3|0]:(AREA[n]||{n:''}).n},clWhen=t=>new Date(t).toLocaleString(LANG=='uk'?'uk-UA':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const clCard=(k,t,o,at,b)=>`<button class="clv" data-ck="${k}"><b>${t}</b><small>${at?esc(clWhen(at)):''}</small><i></i>${clHrs(o).map(h=>`<small><u>${CLS[h.p.cls].n}</u>, рівень ${+h.p.lv||1}. ${clAct(h)}. ${clTm(h.p.time)}</small>`).join('')||'<small>Героїв ще немає</small>'}<em>${b}</em></button>`;
+async function clPick(next){const n=AK.cur,out=()=>(next||menu)();if(!CLX.d||CLX.d.n!=n){const c=clOf(n),r=await clApi('pull',{token:c.t,have:-1});if(!r.ok||!r.data||AK.cur!=n||S)return out();CLX.d={n,rev:r.rev,at:r.at,data:r.data}}
+ const D_=CLX.d;let L=null,C=null;try{L=JSON.parse(clRaw(n));C={...svOpen(await unzip(D_.data)),ts:D_.at}}catch(e){}if(!L||AK.cur!=n||S)return out();if(!C)C={h:{},st:[],last:null,bad:1};
+ msg('Який сейв лишити?','',[['Вирішу пізніше',()=>{CLX.later=1;out()}]]);$('mp').innerHTML=`<span class="akh">Герої на цьому пристрої й у хмарі різні. Другий сейв не зникне: гра відкладе його, і в акаунті його можна повернути.</span><span class="clp">${clCard('here','На цьому пристрої',L,L.ts,'Лишити цей')}${C.bad?'':clCard('cloud','У хмарі',C,D_.at,'Лишити цей')}</span><span class="er" id="ake" role="alert"></span>`;
+ $('mp').querySelectorAll('[data-ck]').forEach(b=>b.onclick=async()=>{if(CLX.pk)return;CLX.pk=1;SN.ui();try{const raw=clRaw(n),no=()=>$('ake').textContent='Браузеру бракує місця, тож нічого не змінено.';
+  if(b.dataset.ck=='here'){if(!C.bad&&!clKeep(n,clStr(C),'cloud'))return no();clPut(n,{r:D_.rev,h:'',cf:0,sent:[]});CLX.d=null;const r=await clSync();if(r=='cf'){clPick(next);return}}
+  else{const j=clStr(C),q=await clSum(j);if(!clKeep(n,raw,'here')||!clSave(n,j))return no();clPut(n,{r:D_.rev,h:q,at:D_.at,cf:0,sent:[]});CLX.d=null;CLX.dt=0;CLX.ok=Date.now();CLX.s='ok';clFresh(n)}SN.lvl();out()}finally{CLX.pk=0}})}
+function clBack(){const n=AK.cur;msg('Відкладені сейви','',[['Назад',accHome]]);$('mp').innerHTML=`<span class="akh">Повернеш один із них, і теперішній сейв ляже на його місце.</span><span class="clp">${clKept(n).map((k,i)=>{let o;try{o=svOpen(k.j)}catch(e){return''}return clCard(i,k.w=='cloud'?'Був у хмарі':'Був на цьому пристрої',o,JSON.parse(k.j).ts||k.t,'Повернути')}).join('')}</span><span class="er" id="ake" role="alert"></span>`;
+ $('mp').querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{SN.ui();const L=clKept(n),k=L[+b.dataset.ck],raw=clRaw(n);if(!k||S)return;const j=clStr({...svOpen(k.j),ts:Date.now()});L.splice(+b.dataset.ck,1);if(clHas(raw))L.unshift({j:raw,w:'here',t:Date.now()});if(!store('bg_keep@'+n,L.slice(0,3))||!clSave(n,j)){$('ake').textContent='Браузеру бракує місця, тож нічого не змінено.';return}SN.lvl();CLX.dt=clOn(n)?Date.now():0;clFresh(n);menu()})}
+
+// ---------- акаунт ----------
+const clNick=n=>/^[0-9A-Za-zА-Яа-яЁёІіЇїЄєҐґ_-]{3,16}$/.test(n)&&!(n in{}),clBad=p=>p.length<6||/^(.)\1+$/.test(p)||'01234567890 9876543210 qwertyuiop йцукенгшщзхї'.includes(p.toLowerCase());
+function clRen(a,b){if(a==b)return true;for(const k of['bloodgem@','bg_keep@']){let v=null;try{v=localStorage.getItem(k+a);if(v!=null)localStorage.setItem(k+b,v)}catch(e){return false}}AK.list=AK.list.map(x=>x==a?b:x);if(AK.pw[a]){AK.pw[b]=AK.pw[a];delete AK.pw[a]}const c=clOf(a);if(c){clPut(b,c);clPut(a,null)}if(AK.cur==a)AK.cur=b;akSave();for(const k of['bloodgem@','bg_keep@'])try{localStorage.removeItem(k+a)}catch(e){}return true}
+// r: відповідь хмари; link: місцевий акаунт, який стає хмарним
+async function clIn(r,p,link){const n=r.nick,ex=akIs(n);if(ex&&ex!=n)clRen(ex,n);if(link&&link!=ex&&link!=n)clRen(link,n);S=null;const c=clOf(n)||{};clPut(n,{t:r.t,r:c.r||0,h:c.h||'',at:c.at||0,cf:0});if(AK.cur!=n)akSet(n);await pwSet(n,p);CLX.s='';CLX.ok=CLX.bad=CLX.k=CLX.later=CLX.told=0;CLX.d=null}
+const clGo=()=>{const f=accNext;accNext=null;SN.lvl();clGate(f||menu)};
+// форма в залізній рамі. F: [id, підпис, тип, значення]; go повертає текст помилки або нічого
+function clForm(t,F,txt,btn,go,back,ex=[]){msg(t,'',[...ex,['Назад',back||accHome]]);$('mp').innerHTML=`<form class="af akh clf" autocomplete="off">${F.map(([i,l,y,v])=>y=='fix'?`<span class="cln">${esc(v)}</span>`:`<label>${l}<input id="${i}" type="${y||'text'}" maxlength="${y=='code'?30:y?40:16}" autocomplete="off" spellcheck="false"></label>`).join('')}<span class="er" id="ake" role="alert"></span><button id="aks">${btn}</button>${txt?`<small>${txt}</small>`:''}</form>`;for(const[i,,y,v]of F)if(y!='fix'){const e=$(i);if(y=='code')e.type='text';if(v)e.value=v}
+ const f=$('mp').querySelector('form'),e1=[...f.querySelectorAll('input')].find(e=>!e.value);if(e1)e1.focus();let busy=0;f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=1;const b=$('aks');b.textContent='Зачекай…';$('ake').textContent='';let r;try{r=await go(i=>$(i).value)}catch(x){console.error(x);r=CLE.net}busy=0;if(r&&f.isConnected){b.textContent=btn;$('ake').textContent=r;SN.hurt()}}}
+const clTwo=(a,b)=>clBad(a)?'Пароль: щонайменше 6 знаків і не надто простий':a!=b?'Паролі не збігаються':'';
+const clWarn='Пошти гра не питає, тому забутий пароль листом не повернути. Для цього гра дасть код порятунку.';
+function clUp(link){clForm(link?'Герої в хмару':'Акаунт у хмарі',[['akn','Нікнейм','',link&&clNick(link)?link:''],['akp',link?'Пароль для хмари':'Пароль','password'],['akr','Пароль ще раз','password']],'У хмару йдуть лише нікнейм, відбиток пароля й герої. '+clWarn,link?'Віднести в хмару':'Створити',async v=>{const n=v('akn').trim(),p=v('akp');if(!clNick(n))return'Нікнейм: від 3 до 16 українських чи латинських літер, цифр, _ або -';const ex=akIs(n);if(ex&&ex!=link)return'На цьому пристрої такий нікнейм уже є';const q=clTwo(p,v('akr'));if(q)return q;const r=await clApi('signup',{nick:n,pass:await clKey(n,p)});if(!r.ok)return CLE[r.e]||CLE.net;await clIn(r,p,link);clCode(r.code,clGo)},accHome,link?[['Я вже маю акаунт у хмарі',()=>clDown(link)]]:[])}
+function clDown(link,fix){const n0=fix||'';clForm('Увійти з хмари',[fix?['akn','','fix',fix]:['akn','Нікнейм','',''],['akp','Пароль','password']],fix?'':'Той самий нікнейм і пароль, що на іншому пристрої.','Увійти',async v=>{const n=n0||v('akn').trim(),p=v('akp');if(!clNick(n))return CLE.wrong;const ex=akIs(n);if(ex==TST)return CLE.wrong;
+  // чужого місцевого акаунта з таким самим ніком не чіпати, поки не введено його пароль
+  if(ex&&ex!=link&&!clOf(ex)&&AK.pw[ex]&&await hash_(p,AK.pw[ex].s)!=AK.pw[ex].h)return'На цьому пристрої є інший акаунт із таким ніком. Спершу зайди в нього.';if(link&&ex&&ex!=link)return'На цьому пристрої такий нікнейм уже є. Зайди в нього.';
+  const r=await clApi('login',{nick:n,pass:await clKey(n,p)});if(!r.ok)return CLE[r.e]||CLE.net;await clIn(r,p,link);clGo()},accHome,[['Не пам’ятаю пароль',()=>clSos(link,n0||($('akn')&&$('akn').value||'').trim())]])}
+function clSos(link,n0){clForm('Код порятунку',[['akn','Нікнейм','',n0],['akc','Код порятунку','code'],['akp','Новий пароль','password'],['akr','Пароль ще раз','password']],'Код діє один раз. Після нього гра дасть новий, а решта пристроїв вийде з акаунта.','Поставити новий пароль',async v=>{const n=v('akn').trim(),p=v('akp'),q=clTwo(p,v('akr'));if(q)return q;if(!clNick(n))return'Нік або код не підходить';const ex=akIs(n);if(ex&&ex!=link&&!clOf(ex)&&AK.pw[ex])return'На цьому пристрої є інший акаунт із таким ніком. Спершу зайди в нього.';if(link&&ex&&ex!=link)return'На цьому пристрої такий нікнейм уже є. Зайди в нього.';const r=await clApi('recover',{nick:n,code:v('akc'),pass:await clKey(n,p)});if(!r.ok)return r.e=='wrong'?'Нік або код не підходить':CLE[r.e]||CLE.net;await clIn(r,p,link);clCode(r.code,clGo)},()=>clDown(link))}
+function clCode(c,next){msg('Код порятунку','',[['Код записано',next]]);$('mp').innerHTML=`<span class="akh">Запиши його на папері або сфотографуй. Якщо забудеш пароль, повернути акаунт зможе тільки цей код. Більше гра його не покаже.</span><span class="clr"><b>${esc(c)}</b></span><button id="akb">Скопіювати</button>`;$('akb').onclick=()=>navigator.clipboard.writeText(c).then(()=>$('akb').textContent='Скопійовано',()=>$('akb').textContent='Перепиши код рукою')}
+const clRe=()=>clDown(AK.cur,AK.cur);
+function clPw(){const n=AK.cur,c=clOf(n);if(!c.t)return clRe();clForm('Змінити пароль',[['x','','fix',n],['ako','Теперішній пароль','password'],['akp','Новий пароль','password'],['akr','Пароль ще раз','password']],'Решта пристроїв вийде з акаунта, доки не введеш там новий пароль.','Зберегти пароль',async v=>{const p=v('akp'),q=clTwo(p,v('akr'));if(q)return q;const r=await clApi('password',{token:c.t,old:await clKey(n,v('ako')),pass:await clKey(n,p)});if(!r.ok)return r.e=='wrong'?'Теперішній пароль не підходить':CLE[r.e]||CLE.net;await pwSet(n,p);SN.lvl();accHome()})}
+function clNew(){const n=AK.cur,c=clOf(n);if(!c.t)return clRe();clForm('Новий код порятунку',[['x','','fix',n],['akp','Пароль','password']],'Старий код одразу перестане діяти.','Отримати код',async v=>{const r=await clApi('newcode',{token:c.t,pass:await clKey(n,v('akp'))});if(!r.ok)return r.e=='wrong'?'Пароль не підходить':CLE[r.e]||CLE.net;clCode(r.code,accHome)})}
+async function clOut(then){const n=AK.cur,c=clOf(n);if(CLX.dt||c.cf||!c.at){msg('Хмара','Зберігаю героїв…',[]);await Promise.race([clSync(),new Promise(r=>setTimeout(r,5000))])}const t=(clOf(n)||{}).t;if(t)clApi('logout',{token:t},1);clPut(n,{t:null});if(then)then();else{akSet(null);accHome()}}
+const clWipe=n=>{S=null;P=null;HR.h={};HR.last=null;AK.list=AK.list.filter(x=>x!=n);delete AK.pw[n];AK.cur=null;akSave();clPut(n,null);for(const k of['bloodgem@','bg_keep@'])try{localStorage.removeItem(k+n)}catch(e){}akSet(null);accHome()};
+const adCl=accDel;accDel=function(){const n=AK.cur;if(!clOn(n)){adCl();const b=$('mb').lastElementChild,f=b.onclick;b.onclick=()=>{try{localStorage.removeItem('bg_keep@'+n)}catch(e){}f()};return}
+ const same=!CLX.dt&&!clOf(n).cf&&clOf(n).at;msg('Видалити акаунт?','З цього пристрою: герої лишаться в хмарі, і до них можна ввійти знову.'+(same?'':' Увага: останні зміни ще не в хмарі, вони зникнуть.')+' З хмари: там не лишиться нічого, а герої на цьому пристрої залишаться.',[['Ні, лишити',accHome],['Прибрати з цього пристрою',()=>{const t=clOf(n).t;if(t)clApi('logout',{token:t},1);clWipe(n)}],['Видалити з хмари назавжди',()=>{const c=clOf(n);if(!c.t)return clRe();clForm('Видалити з хмари',[['x','','fix',n],['akp','Пароль','password']],'Сейв, нікнейм і код порятунку зникнуть із хмари назавжди. Інші пристрої лишаться зі своїми копіями.','Видалити назавжди',async v=>{const r=await clApi('leave',{token:c.t,pass:await clKey(n,v('akp'))});if(!r.ok)return r.e=='wrong'?'Пароль не підходить':CLE[r.e]||CLE.net;clPut(n,null);CLX.dt=0;accHome()})}]])};
+const afCl=accForm;accForm=function(n,ch){const c=n&&clOf(n);if(!c)return afCl(n,ch);if(ch)return clPw();clForm('Вхід',[['x','','fix',n],['akp','Пароль','password']],'','Увійти',async v=>{const p=v('akp'),k=AK.pw[n],loc=!!k&&await hash_(p,k.s)==k.h;if(loc&&c.t){accIn(n);return}const r=await clApi('login',{nick:n,pass:await clKey(n,p)});if(r.ok){await clIn(r,p,n);clGo();return}if(loc&&r.e!='wrong'){accIn(n);return}return r.e=='wrong'?'Пароль не підходить':CLE[r.e]||CLE.net},accHome,[['Не пам’ятаю пароль',()=>clSos(n,n)]])};
+// де житимуть герої: вирішує гравець
+function clAsk(){if(!clCan())return accForm(null);msg('Де житимуть герої?','',[['Назад',accHome]]);$('mp').innerHTML=`<span class="clp"><button class="clv" data-ck="cloud"><b>У хмарі</b><i></i><small>Заходиш за нікнеймом і паролем із будь-якого пристрою, і герої вже там. Без інтернету гра теж працює.</small></button><button class="clv" data-ck="here"><b>Лише тут</b><i></i><small>Усе лишається в цьому браузері. На інший пристрій герої переходять кодом.</small></button></span>`;$('mp').querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{SN.ui();b.dataset.ck=='cloud'?clUp(null):accForm(null)})}
+const acCl=account;account=function(next){acCl(next);const n=AK.cur,c=clOf(n),me=n&&n!=TST,B=[];
+ const old=[...$('mb').children],by=t=>old.find(b=>b.textContent==t||b.textContent==tr(t)),add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{SN.ui();f()};B.push(b)},put=t=>{const b=by(t);if(b)B.push(b)};
+ add('Створити акаунт',clAsk);if(clCan())add('Увійти з хмари',()=>clDown(null));
+ if(me&&c&&!c.t)add('Увійти в хмару знову',clRe);if(me&&c&&c.t&&c.cf)add('Обрати сейв',()=>{CLX.later=0;clPick(accHome)});if(me&&!c&&clCan())add('Віднести героїв у хмару',()=>clUp(n));
+ put('Перенести на інший пристрій');put('Ввести код перенесення');put('Поставити пароль');put('Змінити пароль');if(me&&c&&c.t)add('Новий код порятунку',clNew);if(me&&clKept(n).length)add('Відкладені сейви',clBack);
+ if(me&&c)add('Вийти з акаунта',()=>clOut());else put('Вийти з акаунта');put('Видалити цей акаунт');put('Назад');$('mb').replaceChildren(...B);$('mb').classList.toggle('odd',B.length%2==1);
+ $('mp').querySelectorAll('[data-ak]').forEach(b=>{const k=b.dataset.ak,s=clSay(k);if(s){const m=document.createElement('small');m.className='clm';m.textContent=s;b.append(m)}});if(me&&c&&c.t&&!c.cf&&(CLX.dt||!CLX.ok)&&Date.now()>CLX.bad)clSync().then(()=>{const b=[...$('mp').querySelectorAll('[data-ak]')].find(b=>b.dataset.ak==n);if(mode=='msg'&&b&&b.querySelector('.clm'))b.querySelector('.clm').textContent=clSay(n)})};
+const inCl=incode;incode=function(){inCl();const b=$('akb'),f=b.onclick;b.onclick=async()=>{await f();CLX.dt=Date.now()}};
+// хто вже грає з місцевим акаунтом, того спитати один раз
+{const n=AK.cur;if(mode=='msg'&&!n&&!self.BOT)account();else if(mode=='menu'&&n&&n!=TST&&!clOn(n)&&clCan()&&navigator.onLine!==false&&!(load('bg_cloffer')||{})[n]&&accSum(n).h.length){store('bg_cloffer',{...(load('bg_cloffer')||{}),[n]:1});msg('Герої на кожному пристрої','Можна тримати героїв у хмарі: заходиш за нікнеймом і паролем деінде, і вони вже там. Якщо ні, усе лишиться в цьому браузері, як було.',[['Віднести в хмару',()=>clUp(n)],['Лишити тут',menu]])}else if(mode=='menu')menu()}
 </script><script>// Курсор: коване залізне вістря. Малює його сам браузер (CSS cursor), тож кадр гри не важчає і вістря не відстає від миші.
 // Малюнок робить tools/art/cursor.py. Клацає рівно кінчик вістря: перші два числа в кожного стану.
 const CUA={w:18,h:18,pal:{n:'06050716151a292830424149605f6885848daeabacd8d3c8f7f1e2',f:'06050716151a2928304241496a5f64947f81bd9c94e1b6a2f9c4aa',u:'06050716151a2928304241496c696d989391c0b9ace4d9bffaeecd'},point:[1,1,'.aaa..............ahhhaaa...........aehffhhaa.........aeehffffgaa........aeehffffgga.......aeeehfffefga......aeeddhfffffga......addddhfffffa......adedddhfffa........adddddheea........adddddddda.........aeddddcdda.........addaaacdda.........aa...acdda..............acdda..............acda...............aa....................'],press:[0,0,0]};
