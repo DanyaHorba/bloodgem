@@ -1,5 +1,5 @@
 # Курсор гри: коване залізне вістря, що дивиться вгору ліворуч. Малюнок власний.
-#   python3 tools/art/cursor.py [номер 1..4]   пише рядок CUA у src/cursor.js; у грі номер 1
+#   python3 tools/art/cursor.py [номер 1..4]   пише рядок CUA у src/cursor.js; у грі номер 4, його обрав Даня
 # Кожна грань це полігон з рівнем світла біля вістря й на кінці, далі світлі ребра й кілька щербин.
 import sys,re,pathlib
 import numpy as np
@@ -49,7 +49,7 @@ rgb=lambda h:[int(h[i:i+2],16)for i in(0,2,4)]
 def lit(c,q):return[''.join('%02x'%round(a+(b-a)*q*max(0,i-2)/5)for a,b in zip(rgb(h),c))for i,h in enumerate(IRON)]
 PAL=dict(n=['060507']+IRON,f=['060507']+lit((255,90,40),.30),u=['060507']+lit((255,232,170),.38))
 if __name__=='__main__':
-    n=int(sys.argv[1])if len(sys.argv)>1 else 1;im=P[n-1]();b=im.getbbox();im=im.crop((1,1,b[2]+(b[2]-1)%2,b[3]+(b[3]-1)%2));w,h=im.size;K={tuple(rgb(c)):chr(97+i)for i,c in enumerate(PAL['n'])}
+    n=int(sys.argv[1])if len(sys.argv)>1 else 4;im=P[n-1]();b=im.getbbox();im=im.crop((1,1,b[2]+(b[2]-1)%2,b[3]+(b[3]-1)%2));w,h=im.size;K={tuple(rgb(c)):chr(97+i)for i,c in enumerate(PAL['n'])}
     rows=''.join(K[im.getpixel((x,y))[:3]]if im.getpixel((x,y))[3]else'.'for y in range(h)for x in range(w));tx,ty=TIP[n-1][0]-1,TIP[n-1][1]-1
     # press: те саме вістря, відсунуте на піксель, ніби тицьнуло
     t="const CUA={w:%d,h:%d,pal:{%s},point:[%d,%d,'%s'],press:[%d,%d,0]};"%(w,h,','.join("%s:'%s'"%(k,''.join(p))for k,p in PAL.items()),tx,ty,rows,tx-1,ty-1)
