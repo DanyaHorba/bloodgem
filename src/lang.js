@@ -2513,7 +2513,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Ха. Скучив, значить.|Ha. So you missed me.
 Послухай. Там не було гнилі. Стужара морозила все, щоб вона не зайшла. Ти знав?|Listen. There was no rot there. Stuzhara froze everything to keep it out. Did you know?
 Знав, що там холод. Що то був щит, не знав.|I knew it was cold there. That it was a shield, I did not know.
-І що тепер?|And now what?
 Отже, треба встигти раніше за гниль. План не змінився: збираємо серця, годуємо сувій і йдемо до нього.|Then we must be faster than the rot. The plan has not changed: we gather hearts, feed the scroll and go to him.
 Сувій їсть твої три. Горить якось дивно, але горить. А наступні три серця тут, у цьому лісі.|The scroll is eating your three. It burns a little strangely, but it burns. And the next three hearts are here, in this forest.
 Ти стояв за крок від аванпосту друїдів. Вони тримаються вже сорок років. Там і почнемо.|You were a step away from the druid outpost. They have held out for forty years. We start there.
@@ -2965,8 +2964,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 А потім прочитаєш сувій йому в обличчя.|And then you will read the scroll in his face.
 А потім?|And then?
 А ти спробуй візьми.|Go on, try to take it.
-А ти? Повернешся на небо?|And you? Back to the sky?
-А я нарешті чую власний голос. Візьми останній самоцвіт. Він від мене.|And I can finally hear my own voice. Take the last gem. It is from me.
 Акт V|Act V
 Акт V: |Act V: 
 Ангели б’ються тут|Angels are fighting here
@@ -3011,7 +3008,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Відчинена. Але Ключник стоїть за нею й вважає, що ні.|Open. But the Keymaster stands behind it and believes it is not.
 Відчиняйтеся. Я вдома.|Open up. I am home.
 Відчуваєш? Ми на його порозі.|Do you feel it? We are on his doorstep.
-Вільний берег|Free Shore
 Він дивився в дзеркала, доки не забув, котрий із них він|He stared into mirrors until he forgot which one was him
 Він за останніми дверима. Я чую, як він мовчить.|He is behind the last door. I can hear his silence.
 Він забирає навіть своїх. Кого ти здолав, того він повісив тут, щоб бачити.|He takes even his own. Those you defeated, he hung here to look at.
@@ -3025,7 +3021,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Він увесь час хотів, щоб хтось увійшов.|All this time he wanted someone to come in.
 Вітер. І далеко внизу весь світ.|Wind. And the whole world far below.
 Гарний поріг. Червоний.|Nice doorstep. Red.
-Глянь униз. Шматки летять назад.|Look down. The pieces are flying back.
 Гнилий Король|The Rotten King
 Гнилого Короля|the Rotten King
 Далі зали. Дзеркал там більше, ніж дверей.|Next come the halls. More mirrors there than doors.
@@ -3060,7 +3055,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Дорога хрестів|Road of Crosses
 Дух кинув сувій. Прочитай його! (G)|The spirit threw you the scroll. Read it! (G)
 Дух сказав: пакуй ковадло. Я й спакував.|The spirit said: pack the anvil. So I packed it.
-Дякую, дуже зворушливо.|Thanks, very touching.
 Дім духа|The spirit’s home
 Дім духа. Він казав, що тут було біло.|The spirit’s home. He said it used to be white.
 Живий ключ|Living Key
@@ -3093,11 +3087,9 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Злови живі ключі: |Catch the living keys: 
 Зловлю їх|I will catch them
 Знайди дзеркальну залу|Find the Mirror Hall
-Знаєш, я уявляв того, кого шукаю, трохи вищим.|You know, I pictured the one I was looking for a little taller.
 Знову ти. Двері ті самі. Замкнені.|You again. Same door. Locked.
 Зоряник|Starling Thorn
 Його немає?|Is he gone?
-Його ніколи й не було. Була дірка, у яку все падало.|He never was. There was a hole that everything fell into.
 Його ніхто не будував. Він виріс сам, як струп на рані.|No one built it. It grew by itself, like a scab on a wound.
 Кличе ключі з неба й замикає тебе в клітці з них: шукай щілину. Ланцюгом тягне до себе. Стань убік, щойно побачиш червону смугу.|Calls keys from the sky and locks you in a cage of them: look for the gap. Drags you with a chain. Step aside as soon as you see the stripe.
 Ключ образився й затих.|The key took offence and went quiet.
@@ -3126,7 +3118,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Лицаря Дзеркал|the Knight of Mirrors
 Лишилися тераси. А над ними він.|Only the terraces remain. And above them, him.
 Лишилося одне скло. У ньому нікого.|One pane is left. There is no one in it.
-Лишитися на березі|Stay on the shore
 Майже. Він б’ється, як ти, але йому тебе не шкода.|Almost. It fights like you, but it has no pity for you.
 Мармуровий пес|Marble Hound
 Має.|He should.
@@ -3136,14 +3127,12 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Море червоне. І воно не вода.|The sea is red. And it is not water.
 Мої брати б’ються неподалік. Поможи їм.|My brothers are fighting nearby. Help them.
 Мої сестри ще літають. Одні за нас, інші проти.|My sisters still fly. Some for us, some against.
-Мій дім там, де мене чекають. Стрибай.|My home is where they wait for me. Jump.
 Мій дім теж тріщить. Часу нема!|My home is cracking too. There is no time!
 Міст зітхань|Bridge of Sighs
 НІ-І-І-І!|NO-O-O-O!
 НЕ РОЗБИВАЙ МЕНЕ!|DO NOT BREAK ME!
 На міст. Далі вже сам.|Onto the bridge. From there you walk.
 На своєму острові, у замку. Тепер він сидить там сам.|On his island, in the castle. Now he sits there himself.
-Нічого. Кращої знахідки я не мав за всі п’ять тисяч років.|Never mind. In five thousand years I have not had a better find.
 Нарешті... один...|At last... alone...
 Натисни G біля вівтаря й тримайся в колі|Press G at the altar and stay in the circle
 Не вдалося завантажити п’ятий акт|Could not load Act V
@@ -3172,7 +3161,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Портал розгоряється: |The portal is kindling: 
 Портал ти запалив, а зачинити забув. От ми всі й пройшли.|You lit the portal and forgot to close it. So we all walked through.
 Поріг|Threshold
-Посидіти біля вогню|Sit by the fire
 Прочитай сувій (G)|Read the scroll (G)
 Пустодраг, Гнилий Король|Hollowmire, the Rotten King
 Пустодрага|Hollowmire
@@ -3189,7 +3177,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 СТАНЬ НА КОЛІНА!|KNEEL!
 Сад залізних троянд|Garden of Iron Roses
 Самотність теж буває подарунком. Обирай.|Solitude can be a gift too. Choose.
-Світ більше не гниє|The world no longer rots
 Світ розколюється|The World Is Splitting
 Світло стоїть, доки стою я.|The light stands as long as I stand.
 Свічки горять. Нас чекають.|The candles are lit. We are expected.
@@ -3216,18 +3203,14 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Сходи нагору|Stairs Up
 Сядь. Покажи рани. Всі, а не тільки гарні.|Sit. Show me your wounds. All of them, not just the pretty ones.
 Табір під червоним місяцем|Camp under the Red Moon
-Там мене чекали п’ять тисяч років. Почекають ще вечір.|They waited five thousand years for me there. They can wait one more evening.
 Твоє відображення|Your Reflection
 Те, що він забрав у кожного, хто згнив. Воно пам’ятає, чиє воно.|What he took from everyone who rotted. It remembers whose it is.
-Тепер усе росте. Повільно, як має бути.|Now everything grows. Slowly, as it should.
 Ти вже програвав мені. Чи то був я?|You already lost to me. Or was that me?
 Ти його проковтнув.|You swallowed it.
 Дорога мала тебе вбити.|The road was supposed to kill you.
 Повернення. Як мило.|A return. How sweet.
 І сюди ноги донесли.|So your legs carried you here too.
-Увесь шлях позаду. Рівень |The whole journey is behind you. Level 
 Ти пішов від нас без крил, брате. А повернувся з людиною.|You left us without wings, brother. And came back with a human.
-Дірку закрито. Це твоя робота.|The hole is closed. That is your work.
 Тиха арка|Silent Arch
 Тихо.|Quiet.
 Тихо... як же... тихо...|Quiet... so... quiet...
@@ -3250,7 +3233,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Тут.|Here.
 Тікай до порталу!|Run to the portal!
 Тікай!|Run!
-У тебе ж тут дім.|But your home is here.
 У цих залах жодна тінь не твоя.|In these halls, no shadow is yours.
 УСЕ СТАНЕ ПОРОЖНІМ!|ALL WILL BE EMPTY!
 Увійди в браму замку|Enter the castle gate
@@ -3258,7 +3240,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Усі дев’ять б’ються разом.|All nine beat together.
 Усі?|All of you?
 Утеча до воріт|Escape to the gates
-Ходімо додому. Там уже світає.|Let us go home. Dawn is breaking there.
 Хто він тобі, дух?|Who is the spirit to you?
 Хто міг тримати молот або бинт. Решта чекає вдома.|Those who could hold a hammer or a bandage. The rest wait at home.
 Хто?|Who?
@@ -3269,7 +3250,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Чому не ти?|Why not you?
 Чорна пристань|Black Pier
 Чуєш? Б’ються. Усі дев’ять.|Do you hear? They are beating. All nine.
-Чуєш? Ніхто не кричить.|Do you hear? No one is screaming.
 Шукай щілину!|Find the gap!
 Ще раз? Порожнеча терпляча.|Once more? The void is patient.
 Що ти знаєш про замок?|What do you know about the castle?
@@ -3284,7 +3264,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Я нічого не ламаю. Я просто порожній, і все падає в мене.|I break nothing. I am simply empty, and everything falls into me.
 Було сказано: не дочекаєшся.|I told you: you will not live to see it.
 Я прийду до тебе посеред бою. Коли гукну, читай. Не раніше.|I will come to you mid-fight. When I shout, read. Not before.
-Я ще тут. Просто дивлюся, як вони сміються.|I am still here. Just watching them laugh.
 Я?|Me?
 Як ви сюди потрапили?|How did you get here?
 Як тут... тихо. І червоно.|It is so... quiet here. And red.
@@ -4046,10 +4025,76 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Я сховав їх у ньому наперед. На випадок, якщо загублю тебе.|I hid them in it beforehand. In case I lost you.
 Його слуги хапають перших, хто трапиться на дорозі, і годують ними бога. Тобою він удавився.|His servants grab the first people they meet on the road and feed them to the god. On you, he choked.
 На півночі тане. Гниль ще не дійшла, але поспішай!|The north is melting. The rot is not there yet, but hurry!
-Крига зійшла. Можна пливти додому!|The ice is gone. We can sail home!
 Я все це записую!|I am writing all of this down!
 Останній розділ. Не зіпсуй!|The last chapter. Do not spoil it!
-Книгу дописано. Кінець вийшов гарний.|The book is finished. The ending turned out well.`;
+Немає. П’ять тисяч років я чекав на цю тишу.|He is gone. For five thousand years I have waited for this silence.
+Вона якась... занадто тиха.|It is somehow... too silent.
+Візьми останній самоцвіт. Він від мене. І поквапся.|Take the last gem. It is from me. And hurry.
+Глянь униз. Шматки не летять назад.|Look down. The pieces are not flying back.
+Він же мертвий.|But he is dead.
+Мертвий. А світ і далі тріщить. Там унизу всі наші!|He is. And the world keeps cracking. All our people are down there!
+Закрий. І подивися, що на мені трималося.|Close me. And see what was hanging on me.
+Берег обсипається. Де наші?|The shore is crumbling. Where are our people?
+Дім. Чому так тихо?|Home. Why is it so quiet?
+Нікого.|No one.
+Це північ. Точніше, шматок півночі.|This is the north. Or rather, a piece of the north.
+Пустеля. Сонця над нею вже немає.|The desert. There is no sun above it any more.
+Його замок. Навіть він не встояв.|His castle. Even it did not stand.
+Тихо. Але це інша тиша.|Quiet. But this is a different quiet.
+Небо чуже. Зате воно є.|The sky is strange. But at least there is one.
+Небо падає!|The sky is falling!
+Тримайтеся за руки!|Hold hands, everyone!
+Мені не боляче. Дивно.|It does not hurt. Strange.
+Ми ж перемогли?|But we won, didn’t we?
+Не дивися вниз.|Do not look down.
+Я не чую своїх ніг.|I cannot feel my legs.
+Там, удома, хтось лишився?|Is anyone left back home?
+Суп... не доварився.|The soup... is not done yet.
+Залізо сиплеться, як пісок. І я теж.|The iron is running like sand. And so am I.
+Бинтів вистачило б. Рани немає.|I had enough bandages. There is no wound.
+Варта... вільна.|The watch... is dismissed.
+Я не бачу своїх рук.|I cannot see my hands.
+Світло стояло, доки стояла я.|The light stood as long as I did.
+Крига ж зійшла. Ми мали пливти додому.|But the ice is gone. We were going to sail home.
+Зажди, я не дописав!|Wait, I have not finished writing!
+Чуєш? Їх більше не чути.|Listen. You cannot hear them any more.
+Він мертвий. Чому гине все інше?|He is dead. Why is everything else dying?
+Бо він був порожнечею. І кришкою над нею теж.|Because he was the void. And the lid over it, too.
+Ми думали, що зачиняємо діру. А ми витягли корок.|We thought we were closing a hole. We pulled the cork.
+Ти знав?|Did you know?
+П’ять тисяч років я думав, як його вбити. І жодного разу не подумав, що буде далі.|For five thousand years I thought about how to kill him. Not once did I think about what comes after.
+Поверни мене додому.|Take me home.
+На один портал мене ще вистачить. Іди й не озирайся.|I have one portal left in me. Go, and do not look back.
+Кращої знахідки я не мав. Стрибай.|You were the best thing I ever found. Jump.
+Тримайся мого голосу. Я по|Hold on to my voice. I am right be
+Відкрився розлом|A rift has opened
+Іди в розлом|Step into the rift
+Розпалити вогонь (G)|Light the fire (G)
+Згасле вогнище (G)|Dead campfire (G)
+Книга Літописця|The Chronicler’s book
+Кухоль|Mug
+Під попелом одна жаринка. Ще дихає.|One ember under the ash. Still breathing.
+Жаринка в тебе|You carry the ember
+Молот на місці. Бити нікому.|The hammer is in its place. No one left to swing it.
+Остання сторінка: «І герой повернувся додому». Далі порожньо.|The last page: “And the hero came home.” After that, nothing.
+Кухоль Сєви. Порожній. Оце якраз не дивно.|Sieva’s mug. Empty. That, at least, is no surprise.
+Жаринка ще тепла.|The ember is still warm.
+Ну що ж. Спочатку.|Well then. From the beginning.
+Старого світу більше немає.|The old world is no more.
+Лишитися біля вогню|Stay by the fire
+Прислухайся|Listen
+Знайди вогнище|Find the campfire
+Біжи, доки є земля|Run while there is still ground
+Іди до каменів і розпали вогонь|Go to the stones and light the fire
+Дім|Home
+Розлом|Rift
+Інший вимір|Another dimension
+Фінал: берег|Ending: shore
+Фінал: дім|Ending: home
+Фінал: розломи|Ending: rifts
+Фінал: інший вимір|Ending: another dimension
+Ковадло|Anvil
+Кінець|The end`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}

@@ -32,7 +32,7 @@ const N5M={heal:'n5h',smith:'n5s',capt:'n5c'};
 const gaNb=genArea;genArea=function(n,seed){const m=gaNb(n,seed);if(n>11&&n<15)for(const o of m.obj)if(o.k=='npc'&&N5M[o.n])o.n=N5M[o.n];if(n>2&&n<15&&m.cx>0)nbAt(m,['nb'+n],m.cx+.5,m.cy+.5,5.4);if(n==14)for(const o of m.obj)if(o.n=='nb14')o.k='npc';return m};
 const CHG=['nb0','nb2','nb3','nb4','nb5','nb6','nb7','nb8','nb9','nb10','nb11','nb12','nb13','smith','heal','capt','eld','ruta','gurt','olen','nb1'];
 const gtNb=genTown;genTown=function(){const m=gtNb(),n=S.a.n;if(S.tw==1&&n<3&&!self.BOT)return nbAt(m,['nb'+n],56.5,56.5,3.4);
- if(S.tw==7&&S.a.fin){if(A4())arcSite(m);else if(n>8&&m.cx>0){for(const o of m.obj)if(o.k=='npc'&&N5M[o.n])o.n=N5M[o.n];chFw().concat('nb14').forEach((k,i)=>{const a=i*TAU/22+.1,r=9+i%3*2.6;m.obj.push({k:'chr',n:k,x:m.cx+Math.cos(a)*r,y:m.cy+Math.sin(a)*r,pa:1})})}}return m};
+ if(S.tw==7&&S.a.fin){if(A4())arcSite(m);else if(n>8&&n<12&&m.cx>0){for(const o of m.obj)if(o.k=='npc'&&N5M[o.n])o.n=N5M[o.n];chFw().concat('nb14').forEach((k,i)=>{const a=i*TAU/22+.1,r=9+i%3*2.6;m.obj.push({k:'chr',n:k,x:m.cx+Math.cos(a)*r,y:m.cy+Math.sin(a)*r,pa:1})})}}return m};
 const tlNb=talk;talk=function(k){if(!NBT[k])return tlNb(k);SN.ui();const p=S.p,D=NPC[k],pay_=(c,f)=>()=>{if(p.gold<c){note('Замало золота');return}p.gold-=c;f();save();show('play');talk(k)};
  if(k=='n5h'){P.hp=sf.life;P.mp=sf.mana;p.fl=p.flm;p.ml=p.mlm;for(const i of p.bag)i.un=0;const c=fCost();return npcOpen(k,D.n,[...(p.pv.length?[['Скинути древо долі: '+c+' золота',pay_(c,()=>{p.pv=[];stats();dots()})]]:[]),['Відкрити древо долі',()=>{show('play');fate()}]])}
  if(k=='n5s')return npcOpen(k,D.n,[...(w=>w&&w.sl=='wp'&&w.il<tmpMax()?[['Загартувати зброю до рівня '+(w.il+1)+': '+tmpC(w)+' золота',pay_(tmpC(w),()=>{temper(w,1);stats();note(w.n+': удар '+w.s.flat,'#ffd95e')})]]:[])(p.eq.wp),['Відкрити чарівний куб',()=>{show('play');panels('cubep','inv')}]]);
@@ -40,9 +40,9 @@ const tlNb=talk;talk=function(k){if(!NBT[k])return tlNb(k);SN.ui();const p=S.p,D
 /* --- натовп, що підбадьорює --- */
 const CHL=['Ми з тобою!','Покажи йому!','Тільки повернися!','За всіх нас!','Вище голову!','За мою річку!','Уперед! І не озирайся!','Суп чекатиме!','Я поставлю за тебе свічку!','Ти наш найкращий жарт над ним!','Ква! Тобто удачі!','Бий у порожнє!','Світло з тобою!','Ну ж бо, герою!'];
 QNR.chr=.01;QNR.g5b=2.6;QNR.g5=4;const qnNb=qNear;qNear=function(o){return o.k=='chr'||o.k=='gho'?0:o.k=='g5b'?S.a.ft>1&&!(S.a.rb||[])[o.i]&&!JG:o.k=='g5'?S.a.ft>1&&!JG&&!A5K&&rbN()>2:qnNb(o)};
-// у цих двох свої вигуки: [на проводах, на вільному березі]
-const CHFw={ruta:[['На півночі тане. Гниль ще не дійшла, але поспішай!'],['Крига зійшла. Можна пливти додому!']],chron:[['Я все це записую!','Останній розділ. Не зіпсуй!'],['Книгу дописано. Кінець вийшов гарний.']]},chFw=()=>S.p.chr?[...CHG,'chron']:CHG;
-let chT=0;const spNb=step;step=function(dt){spNb(dt);if(!P||DEMO||!M||mode!='play')return;if((chT-=dt)<=0){chT=rnd(.7,1.5);const L=M.obj.filter(o=>o.k=='chr'&&chOn(o)&&Math.hypot(o.x-P.x,o.y-P.y)<9);if(L.length){const o=pick(L);say(o,pick((CHFw[o.n]||[])[A4()?0:1]||CHL),'#ffe9b0',1.9);o.hp_=T;if(Math.random()<.5)vox(VX[o.n]?o.n:'heal',3)}}
+// у цих двох свої вигуки на проводах
+const CHFw={ruta:[['На півночі тане. Гниль ще не дійшла, але поспішай!']],chron:[['Я все це записую!','Останній розділ. Не зіпсуй!']]},chFw=()=>S.p.chr?[...CHG,'chron']:CHG;
+let chT=0;const spNb=step;step=function(dt){spNb(dt);if(!P||DEMO||!M||mode!='play')return;if((chT-=dt)<=0){chT=rnd(.7,1.5);const L=M.obj.filter(o=>o.k=='chr'&&chOn(o)&&Math.hypot(o.x-P.x,o.y-P.y)<9);if(L.length&&!a5Ph()){const o=pick(L);say(o,pick((CHFw[o.n]||[])[A4()?0:1]||CHL),'#ffe9b0',1.9);o.hp_=T;if(Math.random()<.5)vox(VX[o.n]?o.n:'heal',3)}}
  for(const o of M.obj)if(o.k=='gho'&&!o.sd&&Math.hypot(o.x-P.x,o.y-P.y)<4.4){o.sd=1;say(o,GHL[o.i],'#d8ecff',3);kdSnd(520,300,.7,.06)}};
 const chOn=o=>o.pa||(A4()?S.a.ft>1:S.a.st>1);
 /* --- ті, кого здолано: не на хрестах, а вільні --- */
