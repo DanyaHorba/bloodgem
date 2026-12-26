@@ -6,7 +6,7 @@ const chFlow=e=>flow[(e.y|0)*N+(e.x|0)],chOk=e=>e.hp>0&&!e.sleep&&!e.d.boss&&!['
 // у таборі й біля багаття спокійно: ні погоні, ні стану, ні замків
 let chCt=-1,chCv=false,chCm=null;function chCamp(){if(chCt==T&&chCm==M)return chCv;chCt=T;chCm=M;return chCv=chCamp_()}
 function chCamp_(){if(M.cx>0&&Math.hypot(P.x-M.cx,P.y-M.cy)<11)return true;for(const o of M.obj)if(o.k=='cool'&&Math.hypot(P.x-o.x,P.y-o.y)<4)return true;return false}
-const htC=hit;hit=function(e,m,o){const h=e&&e.hp,r=htC(e,m,o);if(P&&!DEMO&&e&&e.hp<h){P.ht_=T;P.fl_=Math.max(0,(P.fl_||0)-(e.hp<=0?1:.4))}return r};
+const htC=hit;hit=function(e,m,o){const h=e&&e.hp,r=htC(e,m,o);if(P&&!DEMO&&e&&e.hp<h&&!(dqG||o&&o.gm)){P.ht_=T;P.fl_=Math.max(0,(P.fl_||0)-(e.hp<=0?1:.4))}return r};
 function chFlee(dt){let n=0,b=null,bd=99;for(const e of es)if(e.st!='idle'&&chOk(e)){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<15){n++;if(d<bd){bd=d;b=e}}}
  const v=Math.hypot(chVx,chVy),F=P.fl_||0;if(!n){P.fl_=Math.max(0,F-dt*.5);return}
  const to=v>1&&((b.x-P.x)*chVx+(b.y-P.y)*chVy)/(bd*v||1)>.45,q=T-(P.ht_||-9);

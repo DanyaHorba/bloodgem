@@ -1773,124 +1773,49 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Ти хто такий?|Who are you?
 Ти хто така?|Who are you?
 Гнів гори|Mountain's Wrath
-Удар ногою, і земля підкидає всіх довкола.|A stomp, and the earth throws everyone around into the air.
-Кожен третій удар струшує землю під тобою.|Every third hit shakes the ground beneath you.
 Сокирний вир|Axe Vortex
 Сім сокир кружляють довкола тебе дедалі ширше.|Seven axes circle around you, wider and wider.
-Кожен третій удар пускає дві сокири довкола тебе.|Every third hit sends two axes around you.
 Дух предка|Ancestor's Spirit
-Двоє предків-варварів стають поруч і рубають ворогів.|Two barbarian ancestors stand beside you and cut down enemies.
-Кожен третій удар кличе предка на кілька секунд.|Every third hit calls an ancestor for a few seconds.
 Кров вулкана|Volcano Blood
-Три тріщини з лавою біжать від тебе вперед.|Three lava cracks run forward from you.
-Кожен третій удар випускає тріщину з лавою.|Every third hit opens a lava crack.
 Стальна злива|Steel Downpour
-Хмара стріл накриває все, куди вкажеш.|A cloud of arrows covers wherever you point.
-Кожен третій удар сипле стріли на ворога попереду.|Every third hit rains arrows on the enemy ahead.
 Зграя соколів|Flock of Falcons
-Сім соколів самі знаходять ворогів.|Seven falcons find enemies on their own.
-Кожен третій удар випускає сокола.|Every third hit releases a falcon.
 Крижаний град|Frozen Hail
-Крижані стріли розлітаються колом і сковують ворогів.|Ice arrows burst in a circle and freeze enemies.
-Кожен третій удар пускає три крижані стріли.|Every third hit fires three ice arrows.
 Стріла крізь світ|Arrow Through the World
-Одна стріла прошиває все до самого обрію.|A single arrow pierces everything to the horizon.
-Кожен третій удар прошиває всіх попереду.|Every third hit pierces everyone ahead.
 Подих вітру|Breath of the Wind
-Летиш крізь ворогів разом із вітром і ріжеш їх на льоту.|You fly through enemies with the wind and cut them in flight.
-Кожен третій удар повторює вітер.|Every third hit is repeated by the wind.
 Стовпи полум’я|Pillars of Flame
-Полум’я виривається з-під землі колами.|Flame bursts from the ground in circles.
-Кожен третій удар палить усіх поруч.|Every third hit burns everyone nearby.
 Льодовик|Glacier
-Хвиля холоду зупиняє всіх, хто тебе бачить.|A wave of cold stops everyone who sees you.
-Кожен третій удар морозить усіх поруч.|Every third hit chills everyone nearby.
 Зоряна мапа|Star Map
-Дев’ять зірок падають одна за одною на вибране місце.|Nine stars fall one after another on the chosen spot.
-Кожен третій удар скидає зірку.|Every third hit drops a star.
 Триголовий промінь|Three-Headed Beam
-Три промені водночас пропалюють усе перед тобою.|Three beams at once burn everything before you.
-Кожен третій удар стріляє променем.|Every third hit fires a beam.
 Кістяна тюрма|Bone Prison
-Кістяна клітка виростає, де вкажеш, і не випускає ворогів.|A bone cage grows where you point and will not let enemies out.
-Кожен третій удар піднімає кістки довкола.|Every third hit raises bones around you.
 Легіон|Legion
-П’ятеро скелетів встають і б’ються за тебе.|Five skeletons rise and fight for you.
-Кожен третій удар піднімає скелета.|Every third hit raises a skeleton.
 Чужі душі|Stolen Souls
-Вириваєш душі з ворогів і лікуєшся ними.|You tear souls from enemies and heal with them.
-Кожен третій удар висмоктує трохи життя.|Every third hit drains a little life.
 Туман могил|Grave Mist
-Густий туман повільно вбиває все живе в ньому.|A thick mist slowly kills every living thing in it.
-Кожен третій удар лишає клубок туману.|Every third hit leaves a puff of mist.
 Кістяні списи|Bone Spears
-П’ять кістяних списів прошивають натовп наскрізь.|Five bone spears pierce right through the crowd.
-Кожен третій удар кидає кістяний спис.|Every third hit throws a bone spear.
-Світло лікує тебе й палить ворогів довкола.|Light heals you and burns enemies around.
-Кожен третій удар трохи лікує.|Every third hit heals a little.
 Вирок неба|Verdict of Heaven
-Десять стовпів світла падають на ворогів.|Ten pillars of light fall on enemies.
-Кожен третій удар кличе світло з неба.|Every third hit calls light from the sky.
 Стіна щитів|Wall of Shields
-Шість щитів кружляють довкола й збивають усіх.|Six shields circle around and knock everyone down.
-Кожен третій удар пускає два щити по колу.|Every third hit sends two shields circling.
 Списи світла|Lances of Light
-Три ряди сяючих списів виростають із землі.|Three rows of shining lances grow from the ground.
-Кожен третій удар піднімає ряд списів.|Every third hit raises a row of lances.
 Крила серафима|Seraph Wings
-Злітаєш крізь ворогів, лишаючи за собою світло.|You soar through enemies, leaving light behind.
-Кожен третій удар повторює світло.|Every third hit is repeated by light.
 Ведмежа лють|Bear Fury
-Велетенський ведмідь виходить із лісу по твоїх ворогів.|A giant bear comes out of the forest for your enemies.
-Кожен третій удар б’є ведмежою лапою.|Every third hit strikes with a bear's paw.
 Чотири вихори|Four Whirlwinds
-Чотири вихори розходяться від тебе в усі боки.|Four whirlwinds spread out from you in all directions.
-Кожен третій удар пускає вихор.|Every third hit releases a whirlwind.
 Живі спори|Living Spores
-Вісім спор шукають ворогів і лопаються.|Eight spores seek enemies and burst.
-Кожен третій удар випускає спору.|Every third hit releases a spore.
 Кроки лісу|Forest Steps
-Коріння біжить уперед чотирма доріжками.|Roots run forward in four trails.
-Кожен третій удар пускає доріжку коріння.|Every third hit sends a trail of roots.
 Око місяця|Eye of the Moon
-Місяць сходить над ворогами й заморожує їх своїм світлом.|The moon rises over your enemies and freezes them with its light.
-Кожен третій удар світить місяцем.|Every third hit shines the moon.
 Зміїне жало|Serpent Sting
-Одинадцять отруєних лез летять густим віялом.|Eleven poisoned blades fly in a dense fan.
-Кожен третій удар кидає отруєне лезо.|Every third hit throws a poisoned blade.
 Чотири двійники|Four Doubles
-Чотири твої тіні б’ються поруч.|Four of your shadows fight beside you.
-Кожен третій удар лишає двійника.|Every third hit leaves a double.
 Димова завіса|Smoke Screen
-Їдкий дим ховає тебе й душить ворогів.|Acrid smoke hides you and chokes enemies.
-Кожен третій удар кидає димову кулю.|Every third hit throws a smoke bomb.
 Гільйотина|Guillotine
-Три леза падають з неба на найсильніших ворогів.|Three blades fall from the sky on the strongest enemies.
-Кожен третій удар скидає лезо.|Every third hit drops a blade.
 Фаланга|Phalanx
 Троє сестер зі списами стають у стрій поруч.|Three spear sisters line up beside you.
-Кожен третій удар кличе сестру на кілька секунд.|Every third hit calls a sister for a few seconds.
 Ліс списів|Forest of Spears
-Списи виростають із землі довкола тебе.|Spears grow from the ground around you.
-Кожен третій удар піднімає списи поруч.|Every third hit raises spears nearby.
 Спис-комета|Comet Spear
-Чотири палаючі списи падають туди, куди вкажеш.|Four burning spears fall where you point.
-Кожен третій удар скидає палаючий спис.|Every third hit drops a burning spear.
 Грозовий стрій|Storm Formation
-П’ять блискавок біжать землею вперед.|Five bolts of lightning run along the ground.
-Кожен третій удар пускає блискавку землею.|Every third hit sends lightning along the ground.
 Валькірія|Valkyrie
-Пролітаєш крізь ворогів зі списом напереваги.|You fly through enemies with your spear lowered.
 Коло вістрів|Circle of Points
-Вісім списів кружляють довкола тебе й ріжуть усіх.|Eight spears circle around you and cut everyone.
-Кожен третій удар пускає два списи по колу.|Every third hit sends two spears circling.
 Яку силу хочеш?|What power do you want?
 Спершу обери, як вона працюватиме.|First choose how it will work.
 На кнопку F|On the F key
 Сама спрацьовує|Triggers itself
-Діє завжди: кожен третій удар стає сильнішим, ще й бонуси.|Always active: every third hit becomes stronger, plus bonuses.
 Випускаєш сам, коли захочеш.|You release it yourself, whenever you want.
-Вмикається від події: крит, рана, перекат або вбивство.|Turns on by an event: a crit, a wound, a roll or a kill.
 Інший тип сили|Another type of power
 Зараз тут|Now here
 Новий замінить його.|The new one will replace it.
@@ -3549,59 +3474,144 @@ F: випустити Відчай.|F: release Despair.
  відчаю| despair
 відчай|despair
 Голодна сокира|Hungry Axe
-Три сокири летять крізь ворогів і повертаються в руки.|Three axes fly through enemies and return to your hands.
-Кожен третій удар кидає сокиру, що повертається.|Every third strike throws a returning axe.
+Чотири сокири летять по діагоналях у різні боки й повертаються в руки.|Four axes fly off along the diagonals and return to your hands.
+Голод: кожен удар додає 3% шкоди, до 45%. Без бою голод минає.|Hunger: every hit adds 3% damage, up to 45%. Out of combat the hunger fades.
+З неба падає меч велета й лишається в землі. Поки стоїш біля нього, б’єш у півтора раза сильніше.|A giant’s sword falls from the sky and stays in the ground. While you stand near it, you hit half again as hard.
+Назавжди: здоров’я більше на 25%, а удари й уміння ширші на третину.|Permanent: 25% more life, and your hits and skills reach a third wider.
+Віддаєш частку свого здоров’я, і кров б’є з-під землі довкола. Кожен поранений ворог повертає більше.|You give up a share of your life, and blood bursts from the ground around you. Every wounded enemy gives more back.
+Що ближче смерть, то сильніший удар: до 80%. Удари лікують.|The closer you are to death, the harder you hit: up to 80%. Hits heal you.
+Чотири секунди земля під тобою трясеться: каміння лізе з-під ніг і валить ворогів.|For four seconds the ground quakes under you: rocks push up at your feet and knock enemies down.
+Кам’яна шкіра: раз на п’ять секунд удар по тобі розбивається об камінь і відкидає ворогів.|Stone skin: once every five seconds a blow against you shatters on stone and throws enemies back.
+Кожен четвертий удар описує повне коло й ріже всіх довкола.|Every fourth hit swings full circle and cuts everyone around you.
+Двоє пращурів стають поруч і рубають ворогів.|Two forefathers stand beside you and cut enemies down.
+Раз на хвилину пращури не дають тобі загинути. Здоров’я й шкода завжди більші на 18%.|Once a minute your forefathers keep you from dying. Life and damage are always 18% higher.
+Стаєш вулканом: шість секунд із тебе летять краплі лави на всіх довкола.|You become a volcano: for six seconds drops of lava fly from you onto everyone around.
+Земля горить там, де ти стоїш і де щойно пройшов.|The ground burns where you stand and where you have just walked.
+Поперек дороги виростає крижана стіна. Вона не пускає ворогів, морозить їх і спиняє стріли.|A wall of ice grows across the way. It holds enemies back, freezes them and stops arrows.
+Вороги поруч мерзнуть, а змерзлі отримують на 35% більше шкоди.|Enemies near you grow cold, and the chilled take 35% more damage.
+Зоря падає на ворога, відскакує й падає ще на чотирьох.|A star falls on an enemy, bounces and falls on four more.
+Критичний удар запалює над ворогом зорю, і вона падає на нього.|A critical hit lights a star above the enemy, and it falls on them.
+Хмара стріл шість секунд сама повзе за ворогами й накриває їх.|For six seconds a cloud of arrows follows enemies on its own and rains on them.
+Разом із кожним ударом ще дві стріли летять за спину й самі знаходять ціль.|With every hit two more arrows fly out behind you and find their own target.
+Чотири соколи дев’ять секунд кружляють над тобою й пікірують на найслабших.|Four falcons circle above you for nine seconds and dive at the weakest.
+Сокіл завжди летить із тобою й щодві секунди б’є пораненого ворога.|A falcon always flies with you and strikes a wounded enemy every two seconds.
+Крижані стріли злітаються з усіх боків у вибране місце й вибухають холодом.|Ice arrows fly in from every side to the chosen spot and burst with cold.
+Хто тебе вдарить, замерзає на місці, а довкола розлітається лід.|Whoever hits you freezes on the spot, and ice bursts around you.
+Одна стріла прошиває все попереду, облітає світ і прилітає з-за спини.|One arrow pierces everything ahead, flies around the world and comes back from behind you.
+Що далі ворог, то сильніший удар: до 60%. Критичні удари теж сильніші.|The farther the enemy, the harder the hit: up to 60%. Critical hits are stronger too.
+Сім секунд ти вітер: біжиш наполовину швидше, проходиш крізь ворогів і ріжеш їх на ходу.|For seven seconds you are the wind: you run half again as fast, pass through enemies and cut them on the way.
+Біг накопичує вітер. Наступний удар випускає його вихором.|Running gathers wind. Your next hit lets it out as a whirlwind.
+Вогняний змій вісім секунд кружляє довкола тебе й плює вогнем у найближчих.|A fire serpent circles you for eight seconds and spits flame at the nearest.
+Удари підпалюють. Палаючі вороги отримують на чверть більше, а гинучи, вибухають.|Hits set enemies on fire. Burning enemies take a quarter more damage and explode when they die.
+Око бурі затягує ворогів докупи, б’є їх блискавками й вибухає.|The eye of the storm pulls enemies together, strikes them with lightning and explodes.
+Третину шкоди замість здоров’я бере мана. Мани більше на чверть, а кривдника б’є струмом.|Mana takes a third of the damage instead of life. You have a quarter more mana, and whoever hurts you gets shocked.
+Червоний промінь описує довкола тебе повне коло й пропалює всіх.|A red beam sweeps a full circle around you and burns through everyone.
+Погляд короля не відпускає найближчого ворога й палить його дедалі дужче.|The king’s gaze never leaves the nearest enemy and burns them harder and harder.
+Чотири стовпи полум’я стають квадратом, і між ними горить вогняна стіна.|Four pillars of flame form a square with a wall of fire burning between them.
+Стоїш на місці: під ногами росте вогняне коло, а твої удари сильніші на 30%.|Stand still: a circle of fire grows at your feet, and your hits are 30% stronger.
+На дві секунди стаєш брилою льоду: ніщо не ранить, рани гояться. Потім брила розлітається й морозить усіх.|For two seconds you turn into a block of ice: nothing hurts you and wounds heal. Then the block shatters and freezes everyone.
+Крижаний щит поверх здоров’я. Він сам наростає знову, коли тебе не б’ють.|An ice shield on top of your life. It grows back by itself while nobody hits you.
+З’єднує ворогів у сузір’я на вісім секунд: б’єш одного, боляче всім.|Links enemies into a constellation for eight seconds: hit one and all of them hurt.
+Назавжди: усі твої вміння на два рівні вищі.|Permanent: all your skills are two levels higher.
+Три голови, вогонь, холод і гроза, літають довкола тебе десять секунд і стріляють самі.|Three heads, fire, cold and storm, fly around you for ten seconds and shoot on their own.
+Удари по черзі вибухають вогнем, морозять і б’ють блискавкою по сусідах.|Your hits take turns: they explode with fire, freeze, and arc lightning to those nearby.
+Черепи з реготом кружляють довкола, і вороги від жаху тікають. Перелякані отримують на 30% більше шкоди.|Laughing skulls circle you, and enemies flee in terror. The terrified take 30% more damage.
+Два черепи літають поруч із тобою й самі стріляють у ворогів.|Two skulls fly beside you and shoot at enemies on their own.
+Заражаєш ворога. Зараза сама перескакує на сусідів, а з мертвого розлітається на всіх поруч.|You infect an enemy. The plague jumps to neighbours by itself, and from the dead it spreads to everyone nearby.
+Кожен твій удар додає отрути, до восьми разів. Вона роз’їдає ворога, поки ти б’єш.|Every hit adds poison, up to eight times. It eats the enemy away while you keep hitting.
+Кістяна клітка виростає, де вкажеш, не випускає ворогів і стискає їх.|A cage of bone grows where you point, holds enemies in and crushes them.
+Кістяні пластини: наростає одна щотри секунди, до чотирьох. Кожна гасить пів удару.|Bone plates: one grows every three seconds, up to four. Each takes half of a blow.
+П’ятеро скелетів вилазять із землі й б’ються за тебе.|Five skeletons climb out of the ground and fight for you.
+Кожен третій убитий встає твоїм скелетом. Коли вбивати нікого, один вилазить сам.|Every third enemy you kill rises as your skeleton. When there is no one to kill, one climbs out by itself.
+Вириваєш душі з ворогів. Кожна лікує й на десять секунд додає тобі здоров’я.|You tear souls out of enemies. Each one heals you and raises your life for ten seconds.
+Кожні сорок убитих назавжди додають 1% здоров’я, до 30%.|Every forty kills permanently add 1% life, up to 30%.
+Шість секунд ідеш у густому тумані: у тебе влучають удвічі слабше, а живе в тумані гниє.|For six seconds you walk in thick fog: blows against you are half as strong, and the living rot in it.
+Довкола тебе завжди тягнеться холодний туман і потроху вбиває всіх поруч.|Cold fog always trails around you and slowly kills everyone near.
+Кістяні списи летять хрестом, потім навскіс, а ще вилітають із кожного трупа поруч.|Bone spears fly in a cross, then along the diagonals, and burst from every corpse nearby.
+Критичний удар пронизує ворога списом з-під землі й приколює до місця.|A critical hit drives a spear up from the ground and pins the enemy in place.
+П’ять молотів світла розкручуються довкола тебе по спіралі.|Five hammers of light spin out around you in a spiral.
+Кожен п’ятий удар кидає на ворога важкий молот: утричі більше шкоди й оглушення.|Every fifth hit drops a heavy hammer on the enemy: triple damage and a stun.
+Сім мечів стають віялом у тебе за спиною. Кожен твій удар посилає один у ворога.|Seven swords fan out behind your back. Each of your hits sends one at an enemy.
+Меч-охоронець літає поруч: збиває ворожі снаряди й рубає тих, хто підійшов.|A guardian sword flies beside you: it knocks down enemy missiles and cuts whoever comes close.
+На землю падає сонячне коло: у ньому твої рани гояться, а вороги горять.|A circle of sunlight falls on the ground: your wounds heal in it and enemies burn.
+Назавжди: здоров’я більше на 20%, рани гояться швидше. Щодві секунди з тебе б’є світло.|Permanent: 20% more life and faster healing. Every two seconds light bursts from you.
+Тавруєш усіх, куди вкажеш. За дві секунди кожного карає небо, і тим сильніше, що більше ти встиг ударити.|You brand everyone where you point. Two seconds later the sky punishes each of them, harder the more you hit them in the meantime.
+Цілий ворог отримує на 60% більше, поки не втратить третину здоров’я.|An unhurt enemy takes 60% more until a third of its life is gone.
+Шість щитів стають колом: ламають ворожі снаряди, збивають ворогів і ловлять більшість шкоди.|Six shields form a circle: they break enemy missiles, knock enemies back and catch most of the damage.
+Щит ловить кожен третій удар по тобі й повертає його назад.|A shield catches every third blow against you and returns it.
+Списи світла вириваються з-під ворогів восьмикутною зіркою.|Spears of light burst from under enemies in an eight-pointed star.
+Убитий ворог спалахує хрестом зі світла й ранить тих, хто поруч.|A slain enemy flares into a cross of light and wounds those nearby.
+Шість секунд летиш на крилах: удари по землі не дістають, вороги не спиняють, а світло б’є довкола.|For six seconds you fly: ground attacks can’t reach you, enemies can’t stop you, and light strikes all around.
+Після перекату крила спалахують: б’ють усіх поруч і трохи лікують.|After a roll your wings flare: they hit everyone near and heal you a little.
+Білий вовк завжди йде з тобою. Якщо загине, повертається.|A white wolf always walks with you. If it dies, it comes back.
+Довкола тебе проростає сад шипів. Хто в нього зайшов, той заплутався й стікає кров’ю.|A garden of thorns sprouts around you. Whoever steps in gets tangled and bleeds.
+Шипи під шкірою: кожен, хто тебе вдарить, колеться сам і застрягає в корінні.|Thorns under the skin: whoever hits you is stabbed in return and gets stuck in roots.
+На вісім секунд у тебе вселяється дух ведмедя: більше здоров’я, а кожен удар додає змах велетенської лапи.|For eight seconds the spirit of a bear enters you: more life, and every hit adds a swipe of a giant paw.
+Назавжди: здоров’я більше на 20%, шкода більша на чверть.|Permanent: 20% more life and a quarter more damage.
+Чотири вихори розходяться навскіс, підхоплюють ворогів і тягнуть за собою.|Four whirlwinds spread along the diagonals, pick enemies up and drag them along.
+Вітер довкола гальмує ворожі снаряди, а щодві секунди збиває з ніг найближчого.|The wind around you slows enemy missiles, and every two seconds it knocks the nearest enemy off their feet.
+Довкола виростають сім грибів. Хто наступить, той злетить у повітря.|Seven mushrooms grow around you. Whoever steps on one gets blown into the air.
+Щотри секунди під тобою виростає гриб-пастка. На місці вбитих вони теж ростуть.|Every three seconds a trap mushroom grows beneath you. They also grow where enemies die.
+Виростає старий дуб. Вороги кидаються на нього, він душить їх корінням, а тебе лікує.|An old oak grows. Enemies rush at it, it strangles them with its roots and heals you.
+Там, де ти проходиш, пробивається коріння й тримає тих, хто женеться.|Where you walk, roots break through and hold those who chase you.
+Місячний промінь шість секунд сам повзе за ворогами, палить холодом і сповільнює.|For six seconds a moonbeam follows enemies on its own, burns them with cold and slows them.
+Місяць міняється щоп’ять секунд: повня додає 40% шкоди, тінь ховає від третини шкоди.|The moon changes every five seconds: the full moon adds 40% damage, the dark moon hides you from a third of the damage.
+Дві секунди крутишся дзиґою, і зірки летять спіраллю в усі боки. Бігти при цьому можна.|For two seconds you spin like a top and throwing stars spiral out in every direction. You can run while you spin.
+З кожним ударом чотири зірки розлітаються навскіс.|With every hit four stars fly out along the diagonals.
+Прориваєшся крізь ворогів чорною блискавкою. Твоя тінь лишається позаду й за мить повторює шлях.|You tear through enemies like black lightning. Your shadow stays behind and repeats the path a moment later.
+Тінь виринає за спиною ворога й повторює кожен твій удар.|A shadow rises behind the enemy and repeats your every hit.
+Час довкола зупиняється, рухаєшся лише ти. Удари по завмерлих сильніші на 60%.|Time stops around you and only you move. Hits on the frozen are 60% stronger.
+Твій час біжить швидше: уміння відновлюються на третину раніше, а відчай росте сам.|Your time runs faster: skills recover a third sooner, and despair grows by itself.
+Випускаєш змію. Сім секунд вона повзе від ворога до ворога й кусає отрутою.|You release a snake. For seven seconds it crawls from enemy to enemy with a venomous bite.
+Критичний удар розбризкує отруту на всіх довкола ворога.|A critical hit splashes poison on everyone around the enemy.
+Чотири твої двійники виходять із тіні й б’ються поруч.|Four doubles step out of the shadows and fight beside you.
+Після перекату на твоєму місці лишається двійник і б’ється замість тебе.|After a roll a double stays in your place and fights for you.
+Зникаєш у диму: вороги чотири секунди тебе не бачать. Перший удар із диму вчетверо сильніший.|You vanish in smoke: for four seconds enemies can’t see you. The first hit out of the smoke is four times stronger.
+Ухиляєшся частіше. Після кожного ухилу дим б’є кривдника, а наступний удар критичний.|You dodge more often. After each dodge smoke strikes the attacker, and your next hit is critical.
+Три леза падають на найсильніших ворогів. Що тяжче ворог поранений, то глибше рубають.|Three blades fall on the strongest enemies. The worse an enemy is wounded, the deeper they cut.
+Поранених добиваєш: нижче третини здоров’я шкода більша на 50%, а майже мертві гинуть одразу.|You finish off the wounded: below a third of life they take 50% more damage, and the nearly dead die at once.
+Встромляєш у землю громовий спис. Шість секунд небо б’є у ворогів біля нього.|You drive a thunder spear into the ground. For six seconds the sky strikes enemies near it.
+Кожен удар накопичує заряд. На восьмому гроза виривається колом.|Every hit builds up charge. On the eighth the storm breaks out in a circle.
+Що більше ворогів поруч, то ти міцніша: мінус 9% шкоди за кожного, до 45%, і сама б’єш сильніше.|The more enemies near you, the tougher you are: 9% less damage for each, up to 45%, and you hit harder too.
+Частокіл зі списів стає колом. П’ять секунд ворогам усередину не зайти.|A palisade of spears forms a circle. For five seconds enemies can’t get inside.
+Щойно ворог підійде впритул, з-під землі вилазить спис і пробиває його.|As soon as an enemy comes close, a spear rises from the ground and runs them through.
+Злітаєш у небо й падаєш палаючою кометою туди, куди вкажеш. Довкола лишається вогонь.|You leap into the sky and fall as a blazing comet where you point. Fire is left all around.
+Раз на чотири секунди твій удар тягне за собою палаючий спис із неба.|Once every four seconds your hit brings a blazing spear down from the sky.
+Між тобою і встромленим списом натягується блискавка. Сім секунд вона ріже всіх, кого перетне.|Lightning stretches between you and a planted spear. For seven seconds it cuts everyone it crosses.
+Кожен удар пришвидшує наступний, до 45%. Спинишся, і розгін минає.|Each hit makes the next one faster, up to 45%. Stop, and the momentum fades.
+Валькірії проносяться над полем навскіс, туди й назад, і стинають усіх під собою.|Valkyries sweep diagonally across the field, there and back, and cut down everyone below.
+Здоров’я й шкода більші на десяту частину. На межі смерті валькірія три секунди закриває тебе крилами й лікує.|A tenth more life and damage. On the edge of death a valkyrie covers you with her wings for three seconds and heals you.
+Вісім списів кружляють довкола тебе, а тоді розлітаються зіркою в усі боки.|Eight spears circle you, then fly out like a star in every direction.
+Три списи завжди кружляють довкола тебе й колють ворогів.|Three spears always circle you and stab enemies.
+Спрацьовує|Triggers
+коли тебе поранили|when you are wounded
+за кожні вісім убитих ворогів|for every eight enemies killed
+коли лишається мало здоров’я|when your life runs low
+після перекату|after a roll
+коли поруч збираються четверо ворогів або бос|when four enemies or a boss are close to you
+сам, щодесять секунд бою|by itself, every ten seconds of combat
+коли півтори секунди стоїш на місці в бою|when you stand still for a second and a half in combat
+коли п’єш флягу здоров’я|when you drink a health flask
+Діє завжди, у кожного каменя по-своєму.|Always active, in its own way for every stone.
+Вмикається від події, у кожного каменя своя.|Triggered by an event, a different one for every stone.
 Рій мечів|Swarm of Swords
-Сім привидів-мечів самі шукають ворогів.|Seven ghost swords hunt enemies on their own.
-Кожен третій удар випускає меч, що сам знаходить ціль.|Every third strike releases a sword that finds its own target.
 Меч велета|Giant's Sword
-З неба падає меч завбільшки з дім і розколює землю.|A sword the size of a house falls from the sky and splits the ground.
-Кожен третій удар б’є хвилею по землі вперед.|Every third strike sends a wave through the ground.
 Вогняний дракон|Fire Dragon
-Змій із полум’я звивається вперед і вибухає на кожному вигині.|A serpent of flame winds forward and explodes at every turn.
-Кожен третій удар кидає вогняну кулю.|Every third strike throws a fireball.
 Подих зими|Breath of Winter
-Три ряди крижаних списів виростають із землі й сковують усіх.|Three rows of ice spears rise from the ground and freeze everyone.
-Кожен третій удар пускає крижаний спис наскрізь.|Every third strike launches a piercing ice spear.
 Гнів неба|Wrath of the Sky
-Дев’ять блискавок б’ють у ворогів навколо курсора.|Nine lightning bolts strike enemies around the cursor.
-Кожен третій удар кличе блискавку, що стрибає між ворогами.|Every third strike calls lightning that jumps between enemies.
 Хор черепів|Choir of Skulls
-Вісім черепів з реготом розлітаються й шукають живих.|Eight laughing skulls scatter and seek the living.
-Кожен третій удар випускає череп.|Every third strike releases a skull.
 Кривава жнива|Blood Harvest
-Кров б’є з-під землі довкола. Кожен поранений ворог лікує тебе.|Blood bursts from the ground around you. Every wounded enemy heals you.
-Кожен третій удар лікує й пускає кривавий шип.|Every third strike heals and sends out blood spikes.
 Чужа тінь|Stranger's Shadow
-Проходиш крізь ворогів чорною блискавкою й ріжеш усіх на шляху.|You pass through enemies like black lightning and cut everyone in the way.
-Кожен третій удар повторює твоя тінь.|Your shadow repeats every third strike.
 Падіння зорі|Falling Star
-П’ять зірок одна за одною падають туди, куди вкажеш.|Five stars fall one after another where you point.
-Кожен третій удар скидає маленьку зорю.|Every third strike drops a small star.
 Око бурі|Eye of the Storm
-Повільна куля грози б’є блискавками на всі боки.|A slow orb of thunder strikes in every direction.
-Кожен третій удар пускає кульову блискавку.|Every third strike releases ball lightning.
 Сад шипів|Garden of Thorns
-Коріння виростає колами від тебе й тримає ворогів.|Roots grow in rings around you and hold enemies.
-Кожен третій удар саджає корінь під ворогом.|Every third strike plants a root under an enemy.
 Чумне дихання|Plague Breath
-Отруйна хмара роз’їдає всіх, хто в ній стоїть.|A poison cloud eats away at everyone inside.
-Кожен третій удар лишає отруйну калюжу.|Every third strike leaves a poison pool.
 Молоти суду|Hammers of Judgement
-П’ять молотів світла розкручуються довкола тебе.|Five hammers of light spin around you.
-Кожен третій удар пускає молот по спіралі.|Every third strike sends out a spiralling hammer.
 Тисяча зірок|Thousand Stars
-Три хвилі металевих зірок летять в усі боки.|Three waves of steel stars fly in all directions.
-Кожен третій удар кидає три зірки віялом.|Every third strike throws a fan of three stars.
 Дика зграя|Wild Pack
 Четверо примарних вовків полюють поруч із тобою.|Four ghost wolves hunt beside you.
-Кожен третій удар кличе вовка на кілька секунд.|Every third strike calls a wolf for a few seconds.
 Зупинений час|Stopped Time
-Усі вороги довкола завмирають. Рухаєшся лише ти.|All enemies around freeze. Only you move.
-Кожен третій удар сповільнює всіх поруч.|Every third strike slows everyone nearby.
 Погляд короля|King's Gaze
-Червоний промінь пропалює все на прямій лінії.|A red beam burns everything in a straight line.
-Кожен третій удар стріляє коротким променем.|Every third strike fires a short beam.
 Мене звати Даня. Колись я був таким, як ти. Один меч, один світ і одне вогнище.|My name is Danya. Once I was like you. One sword, one world and one campfire.
 Я бився за людей. Вони просили, і я вбивав кожного, на кого вони показували.|I fought for people. They asked, and I killed everyone they pointed at.
 А коли ворогів не лишилося, вони злякалися мене. І пішли, зачинивши двері.|And when no enemies were left, they feared me. They walked away and shut the doors.
