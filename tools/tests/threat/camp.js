@@ -4,6 +4,7 @@ let B=J.BOT.replace("const c=new MessageChannel();c.port1.onmessage=r;c.port2.po
 if(a=='0')B=B.replace("if(aN_<5&&S.a.n==aN_*3&&S.tw==7)","if(0)");
 B=B.replace("if(deaths>25)","if(deaths>"+(a=='0'?120:40)+")");
 const rp=(x,y)=>{if(!B.includes(x))throw Error('нема '+x);B=B.replace(x,y)};
+rp("L('ЗАСТРЯГ '+","L('ЗАСТРЯГ '+JSON.stringify({g:(o=>o&&[+Math.hypot(o.x-P.x,o.y-P.y).toFixed(2),o.x,o.y,qNear(o)?1:0,lockO(o)])(goal_()),pos:[P.x,P.y],a:{...S.a,fog:0,dead:0},near:near&&near.k,inv:P.inv,sn:P.sn_-T,ib:P.ib_-T,lk:P.lk_-T,fall:P.fall,cd:P.cd,wv:In.wv,hp:P.hp/sf.life,e:es.filter(e=>e.hp>0&&Math.hypot(e.x-P.x,e.y-P.y)<12).map(e=>[e.k,e.st,+Math.hypot(e.x-P.x,e.y-P.y).toFixed(1),flow[(e.y|0)*N+(e.x|0)],los(P.x,P.y,e.x,e.y)?1:0,+(e.t||0).toFixed(1),+(e.cd||0).toFixed(1),e.sleep?1:0,e.bu||0,+e.hp.toFixed(0)])})+");
 if(md=='skill'){rp("if(t.t<.2&&Math.random()<.07)","if(t.t<.22&&Math.random()<.5)");rp("if(l<1.4&&Math.random()<.12)","if(l<1.1&&P.roll<=0&&Math.random()<.5)");
  // бачить замах ближнього ворога й іноді відкочується чи відступає
  rp("  if(P.hp<sf.life*(nw?","  {const w=es.filter(z=>z.hp>0&&z.st=='wind'&&z.d.ai!='r'&&!z.d.boss&&Math.hypot(z.x-P.x,z.y-P.y)<z.r+1.5);if(w.length>1||w.length&&w[0].wm>.4){const z=w[0],l=Math.hypot(P.x-z.x,P.y-z.y)||1;if(z.t<.2){v=[(P.x-z.x)/l,(P.y-z.y)/l];if(w.length>1&&Math.random()<.08){P.lx=v[0];P.ly=v[1];P.mv=1;dodge()}}}}\n  if(P.hp<sf.life*(nw?")}
