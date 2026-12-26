@@ -119,13 +119,13 @@ OBJ.bld5=()=>{const c=cnv(34,18),x=c.getContext('2d');for(const[k,s]of[['#3a0408
 OBJ.fth5=()=>{const c=cnv(20,12),x=c.getContext('2d');for(let i=0;i<14;i++){x.fillStyle=i%3?'#f4ece8':'#c8b4b8';x.fillRect(3+i,8-i*.4|0,1,1+(i>3&&i<12?3-(i>9):0))}c.oy=8;return c};
 const plA5=placeN;
 /* --- небо й море --- */
-const a5Air=(n,LG)=>{const wr=(v,m)=>((v%m)+m)%m,w=LW+60,h=LH+60;if(calm)return;const hv=S.a.n==15&&!a5Ph(),fr=0;
+const a5Air=(n,LG)=>{const wr=(v,m)=>((v%m)+m)%m,w=LW+60,h=LH+60;if(calm||GF.l)return;const hv=S.a.n==15&&!a5Ph(),fr=0;
  for(let i=0;i<54;i++){const s=hash(i,95),z=.5+s,x=wr(hash(i,93)*w-cam[0]*(.9+s*.25)+Math.sin(T*.9+i)*(hv?22:12)*z,w)-30,y=wr(hash(i,94)*h+(hv?T*13*z:fr?-T*10*z:-T*20*z)-cam[1]*(.9+s*.25),h)-30;g.globalAlpha=.35+.4*Math.abs(Math.sin(T*1.6+i));if(hv&&i%3){g.fillStyle=i%2?'#fff':'#f0c8c8';g.fillRect(x|0,y|0,4+Math.sin(T*2+i)*2|0,1);g.fillRect(x+1|0,y+1|0,2,1)}else{g.fillStyle=fr?i%2?'#ffe8a0':'#c8ff90':s>.6?'#ff5a48':'#8a1820';g.fillRect(x|0,y|0,s>.8?2:1,s>.6?2:1)}}
  // шматки світу, що пливуть повз
  if(S.a.n>=14&&!fr)for(let i=0;i<9;i++){const x=wr(hash(i,71)*w*1.5+T*(4+i)-cam[0]*.35,w*1.3)-w*.15,y=wr(hash(i,72)*h*1.3-cam[1]*.35+Math.sin(T*.5+i)*8,h*1.2)-h*.1,s=7+hash(i,73)*13;if(Math.hypot(x-LW/2,y-LH/2)<130)continue;g.globalAlpha=.55;pg('#1a0a10',[x-s,y],[x-s*.4,y+s],[x+s*.1,y+s*1.4],[x+s*.6,y+s*.8],[x+s,y]);pg(['#4a5a34','#7a4a34','#8a94b0','#7a2420'][i%4],[x-s,y],[x-s*.5,y-s*.26],[x+s*.6,y-s*.24],[x+s,y],[x+s*.2,y+s*.18])}
  for(let i=0;i<6;i++){const q=glow(120+i%3*24,hv?'#f0b0b0':fr?'#e8c060':'#8a101a'),x=wr(hash(i,91)*w*1.6+T*(6+i)-cam[0]*.94,w*1.4)-w*.2,y=wr(hash(i,92)*h*1.4-cam[1]*.94,h*1.3)-h*.15;g.globalAlpha=.10;g.drawImage(q,x-q.width/2|0,y,q.width,q.height*.5|0)}g.globalAlpha=1};
 const aiA5=a2Air;a2Air=function(n,LG){A5()?S.tw==3||S.tw==8?0:a5Air(n,LG):aiA5(n,LG)};
-const arA5=arena;arena=function(LG){if(A5()&&P&&M&&M.lz&&S.tw!=3){// червоні хвилі або хмари там, де кінчається земля
+const arA5=arena;arena=function(LG){if(!GF.l&&A5()&&P&&M&&M.lz&&S.tw!=3){// червоні хвилі або хмари там, де кінчається земля
   const hv=S.a.n==15&&!a5Ph(),fr=0,X=P.x|0,Y=P.y|0;for(let v=-27;v<28;v++)for(let u=-27;u<28;u++){if(Math.abs(u-v)>24||Math.abs(u+v)>30)continue;const x=X+u,y=Y+v;if(x<1||y<1||x>=N-1||y>=N-1)continue;const i=y*N+x;if(M.g[i]||M.wl[i])continue;const k=hash(x,y);if(hv){if(k<.94)continue;const[a,b]=iso(x+.5,y+.5),q=glow(46,'#ffe4dc');g.globalAlpha=.34;g.drawImage(q,a-46+Math.sin(T*.4+x)*8|0,b-20|0,92,40)}else if(k>.62){const[a,b]=iso(x+.5,y+.5),s=Math.sin(T*1.7+k*40+x*.6);if(s<.1)continue;g.globalAlpha=s*.7;g.fillStyle=fr?k>.9?'#e8fbff':'#4a9ab8':k>.92?'#ff8a80':'#7a0c16';g.fillRect(a-6*s|0,b+Math.sin(T+x)*2|0,12*s|0,1)}}g.globalAlpha=1}
  arA5(LG);if(!A5()||!P)return;a5Gnd(LG)};
 /* --- речі на карті --- */

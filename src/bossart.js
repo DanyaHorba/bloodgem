@@ -1,6 +1,6 @@
 // Нові постаті босів: намальовані наперед, лежать окремими файлами. Поки не завантажились, грає старий малюнок.
 const BS={},BSC={mb1:67,mb2:68,king:74,god:90},BFR={idle:8,walk:8,atk:8,cast:8,die:7};
-function bossSet(k,m,src,fc){const im=new Image();im.onload=()=>{const c=cnr(im.width,im.height);c.getContext('2d').drawImage(im,0,0);BS[k]={m,im:c};for(const f in FC)if((f.startsWith(k)||f.startsWith('B'+k)))delete FC[f]};im.src=src;if(fc)FCE[k]=fc}
+function bossSet(k,m,src,fc){const im=new Image();im.onload=()=>{const c=cnr(im.width,im.height);c.getContext('2d').drawImage(im,0,0);BS[k]={m,im:c};FB.l={};for(const f in FC)if((f.startsWith(k)||f.startsWith('B'+k)))delete FC[f]};im.src=src;if(fc)FCE[k]=fc}
 // чернетка: постать складається в пам'яті процесора й іде на відеокарту вже готовою
 const BSD=cnr(64,64),bsCtx=(w,h)=>{if(BSD.width<w)BSD.width=w;if(BSD.height<h)BSD.height=h;const x=BSD.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,BSD.width,BSD.height);x.imageSmoothingEnabled=false;return x};
 const bMir=[0,1,2,1,0,7,6,7],bFl=[0,0,0,1,1,1,0,0],frB=frame;

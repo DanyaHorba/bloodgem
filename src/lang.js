@@ -4110,7 +4110,29 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 П’ять тисяч років я боявся цього замку.|For five thousand years I feared this castle.
 Я не знаю цього місця. Уперше за п’ять тисяч років.|I do not know this place. The first time in five thousand years.
 Тут уже нічого немає. Далі розломами.|There is nothing left here. On through the rifts.
-Кращої знахідки я не мав.|You are the best thing I ever found.`;
+Кращої знахідки я не мав.|You are the best thing I ever found.
+Графіка|Graphics
+Графіка: повна|Graphics: full
+Графіка: легка|Graphics: light
+Графіка: найлегша|Graphics: lightest
+Повна графіка|Full graphics
+Легка графіка|Light graphics
+Найлегша графіка|Lightest graphics
+Повна (обрано)|Full (chosen)
+Легка (обрано)|Light (chosen)
+Найлегша (обрано)|Lightest (chosen)
+Лічильник FPS|FPS counter
+Не більше 30 кадрів|Cap at 30 FPS
+Усе світло, туман, тіні й детальна земля.|All the light, fog, shadows and detailed ground.
+Без туману, снігу, диму й тіней натовпу, кольори простіші. Світло лишається.|No fog, snow, smoke or crowd shadows, simpler colours. The light stays.
+Для дуже слабких комп’ютерів: проста земля, без світла й тіней, менше іскор. Вороги, удари й здобич ті самі.|For very weak computers: plain ground, no light or shadows, fewer sparks. Enemies, attacks and loot stay the same.
+Гру малює відеокарта.|The graphics card draws the game.
+Гру малює процесор, а не відеокарта.|The processor draws the game, not the graphics card.
+Перевір у налаштуваннях браузера, чи ввімкнене апаратне прискорення.|Check in the browser settings that hardware acceleration is on.
+Браузер вважає відеокарту заслабкою.|The browser finds the graphics card too weak.
+Гра пригальмовує. Увімкнути найлегшу графіку?|The game is slow. Turn on the lightest graphics?
+Увімкнути|Turn on
+Змінити можна в меню: Графіка|You can change it in the menu: Graphics`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}

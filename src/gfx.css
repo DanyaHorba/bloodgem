@@ -1,0 +1,7 @@
+/* лічильник, підказка про легшу графіку, найлегший режим */
+#fps{position:fixed;left:14px;top:12px;z-index:7;padding:1px 8px 2px;background:#000000c8;box-shadow:0 0 0 2px #000,0 0 0 3px #5a5046;color:#e2d6b8;font-size:20px;line-height:1.1;pointer-events:none}
+#menu .col .bt{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gfo{position:fixed;width:max-content;max-width:94vw;left:50%;top:92px;z-index:7;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#14100ef0;box-shadow:0 0 0 2px #000,0 0 0 4px #6a5f4a,0 0 0 6px #000;color:#e2d6b8;font-size:20px}#gfo[hidden]{display:none}#gfo button{padding:4px 12px;font-size:20px}
+.gfl{display:block}.gfl+.gfl{margin-top:4px}.gfx_{color:#8f836a;font-size:18px}#mb .gfon{color:#ffe9a0;box-shadow:inset 0 0 0 2px #c9a030,0 0 0 2px #000}
+body.lo *,body.lo *::before,body.lo *::after{animation:none!important;transition:none!important;text-shadow:none}
+#msg:not(:has(.tp)) #mb:has(>:nth-child(10)){grid-template-columns:repeat(2,1fr);width:min(620px,94vw)}
