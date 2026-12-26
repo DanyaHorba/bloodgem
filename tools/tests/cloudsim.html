@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="uk"><meta charset="utf-8"><title>Хмара: спроба зламу</title><body style="background:#111;color:#ddd;font:16px monospace"><button id="go">Спробувати зламати</button><pre id="out"></pre>
+<script>
+// Нападник, у якого є лише ключ зі сторінки гри. Створює два власні акаунти з випадковими іменами, лізе в чуже й прибирає їх за собою.
+const U='https://skzdjmujndhnnviiqabk.supabase.co',K='sb_publishable_SeBYUYkqJpO0gH6IYrrphA__5kfxzqQ',out=document.getElementById('out');
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>v.toString(36).slice(-1)).join(''),pw=()=>'p'+btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));
+let ok=0,bad=0;const say=(n,c,x)=>{c?ok++:bad++;out.textContent+=(c?'ДОБРЕ  ':'ДІРКА  ')+n+'  ['+String(x).slice(0,170)+']\n'};
+async function q(p,o={}){try{const r=await fetch(U+p,{method:o.b?'POST':o.m||'GET',headers:{apikey:K,'Content-Type':'application/json',...o.h},body:o.b?JSON.stringify(o.b):undefined});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}return{s:r.status,t,j:j||{}}}catch(e){return{s:0,t:String(e),j:{}}}}
+const rpc=(f,b,h)=>q('/rest/v1/rpc/vs_'+f,{b,h});
+document.getElementById('go').onclick=async()=>{out.textContent='';ok=bad=0;let r;const a='sim_a'+rnd(6),b='sim_b'+rnd(6),pa=pw(),pb=pw();
+ const A=(await rpc('signup',{nick:a,pass:pa})).j,B=(await rpc('signup',{nick:b,pass:pb})).j;say('два акаунти створено',A.ok&&B.ok,A.e||B.e||'так');if(!A.ok||!B.ok)return;
+ try{r=(await rpc('push',{token:A.t,base:0,data:'BG1.AAAA'})).j;say('власник пише свій сейв',r.ok&&r.rev==1,JSON.stringify(r));
+ for(const t of['players','saves','sessions','hits','salt'])for(const h of[{},{'Accept-Profile':'private'}]){r=await q('/rest/v1/'+t+'?select=*',{h});say('читати таблицю '+t+(h['Accept-Profile']?' у private':''),r.s>=400,r.s+' '+r.t)}
+ for(const m of['DELETE','PATCH']){r=await q('/rest/v1/saves?rev=gt.0',{m,h:{'Content-Profile':'private'}});say(m+' чужих сейвів',r.s>=400,r.s+' '+r.t)}
+ r=await q('/rest/v1/');say('перелік усього в базі',!r.t.includes('players'),r.s+' '+r.t);
+ for(const[f,x]of[['check_pass',{nick:a,pass:pa}],['session',{pid:1}],['who',{token:A.t}],['login',{nick:a,pass:pa}]]){r=await q('/rest/v1/rpc/'+f,{b:x,h:{'Content-Profile':'private'}});say('внутрішня функція '+f,r.s>=400,r.s+' '+r.t)}
+ for(const t of['0'.repeat(64),"' or '1'='1",null]){r=(await rpc('pull',{token:t,have:0})).j;say('чужий сейв за вигаданим жетоном',r.e=='auth',JSON.stringify(r))}
+ r=(await rpc('pull',{token:B.t,have:0})).j;say('другий гравець бачить лише своє',r.ok&&r.rev===0&&!r.data,JSON.stringify(r));
+ r=(await rpc('push',{token:B.t,base:1,data:'BG1.BBBB'})).j;say('другий гравець не пише в чуже',!r.ok&&!r.data,JSON.stringify(r));
+ r=(await rpc('leave',{token:B.t,pass:pa})).j;say('видалити чуже своїм жетоном',!r.ok,JSON.stringify(r));
+ r=(await rpc('push',{token:B.t,base:0,data:'BG1.'+'A'.repeat(140000)})).j;say('завеликий сейв',r.e=='bad',JSON.stringify(r));
+ r=(await rpc('push',{token:B.t,base:0,data:'<script>'})).j;say('розмітка замість сейву',r.e=='bad',JSON.stringify(r));
+ r=(await rpc('signup',{nick:'Адмін',pass:pw()})).j;say('зайняти ім’я адміна',r.e=='taken',JSON.stringify(r));
+ r=(await rpc('recover',{nick:a,code:'AAAAA-AAAAA-AAAAA-AAAAA',pass:pw()})).j;say('чужий код порятунку',!r.ok,JSON.stringify(r));
+ r=await q('/auth/v1/signup',{b:{email:'sim'+rnd(8)+'@example.com',password:pw()}});say('записати чужу пошту',r.s>=400,r.s+' '+r.t);
+ r=await q('/auth/v1/signup',{b:{data:{}}});say('анонімний вхід Supabase',r.s>=400,r.s+' '+r.t);
+ r=await q('/storage/v1/bucket');say('файли',r.t.replace(/\s/g,'')=='[]'||r.s>=400,r.s+' '+r.t);
+ r=await q('/graphql/v1',{b:{query:'{__schema{queryType{fields{name}}}}'}});say('GraphQL',!/players|saves/.test(r.t),r.s+' '+r.t);
+ // нік вигаданий: лічильник для нього той самий, зате власник потім може прибрати свій акаунт
+ const v='sim_v'+rnd(6);let n=0,t=[];for(let i=0;i<14;i++){const t0=performance.now();r=(await rpc('login',{nick:v,pass:pw()})).j;t.push(performance.now()-t0|0);if(r.e=='wrong')n++}say('вгадування пароля спиняється',n<=8&&r.e=='slow','спроб пройшло '+n+', мс '+t.slice(0,4));
+ for(const h of['x-forwarded-for','cf-connecting-ip','x-real-ip']){r=await rpc('login',{nick:v,pass:pw()},{[h]:'9.8.7.'+(Math.random()*250|0)});say('обхід ліміту підробленим '+h,r.j.e!='wrong',r.s+' '+r.t)}
+ const t1=performance.now();r=(await rpc('login',{nick:a,pass:pw()})).j;say('хибний пароль до справжнього ніка: та сама відповідь і час',r.e=='wrong',(performance.now()-t1|0)+' мс '+JSON.stringify(r));
+ r=(await rpc('pull',{token:A.t,have:0})).j;say('сейв власника цілий',r.data=='BG1.AAAA'&&r.rev==1,JSON.stringify(r));
+ r=await rpc('dbg',{});if(r.s==200)out.textContent+='dbg '+r.t+'\n';
+ }finally{const x=(await rpc('leave',{token:B.t,pass:pb})).j;out.textContent+='прибрано b '+JSON.stringify(x)+'\n';const y=(await rpc('leave',{token:A.t,pass:pa})).j;out.textContent+='прибрано a '+JSON.stringify(y)+' '+a+'\n'}
+ out.textContent+='КІНЕЦЬ. Добре: '+ok+', дірок: '+bad};
+</script></body></html>
