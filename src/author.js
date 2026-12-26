@@ -1,6 +1,6 @@
 // Вікно автора: відкривається з портрета в головному меню. Чотири розділи: 1500 гривень, легенда, справжнє повідомлення, розмови Дані з Claude.
 // Тексти лежать парами [українською, англійською], тож словник lang.js їх не чіпає. Розмови DVP справжні.
-// Фото тут одне, те саме, що в меню. Решта картинок намальована: живі сцени з постатей гри й портрети з tools/art/ports.py (FCE.dan2, FCE.frdan).
+// Фото тут одне, те саме, що в меню. Решта картинок намальована: живі сцени з постатей гри й портрет з tools/art/ports.py (FCE.dan2).
 const dvT=a=>a[LANG=='uk'?0:1];
 const DVT=[['1500 гривень','1500 hryvnias'],['Легенда','The legend'],['Посеред роботи','Mid-work'],['Сказав Даня','Danya said']];
 const DV0=[['Даня хотів пограти в Diablo 2. Гра коштувала 1500 гривень.','Danya wanted to play Diablo 2. It cost 1500 hryvnias.'],['Тож він зробив свою.','So he made his own.'],
@@ -79,7 +79,7 @@ function dvSec(){const s=$('dvs'),i=AUW.i;AUW.say=null;AUW.c=null;s.className='s
  AUW.c=s.querySelector('.dvc');dvFace();dvSize()}
 const dvCnt=()=>{const e=$('dvs').querySelector('.dvu small');if(e)e.textContent=dvT(['Піднято розмов: ','Conversations picked up: '])+AUW.got.size+' / '+DVP.length};
 // портрети довантажуються разом із табором друзів, тож можуть прийти пізніше за вікно
-function dvFace(){if(!AUW.on)return;const a=$('dvs').querySelector('.dvi2 img'),b=$('dvs').querySelector('.dvm');if(a){a.hidden=!FCE.dan2;if(FCE.dan2)a.src=FCE.dan2}if(b&&FCE.frdan)b.style.backgroundImage=`url(${FCE.frdan})`;if((a||b)&&!(FCE.dan2&&FCE.frdan))setTimeout(dvFace,700)}
+function dvFace(){if(!AUW.on)return;const a=$('dvs').querySelector('.dvi2 img'),b=$('dvs').querySelector('.dvm');if(a){a.hidden=!FCE.dan2;if(FCE.dan2)a.src=FCE.dan2}if(b)b.style.backgroundImage=`url(${$('dev').querySelector('img').src})`;if(a&&!FCE.dan2)setTimeout(dvFace,700)}
 function dvSize(){if(!AUW.on)return;const c=AUW.c,z=c&&c.offsetWidth>1000?3:2;if(c){const r=c.getBoundingClientRect(),w=Math.max(80,Math.round(r.width/z)),h=Math.max(40,Math.round(r.height/z));if(c.width!=w||c.height!=h){c.width=w;c.height=h}}
  const n=$('dvs').querySelector('.dvr');if(n){const w=Math.round(n.offsetWidth/2),h=Math.round(n.offsetHeight/2),id=w+'x'+h;if(AUW.pid!=id&&w>20){AUW.pid=id;AUW.pu=`url(${dvPar(w,h).toDataURL()})`}n.style.backgroundImage=AUW.pu}
  const s=AUW.sc;if(s){s.width=Math.round(s.offsetWidth/2)||110;s.height=Math.round(s.offsetHeight/2)||50}AUW.lt=0}
