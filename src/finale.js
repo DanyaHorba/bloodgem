@@ -73,7 +73,7 @@ function fzCut(X,Y,R,keep){let n=0;for(let y=Y-R|0;y<=Y+R;y++)for(let x=X-R|0;x<
 const FZQ=new Int32Array(N*N),FZB_=new Int32Array(N*N);
 // клітинки, які чіпати не можна: під ногами, біля мети й найкоротша стежка між ними
 function fzSafe(){const S_=new Uint8Array(N*N),mark=(x,y,r)=>{for(let v=-r|0;v<=r;v++)for(let u=-r|0;u<=r;u++)if(Math.hypot(u,v)<=r+.3){const i=((y|0)+v)*N+(x|0)+u;if(i>=0&&i<N*N)S_[i]=1}};mark(P.x,P.y,3);for(const d of dr)mark(d.x,d.y,1);
- const G=JG&&JG.o||FZ()==3&&{x:M.fze[0],y:M.fze[1]}||goal_()||M.obj.find(o=>o.n=='tin'||o.k=='fzo'&&!(o.i%4));if(!G)return S_;mark(G.x,G.y,4);
+ const G=JG&&JG.o||FZ()&&fzGoal()||M.obj.find(o=>o.n=='tin'||o.k=='fzo'&&!(o.i%4));if(!G)return S_;mark(G.x,G.y,4);
  FZB_.fill(-1);const s=(P.y|0)*N+(P.x|0),t=(G.y|0)*N+(G.x|0);let h=0,n=0,e=-1;FZQ[n++]=s;FZB_[s]=s;while(h<n){const i=FZQ[h++];if(Math.abs(i%N-t%N)+Math.abs((i/N|0)-(t/N|0))<3){e=i;break}for(const k of[1,-1,N,-N,N+1,N-1,-N+1,-N-1]){const j=i+k;if(FZB_[j]<0&&M.g[j]&&(k==1||k==-1||k==N||k==-N||M.g[i+(k>0?N:-N)]&&M.g[j-(k>0?N:-N)])){FZB_[j]=i;FZQ[n++]=j}}}
  for(let i=e;i>=0&&i!=s;i=FZB_[i])mark(i%N,i/N|0,1.2);
  // стрілка веде в обхід дірок: остання точка стежки, до якої можна йти прямо
@@ -131,5 +131,6 @@ function a5Fine(){msg('Кінець','Старого світу більше н�
 /* --- куди йти, що писати, що грає --- */
 const fzOn=()=>FZ()&&!dzOn(),fzQ=()=>{const f=FZ();if(JG)return JG.st==1?f==1?'Стрибай у портал':'Іди в розлом':'';return f==1?'Поговори з духом':f==2?FZO[0]?'Прислухайся':'Знайди вогнище':f==3?'Біжи, доки є земля':S.a.ft||FZL?'':'Іди до каменів і розпали вогонь'};
 const qtFz=qText;qText=function(){return fzOn()?fzQ():qtFz()};const qkFz=qTrack;qTrack=function(){if(!fzOn()||!P)return qkFz();const x=fzQ();return x?[{m:1,t:FZN[FZ()-1],l:[{x}]}]:[]};
-const glFz=goal_;goal_=function(){if(!fzOn()||!P||!M)return glFz();if(JG)return JG.st==1?JG.o:null;const f=FZ(),F_=q=>M.obj.find(q)||null;return f==1?F_(o=>o.k=='npc'&&o.n=='tin'):f==2?FZO[0]?null:F_(o=>o.k=='fzo'&&!o.i):f==3?M.fzw||{x:M.fze[0],y:M.fze[1]}:S.a.ft||FZL?null:F_(o=>o.k=='fzo')};
+const glFz=goal_,fzGoal=()=>{if(JG)return JG.st==1?JG.o:null;const f=FZ(),F_=q=>M.obj.find(q)||null;return f==1?F_(o=>o.k=='npc'&&o.n=='tin'):f==2?FZO[0]?null:F_(o=>o.k=='fzo'&&!o.i):f==3?{x:M.fze[0],y:M.fze[1]}:S.a.ft||FZL?null:F_(o=>o.k=='fzo')};
+goal_=function(){if(!fzOn()||!P||!M)return glFz();const G=fzGoal(),w=FZ()<4&&M.fzw;return G&&w&&Math.hypot(w.x-G.x,w.y-G.y)>2.9?w:G};
 const mwFz=mWant;mWant=function(){return fzOn()&&P&&!['menu','sel','cine','pc'].includes(mode)?['doom','ribs','doom','heav'][FZ()-1]:mwFz()};
