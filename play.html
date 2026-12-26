@@ -9947,7 +9947,7 @@ const srFz=surf;surf=function(t,u,v){if(t<35||t>38)return srFz(t,u,v);const s=sr
  return[s[0],t==38?[c[0]*.5+8,c[1]*.74+8,c[2]*1.25+22]:c.map((q,i)=>mix(q,m*[1.04,.98,.98][i],k)*.86),t==36?s[2]:0]};
 const scFz=scene;scene=function(t){if(t<35||t>38)return scFz(t);if(SETS[t])return SETS[t];const D=[ob('nzt')];return SETS[t]={f:floorSet(t),c:null,cd:null,tr:D,lo:D}};
 // підлога нових місць готується наперед по кілька плиток за кадр, щоб перехід не фризив
-const FZF={},FZK=[35,36,37,38,31,34];let FZJ=null;function fzTile(t,tx,ty){const im=new ImageData(32,16);let wt=0;for(let y=0;y<16;y++){const hw=y<8?y*2+2:(15-y)*2+2;for(let x=16-hw;x<16+hw;x++){const X=(x-15.5)/16,Y=(y+.5)/8,u=(X+Y)/2+tx+GP,v=(Y-X)/2+ty+GP;let c;{const s=surf(t,u,v),e=.045,g=(surf(t,u+e,v)[0]-surf(t,u-e,v)[0])*1.5+(surf(t,u,v+e)[0]-surf(t,u,v-e)[0])*.45,l=clamp(1+g*1.35,.42,1.9);c=s[1].map(q=>q*l);if(s[2]==1){wt++;const gl=vn(u*2.4,v*5.5,38,81);if(gl>.74)c=c.map((q,i)=>q+[34,48,54][i])}else if(s[2]){const gl=sm(.62,.8,vn((u-v)*.7+20,(u+v)*.35,64,83));c=c.map(q=>q*(1+gl*.55))}}const i=(y*32+x)*4;for(let q=0;q<3;q++)im.data[i+q]=Q(c[q],x+(tx-ty)*16+256,y+(tx+ty)*8);im.data[i+3]=255}}const c=cnv(32,16);c.getContext('2d').putImageData(im,0,0);c.wt=wt>90;return c}
+const FZF={},FZK=[30,34,35,36,37,31,38];let FZJ=null;function fzTile(t,tx,ty){const im=new ImageData(32,16);let wt=0;for(let y=0;y<16;y++){const hw=y<8?y*2+2:(15-y)*2+2;for(let x=16-hw;x<16+hw;x++){const X=(x-15.5)/16,Y=(y+.5)/8,u=(X+Y)/2+tx+GP,v=(Y-X)/2+ty+GP;let c;{const s=surf(t,u,v),e=.045,g=(surf(t,u+e,v)[0]-surf(t,u-e,v)[0])*1.5+(surf(t,u,v+e)[0]-surf(t,u,v-e)[0])*.45,l=clamp(1+g*1.35,.42,1.9);c=s[1].map(q=>q*l);if(s[2]==1){wt++;const gl=vn(u*2.4,v*5.5,38,81);if(gl>.74)c=c.map((q,i)=>q+[34,48,54][i])}else if(s[2]){const gl=sm(.62,.8,vn((u-v)*.7+20,(u+v)*.35,64,83));c=c.map(q=>q*(1+gl*.55))}}const i=(y*32+x)*4;for(let q=0;q<3;q++)im.data[i+q]=Q(c[q],x+(tx-ty)*16+256,y+(tx+ty)*8);im.data[i+3]=255}}const c=cnv(32,16);c.getContext('2d').putImageData(im,0,0);c.wt=wt>90;return c}
 const fsFz=floorSet;floorSet=function(t,car){if(!car&&FZJ&&FZJ.t==t)while(!FZF[t])fzWarm(50);return!car&&FZF[t]||fsFz(t,car)};
 function fzWarm(ms){const e=performance.now()+ms;while(performance.now()<e){if(!FZJ){const t=FZK.find(t=>!FZF[t]&&!SETS[t]&&!(t==34&&SETS.gr5));if(t==null)return;FZJ={t,o:Object.assign([],{wet:[]})}}const{t,o}=FZJ,i=o.length,c=fzTile(t,i%GP,i/GP|0);o.push(c);o.wet.push(c.wt);if(o.length==GP*GP){FZF[t]=o;FZJ=null}}}
 /* --- карти --- */
@@ -10034,13 +10034,13 @@ function fzArt(){for(const[k,o]of[['a2','tower'],['a4','rar0']])if(!OBJ[o]&&!FZG
 const enFz=enter;enter=function(){
  // хто пройшов гру зі старим кінцем, бачить новий: нагороду він уже має
  if(S&&S.a&&A5()&&S.tw==7&&S.a.fin&&S.a.fz==null){S.a.fz=0;if(S.a.ft){S.a.ft=0;S.a.frw=1}}
- FZW=1;FZL=0;FZO=[0,0,0,0];FZT=0;const r=enFz.apply(this,arguments),f=FZ();if(f&&P&&!dzOn()){fzArt();if(f>1){al=[];M.obj.push({k:'fzt',n:'tin',x:M.start.x+1.6,y:M.start.y+.4,ap:1})}
+ FZW=1;FZL=0;FZO=[0,0,0,0];FZT=0;const r=enFz.apply(this,arguments),f=FZ();if(A5()&&S.a.n==15&&!dzOn())fzArt();if(f&&P&&!dzOn()){if(f>1){al=[];M.obj.push({k:'fzt',n:'tin',x:M.start.x+1.6,y:M.start.y+.4,ap:1})}
   const c=[M.start.x,M.start.y];P.x=c[0];P.y=c[1];FZT=T;const at=(t,l)=>later(t,()=>{if(FZ()==f&&(f!=3||(S.a.fs|0)==s0)&&mode=='play'&&!(JG&&JG.st>1))say(P,l,'#e8dcd8',3)}),s0=S.a.fs|0,dt_=(t,l)=>later(t,()=>{const o=M.obj.find(o=>o.k=='fzt');if(o&&FZ()==f&&(f!=3||(S.a.fs|0)==s0)&&mode=='play'&&!(JG&&JG.st>1)){say(o,l,'#d8c8ff',3);vox('tin',5)}});
   if(f==1)at(2.4,'Берег обсипається. Де наші?');
   if(f==2){at(1.6,'Дім. Чому так тихо?');dt_(4.8,'Бо кричати вже нікому.')}
   if(f==3){at(1.2,['Це північ. Точніше, шматок півночі.','Пустеля. Сонця над нею вже немає.','Його замок. Навіть він не встояв.'][s0]);dt_(4.6,['Не зупиняйся. Воно сиплеться звідусіль.','Я пам’ятаю її зеленою.','П’ять тисяч років я боявся цього замку.'][s0])}
   if(f==4&&!S.a.ft){at(2,'Тихо. Але це інша тиша.');dt_(5.4,'Я не знаю цього місця. Уперше за п’ять тисяч років.');at(9.4,'Небо чуже. Зате воно є.')}}return r};
-const spFz=step;step=function(dt){spFz(dt);if(!P||DEMO||!M||mode!='play')return;if(A5()&&S.a.n==15&&S.a.bd&&!dzOn())fzWarm(4);const f=FZ();if(!f&&S.tw==2&&A5()&&S.a.n==15&&S.a.bd&&!boss&&!dzOn()){if(!(JG&&JG.st>1))fzFall(dt);fzPal(dt,0);return}if(!f||dzOn())return;
+const spFz=step;step=function(dt){spFz(dt);if(!P||DEMO||!M||mode!='play')return;if(A5()&&S.a.n==15&&!boss&&!dzOn()&&!es.some(e=>e.hp>0&&e.st!='idle'))fzWarm(3);const f=FZ();if(!f&&S.tw==2&&A5()&&S.a.n==15&&S.a.bd&&!boss&&!dzOn()){if(!(JG&&JG.st>1))fzFall(dt);fzPal(dt,0);return}if(!f||dzOn())return;
  if(f<4&&!(JG&&JG.st>1))fzFall(dt);
  fzPal(dt,f);
  for(const o of[...M.obj])if(o.fd&&o.fd<=T)fzGo(o);else if(o.k=='fzd'&&T-o.t>1.8){o.k='fza'}
