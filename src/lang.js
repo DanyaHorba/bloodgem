@@ -4032,11 +4032,9 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Візьми останній самоцвіт. Він від мене. І поквапся.|Take the last gem. It is from me. And hurry.
 Глянь униз. Шматки не летять назад.|Look down. The pieces are not flying back.
 Він же мертвий.|But he is dead.
-Мертвий. А світ і далі тріщить. Там унизу всі наші!|He is. And the world keeps cracking. All our people are down there!
 Закрий. І подивися, що на мені трималося.|Close me. And see what was hanging on me.
 Берег обсипається. Де наші?|The shore is crumbling. Where are our people?
 Дім. Чому так тихо?|Home. Why is it so quiet?
-Нікого.|No one.
 Це північ. Точніше, шматок півночі.|This is the north. Or rather, a piece of the north.
 Пустеля. Сонця над нею вже немає.|The desert. There is no sun above it any more.
 Його замок. Навіть він не встояв.|His castle. Even it did not stand.
@@ -4063,10 +4061,6 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Ми думали, що зачиняємо діру. А ми витягли корок.|We thought we were closing a hole. We pulled the cork.
 Ти знав?|Did you know?
 П’ять тисяч років я думав, як його вбити. І жодного разу не подумав, що буде далі.|For five thousand years I thought about how to kill him. Not once did I think about what comes after.
-Поверни мене додому.|Take me home.
-На один портал мене ще вистачить. Іди й не озирайся.|I have one portal left in me. Go, and do not look back.
-Кращої знахідки я не мав. Стрибай.|You were the best thing I ever found. Jump.
-Тримайся мого голосу. Я по|Hold on to my voice. I am right be
 Відкрився розлом|A rift has opened
 Іди в розлом|Step into the rift
 Розпалити вогонь (G)|Light the fire (G)
@@ -4094,7 +4088,19 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Фінал: розломи|Ending: rifts
 Фінал: інший вимір|Ending: another dimension
 Ковадло|Anvil
-Кінець|The end`;
+Кінець|The end
+Мертвий. А світ розлазиться на шматки. Там унизу всі наші!|He is. And the world is peeling apart. All our people are down there!
+Відкривай. Стрибаємо разом.|Open it. We jump together.
+Ходімо додому.|Let us go home.
+Якщо він ще є. Портал витримає двох. Не відставай!|If it is still there. The portal will hold two. Keep up!
+Стрибай! Я за тобою!|Jump! I am right behind you!
+Бо кричати вже нікому.|Because no one is left to scream.
+Не зупиняйся. Воно сиплеться звідусіль.|Do not stop. It is falling apart on every side.
+Я пам’ятаю її зеленою.|I remember when it was green.
+П’ять тисяч років я боявся цього замку.|For five thousand years I feared this castle.
+Я не знаю цього місця. Уперше за п’ять тисяч років.|I do not know this place. The first time in five thousand years.
+Тут уже нічого немає. Далі розломами.|There is nothing left here. On through the rifts.
+Кращої знахідки я не мав.|You are the best thing I ever found.`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
