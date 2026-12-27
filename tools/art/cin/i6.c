@@ -1,0 +1,27 @@
+// Слуги правлять ритуал: коло ряс довкола ями, світло йде знизу
+#include "cin.h"
+static float adep(float a){return a-floorf(a);}
+static V CP[9];static float CR[9];
+static H map(V p){H h={1e9,0};float r=sqrtf(p.x*p.x+(p.z-9)*(p.z-9));
+ // підлога з плит, посередині яма зі сходинкою
+ float gx=p.x*.62f+floorf(p.z*.7f)*.5f,gz=p.z*.7f;float jx=fabsf(gx-floorf(gx)-.5f),jz=fabsf(gz-floorf(gz)-.5f);float sl=ss(.44f,.49f,mx(jx,jz))*.05f;float fl=p.y+sl+h2((int)floorf(gx),(int)floorf(gz))*.045f-fbm(mul(p,1.7f),3)*.05f;fl=smax(fl,-(r-2.35f-ns(v(p.x*2.2f,1,p.z*2.2f))*.10f),.06f);U(&h,fl*.75f,1);{float w=fabsf(r-2.55f)-.17f;float a=atan2f(p.x,p.z-9)*2.5f;float st=mx(w,fabsf(p.y-.10f)-.13f)+ss(.44f,.49f,fabsf(adep(a)-.5f))*.05f;U(&h,(st-ns(mul(p,4))*.03f)*.7f,2);}
+ if(p.y<-.5f)U(&h,mx(2.9f-r,.0f)*.0f+ (p.y+7),3);
+ {float w=(2.9f+ns(v(p.x*1.6f,p.y*1.6f,p.z*1.6f))*.4f)-r;if(p.y<-.1f)U(&h,w*.6f,3);}
+ // колони й склепіння
+ {float cs=5.4f;for(int s=-1;s<2;s+=2)for(int k=0;k<4;k++){V c=v(s*(5.6f),0,3.4f+k*4.6f);V q=sub(p,c);float b=sqrtf(q.x*q.x+q.z*q.z)-1.2f;if(b>.5f){U(&h,b,4);continue;}float a=atan2f(q.x,q.z);float d=sqrtf(q.x*q.x+q.z*q.z)-.62f+.05f*cosf(a*8)*0-ns(mul(p,2.4f))*.05f;float dr=q.y*1.1f;d+=ss(.46f,.5f,fabsf(adep(dr)-.5f))*.04f;d=smin(d,box(sub(q,v(0,.25f,0)),v(.82f,.3f,.82f))-.03f,.05f);d=smin(d,box(sub(q,v(0,5.1f,0)),v(.85f,.25f,.85f))-.04f,.25f);U(&h,d*.8f,4);}
+  float ar=8.6f-len(v(p.x*1.05f,(p.y-3.2f)*1.55f,0));ar-=ss(.44f,.5f,fabsf(adep(p.z/1.15f)-.5f))*.0f;ar+=rid(v(p.x*.9f,p.y*.9f,p.z*.9f),3)*.25f-.1f;float rb=fabsf(adep((p.z-3.4f)/4.6f+.5f)-.5f)*4.6f;ar=mn(ar,smax(ar-.42f,rb-.42f,.1f));U(&h,ar*.7f,5);float bw=19.5f-p.z;U(&h,bw-rid(mul(p,.8f),3)*.2f,5);}
+ for(int i=0;i<9;i++){V q=sub(p,CP[i]);float b=len(sub(q,v(0,1,0)))-1.55f;if(b>.5f){U(&h,b,6);continue;}q=ry(q,CR[i]);q=rz(q,.055f*sinf(A*TAU+i*.35f));q=rx(q,.05f*sinf(A*TAU*1+i*.35f+1));float d=robe(q,i*2.3f+1,.25f,0);
+  if(i==2){for(int s=-1;s<2;s+=2){V a=v(s*.20f,1.36f,0),e=v(s*.44f,1.62f,-.14f),w=v(s*.40f,2.14f,-.20f);d=smin(d,smin(cap(q,a,e,.10f,.11f),cap(q,e,w,.10f,.13f),.05f),.05f);d=mn(d,cap(q,w,add(w,v(-s*.05f,.13f,-.02f)),.04f,.02f));}V k0=v(-.30f,2.30f,-.24f),k1=v(.34f,2.33f,-.24f);d=mn(d,cap(q,k0,k1,.016f,.016f));}
+  else for(int s=-1;s<2;s+=2){V a=v(s*.21f,1.34f,-.02f),e=v(s*.29f,1.02f,-.16f),w=v(s*.05f,1.06f,-.36f);d=smin(d,smin(cap(q,a,e,.095f,.10f),cap(q,e,w,.10f,.115f),.06f),.05f);}
+  U(&h,d*.8f,6);}
+ // свічки на краю
+ for(int i=0;i<15;i++){float a=i/15.f*TAU+.13f,R=2.62f+(h1(i)-.5f)*.12f;V c=v(sinf(a)*R,.23f,9+cosf(a)*R);V q=sub(p,c);float b=len(q)-.4f;if(b>.3f){U(&h,b,7);continue;}float hh=.07f+h1(i+4)*.16f;U(&h,mn(cyl(sub(q,v(0,hh*.5f,0)),.035f,hh*.5f)-.012f,cyl(q,.07f,.012f)-.01f)*.8f,7);U(&h,ell(sub(q,v(0,hh+.055f,0)),v(.017f,.045f,.017f))*.8f,8);}
+ // той, кого принесли: клітка на ланцюзі над ямою
+ {V q=sub(p,v(.35f,3.05f,9.2f));{V z=v(q.x,q.y-3.8f,q.z);z=rz(z,.085f*sinf(A*TAU));q=v(z.x,z.y+3.8f,z.z);}float b=len(sub(q,v(0,.4f,0)))-1.1f;if(b>.5f)U(&h,b,9);else{float rr=sqrtf(q.x*q.x+q.z*q.z),a=atan2f(q.x,q.z)/TAU*9;float pr=.42f*(1-ss(.25f,.85f,q.y)*.85f);float br=len(v((adep(a)-.5f)*TAU/9*mx(rr,.05f),0,(rr-pr)))-.018f;float d=mx(br,mx(-.62f-q.y,q.y-.85f));d=mn(d,tor(sub(q,v(0,-.62f,0)),.42f,.028f));d=mn(d,tor(sub(q,v(0,.1f,0)),.42f,.02f));U(&h,d*.6f,9);
+   V m=v(q.x,q.y+.05f,q.z);float bd=smin(ell(sub(m,v(0,-.10f,0)),v(.16f,.32f,.13f)),ell(sub(m,v(.06f,.28f,-.05f)),v(.09f,.11f,.10f)),.05f);bd=smin(bd,cap(m,v(.05f,-.35f,-.05f),v(.12f,-1.0f,-.24f),.07f,.04f),.05f);bd=smin(bd,cap(m,v(-.15f,.08f,0),v(-.36f,-.55f,-.22f),.05f,.03f),.04f);U(&h,bd*.8f,10);}
+  float cy=(p.y-3.95f)/.16f;if(p.y>3.8f){int o=(int)floorf(cy)&1;V z=v(p.x-.35f-(6.85f-p.y)*.085f*sinf(A*TAU)*-1.f,(adep(cy)-.5f)*.16f,p.z-9.2f);if(o){float t=z.x;z.x=z.z;z.z=t;}float qx=sqrtf(z.x*z.x+z.y*z.y*.4f)-.045f;U(&h,(sqrtf(qx*qx+z.z*z.z)-.014f)*.6f,9);}}
+ return h;}
+static M mat(V p,V n,int id){M m={v(.1f,.1f,.1f),0,10,{0,0,0},0,0};float k=fbm(mul(p,2),4);if(id==1||id==2){m.a=mixv(v(.050f,.047f,.045f),v(.135f,.125f,.110f),cl(k*1.3f+.5f,0,1));float r=sqrtf(p.x*p.x+(p.z-9)*(p.z-9));float bl=ss(.10f,.35f,ns(v(p.x*1.3f,3,p.z*1.3f)))*ss(4.6f,2.6f,r);m.a=mixv(m.a,v(.050f,.010f,.007f),bl*.85f);m.sp=.25f+bl*.6f;m.gl=40;}if(id==3){m.a=v(.10f,.075f,.045f);m.e=mul(v(.72f,.60f,.12f),.9f*ss(-1.0f,-5.f,p.y));m.ep=1;}if(id==4||id==5)m.a=mixv(v(.045f,.042f,.040f),v(.125f,.115f,.10f),cl(k*1.4f+.45f,0,1));if(id==6){m.a=mul(v(.115f,.016f,.013f),.8f+k*.7f);m.sp=.04f;m.gl=8;}if(id==7)m.a=v(.36f,.30f,.20f),m.tr=.6f;if(id==8){m.e=v(14,7,2);m.ep=2;}if(id==9){m.a=v(.06f,.045f,.035f);m.sp=.5f;m.gl=25;}if(id==10)m.a=v(.17f,.125f,.10f);return m;}
+static V sky(V d){return v(0,0,0);}static float fog(V p){float r=sqrtf(p.x*p.x+(p.z-9)*(p.z-9));return .022f*(1+fbm(v(p.x*.6f,p.y*.8f,p.z*.6f),3)*1.3f)+.030f*expf(-r*r*.16f)*ss(6,0,p.y);}
+static void setup(void){for(int i=0;i<9;i++){float a=(i-.5f)/9*TAU+.58f+(h1(i)-.5f)*.12f,R=3.45f+(h1(i+7)-.5f)*.35f;CP[i]=v(sinf(a)*R,0,9+cosf(a)*R);CR[i]=-a+(h1(i+3)-.5f)*.3f;}
+ C.ro=v(1.7f,2.5f,.4f);C.ta=v(.25f,1.75f,9);C.fov=.86f;C.tmax=26;C.fogmax=20;C.giD=7;C.np=3;C.nl=8;C.steps=150;C.l[0]=(L){0,v(0,-1.4f,9),1.1f,mul(v(.78f,.64f,.15f),13),1,1.2f};C.l[1]=(L){0,v(0,7,17.5f),.5f,mul(v(.40f,.50f,.75f),17),0,.7f};for(int i=0;i<5;i++){float a=i/5.f*TAU+.5f;C.l[2+i]=(L){0,v(sinf(a)*2.62f,.52f,9+cosf(a)*2.62f),.06f,mul(v(1,.50f,.17f),.75f),2,.6f};}C.l[7]=(L){0,v(-4.6f,3.2f,1.6f),.2f,mul(v(1,.48f,.16f),3.2f),2,.4f};}

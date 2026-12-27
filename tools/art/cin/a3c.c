@@ -1,0 +1,20 @@
+// Гарячка пробує прорости в руці й засихає. T: 0 паросток пнеться, 1 засох і кришиться
+#include "cin.h"
+#include "flora.h"
+static float fing(V p,V a,V b,V c,V d,float r){float e=cap(p,a,b,r,r*.92f);e=smin(e,cap(p,b,c,r*.90f,r*.80f),.05f);e=smin(e,cap(p,c,d,r*.78f,r*.62f),.04f);return smin(e,len(sub(p,b))-r*1.03f,.05f);}
+static float hand(V p){float d=ell(rz(sub(p,v(0,0,0)),.02f),v(.62f,.20f,.52f));d=smin(d,ell(sub(p,v(.28f,.02f,.0f)),v(.42f,.19f,.44f)),.14f);d=smin(d,cap(p,v(.55f,.0f,.03f),v(1.35f,-.04f,.12f),.26f,.24f),.20f);
+ float w=.03f*sinf(A*TAU);d=smin(d,fing(p,v(-.48f,.02f,-.36f),v(-.90f,.10f+w,-.46f),v(-1.20f,.03f+w,-.52f),v(-1.42f,-.07f+w,-.55f),.105f),.09f);d=smin(d,fing(p,v(-.54f,.03f,-.12f),v(-1.02f,.12f,-.15f),v(-1.36f,.05f,-.17f),v(-1.60f,-.06f,-.18f),.110f),.09f);d=smin(d,fing(p,v(-.52f,.02f,.12f),v(-.98f,.10f-w,.16f),v(-1.30f,.02f-w,.19f),v(-1.52f,-.10f-w,.20f),.105f),.09f);d=smin(d,fing(p,v(-.45f,.0f,.34f),v(-.82f,.06f,.44f),v(-1.04f,-.03f,.50f),v(-1.20f,-.13f,.53f),.090f),.09f);d=smin(d,fing(p,v(.12f,-.04f,-.42f),v(-.16f,-.03f,-.78f),v(-.42f,-.06f,-.92f),v(-.62f,-.10f,-.98f),.115f),.11f);
+ // кісточки, жили
+ for(int i=0;i<4;i++){float z=-.36f+i*.235f;d=smin(d,cap(p,v(-.48f,.13f,z),v(.35f,.13f,z*.55f),.030f,.016f),.09f);}
+ return d-ns(mul(p,7))*.010f-fabsf(ns(mul(p,19)))*.004f;}
+static float gau(V p){V a=v(.80f,0,.05f),b=v(3.6f,-.25f,.60f);float t=dot(sub(p,a),norm(sub(b,a)));float d=cap(p,a,b,.33f,.50f);d=smax(d,-t+.02f,.03f);float s=t*2.6f;d-=.035f*(s-floorf(s))*ss(0,.2f,t);d=smin(d,tor(rz(sub(p,add(a,v(.06f,0,0))),PI/2),.33f,.04f),.03f);return d-ns(mul(p,6))*.012f;}
+static const float ST[6][4]={{-.05f,.14f,-.08f,1.f},{.24f,.17f,.14f,.72f},{-.34f,.15f,.10f,.60f},{.10f,.16f,-.30f,.55f},{-.62f,.13f,-.14f,.42f},{.42f,.18f,-.12f,.50f}};
+static H map(V p){H h={1e9,0};int o;U(&h,hand(p)*.8f,1);U(&h,gau(p)*.8f,2);float g=T<.5f?ss(0,.5f,T+.12f):1;float dr=ss(.45f,1,T);
+ for(int i=0;i<6;i++){float L=.95f*ST[i][3]*mix(.35f,1,g)*(1-.25f*dr);V a=v(ST[i][0],ST[i][1],ST[i][2]),d1=norm(v((h1(i)-.5f)*.9f,1,(h1(i+3)-.6f)*.7f));V m=add(a,mul(d1,L*.55f)),e=add(m,v((h1(i+5)-.5f)*.5f*L+dr*.28f*(i&1?1:-1),L*.5f*(1-1.35f*dr),(h1(i+7)-.5f)*.4f*L));V q=sub(p,m);if(len(q)-L*1.1f-.5f>.3f){U(&h,len(q)-L*1.1f-.5f,FL_VINE);continue;}float r=.036f*(1-.35f*dr);U(&h,(smin(cap(p,a,m,r*1.3f,r),cap(p,m,e,r,r*.6f),.03f)-ns(mul(p,15))*.008f*(1+dr))*.7f,dr>.3f?3:FL_VINE);
+  // корінці під шкірою
+  for(int k=0;k<3;k++){float an=h2(i,k)*TAU;V s=add(a,v(cosf(an)*.30f,-.03f,sinf(an)*.22f));U(&h,cap(p,a,s,.022f,.004f)*.8f,dr>.3f?3:FL_VINE);}
+  float R=.30f*ST[i][3]*mix(.45f,1,g)*(1-.45f*dr);V n=norm(add(mul(sub(e,m),1.f),v(0,-.35f*dr,-.12f)));V u=norm(cross(n,v(0,0,1.01f))),w=cross(u,n);V z=sub(p,e);float d=flow(v(dot(z,u),dot(z,n),dot(z,w)),R,g*(1-.95f*dr),5,i*1.1f,&o);U(&h,d,dr>.3f?(o==FL_CORE?3:4):o);}
+ return h;}
+static M mat(V p,V n,int id){M m={v(.1f,.1f,.1f),0,10,{0,0,0},0,0};if(flmat(p,n,id,&m))return m;float k=fbm(mul(p,6),4);if(id==1){m.a=mixv(v(.30f,.185f,.125f),v(.20f,.115f,.080f),ss(-.2f,.35f,k));float dr=ss(.45f,1,T);float v0=1e9;for(int i=0;i<6;i++)v0=mn(v0,len(sub(p,v(ST[i][0],ST[i][1],ST[i][2]))));float ve=ss(.80f,.93f,rid(v(p.x*3,2,p.z*3),4))*ss(.75f,.1f,v0);m.a=mixv(m.a,v(.12f,.03f,.02f),ss(.30f,.08f,v0)*.6f);m.e=mul(v(1.8f,.5f,.07f),ve*(1-dr)*ss(0,.4f,T+.1f));m.ep=1;m.sp=.25f;m.gl=16;m.tr=.12f;}if(id==2){m.a=mul(v(.085f,.060f,.042f),.7f+k*.8f);m.sp=.3f;m.gl=18;}if(id==3||id==4)m.a=mul(id==4?v(.13f,.085f,.055f):v(.075f,.055f,.042f),.7f+k*.8f);return m;}
+static V sky(V d){float s=expf(-powf((d.x+.25f)*2.f,2)-powf((d.y-.12f)*2.6f,2));return mul(v(.42f,.14f,.05f),(.18f+s)*(.55f+1.1f*(.3f+fbm(v(d.x*4,d.y*5,2),4))));}static float fog(V p){return .035f*(1+fbm(v(p.x*.8f,p.y*.8f,p.z*.8f),3)*1.4f);}
+static void setup(void){C.ro=v(-.25f,1.45f,-3.9f);C.ta=v(.02f,.32f,0);C.fov=.62f;C.tmax=14;C.fogmax=8;C.giD=3;C.np=2;C.eps=.0006f;C.nl=3;C.l[0]=(L){0,v(-2.8f,3.4f,2.0f),.35f,mul(v(1,.48f,.20f),13),0,.6f};C.l[1]=(L){0,v(2.6f,2.4f,-2.6f),.5f,mul(v(.55f,.62f,.80f),6.5f),0,.1f};C.l[2]=(L){0,v(-.05f,.62f,-.25f),.2f,mul(v(1,.42f,.09f),.55f*(1-ss(.4f,.9f,T))),1,.7f};FOGA=v(.012f,.006f,.004f);}

@@ -1,0 +1,14 @@
+// Сніг тане, на півдні щось червоне; на межі стоїть дух
+#include "cin.h"
+static float ter(float x,float z){return fbm(v(x*.11f,9,z*.11f),4)*1.1f+fbm(v(x*.8f,1,z*.8f),3)*.13f-.22f;}
+static V SP={-1.35f,0,5.0f};
+static H map(V p){H h={1e9,0};float t=ter(p.x,p.z);float sn=fbm(v(p.x*.35f,2,p.z*.35f),4);float cov=ss(-.06f,.14f,sn-.012f*p.z+.06f);U(&h,(p.y-t-cov*.13f)*.65f,cov>.35f?1:3);U(&h,(p.y+.13f-.008f*ns(v(p.x*3+A*3,1,p.z*6)))*.9f,2);
+ // далекі гори й сухі дерева
+ {float m=rid(v(p.x*.022f,3,p.z*.022f),4)*17-7.5f+mx(0,(p.z-95))*.05f;U(&h,(p.y-mx(-3,m*ss(55,88,p.z)))*.5f,4);}
+ for(int i=0;i<8;i++){float x=-9+i*3.1f+h1(i)*1.5f,z=13+h1(i+4)*17;if(fabsf(x-1.5f)<1.6f)x+=2.6f;float y0=ter(x,z)-.1f;V q=sub(p,v(x,y0,z));float b=len(sub(q,v(0,1.7f,0)))-2.5f;if(b>.5f){U(&h,b,5);continue;}float d=cap(q,v(0,-.2f,0),v(.15f,2.6f+h1(i),0),.13f,.05f);for(int k=0;k<5;k++){float y=1.0f+k*.38f,a=h2(i,k)*TAU;V s=v(.02f*k,y,0),e=add(s,v(cosf(a)*.8f,.55f,sinf(a)*.8f));d=smin(d,cap(q,s,e,.05f,.02f),.03f);d=mn(d,cap(q,e,add(e,v(cosf(a+.7f)*.4f,.35f,sinf(a+.7f)*.4f)),.02f,.005f));d=mn(d,cap(q,mixv(s,e,.6f),add(mixv(s,e,.6f),v(cosf(a-.9f)*.35f,.3f,sinf(a-.9f)*.35f)),.018f,.005f));}U(&h,(d-ns(mul(q,5))*.015f)*.8f,5);}
+ {V q=ry(sub(p,SP),2.3f+T*-1.75f);float b=len(sub(q,v(0,.9f,0)))-1.5f;if(b>.5f)U(&h,b,6);else{q.x+=.05f*sinf(q.y*4+A*TAU)*ss(1.1f,.1f,q.y);q.z-=.09f*ss(1.2f,.0f,q.y)*(1+.4f*sinf(A*TAU+q.x*5));V hp;float d=robe(q,3.3f,.4f,&hp);for(int s=-1;s<2;s+=2)d=smin(d,smin(cap(q,v(s*.21f,1.34f,0),v(s*.29f,1.0f,-.14f),.10f,.10f),cap(q,v(s*.29f,1.0f,-.14f),v(s*.04f,1.05f,-.34f),.10f,.12f),.06f),.05f);U(&h,d*.8f,6);V e=v(fabsf(hp.x),hp.y,hp.z);U(&h,(ell(sub(e,v(.043f,-.005f,-.118f)),v(.017f,.010f,.012f)))*.9f,7);}}
+ return h;}
+static M mat(V p,V n,int id){M m={v(.1f,.1f,.1f),0,10,{0,0,0},0,0};float k=fbm(mul(p,1.8f),4);if(id==1){m.a=mixv(v(.26f,.31f,.38f),v(.46f,.50f,.56f),ss(-.3f,.3f,k));m.sp=.4f;m.gl=40;}if(id==2){m.a=v(.012f,.016f,.022f);m.sp=1.5f;m.gl=350;}if(id==3)m.a=mixv(v(.045f,.038f,.030f),v(.105f,.085f,.055f),ss(-.3f,.3f,k)),m.sp=.4f,m.gl=30;if(id==4)m.a=v(.05f,.055f,.07f);if(id==5)m.a=v(.05f,.042f,.038f);if(id==6){m.a=v(.030f,.027f,.042f);m.sp=.06f;m.gl=8;}if(id==7){m.e=v(3.4f,4.4f,5.2f);m.ep=2;}return m;}
+static V SD;static V sky(V d){float h=mx(d.y,0);V c=mixv(v(.13f,.15f,.21f),v(.022f,.032f,.060f),ss(0,.5f,h));return mul(c,.7f+1.3f*(.22f+fbm(v(d.x*2.6f,d.y*9,6.1f),5)));}
+static float fog(V p){return .0030f*(1+fbm(v(p.x*.08f,p.y*.2f,p.z*.08f),3)*1.8f)+.012f*expf(-mx(p.y,0)*.8f)*ss(5,28,p.z);}
+static void setup(void){SP.y=ter(SP.x,SP.z)-.02f;C.ro=v(.35f,1.65f,.2f);C.ta=v(.55f,2.0f,12);C.fov=.80f;C.tmax=160;C.fogmax=85;C.giD=8;C.steps=160;C.np=3;C.nl=3;SD=norm(v(.16f,.035f,1));C.l[0]=(L){1,norm(v(-.6f,.75f,.25f)),.05f,v(.52f,.68f,1.0f),0,.6f};C.l[1]=(L){1,SD,.03f,v(1.5f,.15f,.09f),1,.28f};C.l[2]=(L){0,v(9,-1.0f,72),2.f,mul(v(1,.09f,.05f),900),1,.35f};FOGA=v(.014f,.018f,.028f);}
