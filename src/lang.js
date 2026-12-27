@@ -1838,7 +1838,16 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Тут поки порожньо. Самоцвіти дає лише дух.|Nothing here yet. Only the spirit gives gems.
 Вставити|Insert
 Забрати|Take
-Усі самоцвіти в кільці стали сильніші|All gems in the ring have become stronger
+Усі твої самоцвіти вже найсильніші|All your gems are already at their strongest
+Обери дарунок духа|Choose the spirit’s gift
+Посилити самоцвіт|Strengthen a gem
+Посилити свій|Strengthen yours
+Взяти новий|Take a new one
+Посилити до|Strengthen to
+Камінь лишиться на своєму місці, але стане сильнішим.|The stone stays where it is but grows stronger.
+Натисни на самоцвіт, щоб побачити, яким він стане.|Click a gem to see what it will become.
+Самоцвіт став сильнішим|The gem has grown stronger
+Сила самоцвіту|Gem power
 Портал у ліс відкрито. Він за спиною духа.|The portal to the forest is open. It is behind the spirit.
 Під час бою кільце не міняють|You cannot change the ring during a fight
 Вихід у ліс|Exit to the forest

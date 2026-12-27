@@ -174,7 +174,7 @@ const msT=msg;msg=function(t,p,bs){if(!tcOn())return msT(t,p,bs);if(t=='Керу
  if(t=='Пауза')bs=bs.filter(b=>!/^Ліва кнопка/.test(b[0])&&!(tcFs()&&/повн|весь екран/.test(b[0]))).map(b=>!canFs&&b[0]=='На весь екран'?[b[0],how]:b);msT(t,p,bs);if(t=='Пауза')$('mb').children[0].after(...aimUi(()=>{show('play');pause();$('mp').textContent=capF(AIMT[OPT.aim])}))};
 /* --- перстень: на кнопці сам самоцвіт, над нею слово, що з нею зараз; перший раз підказка поруч --- */
 const F_=mk('tcf','button','<b>Сила персня</b><i></i><span>Торкнись самоцвіту, коли він світиться. Силу дають удари по ворогах.</span>');F_.hidden=true;F_.onclick=()=>{store('gc_tcf',1);TC.tf=1;F_.hidden=true};B.append(F_);TC.tf=load('gc_tcf');let dsK='',dsP=0;
-{const h=hud;hud=function(dt){h(dt);if(mode!='play'||!P||DEMO)return;const p=S.p,e=$('ds'),i=p.eq.ds;if(e.k&&e.tk!==e.k&&p.rg){e.tk=e.k;dsK='';if(i)e.children[0].src=dsIcon(i.ds,1);const u=document.createElement('u');u.innerHTML='<b>Перстень</b> <span></span>';e.append(u,document.createElement('s'))}
+{const h=hud;hud=function(dt){h(dt);if(mode!='play'||!P||DEMO)return;const p=S.p,e=$('ds'),i=p.eq.ds;if(e.k&&e.tk!==e.k&&p.rg){e.tk=e.k;dsK='';if(i)e.children[0].src=dsIcon(i.ds,1,i.t);const u=document.createElement('u');u.innerHTML='<b>Перстень</b> <span></span>';e.append(u,document.createElement('s'))}
  const u=e.querySelector('u');if(!u)return;const n=i?Math.min(100,(P.de||0)/DSP[i.ds].co*100|0):-1,k=n+'';if(k!=dsK){dsK=k;u.lastChild.textContent=n<0?'порожній':n>99?'готовий':n+'%';if(n<0)e.classList.remove('rdy')}
  if(i&&P.dsx!==dsP){if(dsP!==0&&P.dsx>T&&!TC.tf){TC.tf=1;store('gc_tcf',1)}dsP=P.dsx}
  const w=!!i&&!TC.tf&&tcOn()&&!P.esc&&!FZ();if(F_.hidden==w){F_.hidden=!w;if(w)F_.children[1].textContent=DSP[i.ds].n}}}

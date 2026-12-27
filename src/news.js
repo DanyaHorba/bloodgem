@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":90,"t":"2026-12-27T20:12:27Z","g":[["Самоцвіти Відчаю тепер можна посилювати", "Gems of Despair can now be strengthened"]],"l":[
+ ["Після боса дух дає вибір: посилити свій самоцвіт прямо в кільці або взяти новий", "After a boss the spirit lets you choose: strengthen your gem right in the ring or take a new one"],
+ ["Усі самоцвіти Відчаю намальовано заново: з кожним із п’яти ступенів грубий уламок стає чистим ограненим каменем", "All Gems of Despair are redrawn: with each of the five grades a rough shard becomes a clean cut stone"]]},
 {"n":89,"t":"2026-12-27T20:07:19Z","l":[
  ["Нова міні-карта: рухається разом із героєм кожного кадру, а не ривками п’ять разів на секунду", "A new minimap: it moves with the hero every frame instead of jumping five times a second"],
  ["Міні-карта без рамки: світлі контури стін, свій колір у кожному акті, нові значки, а відкрита земля проявляється хвилею", "The minimap has no frame: glowing wall outlines, its own color in every act, new icons, and new ground is revealed in a wave"],

@@ -20,6 +20,7 @@ exports.load=function(src,o={}){o={LS:exports.LS,...o};const W=o.W||1280,H=o.H||
  Object.defineProperty(w,'performance',{value:{now:()=>w.__sim*1000},configurable:true,writable:true});Object.defineProperty(w.document,'fonts',{value:{load:()=>({then(){}}),ready:{then(){}}},configurable:true});
  for(const k in(o.LS||{}))w.localStorage.setItem(k,o.LS[k]);
  const run=(c,n)=>new vm.Script(c,{filename:n||'x'}).runInContext(w);
+ for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))try{run(m[1],'index.html')}catch(e){errs.push('index.html: '+e.message)}  // оболонка телефону
  for(const s of scripts)if(fs.existsSync(src+'/'+s))try{run(fs.readFileSync(src+'/'+s,'utf8'),s)}catch(e){errs.push(s+': '+e.message+' '+(e.stack||'').split('\n').slice(0,3).join('|'))}
  const tick=()=>{const l=w.__to;w.__to=[];for(const q of l)if(q[0]<=w.__sim)try{q[1]()}catch(e){errs.push('to '+e.message)}else w.__to.push(q)};
  return{w,run,errs,tick,back,NC,async boss(only){for(const f of fs.readdirSync(src+'/boss'))if(!only||only.includes(f))try{run(fs.readFileSync(src+'/boss/'+f,'utf8'),f)}catch(e){errs.push(f+' '+e.message)}await Promise.all(pend);await Promise.all(pend)}}};

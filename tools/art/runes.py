@@ -1,5 +1,4 @@
 # Руни Відчаю: уламок каменю з вирізаним знаком, що світиться зсередини.
-#   python3 tools/art/runes.py [аркуш.png]   пише boss/gem.js (ряд: герой, колонка: самоцвіт, порядок як у GPO)
 # Форма й порода каменю від героя, знак і колір від самоцвіту. Знаки свої: ламані риски на сітці 16x20, 'o x,y,r' коло, '.x,y' крапка.
 import sys,re,base64,io,math,pathlib
 import numpy as np
@@ -71,9 +70,4 @@ def colors():
     for k in G:
         m=re.search(r'\n '+k+r":\{n:'[^']*',g:'\w+',c:'(#\w+)'",s)or re.search(r'\["'+k+r'","\w+","[^"]*","\w+","(#\w+)"',s);C[k]=tuple(int(m[1][i:i+2],16)for i in(1,3,5))
     return C
-if __name__=='__main__':
-    C=colors();im=Image.new('RGBA',(7*N,8*N))
-    for y,(c,l)in enumerate(ROW.items()):
-        for x,k in enumerate(l.split()):im.paste(rune(k,c,C[k],x),(x*N,y*N))
-    if len(sys.argv)>1:b=Image.new('RGBA',im.size,(26,22,24,255));b.alpha_composite(im);b.convert('RGB').save(sys.argv[1])
-    f=io.BytesIO();im.save(f,'WEBP',lossless=False,quality=90,alpha_quality=100,method=6);(R/'boss/gem.js').write_text("gmLoad('data:image/webp;base64,"+base64.b64encode(f.getvalue()).decode()+"')\n");print(len(f.getvalue()))
+# Сам каменів у гру вже не пише: ограновані самоцвіти малює gems.py, а звідси бере обриси (SH), знаки (G) й кольори.

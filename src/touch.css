@@ -78,6 +78,8 @@ html{-webkit-text-size-adjust:none;text-size-adjust:none}
 /* вибір самоцвіту: усе й кнопка мають стати в 540 пікселів */
 .tc #feat.gsx{padding:4px 14px}.tc #feat.gsx h2{font-size:26px}.tc #feat.gsx>p{font-size:16px;margin:0 0 4px!important}.tc #feat.gsx .gty button{padding:4px 10px!important}.tc #feat.gsx .gty small{min-height:28px}.tc #feat.gsx .gls{margin-top:14px}.tc #feat.gsx .gls img{width:76px!important;height:76px!important}.tc #feat.gsx .gls button::before{top:38px}.tc #feat.gsx .gls button::after{top:74px}.tc #feat.gsx .gls .on{transform:translateY(-4px) scale(1.12)}
 .tc #feat.gsx #fdm{min-height:150px!important}.tc #feat.gsx .gsd #dmc{width:240px;margin:4px 0 0}.tc #feat.gsx #fok{position:sticky;bottom:4px;margin-top:4px;flex:none;z-index:3}
+/* посилення самоцвіту */
+.tc #feat.gsx .gtb{margin-bottom:4px}.tc #feat.gsx .gtb button{padding:9px 24px!important;font-size:19px;min-height:42px}.tc #feat.gsx:has(.gtb):has(.gty)>p{display:none}.tc #feat.gsx:has(.gtb):has(.gty) .gls{margin-top:6px}.tc #feat.gsx:has(.gtb):has(.gty) .gls img{width:60px!important;height:60px!important}.tc #feat.gsx:has(.gtb):has(.gty) .gls b{white-space:nowrap}.tc #feat.gsx:has(.gtb):has(.gty) .gty span{display:none}.tc #feat.gsx .gsu{grid-template-columns:76px 28px 76px minmax(240px,420px)}.tc #feat.gsx .gsu img{width:76px;height:76px}.tc #feat.gsx .gsu p,.tc #feat.gsx .gsu small{font-size:16px;margin-bottom:2px}.tc #feat.gsx .gls.many{max-height:200px;margin-top:4px;touch-action:pan-y}.tc #feat.gsx .gls.many img{width:52px!important;height:52px!important}
 /* натиснута кнопка */
 .tc #mn button.dn,#tcx.dn{filter:brightness(1.45);translate:0 1px}
 .aimb{box-shadow:inset 0 0 0 2px #c9a030,0 0 0 2px #000!important;color:#ffe9a0}
