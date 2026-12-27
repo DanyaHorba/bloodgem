@@ -4771,9 +4771,9 @@ Safari не вміє розгортати гру на весь екран, ал�
 Приціл: ручний|Aim: manual
 Приціл|Aim
 сам: гра цілить у найближчого ворога|auto: the game aims at the nearest enemy
-ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Поверни палець на середину, щоб передумати|manual: drag a button toward the enemy and let go. The big button strikes while you drag. Bring the finger back to the middle to cancel
+ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Без потягу герой б’є туди, куди дивиться|manual: drag a button toward the enemy and let go. The big button strikes while you drag. Without dragging the hero strikes straight ahead
 Приціл сам: гра цілить у найближчого ворога.|Aim is automatic: the game targets the nearest enemy.
-Приціл ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Поверни палець на середину, щоб передумати.|Aim is manual: drag a button toward the enemy and let go. The big button strikes while you drag. Bring the finger back to the middle to cancel.
+Приціл ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Без потягу герой б’є туди, куди дивиться.|Aim is manual: drag a button toward the enemy and let go. The big button strikes while you drag. Without dragging the hero strikes straight ahead.
 Кнопка з самоцвітом|The gem button
 сила персня: бий ворогів, доки не засвітиться, і тисни|the power of the ring: strike enemies until it glows, then press
 Сила персня|Power of the ring
@@ -11505,12 +11505,13 @@ addEventListener('popstate',()=>{if(mode=='play')pause();else if(P&&(mode=='pan'
 const QS=['q0','q1','q2','q3','q4'],BTQ='#sl,#sr,#q .sk,#ds,#p1,#p2,#tcr,#tcg',key={ds:'KeyF',p1:'Digit1',p2:'Digit2',tcr:'Space',tcg:'KeyG'},keyOf=id=>key[id]||(id[0]=='q'?QK[+id[1]]:'');
 const skOf=id=>id=='sl'?S.p.b.l:id=='sr'?S.p.b.r:id[0]=='q'?S.p.b.q[+id[1]]:null,inPlay=()=>mode=='play'&&P&&!NZ_z&&$('pick').hidden;
 // приціл: OPT.aim 0 гра сама бере найближчого ворога, 1 гравець тягне кнопку в бік удару. Велика кнопка б'є, поки тягнеш, уміння летить, коли відпустиш;
-// просто натиснув, то й тут найближчий; повернув палець на середину кнопки, то передумав.
+// просто натиснув, то б'є туди, куди дивиться герой: у ручному прицілі гра ворогів не шукає зовсім; повернув палець на середину кнопки, то передумав.
 OPT.aim=load('gc_aim')===1?1:0;const AW=['nova','buff','aura','whirl'],RNG_=Object.keys(SKL).find(k=>SKL[k].k=='bolt'),idA=id=>!id?'atk':id=='ds'?RNG_:skOf(id)||'atk',kndA=id=>{const i=idA(id);return i=='atk'?isMel(null)?'melee':'bolt':SKL[i].k};
 const pull=b=>{const l=Math.hypot(b.dx,b.dy);return l>26?[b.dx/l,b.dy/l,Math.min(1,l/95)]:null};
 // точка на землі в той бік: ближній бій на довжину удару, стріли на всю дальність, а місце для дощу чи стрибка міряє палець
 function spotA(v,id){const[a,b,,,k]=gpFace(),n=kndA(id),w=Math.hypot(v[0]/32+v[1]/16,v[1]/16-v[0]/32)*1.0,R=n=='melee'?reach()*.9:['bolt','orb','chain','charge'].includes(n)?8:1.2+v[2]*6.3,r=R/w*k;return[a+v[0]*r,b+v[1]*r,a,b,r]}
-function aim(){let a=null,h=null;for(const b of TC.bt.values()){if(b.id=='tcg'||b.id=='tcr'||b.id[0]=='p')continue;if(b.ch)h=b;else if(!a||b.t>a.t)a=b}const z=TC.sh,on=z||a,v=OPT.aim&&on?z?z.v:pull(a):null;TC.dir=v;
+const faceA=()=>{const f=gpFace();return[f[2],f[3],.5]};
+function aim(){let a=null,h=null;for(const b of TC.bt.values()){if(b.id=='tcg'||b.id=='tcr'||b.id[0]=='p')continue;if(b.ch)h=b;else if(!a||b.t>a.t)a=b}const z=TC.sh,on=z||a,v=OPT.aim&&on?(z?z.v:pull(a))||faceA():null;TC.dir=v;
  if(v){const q=spotA(v,on.id);gpG=null;gpR.hidden=true;In.mx=q[0];In.my=q[1]}else gpAim(0,0,idA(on&&on.id));
  const s=h||!z&&a,u=OPT.aim&&s&&pull(s);arrow(u&&spotA(u,s.id))}
 // стрілка від героя: куди полетить
@@ -11610,7 +11611,7 @@ $('mm').addEventListener('click',()=>{if(mode=='play')openMap()});$('obq').addEv
 /* --- керування: що де на екрані --- */
 const HLP=[['Лівий палець','ходити: торкнись ліворуч і тягни'],['Велика кнопка','звичайний удар, утримуй'],['Кнопки довкола','вміння, які ти поставив'],['Приціл','сам: гра бере найближчого ворога'],['Чобіт','перекат крізь ворогів, три поспіль'],['Кнопка з самоцвітом','сила персня: бий ворогів, доки не засвітиться, і тисни'],['Фляги','здоров’я й мана'],['Дотик','підняти річ, заговорити, відчинити'],['Мапа вгорі','велика мапа з телепортами'],['Завдання вгорі','журнал']];
 // вибір прицілу: у паузі, поруч із «Грати далі», і в «Керуванні»
-const AIMT=['сам: гра цілить у найближчого ворога','ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Поверни палець на середину, щоб передумати'],aimB=f=>['Приціл: '+(OPT.aim?'ручний':'сам'),()=>{OPT.aim=OPT.aim?0:1;store('gc_aim',OPT.aim);f()}];
+const AIMT=['сам: гра цілить у найближчого ворога','ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Без потягу герой б’є туди, куди дивиться'],aimB=f=>['Приціл: '+(OPT.aim?'ручний':'сам'),()=>{OPT.aim=OPT.aim?0:1;store('gc_aim',OPT.aim);f()}];
 const msT=msg;msg=function(t,p,bs){if(!tcOn())return msT(t,p,bs);if(t=='Керування'&&p==HELP){msT(t,'',[...bs,aimB(()=>msg(t,p,bs))]);$('mp').innerHTML='<span class="tch">'+HLP.map(([a,b])=>[a,a=='Приціл'?AIMT[OPT.aim]:b]).map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')+'</span>';return}
  if(t=='Пауза')bs=bs.filter(b=>!/^Ліва кнопка/.test(b[0])&&!(tcFs()&&/повн|весь екран/.test(b[0]))).map(b=>!canFs&&b[0]=='На весь екран'?[b[0],how]:b);msT(t,p,bs);if(t=='Пауза'){const[n,f]=aimB(()=>{show('play');pause();$('mp').textContent='Приціл '+AIMT[OPT.aim]+'.'}),b=document.createElement('button');b.className='aimb';b.textContent=n;b.onclick=()=>{SN.ui();f()};$('mb').children[0].after(b)}};
 /* --- перстень: на кнопці сам самоцвіт, над нею слово, що з нею зараз; перший раз підказка поруч --- */
