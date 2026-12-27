@@ -194,6 +194,7 @@ button:active{transform:translateY(2px)}.pot.gu{animation:ptG .4s}@keyframes ptG
 /* викрадення: наближення, чорні смуги, без панелей */
 body>canvas#c,body>canvas#t,body>canvas{transition:transform 2.4s cubic-bezier(.4,0,.3,1);transform-origin:50% 24%}body.kd>canvas{transform:scale(1.55)}body.kt>canvas{transition:none}
 body.kd #hudw,body.kt #hudw{opacity:0;transition:opacity .5s;pointer-events:none}body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#000;z-index:20;transition:height .7s;pointer-events:none}body::before{top:0}body::after{bottom:0}body.kd::before,body.kd::after,body.kt::before,body.kt::after{height:10vh}
+body.fe #hudw{opacity:0;transition:opacity .5s;pointer-events:none}body.fe::before,body.fe::after{height:7vh}#fesk{display:none;position:fixed;right:16px;top:12px;z-index:22}body.fe #fesk{display:block}
 
 /* завдання під мінімапою */
 #obt{display:none}#ob{width:290px}#oba{font-size:19px;color:#e8d8b0;padding-bottom:5px;border-bottom:2px solid #6a5c3e;margin-bottom:7px}

@@ -4049,7 +4049,6 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Закрий. І подивися, що на мені трималося.|Close me. And see what was hanging on me.
 Залізо сиплеться, як пісок. І я теж.|The iron is running like sand. And so am I.
 Ти знав?|Did you know?
-Лишитися біля вогню|Stay by the fire
 Дім|Home
 Розлом|Rift
 Фінал: картини|Ending: pictures
@@ -4206,18 +4205,26 @@ Safari не вміє розгортати гру на весь екран, ал�
 Потім відкривай гру тією іконкою. Герої там свої: щоб перенести їх, увійди в той самий акаунт у хмарі.|Then open the game from that icon. It keeps its own heroes: to bring yours over, sign in to the same cloud account.
 Цей браузер не вміє розгортати гру.|This browser cannot show the game full screen.
 Мертвий. А світ розлазиться на шматки. Увесь.|He is. And the world is peeling apart. All of it.
-Глянути вниз|Look down
-Відкривай! Додому, зараз же!|Open it! Home, right now!
-Короля вбито. Він лежить посеред неба й більше не встане.|The king is slain. He lies in the middle of the sky and will not rise again.
-Але від його тіла пішли тріщини. Вони вже в таборі, під вогнем, з якого все почалося.|But cracks ran out from his body. They have reached the camp, under the fire where it all began.
-Північ, ліс, пустеля. Уся твоя дорога сиплеться вниз.|The north, the forest, the desert. The whole road behind you is falling.
+Відкривай. Додому, зараз же!|Open it. Home, right now!
+Короля вбито. Тоді здавалося, що це перемога.|The king was slain. Back then it felt like victory.
+Але від його тіла пішли тріщини. Крізь табір, крізь вогонь, з якого все почалося.|But cracks ran out from his body. Through the camp, through the fire where it all began.
+Північ, ліс, пустеля. Уся дорога посипалася вниз.|The north, the forest, the desert. The whole road came crumbling down.
 Короля вбито. Але світ уже не спасти.|The king is slain. But the world can no longer be saved.
+Світу більше немає. І тих, хто тримав його до останнього, теж.|The world is no more. Nor are those who held on to it until the very end.
+Подивитися кінець ще раз|Watch the ending again
+Фінал: падіння|Ending: the fall
+Ні. Тільки не зараз. Він тріскає!|No. Not now. It is cracking!
+Портал! Хоч кудись!|A portal! To anywhere!
+Нікуди ж... Пробую!|There is nowhere... I am trying!
+Ще трохи!|Almost there!
+Не встигли.|Too late.
+Я міг би злетіти. Та вже нікуди.|I could fly away. But there is nowhere left to go.
+Тепер справді тихо.|Now it is truly quiet.
 Фінал: безодня|Ending: abyss
 Фінал: острів|Ending: island
 Останній острів|The last island
 Стати на печать (G)|Step on the seal (G)
 Поставити бар’єр (G)|Raise the barrier (G)
-Вогнище (G)|Campfire (G)
 Дім! Де всі?|Home! Where is everyone?
 За вогнище! Біжи! Мені треба кілька вдихів!|Past the campfire! Run! I need a few breaths!
 Зараз! Воно падає!|Now! It is falling!
@@ -4245,11 +4252,6 @@ Safari не вміє розгортати гру на весь екран, ал�
 Лишаймося.|Let us stay.
 Лишитися|Stay
 За тих, хто був.|To those who were.
-Бар’єр стоїть. Я рахую кожну тріщину.|The barrier stands. I count every crack.
-П’ять тисяч років я був сам. Утрьох краще.|I was alone for five thousand years. Three is better.
-Он там був ліс. Я його пам’ятаю.|There was a forest over there. I remember it.
-Спи, якщо хочеш. Я посторожу.|Sleep if you want. I will keep watch.
-Світу більше немає. Є острів, вогонь і троє біля нього.|The world is no more. There is an island, a fire and three of us beside it.
 Біжи до духа|Run to the spirit
 Стань на печать|Step on the seal
 Постав бар’єр|Raise the barrier
