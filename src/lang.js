@@ -4247,7 +4247,8 @@ Safari не вміє розгортати гру на весь екран, ал�
 Другий мій!|The second one is mine!
 Бар’єр|Barrier
 Печать|Seal
-Вогнище|Campfire`;
+Вогнище|Campfire
+Порталам більше нікуди вести|Portals have nowhere left to lead`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}

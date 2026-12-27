@@ -161,3 +161,4 @@ const qtFz=qText;qText=function(){return fzOn()?fzQ():qtFz()};const qkFz=qTrack;
 const glFz=goal_,fzGoal=()=>{if(JG)return JG.st<2?JG.o:null;const f=FZ();return f==1?{x:FZG_[0],y:FZG_[1]}:f==2?FZO[4]?null:M.obj.find(o=>o.k=='fzo'):FZO[0]?null:M.obj.find(o=>o.k=='fzo'&&!o.i)};
 goal_=function(){if(!fzOn()||!P||!M)return glFz();const G=fzGoal(),w=FZ()<3&&M.fzw;return G&&w&&Math.hypot(w.x-G.x,w.y-G.y)>2.9?w:G};
 const mwFz=mWant;mWant=function(){return fzOn()&&P&&!['menu','sel','cine','pc'].includes(mode)?FZ()==1?'doom':'fin':mwFz()};
+const ptFz=portal;portal=function(){if(fzOn()&&!JG&&mode=='play'){need1('Порталам більше нікуди вести');return}return ptFz()};
