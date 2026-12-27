@@ -9475,24 +9475,28 @@ onmessage=e=>{const q=e.data;if(q.rn)RN=q.rn;else if(q.g)M=q;else{richPix(new Ui
  const c=clamp((navigator.hardwareConcurrency||4)-2,1,3);for(let i=0;i<c;i++){const w=new Worker(u);w.onerror=rwOff;w.onmessage=e=>{w.q--;const j=RW.j.get(e.data.id);if(!j)return;RW.j.delete(j.id);j.I=new ImageData(new Uint8ClampedArray(e.data.b),256,130);RW.dn.push(j)};w.q=0;w.postMessage({rn:rnT()});RW.w.push(w)}}catch(e){rwOff()}}
 function rwOff(){if(RW.k!=1)return;RW.k=2;for(const w of RW.w||[])w.terminate();RW.w=[];for(const j of RW.j.values()){j.I=j.r.o.getContext('2d').getImageData(0,0,256,130);j.y=0;RW.sl.push(j)}RW.j.clear()}
 // попросити шматок: r основа, яку видно одразу; swap, коли стара земля лишається на екрані, поки нова не готова
-function flAsk(cx,cy,n,t,swap){const r=flBase(cx,cy,n,t),k=cy*32+cx;if(!r.raw){if(swap){FLC.c.set(k,r);FGR.k=0}return r}const j={id:++RW.id,F:FLC,M,k,cx,cy,n,t,r,swap};(FLC.j||(FLC.j=new Map())).set(k,j.id);const I=r.o.getContext('2d').getImageData(0,0,256,130);
+function flAsk(cx,cy,n,t,swap){const r=flBase(cx,cy,n,t),k=cy*32+cx;if(!r.raw){if(swap){FLC.c.set(k,r);fgSwap(FLC,k)}return r}const j={id:++RW.id,F:FLC,M,k,cx,cy,n,t,r,swap};(FLC.j||(FLC.j=new Map())).set(k,j.id);const I=r.o.getContext('2d').getImageData(0,0,256,130);
  if(RW.k==1){let w=RW.w[0];for(const q of RW.w)if(q.q<w.q)w=q;if(w.m!==M||w.v!==(M.rv|0)){w.m=M;w.v=M.rv|0;w.postMessage({g:M.g,wl:M.wl,lz:M.lz,vd:M.vd})}w.q++;RW.j.set(j.id,j);w.postMessage({id:j.id,cx,cy,n,b:I.data.buffer},[I.data.buffer])}else{j.I=I;j.y=0;RW.sl.push(j)}return r}
-function rwPut(j){const F=j.F,c=F.c.get(j.k);if(F.j.get(j.k)!==j.id||!c||!j.swap&&c!==j.r)return 0;if(j.M!==M){if(!j.swap)F.c.delete(j.k);return 0}F.j.delete(j.k);flDone(j.r,j.I,j.cx,j.cy,j.n,j.t);j.r.u=RW.u;if(j.swap){F.c.set(j.k,j.r);if(FGR.F===F)FGR.k=0}else fgAdd(F,j.k,j.r);return 1}
+function rwPut(j){const F=j.F,c=F.c.get(j.k);if(F.j.get(j.k)!==j.id)return 0;F.j.delete(j.k);if(!c||!j.swap&&c!==j.r)return 0;if(j.M!==M){if(!j.swap)F.c.delete(j.k);return 0}flDone(j.r,j.I,j.cx,j.cy,j.n,j.t);j.r.u=RW.u;if(j.swap){F.c.set(j.k,j.r);fgSwap(F,j.k)}else fgAdd(F,j.k,j.r);return 1}
 // показ уміння в підказці й сама гра тримають кожен свою землю
 const RFC=new WeakMap(),flcStale=(x,y,r)=>{M.rv=(M.rv|0)+1;if(FLC.m!==M)return;const st=FLC.st||(FLC.st=new Set());for(const k of FLC.c.keys()){const cx=(k&31)*8+4,cy=(k>>5)*8+4;if(x==null||Math.abs(cx-x)<r+8&&Math.abs(cy-y)<r+8)st.add(k)}};
 // уся видима земля лежить одним великим полотном із запасом по краях: кадр кладе його один раз замість пів сотні шматків
 const FGR={c:null,x:null,m:null,F:null,ox:0,oy:0,w:0,h:0,k:0,mx:112,my:72};
-const fgPut=(k,f)=>{const cx=k&31,cy=k>>5,a=(cx-cy)*128-128-FGR.ox,b=(cx+cy)*64-FGR.oy;if(f.o&&b<FGR.h&&b>-130&&a<FGR.w&&a>-256)FGR.x.drawImage(f.o,a,b)},fgAdd=(F,k,f)=>{if(FGR.F===F&&FGR.k)fgPut(k,f)};
+const fgPut=(k,f)=>{const cx=k&31,cy=k>>5,a=(cx-cy)*128-128-FGR.ox,b=(cx+cy)*64-FGR.oy;if(f.o&&b<FGR.h&&b>-130&&a<FGR.w&&a>-256)FGR.x.drawImage(f.o,a,b)},fgAdd=(F,k,f)=>{if(FGR.F===F&&FGR.k)fgPut(k,f)},
+// змінився один шматок: на полотні оновлюється лише його прямокутник із сусідами, а не вся земля
+fgSwap=(F,k)=>{if(FGR.F!==F||!FGR.k)return;const cx=k&31,cy=k>>5,a=(cx-cy)*128-128-FGR.ox,b=(cx+cy)*64-FGR.oy,x=FGR.x;if(b>=FGR.h||b<=-130||a>=FGR.w||a<=-256)return;x.save();x.beginPath();x.rect(a,b,256,130);x.clip();if(FGR.op){x.fillStyle=FGR.op;x.fillRect(a,b,256,130)}else x.clearRect(a,b,256,130);for(const[q,f]of F.c){const u=q&31,v=q>>5;if(Math.abs(u-v-cx+cy)<2&&Math.abs(u+v-cx-cy)<3)fgPut(q,f)}x.restore()};
 function fgDraw(){const w=LW+FGR.mx*2,h=LH+FGR.my*2;const op=GF.l&&!DEMO?TH[S.tw==8?20:S.tw==7?(S.a.n>11?M.n:S.a.n>2?S.a.n:0):S.tw>2&&S.tw!=5?1:S.a.n>11?M.n:S.a.n].bg:'';if(!FGR.k||FGR.op!==op||FGR.F!==FLC||FGR.w!=w||FGR.h!=h||cam[0]<FGR.ox||cam[1]<FGR.oy||cam[0]>FGR.ox+FGR.mx*2||cam[1]>FGR.oy+FGR.my*2){if(!FGR.c||FGR.w!=w||FGR.h!=h||!FGR.op!=!op){FGR.c=cnv(w,h);FGR.x=FGR.c.getContext('2d',{willReadFrequently:!GPU_,alpha:!op});FGR.w=w;FGR.h=h}else FGR.x.clearRect(0,0,w,h);FGR.op=op;if(op){FGR.x.fillStyle=op;FGR.x.fillRect(0,0,w,h)}FGR.F=FLC;FGR.ox=cam[0]-FGR.mx;FGR.oy=cam[1]-FGR.my;FGR.k=1;for(const[k,f]of FLC.c)fgPut(k,f)}g.drawImage(FGR.c,cam[0]-FGR.ox,cam[1]-FGR.oy,LW,LH,0,0,LW,LH)}
 const flWet=W=>{for(let i=0;i<W.length;i+=2){const x=W[i],y=W[i+1],p=(x-y)*16-cam[0]-16,q_=(x+y)*8-cam[1];if(p<-32||p>LW||q_<-16||q_>LH)continue;const z=(T*.35+hash(x,y))%1;g.globalAlpha=Math.sin(z*PI)*.5;g.fillStyle='#a8dce8';g.fillRect(p+6+hash(x,y+3)*16+z*5|0,q_+5+hash(x+5,y)*6|0,4,1)}g.globalAlpha=1};
+// скільки шматків можна переробляти водночас: слабкий комп'ютер не набирає черги, яку не встигне зробити
+const fcMx=()=>RW.k==1?(RW.w||[]).length*2:RW.k==2?2:99;
 const flR=floorDraw;floorDraw=function(n,t,L){flR(n,t,L);if(!DEMO&&RW.k)fqTick();if(FLC.m!==M){const o=RFC.get(M);FLC=o&&o.m===M?o:{m:M,c:new Map()};RFC.set(M,FLC)}
- if(RW.k==1&&!RW.w&&!DEMO)rwInit();const now=DEMO||!RW.k,K=Math.ceil(N/8),u=++RW.u,C=FLC.c,nw=!now&&!RW.seen.has(M);let raw=0,ask=0;const WT=[];
+ if(RW.k==1&&!RW.w&&!DEMO)rwInit();const now=DEMO||!RW.k,K=Math.ceil(N/8),u=++RW.u,C=FLC.c,nw=!now&&!RW.seen.has(M);let raw=0,ask=0;const WT=[],lt=performance.now();/* старі шматки оновлюються потроху; якщо кадри вже довгі, то по одному */let re=lt-(RW.lt||0)>24?2:0;RW.lt=lt;
  if(!now){if(nw)RW.seen.add(M);
   // готові шматки: один-два за кадр, а поки екран ще темний, більше
   const e=performance.now()+(RW.fd?7:1.2);let q=0;while(RW.dn.length&&(!q||performance.now()<e))q+=rwPut(RW.dn.shift());
   for(let z=RW.fd?5:1;z>0&&RW.sl.length;z--){const j=RW.sl[0];richPix(j.I.data,j.cx,j.cy,j.n,j.y,Math.min(130,j.y+26));if((j.y+=26)>=130){RW.sl.shift();rwPut(j)}}}
  for(let cy=0;cy<K;cy++)for(let cx=0;cx<K;cx++){const a=(cx-cy)*128-cam[0]-128,b=(cx+cy)*64-cam[1],k=cy*32+cx;if(a>LW+48||a<-304||b>LH+112||b<-146){if(FLC.st&&FLC.st.delete(k))C.delete(k);else if(!now&&!nw&&!ask&&a<LW+210&&a>-466&&b<LH+240&&b>-280&&!C.has(k)&&C.size<420){ask=1;const f=flAsk(cx,cy,n,t);f.u=u;C.set(k,f);fgAdd(FLC,k,f)}continue}
-  let f=C.get(k);if(!f){f=now?floorChunk(cx,cy,n,t):flAsk(cx,cy,n,t);C.set(k,f);if(!DEMO)fgAdd(FLC,k,f)}else if(FLC.st&&FLC.st.delete(k)){if(now){f=floorChunk(cx,cy,n,t);C.set(k,f);FGR.k=0}else flAsk(cx,cy,n,t,1)}f.u=u;if(f.raw)raw++;
+  let f=C.get(k);if(!f){f=now?floorChunk(cx,cy,n,t):flAsk(cx,cy,n,t);C.set(k,f);if(!DEMO)fgAdd(FLC,k,f)}else if(FLC.st&&FLC.st.has(k)){if(now){FLC.st.delete(k);f=floorChunk(cx,cy,n,t);C.set(k,f);fgSwap(FLC,k)}else if(re<3&&RW.j.size+RW.sl.length<fcMx()&&!(FLC.j&&FLC.j.has(k))){re++;FLC.st.delete(k);flAsk(cx,cy,n,t,1)}}f.u=u;if(f.raw)raw++;
   if(DEMO){if(f.o&&b<LH&&a<LW&&a>-256)g.drawImage(f.o,a,b)}else if(!calm&&f.wet.length)WT.push(f.wet);if(DEMO&&!calm)flWet(f.wet);
   for(let i=0;i<f.wall.length;i+=3){const x=f.wall[i],y=f.wall[i+1],p=(x-y)*16-cam[0]-16,q_=(x+y)*8-cam[1];if(p<-80||p>LW+48||q_<-16||q_>LH+112)continue;L.push([x+y+1,0,f.wall[i+2],p,q_,x,y])}}
  if(!DEMO){fgDraw();for(const w of WT)flWet(w)}
@@ -10616,7 +10620,7 @@ const aiFz=air;air=function(n,LG){const f=FZ();if(!f||dzOn())return aiFz(n,LG);i
 /* --- земля відлущується навмання, звідусіль; цілою лишається тільки стежка від героя до мети --- */
 let FZW=0,FZO=[0,0,0,0,0],FZT=0,FZX=0;
 function fzCut(X,Y,R,keep){let n=0;for(let y=Y-R|0;y<=Y+R;y++)for(let x=X-R|0;x<=X+R;x++){const i=y*N+x;if(!(M.g[i]||M.wl[i])||Math.hypot(x+.5-X,y+.5-Y)>R+hash(x,y)*.6||keep(x+.5,y+.5,i))continue;M.g[i]=0;M.wl[i]=0;if(n++%2==0&&A5D.length<(GF.l>1?40:90))A5D.push({x:x+.5,y:y+.5,z:0,v:-rnd(.6,3.6),s:5+hash(x,y)*8,c:pick(['#4a4446','#5e5658','#2e2a2c'])})}
- if(!n)return 0;const gone=o=>!(['jgt','fzt','jsky'].includes(o.k)||o.n=='tin'||['fzo','frs'].includes(o.k))&&Math.hypot(o.x-X,o.y-Y)<R+.5&&!M.g[(o.y|0)*N+(o.x|0)]&&!M.wl[(o.y|0)*N+(o.x|0)]&&!keep(o.x,o.y,(o.y|0)*N+(o.x|0));for(const o of[...M.obj])if(gone(o)&&(o.k=='npc'||o.k=='guard'||o.k=='merch'))fzGo(o);else if(gone(o)&&o.k=='prop'&&FZ()==3)fzDn(o,ob(o.im),rnd(-1,1));else if(gone(o)&&o.k!='fzd')M.obj.splice(M.obj.indexOf(o),1);M.dec=M.dec.filter(d=>M.g[(d[1]|0)*N+(d[0]|0)]);flcStale(X,Y,R+1);return n}
+ if(!n)return 0;const gone=o=>!(['jgt','fzt','jsky'].includes(o.k)||o.n=='tin'||['fzo','frs'].includes(o.k))&&Math.hypot(o.x-X,o.y-Y)<R+.5&&!M.g[(o.y|0)*N+(o.x|0)]&&!M.wl[(o.y|0)*N+(o.x|0)]&&!keep(o.x,o.y,(o.y|0)*N+(o.x|0));for(const o of[...M.obj])if(gone(o)&&(o.k=='npc'||o.k=='guard'||o.k=='merch'))fzGo(o);else if(gone(o)&&o.k=='prop'&&FZ()==3)fzDn(o,ob(o.im),rnd(-1,1));else if(gone(o)&&o.k!='fzd')M.obj.splice(M.obj.indexOf(o),1);M.dec=M.dec.filter(d=>M.g[(d[1]|0)*N+(d[0]|0)]);flcStale(X,Y,R-.4);return n}
 const FZQ=new Int32Array(N*N),FZB_=new Int32Array(N*N);
 // клітинки, які чіпати не можна: під ногами, біля мети й найкоротша стежка між ними
 function fzSafe(){const S_=new Uint8Array(N*N),mark=(x,y,r)=>{for(let v=-r|0;v<=r;v++)for(let u=-r|0;u<=r;u++)if(Math.hypot(u,v)<=r+.3){const i=((y|0)+v)*N+(x|0)+u;if(i>=0&&i<N*N)S_[i]=1}},f=FZ(),u=T-FZT;for(const d of dr)mark(d.x,d.y,1);
@@ -11826,6 +11830,8 @@ size();if(!P&&mode=='menu')menu()})();
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":86,"t":"2026-12-27T19:30:47Z","l":[
+ ["Кінцівка йде плавніше на слабких комп’ютерах: гра більше не перемальовує всю землю, коли змінюється лише шматок", "The ending runs smoother on weak computers: the game no longer redraws all the ground when only a piece of it changes"]]},
 {"n":85,"t":"2026-12-27T19:22:31Z","l":[
  ["Здібність на F тепер беззвучна: і сам удар, і все, що після нього", "The F ability is now silent: the strike itself and everything after it"]]},
 {"n":84,"t":"2026-12-27T12:43:17Z","l":[
