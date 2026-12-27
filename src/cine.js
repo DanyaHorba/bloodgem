@@ -4,7 +4,7 @@ const CIM={},cnAsk={},cnPic=(p,m)=>{const o={};let n=0;for(const k in m){if(k=='
 const cnLoad=p=>{if(CIM[p]||cnAsk[p])return;cnAsk[p]=1;const s=document.createElement('script');s.src='boss/c_'+p+'.js?r='+CNR;s.onerror=()=>{s.remove();setTimeout(()=>cnAsk[p]=0,3000)};document.head.append(s)};
 const CNR=3;// після перемальовування збільшити, щоб браузер не взяв старі картини
 const CPK={intro:'intro'};// у якому файлі лежать картини показу
-const CNP=['intro','a1','a2'];// які файли вже намальовано
+const CNP=['intro','a1','a2','a3'];// які файли вже намальовано
 for(const[p,l]of Object.entries({a1:'a0 d0 a1 d1 a2 end',a2:'a3 a4 a5 a2end',a3:'a6 a6c a6t a6b a7 a8 a3f a3end',a4:'a9 a9b a10 a11 a4f a4end',fz:'fzk'}))if(CNP.includes(p))for(const i of l.split(' '))CPK[i]=p;
 // картин у пам'яті лишається стільки, скільки треба зараз: чужий акт забуваємо
 const cnKeep=p=>{for(const q in CIM)if(q!=p){delete CIM[q];cnAsk[q]=0}};
@@ -163,9 +163,9 @@ function cnBit(x,W,H,I,k,c,p,dx,dy,r,a,z,px,py,fl){const i=I[k],q=I._&&I._[k.rep
 function cnRck(x,W,H,t,n,v){if(GF.l>1)n=n/3|0;else if(GF.l)n=n/2|0;for(let j=0;j<n;j++){const z=.5+hash(j,7),y=((hash(j,5)*1.2+t*z*v)%1.2-.1)*H,a=((hash(j,6)+t*z*.008)%1)*W,w=(1+z*2.6)*Math.max(1,H/360)|0;x.fillStyle=j%3?'#1e1216':'#3c2624';x.fillRect(a|0,y|0,w+1,w);if(w>2){x.fillStyle='#8a5040';x.fillRect(a|0,y|0,w+1,1)}}}
 const cnF1=SCN.k1;
 const CNZ={
- k1(x,W,H,u,t,I,k){const F=FZIMG;if(!F||!F['1'])return cnF1.draw(x,W,H,u,t);const c=cnCam(u,9,[352,186,1.16],[322,184,1.03]),o=cnLay(x,W,H,F['1'],c,1,1),b=o[2];
+ k1(x,W,H,u,t,I,k){const c=cnCam(u,9,[300,176,1.16],[322,184,1.03]),o=cnLay(x,W,H,I.v1,c,1,1),b=o[2];
   // тріщини виповзають з-під тіла
-  const L=cnRot(F['1g'],'k1',165,112,1.15),q=uP(u,.5,5.2)*CNR_N,i=Math.min(L.length,q|0),A=(.62+.22*Math.sin(t*2.6)+.12*Math.sin(t*7.1));if(i>0)cnLay(x,W,H,L[i-1],c,1,A,1);if(i<L.length&&q<CNR_N)cnLay(x,W,H,L[i],c,1,A*(q-i),1);
+  const L=cnRot(I.v1g,'k1',150,84,1.15),q=uP(u,.5,5.2)*CNR_N,i=Math.min(L.length,q|0),A=(.62+.22*Math.sin(t*2.6)+.12*Math.sin(t*7.1));if(i>0)cnLay(x,W,H,L[i-1],c,1,A,1);if(i<L.length&&q<CNR_N)cnLay(x,W,H,L[i],c,1,A*(q-i),1);
   cnFog(x,W,H,I.fg,t,H*.02,H*.46,10,.22,'#200c10');
   if(S){const z=Math.max(1,Math.round(b*1.6*4)/4);cnHero(x,k,'idle',(t*2.4|0)%4,3,o[0]+492*b,o[1]+268*b,z,'rgba(40,6,6,.30)')}
   cnFog(x,W,H,I.fg,t+30,H*.50,H*.42,22,.16,'#5a1c18');

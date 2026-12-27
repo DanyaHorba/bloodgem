@@ -4,7 +4,7 @@ from PIL import Image
 from dev import load,tone
 D=os.path.dirname(os.path.abspath(__file__));O='/tmp/cin';W,H=640,360
 def ren(s,spp,g=0xffff,t=0,fog=1,a=0,crop=None):
-    src=open(f'{D}/{s}.c').read();key=hashlib.md5((src+''.join(open(f'{D}/{x}.h').read()for x in('godhead','fig','wood','flora','sun4')if x+'.h"'in src)).encode()).hexdigest()[:8]
+    src=open(f'{D}/{s}.c').read();key=hashlib.md5((src+''.join(open(f'{D}/{x}.h').read()for x in('godhead','fig','wood','flora','sun4','lordfig')if x+'.h"'in src)+(open(f'{D}/../lord/lord.c').read()if'lordfig.h'in src else'')).encode()).hexdigest()[:8]
     f=f'{O}/{s}_{g}_{t}_{fog}_{spp}_{a}_{"-".join(map(str,crop or[]))}_{key}.bin'
     if not os.path.exists(f):
         e={**os.environ,'CIN_A':str(a)}
@@ -127,7 +127,7 @@ def bb(o,k,s,q,g,t=0,ex=1.,spp=12,n=0,only=None):
     o[k]=webp(r[0][y0:y1,x0:x1],80,al[y0:y1,x0:x1]);o.setdefault('_',{})[k]=[int(x0),int(y0),int(x1-x0),int(y1-y0)]
     if len(r)>1 and r[1][y0:y1,x0:x1].max()>.05:o[k+'l']=webp(r[1][y0:y1,x0:x1],72)
 def fz(q):
-    o={};P,al,de=ren('f2',4,g=0);o['v2']=webp(look(den(tone(P[0],1.),3),.35,.35),80);P,al,de=ren('f3',4,g=0);o['v3']=webp(look(den(tone(P[0],1.),3),.35,.35),80)
+    o={};P,al,de=ren('f1',max(4,int(18*q)));o['v1']=webp(look(den(tone(P[0],.95),4),.35,.45),80);o['v1g']=webp(np.clip(den(tone(P[1],1.),4)-.012,0,1),76);P,al,de=ren('f2',4,g=0);o['v2']=webp(look(den(tone(P[0],1.),3),.35,.35),80);P,al,de=ren('f3',4,g=0);o['v3']=webp(look(den(tone(P[0],1.),3),.35,.35),80)
     for i in range(7):bb(o,f'p{i}','f2',q,1<<i,0,1.1)
     for k,g in('n',1),('d',2),('f',4),('s',8):bb(o,k,'f3',q,g,0,1.05)
     bb(o,'t','f3',q,16,1,1.05,16)
