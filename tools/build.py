@@ -24,7 +24,8 @@ def version():
     m=hashlib.sha1()
     for f in sorted([*D.glob('*.js'),*D.glob('*.css'),D/'index.html',*(R/'boss').glob('*')]):
         if f.is_file()and f.name!='news.js':m.update(f.name.encode()+b'\0'+f.read_bytes())
-    m.update(json.dumps([[[b['l'],b.get('g')]for b in old],new,big],ensure_ascii=False).encode());h=m.hexdigest()[:12]
+    # новий рядок до push і той самий рядок після push мають дати однаковий відбиток
+    m.update(json.dumps([[l,g]for l,g in[(new,big),*((b['l'],b.get('g',[]))for b in old)]if l],ensure_ascii=False).encode());h=m.hexdigest()[:12]
     if h==was['h']:v={k:was[k]for k in'nth'}
     else:
         n=was['n']+1;t=here['t']if here.get('h')==h and here.get('n')==n else datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
