@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":91,"t":"2026-12-27T20:27:09Z","l":[
+ ["Остання сцена гри оновлена: інший погляд і новий напис з анімацією", "The last scene of the game is updated: a new view and a new animated title"]]},
 {"n":90,"t":"2026-12-27T20:12:27Z","g":[["Самоцвіти Відчаю тепер можна посилювати", "Gems of Despair can now be strengthened"]],"l":[
  ["Після боса дух дає вибір: посилити свій самоцвіт прямо в кільці або взяти новий", "After a boss the spirit lets you choose: strengthen your gem right in the ring or take a new one"],
  ["Усі самоцвіти Відчаю намальовано заново: з кожним із п’яти ступенів грубий уламок стає чистим ограненим каменем", "All Gems of Despair are redrawn: with each of the five grades a rough shard becomes a clean cut stone"]]},
