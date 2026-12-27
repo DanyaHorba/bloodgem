@@ -58,20 +58,19 @@ addEventListener('popstate',()=>{if(mode=='play')pause();else if(P&&(mode=='pan'
 /* --- бій --- */
 const QS=['q0','q1','q2','q3','q4'],BTQ='#sl,#sr,#q .sk,#ds,#p1,#p2,#tcr,#tcg',key={ds:'KeyF',p1:'Digit1',p2:'Digit2',tcr:'Space',tcg:'KeyG'},keyOf=id=>key[id]||(id[0]=='q'?QK[+id[1]]:'');
 const skOf=id=>id=='sl'?S.p.b.l:id=='sr'?S.p.b.r:id[0]=='q'?S.p.b.q[+id[1]]:null,inPlay=()=>mode=='play'&&P&&!NZ_z&&$('pick').hidden;
-// приціл: OPT.aim 0 гра сама бере найближчого ворога, 1 гравець тягне кнопку в бік удару. Велика кнопка б'є, поки тягнеш, уміння летить, коли відпустиш;
-// просто натиснув, то б'є туди, куди дивиться герой: у ручному прицілі гра ворогів не шукає зовсім; повернув палець на середину кнопки, то передумав.
-OPT.aim=load('gc_aim')===1?1:0;const AW=['nova','buff','aura','whirl'],RNG_=Object.keys(SKL).find(k=>SKL[k].k=='bolt'),idA=id=>!id?'atk':id=='ds'?RNG_:skOf(id)||'atk',kndA=id=>{const i=idA(id);return i=='atk'?isMel(null)?'melee':'bolt':SKL[i].k};
-const pull=b=>{const l=Math.hypot(b.dx,b.dy);return l>26?[b.dx/l,b.dy/l,Math.min(1,l/95)]:null};
-// точка на землі в той бік: ближній бій на довжину удару, стріли на всю дальність, а місце для дощу чи стрибка міряє палець
-function spotA(v,id){const[a,b,,,k]=gpFace(),n=kndA(id),w=Math.hypot(v[0]/32+v[1]/16,v[1]/16-v[0]/32)*1.0,R=n=='melee'?reach()*.9:['bolt','orb','chain','charge'].includes(n)?8:1.2+v[2]*6.3,r=R/w*k;return[a+v[0]*r,b+v[1]*r,a,b,r]}
-const faceA=()=>{const f=gpFace();return[f[2],f[3],.5]};
-function aim(){let a=null,h=null;for(const b of TC.bt.values()){if(b.id=='tcg'||b.id=='tcr'||b.id[0]=='p')continue;if(b.ch)h=b;else if(!a||b.t>a.t)a=b}const z=TC.sh,on=z||a,v=OPT.aim&&on?(z?z.v:pull(a))||faceA():null;TC.dir=v;
- if(v){const q=spotA(v,on.id);gpG=null;gpR.hidden=true;In.mx=q[0];In.my=q[1]}else gpAim(0,0,idA(on&&on.id));
- const s=h||!z&&a,u=OPT.aim&&s&&pull(s);arrow(u&&spotA(u,s.id))}
-// стрілка від героя: куди полетить
-const AR=mk('tca','canvas');AR.width=8;AR.height=15;AR.hidden=true;B.append(AR);let arL=0;
-function arrow(q){if(!q){if(!AR.hidden)AR.hidden=true;return}const n=Math.max(24,q[4]/3|0);if(n!=arL){arL=AR.width=n;const x=AR.getContext('2d'),f=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};for(let i=5;i<n-13;i+=6){f('#000',i,5,5,5);f('#8a6420',i+1,6,3,3);f('#ffe070',i+1,6,3,1)}for(let i=0;i<13;i++){const h=Math.max(1,13-i);f('#000',n-13+i,7-(h>>1)-1,1,(h>>1)*2+3)}for(let i=0;i<11;i++){const h=11-i;f(i<2?'#8a6420':'#e0a83c',n-12+i,7-(h>>1),1,(h>>1)*2+1);f('#ffe070',n-12+i,7-(h>>1),1,1)}}
- AR.hidden=false;AR.style.width=n*3+'px';AR.style.transform=`translate(${q[2]|0}px,${(q[3]|0)-22}px) rotate(${Math.atan2(q[1]-q[3],q[0]-q[2])}rad)`}
+// приціл, рівно два режими. OPT.aim 0 «авто», як від початку: натиснув, гра бере найближчого ворога; потягнув кнопку вбік, б'є в той бік і чіпляється за ворога, що там стоїть.
+// 1 «квадратик»: гравець сам водить квадратик, ворогів гра не шукає зовсім, удар летить рівно туди. Велика кнопка б'є, поки тягнеш, уміння летить, коли відпустиш;
+// без потягу квадратик стоїть перед героєм; повернув палець на середину кнопки, то передумав. Чутливість OPT.sn: 1..9, 5 як було від початку.
+// Квадратик (gpR, той самий, що в джойстика) видно завжди, коли є куди бити. Стрілок та інших прикрас Даня не хоче.
+OPT.aim=load('gc_aim2')===1?1:0;const AW=['nova','buff','aura','whirl'],RNG_=Object.keys(SKL).find(k=>SKL[k].k=='bolt'),idA=id=>!id?'atk':id=='ds'?RNG_:skOf(id)||'atk',kndA=id=>{const i=idA(id);return i=='atk'?isMel(null)?'melee':'bolt':SKL[i].k};
+OPT.sn=clamp(load('gc_sens')|0||5,1,9);const snK=()=>2**((OPT.sn-5)/2.5);
+// [напрям, відстань]: палець на 90 пікселів убік веде квадратик на 155, це і є середня чутливість
+const pull=b=>{const l=Math.hypot(b.dx,b.dy);return l>18?[b.dx/l,b.dy/l,l*snK()*155/90]:null},faceA=()=>{const f=gpFace();return[f[2],f[3],90]};
+const spotA=v=>{const[a,b,,,k]=gpFace();return[clamp(a+v[0]*v[2]*k,8,innerWidth-8),clamp(b+v[1]*v[2]*k,8,innerHeight-8)]};
+function aim(){let a=null,h=null;for(const b of TC.bt.values()){if(b.id=='tcg'||b.id=='tcr'||b.id[0]=='p')continue;if(b.ch)h=b;else if(!a||b.t>a.t)a=b}const z=TC.sh,on=z||a;let v=null,q;
+ if(OPT.aim){const s=on||h||{id:'sl'};v=(z?z.v:s.el&&pull(s))||faceA();q=spotA(v);if(on){In.mx=q[0];In.my=q[1]}else gpAim(0,0,'atk')}
+ else{let x=0,y=0;if(a){const l=Math.hypot(a.dx,a.dy),m=l*snK();if(l>26){x=a.dx/l*Math.min(1,m/90);y=a.dy/l*Math.min(1,m/90)}}gpAim(x,y,idA(a?a.id:'sl'));q=a||gpG?[In.mx,In.my]:null}
+ TC.dir=on?v:null;if(!on&&!h&&S.tw==1)q=null;gpR.hidden=!q;if(q)gpR.style.transform=`translate(${q[0]|0}px,${q[1]|0}px)`}
 {const c=control;control=function(){if(TC.dir&&!DEMO)hov=null;return c()}}
 function stick(){const s=TC.st;if(!s)return[0,0];const l=Math.hypot(s.dx,s.dy);return l<9?[0,0]:[s.dx/l,s.dy/l]}
 function press_(id,e,el){const b={id,t:performance.now(),x:e.clientX,y:e.clientY,dx:0,dy:0,el};if(id=='ds'&&!S.p.eq.ds&&S.p.gs&&S.p.gs.length&&!boss){SN.ui();gsUI(1);return}TC.bt.set(e.pointerId,b);el.classList.add('dn');if(OPT.aim&&(id=='ds'&&S.p.eq.ds||id=='sr'||id[0]=='q')&&!AW.includes(kndA(id))){b.ch=1;return}const s=stick();if(s[0]||s[1]){In.x=s[0]/2;In.y=s[1]}aim();
@@ -79,7 +78,7 @@ function press_(id,e,el){const b={id,t:performance.now(),x:e.clientX,y:e.clientY
 // відпустив уміння в ручному прицілі: постріл пам'ятаємо, доки герой не закінчить попередній удар
 function shoot(b){const v=pull(b);if(!v&&b.far)return;TC.sh={id:b.id,v,t:performance.now()+420,cd:P.cd||0};aim();if(b.id!='sr'){gpKey(keyOf(b.id),1);gpKey(keyOf(b.id),0)}}
 function free(i,no){const b=TC.bt.get(i);if(!b)return;TC.bt.delete(i);b.el.classList.remove('dn');if(b.ch){if(!no&&inPlay())shoot(b);return}if(b.id=='sl')In.l=0;else if(b.id=='sr')In.r=0;else gpKey(keyOf(b.id),0)}
-function rel(){for(const i of[...TC.bt.keys()])free(i,1);TC.st=null;TC.sh=TC.dir=null;arrow();TC.tap=null;In.l=In.r=0;In.sh=0;if(P){In.x=In.y=0}gpR.hidden=true;stickDraw()}
+function rel(){for(const i of[...TC.bt.keys()])free(i,1);TC.st=null;TC.sh=TC.dir=null;TC.tap=null;In.l=In.r=0;In.sh=0;if(P){In.x=In.y=0}gpR.hidden=true;stickDraw()}
 const S0=$('tcs'),K0=S0.firstChild;function stickDraw(){const s=TC.st;S0.classList.toggle('on',!!s);S0.style.transform=s?`translate(${s.x-S0.offsetLeft-S0.offsetWidth/2}px,${s.y-S0.offsetTop-S0.offsetHeight/2}px)`:'';if(s){const l=Math.hypot(s.dx,s.dy)||1,m=Math.min(l,52);K0.style.transform=`translate(${s.dx/l*m}px,${s.dy/l*m}px)`}else K0.style.transform=''}
 let rcK='';
 function tick(){const u=inPlay()&&tcOn(),pn=mode=='pan'?(PL||'')+' '+(PR||''):'',c=mode+pn+u+(TC.u!=null&&GMP.on);if(c!=TC.cx){TC.cx=c;B.dataset.m=mode;B.dataset.p=pn;B.classList.toggle('tcp',u);if(!u)rel();if(mode!='pan'&&mode!='fate')TC.el=null;tcMark()}
@@ -164,10 +163,13 @@ $('mm').addEventListener('click',()=>{if(mode=='play')openMap()});$('obq').addEv
 {const h=hud;hud=function(dt){const v=hov;if(mode=='play'&&tcOn()&&v&&v.hp==null)hov=null;h(dt);hov=v}}
 /* --- керування: що де на екрані --- */
 const HLP=[['Лівий палець','ходити: торкнись ліворуч і тягни'],['Велика кнопка','звичайний удар, утримуй'],['Кнопки довкола','вміння, які ти поставив'],['Приціл','сам: гра бере найближчого ворога'],['Чобіт','перекат крізь ворогів, три поспіль'],['Кнопка з самоцвітом','сила персня: бий ворогів, доки не засвітиться, і тисни'],['Фляги','здоров’я й мана'],['Дотик','підняти річ, заговорити, відчинити'],['Мапа вгорі','велика мапа з телепортами'],['Завдання вгорі','журнал']];
-// вибір прицілу: у паузі, поруч із «Грати далі», і в «Керуванні»
-const AIMT=['сам: гра цілить у найближчого ворога','ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Без потягу герой б’є туди, куди дивиться'],aimB=f=>['Приціл: '+(OPT.aim?'ручний':'сам'),()=>{OPT.aim=OPT.aim?0:1;store('gc_aim',OPT.aim);f()}];
-const msT=msg;msg=function(t,p,bs){if(!tcOn())return msT(t,p,bs);if(t=='Керування'&&p==HELP){msT(t,'',[...bs,aimB(()=>msg(t,p,bs))]);$('mp').innerHTML='<span class="tch">'+HLP.map(([a,b])=>[a,a=='Приціл'?AIMT[OPT.aim]:b]).map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')+'</span>';return}
- if(t=='Пауза')bs=bs.filter(b=>!/^Ліва кнопка/.test(b[0])&&!(tcFs()&&/повн|весь екран/.test(b[0]))).map(b=>!canFs&&b[0]=='На весь екран'?[b[0],how]:b);msT(t,p,bs);if(t=='Пауза'){const[n,f]=aimB(()=>{show('play');pause();$('mp').textContent='Приціл '+AIMT[OPT.aim]+'.'}),b=document.createElement('button');b.className='aimb';b.textContent=n;b.onclick=()=>{SN.ui();f()};$('mb').children[0].after(b)}};
+// вибір прицілу й чутливість: у паузі, поруч із «Грати далі», і в «Керуванні»
+const AIMT=['натисни кнопку, і гра вдарить найближчого ворога. Потягни її, і вдарить у той бік','ти сам водиш квадратик, і все летить рівно туди. Велика кнопка б’є, поки тягнеш, уміння летить, коли відпустиш'];
+// f перемальовує вікно; чутливість міняється на місці
+function aimUi(f){const b=document.createElement('button'),d=document.createElement('div'),t=document.createElement('span');b.className='aimb';b.textContent='Приціл: '+(OPT.aim?'квадратик':'авто');b.onclick=()=>{SN.ui();OPT.aim=OPT.aim?0:1;store('gc_aim2',OPT.aim);f()};
+ const w=()=>{t.innerHTML='<i>Чутливість</i> <b>'+OPT.sn+'</b>'},k=(c,n)=>{const e=document.createElement('button');e.textContent=c;e.setAttribute('aria-label',n<0?'Менша чутливість':'Більша чутливість');e.onclick=()=>{SN.ui();OPT.sn=clamp(OPT.sn+n,1,9);store('gc_sens',OPT.sn);w()};return e};d.className='sns';w();d.append(k('−',-1),t,k('+',1));return[b,d]}
+const msT=msg;msg=function(t,p,bs){if(!tcOn())return msT(t,p,bs);if(t=='Керування'&&p==HELP){msT(t,'',bs);$('mb').prepend(...aimUi(()=>msg(t,p,bs)));$('mp').innerHTML='<span class="tch">'+HLP.map(([a,b])=>[a,a=='Приціл'?AIMT[OPT.aim]:b]).map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')+'</span>';return}
+ if(t=='Пауза')bs=bs.filter(b=>!/^Ліва кнопка/.test(b[0])&&!(tcFs()&&/повн|весь екран/.test(b[0]))).map(b=>!canFs&&b[0]=='На весь екран'?[b[0],how]:b);msT(t,p,bs);if(t=='Пауза')$('mb').children[0].after(...aimUi(()=>{show('play');pause();$('mp').textContent=capF(AIMT[OPT.aim])}))};
 /* --- перстень: на кнопці сам самоцвіт, над нею слово, що з нею зараз; перший раз підказка поруч --- */
 const F_=mk('tcf','button','<b>Сила персня</b><i></i><span>Торкнись самоцвіту, коли він світиться. Силу дають удари по ворогах.</span>');F_.hidden=true;F_.onclick=()=>{store('gc_tcf',1);TC.tf=1;F_.hidden=true};B.append(F_);TC.tf=load('gc_tcf');let dsK='',dsP=0;
 {const h=hud;hud=function(dt){h(dt);if(mode!='play'||!P||DEMO)return;const p=S.p,e=$('ds'),i=p.eq.ds;if(e.k&&e.tk!==e.k&&p.rg){e.tk=e.k;dsK='';if(i)e.children[0].src=dsIcon(i.ds,1);const u=document.createElement('u');u.innerHTML='<b>Перстень</b> <span></span>';e.append(u,document.createElement('s'))}

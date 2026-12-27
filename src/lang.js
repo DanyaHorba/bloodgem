@@ -4256,13 +4256,16 @@ Safari не вміє розгортати гру на весь екран, ал�
 Зачекай трохи, гра відкриється знову.|Wait a moment, the game will open again.
 Нова версія не завантажилася. Перевір інтернет. Герой і ця версія нікуди не поділися.|The new version did not load. Check your internet. Your hero and this version are still here.
 Браузер не дає зберегти героя, тому гра не оновлюється, щоб нічого не загубити.|The browser will not save your hero, so the game is not updating, to lose nothing.
-Приціл: сам|Aim: auto
-Приціл: ручний|Aim: manual
+Приціл: авто|Aim: auto
+Приціл: квадратик|Aim: square
 Приціл|Aim
-сам: гра цілить у найближчого ворога|auto: the game aims at the nearest enemy
-ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Без потягу герой б’є туди, куди дивиться|manual: drag a button toward the enemy and let go. The big button strikes while you drag. Without dragging the hero strikes straight ahead
-Приціл сам: гра цілить у найближчого ворога.|Aim is automatic: the game targets the nearest enemy.
-Приціл ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Без потягу герой б’є туди, куди дивиться.|Aim is manual: drag a button toward the enemy and let go. The big button strikes while you drag. Without dragging the hero strikes straight ahead.
+Чутливість|Sensitivity
+Менша чутливість|Lower sensitivity
+Більша чутливість|Higher sensitivity
+натисни кнопку, і гра вдарить найближчого ворога. Потягни її, і вдарить у той бік|press a button and the game strikes the nearest enemy. Drag it to strike that way
+Натисни кнопку, і гра вдарить найближчого ворога. Потягни її, і вдарить у той бік.|Press a button and the game strikes the nearest enemy. Drag it to strike that way.
+ти сам водиш квадратик, і все летить рівно туди. Велика кнопка б’є, поки тягнеш, уміння летить, коли відпустиш|you move the square yourself and everything flies right there. The big button strikes while you drag, a skill flies when you let go
+Ти сам водиш квадратик, і все летить рівно туди. Велика кнопка б’є, поки тягнеш, уміння летить, коли відпустиш.|You move the square yourself and everything flies right there. The big button strikes while you drag, a skill flies when you let go.
 Кнопка з самоцвітом|The gem button
 сила персня: бий ворогів, доки не засвітиться, і тисни|the power of the ring: strike enemies until it glows, then press
 Сила персня|Power of the ring

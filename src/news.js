@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":74,"t":"2026-12-27T10:23:43Z","l":[
+ ["Телефон: повернувся квадратик, він показує, куди піде удар. Жовтої стрілки більше немає.", "Phone: the little square is back and shows where the strike will go. The yellow arrow is gone."],
+ ["Телефон: у паузі два приціли на вибір, «авто» і «квадратик», і чутливість від 1 до 9.", "Phone: the pause menu offers two aims, auto and square, and a sensitivity from 1 to 9."]]},
 {"n":73,"t":"2026-12-27T10:13Z","l":[
  ["У головному меню й у паузі видно версію гри й коли її оновлено. За дотиком є недавні й глобальні зміни.", "The main menu and the pause menu show the game version and when it was updated. Press it for recent and major changes."],
  ["Гра сама каже, коли на сайті є новіша версія, і вміє оновитися.", "The game tells you when a newer version is out, and it can update itself."]]},
