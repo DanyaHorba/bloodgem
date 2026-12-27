@@ -3048,10 +3048,10 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Кривавий міст|Blood Bridge
 Криваві зали|Blood Halls
 Крила за нас|Wings on Our Side
-Крила розкрилися|The wings have opened
+Панцир тріснув|The shell has cracked
 Крила розправилися.|Wings unfolded.
 Кришталеві сади|Crystal Gardens
-Лати розкрилися. Усередині порожнеча, і вона голодна|The armour opened. Inside is a void, and it is hungry
+Лати розбито. Тепер видно, хто в них сидів|The armour is broken. Now you can see who was in it
 Лицар Дзеркал|Knight of Mirrors
 Лицар Тисячі Дзеркал|Knight of a Thousand Mirrors
 Лицар, що дивився в них сто років. Бий справжнього. Справжній світиться.|A knight who stared into them for a hundred years. Strike the real one. The real one glows.
@@ -3130,6 +3130,21 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Справжній світиться!|The real one glows!
 Справжній.|Real.
 Спробуй. Разом зі своїм крилатим братом.|Try. Together with your winged brother.
+Тут порожньо. Лише пагорб із рогами.|It is empty here. Just a hill with horns.
+Це не пагорб.|That is not a hill.
+П’ять тисяч років спав. І однаково хтось та й розбудить.|Five thousand years asleep. And still someone always wakes you.
+Вставай. А то проспиш власну смерть.|Get up. Or you will sleep through your own death.
+Ти розбив мої лати. Дякую. Вони тиснули.|You broke my armour. Thank you. It was tight.
+Ти розбила мої лати. Дякую. Вони тиснули.|You broke my armour. Thank you. It was tight.
+У них ти був гарніший.|You looked better in it.
+Люди різали людей на моїх вівтарях. Думали, я від того міцнішаю.|People cut people open on my altars. They thought it made me stronger.
+А хіба ні?|Did it not?
+Ні. Я навіть не просив. Від тих ножів гнив лише ваш світ.|No. I never even asked. Those knives only made your own world rot.
+Поверни його, яким він був.|Give it back the way it was.
+Може, ще поспиш? Років із тисячу.|Maybe sleep a little more? A thousand years or so.
+Може, ще поспиш?|Maybe sleep some more?
+Ні. Я виспався.|No. I have slept enough.
+Дивися добре. Більше ти нічого не побачиш.|Look closely. You will never see anything else.
 Спіймати три живі ключі від замкової брами.|Catch three living keys to the castle gate.
 Стара стіна|Old Wall
 Стрілка веде до найближчого ключа. Він тебе вже боїться.|The arrow leads to the nearest key. It already fears you.
@@ -3161,7 +3176,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Три відображення|Three Reflections
 Три дзеркала запам’ятали тебе з перших кроків. Торкнись скла, і вийде той, хто всередині.|Three mirrors memorised you from your first steps. Touch the glass, and the one inside will come out.
 Три ключі. Один мене вкусив.|Three keys. One of them bit me.
-Три подоби. Крила сиплють леза, серця кружляють, порожнеча затягує. На останній подобі краї острова осипаються.|Three forms. The wings shed blades, the hearts circle, the void pulls you in. In the last form the edges of the island crumble.
+Три подоби. Шипи летять віялом, серця кружляють, порожнеча затягує. На останній подобі краї острова осипаються.|Three forms. The spikes fly out in a fan, the hearts circle, the void pulls you in. In the last form the edges of the island crumble.
 Тримайся в колі!|Stay in the circle!
 Тримається на ниточці. Кінець тобі!|Hanging by a thread. This is your end!
 Трон замкнено серцями|The throne is locked by hearts

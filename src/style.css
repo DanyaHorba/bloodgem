@@ -285,3 +285,4 @@ body.ltm #kn{top:17%}
 #cine.cp #cx{opacity:0}
 /* телефон боком: слова менші, щоб картину було видно */
 @media(max-height:560px){#cine.full:not(.big) #cx{font-size:21px;line-height:1.2;min-height:50px;max-width:min(92vw,820px);text-shadow:2px 2px #000,-1px 1px #000,1px -1px #000,-1px -1px #000!important}#cine.full:not(.big) #cbox{padding:44px 18px 12px}}
+#tks{position:absolute;right:14px;top:12px;font-size:15px!important;padding:5px 12px!important;opacity:.8}#tks:hover{opacity:1}#tks[hidden]{display:none}#talk:has(#tks:not([hidden])) #tkt{padding-right:130px}.tc #tks{top:8px;right:10px;min-height:44px;font-size:17px!important}
