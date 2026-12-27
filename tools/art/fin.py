@@ -33,18 +33,21 @@ def crack(cx,cy,n,L,sd,sq=.5,w=3.,a0=0,a1=6.283):# гілки тріщин: ма
 def rock(sd,h=H,w=W):n=vn(sd,w,h,26);m=vn(sd+9,w,h,7,3);return (np.array([[[74,54,52]]])*(.35+.95*(n*.6+m*.4))[...,None])
 def shatter(img,seeds,fall,gap,dep,sd,void,tint=(1,1,1)):
     yy,xx=np.mgrid[0:H,0:W].astype(float);jx=(vn(sd,W,H,34)-.5)*46;jy=(vn(sd+3,W,H,34)-.5)*30
-    D=np.stack([np.hypot(xx+jx-sx,(yy+jy-sy)*1.9) for sx,sy in seeds]);o=np.sort(D,0);idx=D.argmin(0);edge=(o[1]-o[0])>gap
+    D=np.stack([np.hypot(xx+jx-sx,(yy+jy-sy)*1.9) for sx,sy in seeds]);o=np.sort(D,0);idx=D.argmin(0);edge=(o[1]-o[0])>gap;nb=np.argsort(D,0)[1];gone=np.array([f>=900 for f in fall]);op=gone[nb];nib=(vn(sd+11,W,H,13,3)-.36)*62+(vn(sd+12,W,H,5,2)-.4)*16;edge&=~op|((o[1]-o[0])>gap+np.clip(nib,0,40))# край над порожнечею рваний
     out=void.copy();rk=rock(sd+5);A=np.zeros((H,W))
     for i in sorted(range(len(seeds)),key=lambda i:seeds[i][1]):
         m=(idx==i)&edge
         if not m.any() or fall[i]>=900:continue
-        dy=int(fall[i]);dd=dep
+        dy=int(fall[i]);dd=dep;cs=np.nonzero(m.any(0))[0];x=np.arange(W);tp=np.ones(W);rg=vn(sd+70+i,W,1,5,2)[0]
+        for c,sg in((cs[0],1),(cs[-1],-1)):# бічний край без сусіда: корінь сходить нанівець
+            w=slice(max(0,c-3),c+22) if sg>0 else slice(max(0,c-21),c+4)
+            if 4<c<W-5 and op[:,w][m[:,w]].mean()>.3:tp=np.minimum(tp,np.clip(((x-c)*sg+rg*16-6)/26,0,1))
         def sh(a,k):
             b=np.zeros_like(a)
             if k<H:b[k:]=a[:H-k] if k else a
             return b
         for k in range(dd,0,-1):
-            q=sh(m,dy+k);sl=vn(sd+40+i,W,1,12,3)[0];q&=(k<dd*(.45+.75*sl))[None,:];out[q]=(rk*(1.25-.95*k/dd))[q];A[q]=1
+            q=sh(m,dy+k);sl=vn(sd+40+i,W,1,12,3)[0];q&=(k<dd*(.45+.75*sl)*tp)[None,:];out[q]=(rk*(1.25-.95*k/dd))[q];A[q]=1
         q=sh(m,dy);lum=1-min(.62,dy/150);src=np.zeros_like(img);src[dy:]=img[:H-dy] if dy else img;out[q]=src[q]*lum;A[q]=1
         # світлий край зламу
         e=m&~np.roll(m,-1,0);e=sh(e,dy);out[e]=out[e]*.5+np.array([120,84,70])*.5
@@ -94,6 +97,11 @@ def f2():
     for j in range(6):
         for i in range(8):x=i*92+r.uniform(-34,34)+(j%2)*50-20;y=j*72+r.uniform(-24,24);S.append((x,y));d=np.hypot(x-640,(y-0)*1.6);F.append(r.choice([0,0,5,10]) if d>520 else r.choice([4,10,18,30]) if d>400 else r.uniform(24,90) if d>290 and r.rand()<.8 else 999)
     v=void(4,(14,5,14),(74,20,30),(255,90,40),560,40,230);c,A=shatter(g,S,F,11,34,6,v)
+    # великий пролом праворуч: гриземо прямі зрізи, вузькі щілини не чіпаємо
+    F_=lambda m,k,f:np.array(Image.fromarray(np.pad((m*255).astype(np.uint8),20,mode='edge')).filter(f(k)))[20:-20,20:-20]>0
+    big=F_(F_(A<.5,13,ImageFilter.MinFilter),13,ImageFilter.MaxFilter);big[:, :230]=False;N_=np.clip((vn(91,W,H,11,3)-.33)*34+(vn(92,W,H,4,2)-.45)*12,0,17)
+    for k in range(1,18):
+        q=F_(big,2*k+1,ImageFilter.MaxFilter)&(N_>=k)&(A>.5);c[q]=v[q];A[q]=0
     c=chunks(c,46,5,-10,260,2,8,.9);m=crack(640,-6,7,560,9,w=3.2,a0=1.75,a1=3.0)*A;c=lay(c,(8,2,6),np.clip(blur(m,1.2)*1.6,0,1));c=glow(c,m,HOT,CORE,(7,2));gl=blur(1-A,16);c+=np.array([120,34,20])*(gl*A*.8)[...,None]
     sav('2',vig(c,.55,.45,.8));add('2g',m,HOT,CORE)
 def f3():
