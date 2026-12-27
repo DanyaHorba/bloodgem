@@ -32,5 +32,9 @@ const bsH=bossAI;bossAI=function(e,dt,dx,dy,d,sl,dm){const r=bsH(e,dt,dx,dy,d,sl
 const htH=hurt;hurt=function(d,src){return htH(DEMO||!S.a||!S.a.dt_?d:d*(1-Math.min(.7,S.a.dt_*.1)),src)};
 let dtW=0;setInterval(()=>{if(!S||!P||DEMO||!S.a)return;if(S.a.bd){S.a.dt_=0;return}if(P.hp<=0){if(!dtW){dtW=1;S.a.dt_=(S.a.dt_||0)+1}}else{if(dtW&&S.a.dt_>1&&mode=='play')note('Кільце тримає тебе міцніше: шкода менша на '+Math.round(Math.min(.7,S.a.dt_*.1)*100)+'%','#c0a0ff');if(mode=='play')dtW=0}},200);
 
+/* --- загинув на босі: встаєш на вході в його арену, бій ще не почато; вийти звідти можна лише тут --- */
+const diedH=died;died=function(){const b=S.tw==2&&!S.a.bd&&!S.vs&&!DEMO,g0=S.p.gold;diedH.apply(this,arguments);if(!b||mode!='msg')return;
+ const rs=S.a.rs;S.tw=2;S.a.rs=null;save();msg($('mt').textContent,'Втрачено золота: '+(g0-S.p.gold)+'. Бос знову повен сил.',[['Встати перед босом',enter],['Вийти з арени',()=>{S.tw=0;S.a.rs=rs;save();enter()}],['У меню',menu]])};
+
 /* --- жодних живих мерців: на півночі замість них крижані уламки й вовки --- */
 const mkZ=mkMob;mkMob=function(m){if(m.k=='mrz'){const e=mkZ({...m,k:'sgol'});e.hp=e.mx=e.mx*1.8;e.dm*=1.15;return e}return mkZ(m.k=='sghl'?{...m,k:'iwolf'}:m)};BSC.sgol=35;

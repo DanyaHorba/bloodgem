@@ -673,6 +673,9 @@ Shift додає одразу п’ять.|Shift adds five at once.
 Втрачено золота|Gold lost
 Убиті вороги не повернуться.|Slain enemies will not return.
 Встати біля багаття|Rise at the campfire
+Встати перед босом|Rise before the boss
+Вийти з арени|Leave the arena
+Бос знову повен сил.|The boss is at full strength again.
 У меню|Main menu
 Короля повалено|The King has fallen
 Перший акт пройдено за|Act one completed in
