@@ -4048,6 +4048,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Лишитися біля вогню|Stay by the fire
 Дім|Home
 Розлом|Rift
+Фінал: картини|Ending: pictures
 Фінал: дім|Ending: home
 Кінець|The end
 Графіка|Graphics
@@ -4201,7 +4202,12 @@ Safari не вміє розгортати гру на весь екран, ал�
 Потім відкривай гру тією іконкою. Герої там свої: щоб перенести їх, увійди в той самий акаунт у хмарі.|Then open the game from that icon. It keeps its own heroes: to bring yours over, sign in to the same cloud account.
 Цей браузер не вміє розгортати гру.|This browser cannot show the game full screen.
 Мертвий. А світ розлазиться на шматки. Увесь.|He is. And the world is peeling apart. All of it.
-Відкривай. Додому, зараз же!|Open it. Home, right now!
+Глянути вниз|Look down
+Відкривай! Додому, зараз же!|Open it! Home, right now!
+Короля вбито. Він лежить посеред неба й більше не встане.|The king is slain. He lies in the middle of the sky and will not rise again.
+Але від його тіла пішли тріщини. Вони вже в таборі, під вогнем, з якого все почалося.|But cracks ran out from his body. They have reached the camp, under the fire where it all began.
+Північ, ліс, пустеля. Уся твоя дорога сиплеться вниз.|The north, the forest, the desert. The whole road behind you is falling.
+Короля вбито. Але світ уже не спасти.|The king is slain. But the world can no longer be saved.
 Фінал: безодня|Ending: abyss
 Фінал: острів|Ending: island
 Останній острів|The last island

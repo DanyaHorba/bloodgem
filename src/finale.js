@@ -102,7 +102,22 @@ function fzPal(dt,f){const t=M.obj.find(o=>o.k=='fzt'||o.k=='npc'&&o.n=='tin');i
  if(!f)return;const A=FZA[1],[X,Y]=FZI,F=f==1?[FZG_[0]+1.6,FZG_[1]-1.4]:f==2?[56.9,54.2]:FZO[0]&&!FZD?[X+Math.cos(A)*4.6,Y+Math.sin(A)*4.6]:[X+1.7,Y-1.5],dx=F[0]-t.x,dy=F[1]-t.y,d=Math.hypot(dx,dy);if(d>.15){const v=Math.min(d,(f==1?7.5:4.6)*dt);t.x+=dx/d*v;t.y+=dy/d*v}t.dir=d>1?dirOf(dx,dy):dirOf(P.x-t.x,P.y-t.y)}
 const fzT=()=>M.obj.find(o=>o.k=='fzt'),fzS=()=>M.obj.find(o=>o.k=='frs'),fzSay=(l,s)=>{const t=fzT();if(t){say(t,l,'#d8c8ff',s||3);vox('tin',5)}},fzSev=(l,s)=>{const t=fzS();if(t){say(t,l,'#ffe9b0',s||3);vox('frsev',5)}};
 /* --- вхід і хід подій --- */
-function fzArt(){for(const[k,o]of[['a2','tower'],['a4','rar0']])if(!OBJ[o]&&!FZG['_'+k]){FZG['_'+k]=1;const s=document.createElement('script');s.src='boss/'+k+'.js';document.head.append(s)}}
+/* --- картини: короля вбито, а світ не спасти (boss/fin.js) --- */
+let FZIMG=null;function fzPic(m){const p={};let n=0;for(const k in m){n++;const i=new Image();i.onload=()=>{if(!--n)FZIMG=p};i.src=m[k];p[k]=i}}
+TALE.fzk=()=>[{s:'k1',x:'Короля вбито. Він лежить посеред неба й більше не встане.'},{s:'k2',x:'Але від його тіла пішли тріщини. Вони вже в таборі, під вогнем, з якого все почалося.'},{s:'k3',x:'Північ, ліс, пустеля. Уся твоя дорога сиплеться вниз.'},{s:'k4',x:'Короля вбито. Але світ уже не спасти.'}];
+function fzCine(cb){FZIMG?cine('fzk',cb):cb()} // не довантажилось: йдемо далі без картин
+for(const n of[1,2,3,4])SCN['k'+n]={draw(x,W,H,u,t){x.fillStyle='#080308';x.fillRect(0,0,W,H);const I=FZIMG;if(!I)return;const l=GF.l,s=Math.max(W/640,H/360)*(1.02+Math.min(.07,u*.007)),e=1-Math.exp(-u*.5),dr=(k,a,b)=>x.drawImage(I[k],Math.round(a),Math.round(b)),
+  man=(k,a,b,z,d,al)=>{const f=frame(k,'idle',(t*(k=='tin'?3:2.4)|0)%4,d);x.globalAlpha=al||1;x.drawImage(f,Math.round(a-f.width*z/2),Math.round(b-f.oy*z),f.width*z,f.height*z);x.globalAlpha=1},shd=(a,b,w)=>{x.fillStyle='rgba(6,0,6,.5)';x.beginPath();x.ellipse(a,b,w,w*.36,0,0,7);x.fill()};
+ x.save();x.translate((W-640*s)/2,(H-360*s)/2-(H-360*s?0:6*s));x.scale(s,s);x.imageSmoothingEnabled=false;dr(''+n,0,0);
+ if(n<3){x.globalCompositeOperation='lighter';x.globalAlpha=l>1?.4:(.38+.3*Math.sin(t*2.6)+.14*Math.sin(t*7.1))*Math.min(1,u*1.4);x.drawImage(I[n+'g'],0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+ if(n==1&&S){shd(492,268,20);man(S.p.cls,492,268,1.6,3)}
+ if(n==3){dr('3b',318+u*1.2,52+e*14+u*3);dr('3a',22-u*1.6,74+e*20+u*4.2);dr('3c',196,150+e*26+u*6)}
+ if(n==4){dr('4a',-52,232);if(S){shd(292,290,17);shd(356,286,13);man(S.p.cls,292,290,1.35,5);man('tin',356,278+Math.sin(t*2)*3,1.35,5,.92)}}
+ // уламки летять униз, попіл здіймається вгору
+ if(n>1)for(let j=0;j<(l>1?8:l?14:26);j++){const z=.5+hash(j,7),y=(hash(j,5)*420+t*z*70)%420-30,a=(hash(j,6)*660+t*z*5)%660-10,w=1+z*2.6|0;x.fillStyle=j%3?'#2a1a1e':'#4c3230';x.fillRect(a|0,y|0,w+1,w);if(w>2){x.fillStyle='#8a5c4c';x.fillRect(a|0,y|0,w+1,1)}}
+ for(let j=0;j<(l>1?12:l?24:44);j++){const z=.5+hash(j,3);x.globalAlpha=.25+.5*Math.abs(Math.sin(t*2+j));x.fillStyle=j%3?'#ff6a3c':'#ffc890';x.fillRect((hash(j,1)*640+Math.sin(t+j)*12+640)%640|0,((hash(j,2)*360-t*18*z)%360+360)%360|0,z>1.2?2:1,z>1.2?2:1)}
+ x.globalAlpha=1;x.restore()}};
+function fzArt(){if(!FZG._fin){FZG._fin=1;const s=document.createElement('script');s.src='boss/fin.js';document.head.append(s)}for(const[k,o]of[['a2','tower'],['a4','rar0']])if(!OBJ[o]&&!FZG['_'+k]){FZG['_'+k]=1;const s=document.createElement('script');s.src='boss/'+k+'.js';document.head.append(s)}}
 const enFz=enter;enter=function(){
  // збереження з попередніх версій фіналу починають новий від дому; нагороду, яку вже дали, вдруге не дає
  if(S&&S.a&&A5()&&S.tw==7&&S.a.fin&&S.a.fv!=2){S.a.fv=2;S.a.fz=0;delete S.a.fs;if(S.a.ft){S.a.ft=0;S.a.frw=1}}

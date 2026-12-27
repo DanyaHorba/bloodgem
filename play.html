@@ -4586,6 +4586,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Лишитися біля вогню|Stay by the fire
 Дім|Home
 Розлом|Rift
+Фінал: картини|Ending: pictures
 Фінал: дім|Ending: home
 Кінець|The end
 Графіка|Graphics
@@ -4739,7 +4740,12 @@ Safari не вміє розгортати гру на весь екран, ал�
 Потім відкривай гру тією іконкою. Герої там свої: щоб перенести їх, увійди в той самий акаунт у хмарі.|Then open the game from that icon. It keeps its own heroes: to bring yours over, sign in to the same cloud account.
 Цей браузер не вміє розгортати гру.|This browser cannot show the game full screen.
 Мертвий. А світ розлазиться на шматки. Увесь.|He is. And the world is peeling apart. All of it.
-Відкривай. Додому, зараз же!|Open it. Home, right now!
+Глянути вниз|Look down
+Відкривай! Додому, зараз же!|Open it! Home, right now!
+Короля вбито. Він лежить посеред неба й більше не встане.|The king is slain. He lies in the middle of the sky and will not rise again.
+Але від його тіла пішли тріщини. Вони вже в таборі, під вогнем, з якого все почалося.|But cracks ran out from his body. They have reached the camp, under the fire where it all began.
+Північ, ліс, пустеля. Уся твоя дорога сиплеться вниз.|The north, the forest, the desert. The whole road behind you is falling.
+Короля вбито. Але світ уже не спасти.|The king is slain. But the world can no longer be saved.
 Фінал: безодня|Ending: abyss
 Фінал: острів|Ending: island
 Останній острів|The last island
@@ -8949,12 +8955,12 @@ const anA5=anim;anim=function(e){if(e.d&&e.d.boss&&BM5[e.k]){if(A5Z&&A5Z.st==3&&
 const spA5s=sprite;sprite=function(k,an,i,dir,x,y,o){if(k=='mirc')return spA5s('mirk',an,Math.min(i,an=='die'?6:7),dir,x,y,{...(o||{}),a:.62});return spA5s(k,an,i,dir,x,y,o)};LOOK.mirc=LOOK.mb2;BSC.mirc=84;
 const huA5=hurt;hurt=function(d,src){return huA5(A5()?d*.6*({sor:.8,asa:.78,nec:.9,dru:.9,spe:.9}[S.p.cls]||1):d,src)};
 /* --- після боса --- */
-const a5End_=[[['b','Замок відчинено. Дивися, він усміхається.'],['h','Він увесь час хотів, щоб хтось увійшов.'],['b','Бери самоцвіт. Далі буде гірше.']],[['b','Лишилося одне скло. У ньому нікого.'],['h','Він казав: нарешті один.'],['b','Самотність теж буває подарунком. Обирай.']],[],[['b','Тихо.'],['h','Його немає?'],['b','Немає. П’ять тисяч років я чекав на цю тишу.'],['h','Вона якась... занадто тиха.'],['b','Візьми останній самоцвіт. Він від мене. І поквапся.',1]]],a5Rl=[[['b','Далі зали. Дзеркал там більше, ніж дверей.'],['h','Викинеш мене просто всередину?'],['b','На міст. Далі вже сам.']],[['b','Лишилися тераси. А над ними він.'],['h','Боїшся?'],['b','П’ять тисяч років.',1]],[],[['b','Глянь униз. Шматки не летять назад.'],['h','Він же мертвий.'],['b','Мертвий. А світ розлазиться на шматки. Увесь.'],['h','Відкривай. Додому, зараз же!']]];
+const a5End_=[[['b','Замок відчинено. Дивися, він усміхається.'],['h','Він увесь час хотів, щоб хтось увійшов.'],['b','Бери самоцвіт. Далі буде гірше.']],[['b','Лишилося одне скло. У ньому нікого.'],['h','Він казав: нарешті один.'],['b','Самотність теж буває подарунком. Обирай.']],[],[['b','Тихо.'],['h','Його немає?'],['b','Немає. П’ять тисяч років я чекав на цю тишу.'],['h','Вона якась... занадто тиха.'],['b','Візьми останній самоцвіт. Він від мене. І поквапся.',1]]],a5Rl=[[['b','Далі зали. Дзеркал там більше, ніж дверей.'],['h','Викинеш мене просто всередину?'],['b','На міст. Далі вже сам.']],[['b','Лишилися тераси. А над ними він.'],['h','Боїшся?'],['b','П’ять тисяч років.',1]],[],[['b','Глянь униз. Шматки не летять назад.'],['h','Він же мертвий.'],['b','Мертвий. А світ розлазиться на шматки. Увесь.']]];
 const spA5_=a2Spir;a2Spir=function(){if(!A5())return spA5_();if(S.a.esc&&S.a.n==14)return;if(S.a.pu==1&&S.a.gt==S.a.n+1){a2Next();return}a5Spir()};
 function a5Spir(){if(!A5()||!P||S.a.pu==2)return;if(S.a.pu==1){dsPick(14+A5I());return}let x=P.x+1.4,y=P.y-1.2;for(const[u,v]of[[1.2,-1.2],[-1.2,1.2],[1.5,0],[0,-1.5],[-1.4,-.4],[0,1.5]])if(!sol(P.x+u,P.y+v)){x=P.x+u;y=P.y+v;break}const old=M.obj.find(o=>o.k=='npc'&&o.n=='tin');if(!old){M.obj.push({k:'npc',n:'tin',x,y,tmp:1});puff(x,y,'#2a2048',30,2.6,50);ring(x,y,2.2,'#8a70ff',.6);SN.zap()}P.dir=dirOf((old?old.x:x)-P.x,(old?old.y:y)-P.y);P.goal=null;const i=A5I();a5Say(a5End_[i],[['Обрати самоцвіт',()=>{TK=null;show('play');S.a.pu=1;save();dsPick(14+i)}]])}
 const nxA5=a2Next;a2Next=function(){if(!A5())return nxA5();const p=S.p;S.a.pu=2;p.pt+=1;p.ap+=3;p.fl=p.flm;p.ml=p.mlm;stats();dots();save();gain('#b090ff',`<i class="ry"></i><h3>Нагорода духа</h3>`+knL(0,'','Очки вмінь: <b>+1</b>','K')+knL(1,'','Очки характеристик: <b>+3</b>','C'),2.6);later(1,a5Fwd)};
 const fwA5=a3Fwd;a3Fwd=function(){A5()?a5Fwd():fwA5()};
-function a5Fwd(){if(JG||mode!='play'||S.tw!=2||S.a.n==14)return;const i=A5I();if(!M.obj.some(o=>o.k=='npc'&&o.n=='tin'))M.obj.push({k:'npc',n:'tin',x:P.x+1.3,y:P.y-1.1,tmp:1});S.a.rdy=1;a5Say(a5Rl[i],[['Відкривай портал',()=>{TK=null;show('play');if(i<3){nxPort();return}const q=M.obj.find(o=>o.k=='npc'&&o.n=='tin')||{x:P.x,y:P.y};jgOpen(q,0,()=>{S.a.fin=1;S.tw=7;S.a.ft=0;enter();P.x=M.start.x;P.y=M.start.y;P.fall=0;P.jz=300;flash=1.2;xAn('roll',.62);banner=null;S.done=1;S.p.acts=5;save();})}],['Ще мить',()=>{TK=null;show('play');note('Скажи духові, коли будеш готовий.','#c0a0ff')}]])}
+function a5Fwd(){if(JG||mode!='play'||S.tw!=2||S.a.n==14)return;const i=A5I();if(!M.obj.some(o=>o.k=='npc'&&o.n=='tin'))M.obj.push({k:'npc',n:'tin',x:P.x+1.3,y:P.y-1.1,tmp:1});S.a.rdy=1;a5Say(a5Rl[i],[[i<3?'Відкривай портал':'Глянути вниз',()=>{TK=null;show('play');if(i<3){nxPort();return}fzCine(()=>{show('play');say(P,'Відкривай! Додому, зараз же!','#ffd0c0',2.6);const q=M.obj.find(o=>o.k=='npc'&&o.n=='tin')||{x:P.x,y:P.y};jgOpen(q,0,()=>{S.a.fin=1;S.tw=7;S.a.ft=0;enter();P.x=M.start.x;P.y=M.start.y;P.fall=0;P.jz=300;flash=1.2;xAn('roll',.62);banner=null;S.done=1;S.p.acts=5;save();})})}],['Ще мить',()=>{TK=null;show('play');note('Скажи духові, коли будеш готовий.','#c0a0ff')}]])}
 // що далі після останнього боса: finale.js
 /* --- з четвертого акту далі без картинок --- */
 const skA5=a4Sky;a4Sky=function(){if(S.a.ft>1)return a4Say([['b','Арка готова. Три чаші, дев’ять сердець. Запалити маєш ти.'],['h','Чому не ти?'],['b','Бо я звідти вже одного разу втік.',1]],[['Іду',()=>{TK=null;show('play')}]]);if(!S.a.ft)return skA5();a4Say([['h','Тепер погані новини.'],['b','Могилу не ламали. Він просто встав і вийшов. Уперше власним тілом.'],['h','А хто ж тоді тримав мене в ланцюгах?'],['b','Його тінь. Доки він лежав, вона ходила замість нього й сиділа на його троні.'],['b','Тому вона тебе й відпустила. Тінь лякає, але вбити не може.'],['h','То де він тепер?'],['b','На своєму острові, у замку. Тепер він сидить там сам.',1],['h','Дев’ять сердець у нас. Він слабкий?'],['b','Він злий. Але сувій проти нього спрацює. Має спрацювати.'],['b','За табором стоїть стара арка. Розпали три чаші, поклади в неї серця, і вона відчиниться.']],[['Запалю',()=>{TK=null;show('play');P.goal=null;S.a.ft=2;S.p.acts=Math.max(4,S.p.acts||0);save();a5Load();note('Іди до арки за табором. Усі вже там','#ffb070')}]])};
@@ -8973,7 +8979,7 @@ trkA('bossL',{b:152,n:8,ch:[[26,38,45,53],[26,38,46,50],[25,37,44,53],[24,36,43,
 /* --- адмін --- */
 const tsA5=testP;testP=function(){const w=adT=='Акт V';if(w)adT='Сила';tsA5();const box=$('mb'),bar=box.querySelector('.adt'),pin=box.querySelector('.adp');if(!bar)return;const mk=(s,f,c)=>{const b=document.createElement('button');b.textContent=tr(s);if(c)b.style.color=c;b.onclick=f;return b},t=mk('Акт V',()=>{SN.ui();adT='Акт V';testP()});bar.children[3].after(t);if(!w)return;adT='Акт V';for(const b of bar.children)b.className='';t.className='on';while(pin.nextSibling)pin.nextSibling.remove();
  const q=(n,o,tw)=>()=>{SN.ui();const f=()=>{a3New(n);Object.assign(S.a,o||{});S.p.acts=Math.max(4,S.p.acts||0);S.p.rg=S.p.pr=S.p.kd=S.p.wk=1;S.a.inn=1;S.tw=tw||0;show('play');if(!tw)a2In();else enter()};a5Load(f);if(!a5Rd())note('Завантажую п’ятий акт: '+a5Pc()+'%')};
- for(const b of[...['Ключник','Лицар Дзеркал','Гнилий Король','Весперіт'].map((s,i)=>mk(tr('Бос')+': '+tr(s),q(i+12,{st:2,bn:[1,1,1]},2),'#ff9a8a')),...[12,13,14].map(n=>mk(AREA[n].n,q(n),'#ffb0a0')),mk('Небесний вимір',()=>{SN.ui();show('play');a5Go(15)},'#ffe8c0'),mk('Дорога до замку',()=>{SN.ui();show('play');a5Go(12)},'#ff8a70'),mk('Утеча до воріт',()=>{SN.ui();a5Load(()=>{a3New(14);S.p.rg=S.p.pr=S.p.kd=S.p.wk=1;show('play');S.tw=3;enter();a5Esc()})},'#c8a8ff'),mk('Завдання виконано',()=>{SN.ui();if(!A5()){note('Спершу зайди в п’ятий акт');return}Object.assign(S.a,{bn:[1,1,1],ib:[1,1,1],mr:[1,1,1],st:2});save();show('play');note('Бос чекає. Дорогу видно на мапі.')}),...[['Фінал: дім',{fz:0}],['Фінал: безодня',{fz:1}],['Фінал: острів',{fz:2}]].map(([s,o])=>mk(s,q(15,{bd:1,pu:2,fin:1,fv:2,...o},7),'#a8e0ff'))])box.append(b)};
+ for(const b of[...['Ключник','Лицар Дзеркал','Гнилий Король','Весперіт'].map((s,i)=>mk(tr('Бос')+': '+tr(s),q(i+12,{st:2,bn:[1,1,1]},2),'#ff9a8a')),...[12,13,14].map(n=>mk(AREA[n].n,q(n),'#ffb0a0')),mk('Небесний вимір',()=>{SN.ui();show('play');a5Go(15)},'#ffe8c0'),mk('Дорога до замку',()=>{SN.ui();show('play');a5Go(12)},'#ff8a70'),mk('Утеча до воріт',()=>{SN.ui();a5Load(()=>{a3New(14);S.p.rg=S.p.pr=S.p.kd=S.p.wk=1;show('play');S.tw=3;enter();a5Esc()})},'#c8a8ff'),mk('Завдання виконано',()=>{SN.ui();if(!A5()){note('Спершу зайди в п’ятий акт');return}Object.assign(S.a,{bn:[1,1,1],ib:[1,1,1],mr:[1,1,1],st:2});save();show('play');note('Бос чекає. Дорогу видно на мапі.')}),mk('Фінал: картини',()=>{SN.ui();fzArt();fzCine(()=>show('play'))},'#ffd0a0'),...[['Фінал: дім',{fz:0}],['Фінал: безодня',{fz:1}],['Фінал: острів',{fz:2}]].map(([s,o])=>mk(s,q(15,{bd:1,pu:2,fin:1,fv:2,...o},7),'#a8e0ff'))])box.append(b)};
 </script><script>// Вороги стають стіною, а боси б'ються по-справжньому: частіше, сильніше й зі своїми снарядами.
 /* --- крізь ворогів не пройти: ні кроком, ні бігом; лише перекатом (roll.js). Прислужники, люди таборів і «прорив» (chase.js) не заважають --- */
 const wallE=e=>e.hp>0&&!e.sleep&&!(e.bu>0)&&!(e.dv>0)&&!(e.rz_>.3)&&!e.lp&&!(e.ri>0)&&!(e.jz>30);
@@ -10616,7 +10622,22 @@ function fzPal(dt,f){const t=M.obj.find(o=>o.k=='fzt'||o.k=='npc'&&o.n=='tin');i
  if(!f)return;const A=FZA[1],[X,Y]=FZI,F=f==1?[FZG_[0]+1.6,FZG_[1]-1.4]:f==2?[56.9,54.2]:FZO[0]&&!FZD?[X+Math.cos(A)*4.6,Y+Math.sin(A)*4.6]:[X+1.7,Y-1.5],dx=F[0]-t.x,dy=F[1]-t.y,d=Math.hypot(dx,dy);if(d>.15){const v=Math.min(d,(f==1?7.5:4.6)*dt);t.x+=dx/d*v;t.y+=dy/d*v}t.dir=d>1?dirOf(dx,dy):dirOf(P.x-t.x,P.y-t.y)}
 const fzT=()=>M.obj.find(o=>o.k=='fzt'),fzS=()=>M.obj.find(o=>o.k=='frs'),fzSay=(l,s)=>{const t=fzT();if(t){say(t,l,'#d8c8ff',s||3);vox('tin',5)}},fzSev=(l,s)=>{const t=fzS();if(t){say(t,l,'#ffe9b0',s||3);vox('frsev',5)}};
 /* --- вхід і хід подій --- */
-function fzArt(){for(const[k,o]of[['a2','tower'],['a4','rar0']])if(!OBJ[o]&&!FZG['_'+k]){FZG['_'+k]=1;const s=document.createElement('script');s.src='boss/'+k+'.js';document.head.append(s)}}
+/* --- картини: короля вбито, а світ не спасти (boss/fin.js) --- */
+let FZIMG=null;function fzPic(m){const p={};let n=0;for(const k in m){n++;const i=new Image();i.onload=()=>{if(!--n)FZIMG=p};i.src=m[k];p[k]=i}}
+TALE.fzk=()=>[{s:'k1',x:'Короля вбито. Він лежить посеред неба й більше не встане.'},{s:'k2',x:'Але від його тіла пішли тріщини. Вони вже в таборі, під вогнем, з якого все почалося.'},{s:'k3',x:'Північ, ліс, пустеля. Уся твоя дорога сиплеться вниз.'},{s:'k4',x:'Короля вбито. Але світ уже не спасти.'}];
+function fzCine(cb){FZIMG?cine('fzk',cb):cb()} // не довантажилось: йдемо далі без картин
+for(const n of[1,2,3,4])SCN['k'+n]={draw(x,W,H,u,t){x.fillStyle='#080308';x.fillRect(0,0,W,H);const I=FZIMG;if(!I)return;const l=GF.l,s=Math.max(W/640,H/360)*(1.02+Math.min(.07,u*.007)),e=1-Math.exp(-u*.5),dr=(k,a,b)=>x.drawImage(I[k],Math.round(a),Math.round(b)),
+  man=(k,a,b,z,d,al)=>{const f=frame(k,'idle',(t*(k=='tin'?3:2.4)|0)%4,d);x.globalAlpha=al||1;x.drawImage(f,Math.round(a-f.width*z/2),Math.round(b-f.oy*z),f.width*z,f.height*z);x.globalAlpha=1},shd=(a,b,w)=>{x.fillStyle='rgba(6,0,6,.5)';x.beginPath();x.ellipse(a,b,w,w*.36,0,0,7);x.fill()};
+ x.save();x.translate((W-640*s)/2,(H-360*s)/2-(H-360*s?0:6*s));x.scale(s,s);x.imageSmoothingEnabled=false;dr(''+n,0,0);
+ if(n<3){x.globalCompositeOperation='lighter';x.globalAlpha=l>1?.4:(.38+.3*Math.sin(t*2.6)+.14*Math.sin(t*7.1))*Math.min(1,u*1.4);x.drawImage(I[n+'g'],0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+ if(n==1&&S){shd(492,268,20);man(S.p.cls,492,268,1.6,3)}
+ if(n==3){dr('3b',318+u*1.2,52+e*14+u*3);dr('3a',22-u*1.6,74+e*20+u*4.2);dr('3c',196,150+e*26+u*6)}
+ if(n==4){dr('4a',-52,232);if(S){shd(292,290,17);shd(356,286,13);man(S.p.cls,292,290,1.35,5);man('tin',356,278+Math.sin(t*2)*3,1.35,5,.92)}}
+ // уламки летять униз, попіл здіймається вгору
+ if(n>1)for(let j=0;j<(l>1?8:l?14:26);j++){const z=.5+hash(j,7),y=(hash(j,5)*420+t*z*70)%420-30,a=(hash(j,6)*660+t*z*5)%660-10,w=1+z*2.6|0;x.fillStyle=j%3?'#2a1a1e':'#4c3230';x.fillRect(a|0,y|0,w+1,w);if(w>2){x.fillStyle='#8a5c4c';x.fillRect(a|0,y|0,w+1,1)}}
+ for(let j=0;j<(l>1?12:l?24:44);j++){const z=.5+hash(j,3);x.globalAlpha=.25+.5*Math.abs(Math.sin(t*2+j));x.fillStyle=j%3?'#ff6a3c':'#ffc890';x.fillRect((hash(j,1)*640+Math.sin(t+j)*12+640)%640|0,((hash(j,2)*360-t*18*z)%360+360)%360|0,z>1.2?2:1,z>1.2?2:1)}
+ x.globalAlpha=1;x.restore()}};
+function fzArt(){if(!FZG._fin){FZG._fin=1;const s=document.createElement('script');s.src='boss/fin.js';document.head.append(s)}for(const[k,o]of[['a2','tower'],['a4','rar0']])if(!OBJ[o]&&!FZG['_'+k]){FZG['_'+k]=1;const s=document.createElement('script');s.src='boss/'+k+'.js';document.head.append(s)}}
 const enFz=enter;enter=function(){
  // збереження з попередніх версій фіналу починають новий від дому; нагороду, яку вже дали, вдруге не дає
  if(S&&S.a&&A5()&&S.tw==7&&S.a.fin&&S.a.fv!=2){S.a.fv=2;S.a.fz=0;delete S.a.fs;if(S.a.ft){S.a.ft=0;S.a.frw=1}}
@@ -11661,6 +11682,8 @@ size();if(!P&&mode=='menu')menu()})();
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":76,"t":"2026-12-27T11:35:21Z","l":[
+ ["У фіналі з’явилися нові картини", "The ending has new pictures"]]},
 {"n":75,"t":"2026-12-27T10:32:20Z","l":[
  ["Телефон, приціл «квадратик»: він стоїть на місці, коли герой ходить. Просто натиснеш кнопку, і герой б’є найближчого ворога.", "Phone, square aim: the square stays in place while the hero walks. Just press a button and the hero strikes the nearest enemy."]]},
 {"n":74,"t":"2026-12-27T10:23:43Z","l":[
