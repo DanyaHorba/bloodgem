@@ -9,7 +9,7 @@ const enG=enter;enter=function(){GS=null;XB=null;document.body.classList.remove(
 // вибух у тронній залі
 function godGo(){if(XB||S.a.gd||self.BOT)return;XB={t:0};P.goal=null;P.mv=0;banner=null;pr_=[];tel=[];document.body.classList.add('kd');kdDrone(50,3,.24);kdSnd(80,3200,2,.3)}
 const gOn=(O,k,t,f)=>{if(O.t>=t&&!O[k]){O[k]=1;f()}},gMe=()=>FEM.includes(S.p.cls),gSay=(x,t)=>say(P,x,'#e8f2ff',t||2.2);
-const gLoot=()=>{for(const d of[...dr]){if(d.k=='gold')S.p.gold+=d.v;else if(d.k=='item'){if(!put(d.i))S.p.gold+=gp(d.i)}else if(d.k=='gem')put(gemItem(d.g))}dr=[]};
+const gLoot=()=>ltAll();
 const stG=step;step=function(dt){stG(dt);if(!P||DEMO||mode!='play')return;
  if(XB){const O=XB;O.t+=dt;P.inv=1;P.goal=null;P.mv=0;if(Math.random()<.8){const a=rnd(0,TAU),r=rnd(4,9);fx.push({k:'kw',x:P.x+Math.cos(a)*r,y:P.y+Math.sin(a)*r,X:P.x-1.5,Y:P.y-1.5,z:rnd(0,60),t:.6,m:.6,c:pick(['#7ad4ff','#fff','#3a78e0']),w:rnd(2,6)})}shake=Math.max(shake,.1+O.t*.12);gOn(O,'a',.2,()=>{gLoot();gSay('Щось не так...',1.5)});gOn(O,'s',.9,()=>xAn('hurt',.5));for(let i=0;i<6;i++)gOn(O,'x'+i,1+i*.16,()=>{const a=rnd(0,TAU),r=rnd(1,4),x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;fx.push({k:'x',x,y,r:rnd(1.6,3),c:'#6ab8ff',t:.5,m:.5});SN.boom();puff(x,y,'#a8d8ff',10,4,20)});gOn(O,'z',2,()=>{flash=1.6;shake=1;SN.boom();fx.push({k:'x',x:P.x,y:P.y,r:9,c:'#c8ecff',t:.7,m:.7})});
   if(O.t>2.35){XB=null;document.body.classList.remove('kd');S.tw=6;S.a.ret=null;enter();save()}return}
@@ -41,7 +41,7 @@ const gg0=genGod;genGod=function(){const m=gg0();m.obj.push({k:'gch',x:GHR[0]+.2
 /* --- зв'язка: король → вибух → він → дух --- */
 const gWant=()=>!self.BOT&&S&&S.a&&S.a.n==2&&S.a.bd&&!S.a.gd;
 const pkG=pkGo;pkGo=function(to){if(!to&&(S.tw==6||XB))return;if(!to&&gWant()){godGo();return}return pkG(to)};
-const vcG=victory;victory=function(){vcG();if(gWant()&&S.tw==2)godGo()};
+const vcG=victory;victory=function(){vcG();if(gWant()&&S.tw==2)ltWait(()=>{if(gWant()&&S.tw==2)godGo()})};
 const bTG=bTalk;bTalk=function(){if(S.a.n==2&&S.a.gd&&!SHL.g){SHL.g=1;SHL[4]=[['b','Я встиг тебе впіймати. Він бачив тебе, а ти дихаєш.'],['h','Він наклав на мене прокляття. Я нічого не відчуваю.'],['b','І не відчуєш. Саме тому я чекав на тебе.'],...SHL[4]]}return bTG()};
 const tpG=testP;testP=function(){tpG();const b=document.createElement('button');b.textContent='Сцена після короля';b.onclick=()=>{SN.ui();newArea(2);S.a.sh=[1,1,1];S.a.bd=1;S.done=1;S.tw=6;show('play');enter()};$('mb').children[0].after(b)};
 

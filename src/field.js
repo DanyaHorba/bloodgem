@@ -185,7 +185,7 @@ const ent0=enter;enter=function(){S.p.b.l='atk';if(!S.p.b.r)S.p.b.r=S.p.cls+'00'
 let PK=null;const PE=[0,.85,1.35,2.5,3.35,5.8];QNR.pkg=.01;
 function pkGo(to){if(!to&&M)M.obj=M.obj.filter(o=>o.k!='portal');if(self.BOT||DEMO||PK||!P||P.hp<=0)return;if(!to&&(S.tw==3||!bWait()))return;
  // здобич не пропадає: дух забирає її разом із героєм
- let n=0;for(const d of[...dr]){if(d.k=='gold'){S.p.gold+=d.v;n++}else if(d.k=='item'){if(put(d.i))n++;else S.p.gold+=gp(d.i)}else if(d.k=='gem'&&put(gemItem(d.g)))n++;if(d.k!='heal')flyIn(d)}dr=[];if(n)note('Уся здобич уже в сумці','#ffd95e');
+ ltAll();
  let b=null;for(const r of[3.2,2.6,2,1.4])for(let i=0;i<8&&!b;i++){const a=-PI*.75+i*PI/4*(i&1?1:-1),x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(!sol(x,y)&&los(P.x,P.y,x,y))b=[x,y]}b=b||[P.x-.6,P.y-.6];
  const o={k:'pkg',x:b[0],y:b[1]};M.obj.push(o);PK={t:0,o,to,x:P.x,y:P.y};P.goal=null;P.mv=0;P.spin=0;P.leap=null;P.chg=null;banner=null;pr_=[];tel=[];document.body.classList.add('kd');kdDrone(60,3.4,.2);kdSnd(120,2200,2.2,.24);SN.zap();shake=.5}
 const pkOnce=(k,t,f)=>{if(PK&&PK.t>=t&&!PK[k]){PK[k]=1;f()}};
@@ -205,7 +205,7 @@ const ctP=control;control=function(){if(PK){In.f=false;In.r=In.l=0;In.d=-1;In.fb
 addEventListener('keydown',e=>{if(e.code=='Escape'&&PK&&PK.t>.6&&PK.t<PE[5]-.1&&mode=='play'){PK.t=PE[5]-.05;e.stopImmediatePropagation();e.preventDefault()}},true);
 const enP=enter;enter=function(){PK=null;document.body.classList.remove('kd','kt');return enP.apply(this,arguments)};
 // підібрав серце: дух приходить одразу; не підібрав: за кілька секунд
-const sgP=shadeGive;shadeGive=function(n){if(self.BOT||S.tw==3)return sgP(n);if(bWait())pkGo()};
+const sgP=shadeGive;shadeGive=function(n){if(self.BOT||S.tw==3)return sgP(n);ltWait(()=>{if(bWait())pkGo()})};
 let pkW=0;setInterval(()=>{if(self.BOT||!S||!P||DEMO||mode!='play'||PK||S.tw!=2||!bWait()||P.hp<=0||win>0||slow>0){pkW=0;return}pkW++;if(pkW==8)note('Забирай здобич. Дух ось-ось прийде по тебе.','#c0a0ff');if(pkW>(S.a.n==2?30:50))pkGo()},200);
 const naP=nextArea;nextArea=function(){if(!self.BOT&&bWait()){if(S.tw==3)bTalk();else pkGo();return}return naP()};
 const vcP=victory;victory=function(){if(self.BOT||S.a.pu==2||S.a.pu==1&&S.tw==3)return vcP();S.done=1;S.p.acts=1;save()};

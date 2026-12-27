@@ -2260,7 +2260,11 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Здолай Костоправа в кінці катакомб.|Defeat the Bonesetter at the end of the catacombs.
 Поговори з духом. Він дасть нове завдання.|Talk to the spirit. He will give you a new quest.
 Дух забере тебе до себе|The spirit will take you to him
-Уся здобич уже в сумці|All the loot is already in your bag
+Забирай здобич. Дух зачекає.|Take your loot. The spirit will wait.
+Здобич із боса|Boss loot
+Усе вже в сумці|All of it is in your bag
+Сумка повна, решта лежить у скрині|Your bag is full, the rest is in the stash
+Сумка й скриня повні, решту продано за золото|Bag and stash are full, the rest was sold for gold
 Знову ти...|You again...
 Забирай здобич. Дух ось-ось прийде по тебе.|Grab the loot. The spirit is about to come for you.
 Ти виконав завдання. Лісник мертвий.|You have completed the quest. The Woodsman is dead.
@@ -5508,7 +5512,7 @@ let SAY=[],LSM=!!GPU_;
 let FLC={m:null,c:new Map()};
 function floorChunk(cx,cy,n,t){const o=cnr(256,130),x=o.getContext('2d'),wet=[],wall=[];let any=0;for(let v=0;v<8;v++)for(let u=0;u<8;u++){const X=cx*8+u,Y=cy*8+v;if(X>=N||Y>=N)continue;const i=Y*N+X,w=M.wl[i];if(!M.g[i]&&!w)continue;if(M.g[i]||OPN(n)){const c=n==2&&Math.abs(X-(M.ex.x|0))<2&&Math.abs(Y-M.ex.y)<8.5,fi=(Y&15)*16+(X&15);x.drawImage(c?t.c[(X-(M.ex.x|0)+1)*2+(Y&1)]:((M.lz&&t['f'+M.lz[i]])||t.f)[fi],(u-v+7)*16,(u+v)*8);any=1;if(n>5&&!M.g[i]&&!(M.lz&&M.lz[i]==2)){const X_=(u-v+7)*16,Y_=(u+v)*8;x.fillStyle=M.lz&&M.lz[i]==1?'rgba(4,14,6,.42)':'rgba(16,3,4,.58)';for(let q=0;q<16;q++){const h=q<8?q*2+2:(15-q)*2+2;x.fillRect(X_+16-h,Y_+q,h*2,1)}}if(!c&&(M.lz&&M.lz[i]?M.lz[i]==2&&n>5&&!M.g[i]:t.f.wet[fi]))wet.push(X,Y)}if(w&&w<4)wall.push(X,Y,i)}return{o:any?o:null,wet,wall}}
 function floorDraw(){} // сама земля малюється в rich.js
-function draw(){SAY=[];const n=S.tw==8?20:S.tw==7?(S.a.n>11?M.n:S.a.n>2?S.a.n:0):S.tw>2&&S.tw!=5?1:S.a.n>11?M.n:S.a.n,t=scene(n),Th=TH[n];cam=[Math.round((P.x-P.y)*16-LW/2),Math.round((P.x+P.y)*8-(LH-PAN*dp/sc*.8)/2-14)];if(mode=='talk'&&TK&&TK.e){const z=TK.z*TK.z*(3-2*TK.z)*.72,e=TK.e;cam[0]+=Math.round((e.x-P.x-e.y+P.y)*16*z);cam[1]+=Math.round((e.x-P.x+e.y-P.y)*8*z)-10-(BS[e.k]?Math.round(64*z):0)}if(S.tw==6)cam[1]-=96;if(S.tw==8)cam[1]-=78;if(S.tw==2){bCam+=((boss&&boss.hp>0?1:0)-bCam)*.06;cam[1]-=Math.round((S.a.n>14?142:S.a.n>8?84:58)*bCam)}else bCam=0;if(self.NZR_)cam[1]-=Math.round(64*Math.min(1,self.NZR_*3));if(M.arc&&S.tw==7){const l=Math.hypot(P.x-M.arc[0],P.y-M.arc[1]);cam[1]-=Math.round(92*clamp((17-l)/7,0,1))}
+function draw(){SAY=[];const n=S.tw==8?20:S.tw==7?(S.a.n>11?M.n:S.a.n>2?S.a.n:0):S.tw>2&&S.tw!=5?1:S.a.n>11?M.n:S.a.n,t=scene(n),Th=TH[n];cam=[Math.round((P.x-P.y)*16-LW/2),Math.round((P.x+P.y)*8-(LH-PAN*dp/sc*.8)/2-14)];if(mode=='talk'&&TK&&TK.e){const z=TK.z*TK.z*(3-2*TK.z)*.72,e=TK.e;cam[0]+=Math.round((e.x-P.x-e.y+P.y)*16*z);cam[1]+=Math.round((e.x-P.x+e.y-P.y)*8*z)-10-(BS[e.k]?Math.round(64*z):0)}if(S.tw==6)cam[1]-=96;if(S.tw==8)cam[1]-=78;if(S.tw==2){const V=LH-PAN*dp/sc*.8,on=boss&&boss.hp>0,u=on?clamp(.5-(boss.x-P.x+boss.y-P.y)*8/(V*.5),0,1):0;bCam+=((on?Math.min(S.a.n>8?84:58,V*.2)*(.35+.65*u):0)-bCam)*.05;cam[1]-=Math.round(bCam)}else bCam=0;if(self.NZR_)cam[1]-=Math.round(64*Math.min(1,self.NZR_*3));if(M.arc&&S.tw==7){const l=Math.hypot(P.x-M.arc[0],P.y-M.arc[1]);cam[1]-=Math.round(92*clamp((17-l)/7,0,1))}
  g.imageSmoothingEnabled=false;g.fillStyle=Th.bg;g.fillRect(0,0,LW,LH);const L=[],LG=[],lit=(a,b,r,c)=>LG.push([a,b,r,c]);labels=[];
  const s0=Math.floor(cam[1]/8)-2,s1=Math.ceil((cam[1]+LH)/8)+14,d0=Math.floor(cam[0]/16)-3,d1=Math.ceil((cam[0]+LW)/16)+3,ps=P.x+P.y,[px,py]=iso(P.x,P.y);
  richVoid(n);floorDraw(n,t,L);
@@ -6991,7 +6995,7 @@ const ent0=enter;enter=function(){S.p.b.l='atk';if(!S.p.b.r)S.p.b.r=S.p.cls+'00'
 let PK=null;const PE=[0,.85,1.35,2.5,3.35,5.8];QNR.pkg=.01;
 function pkGo(to){if(!to&&M)M.obj=M.obj.filter(o=>o.k!='portal');if(self.BOT||DEMO||PK||!P||P.hp<=0)return;if(!to&&(S.tw==3||!bWait()))return;
  // здобич не пропадає: дух забирає її разом із героєм
- let n=0;for(const d of[...dr]){if(d.k=='gold'){S.p.gold+=d.v;n++}else if(d.k=='item'){if(put(d.i))n++;else S.p.gold+=gp(d.i)}else if(d.k=='gem'&&put(gemItem(d.g)))n++;if(d.k!='heal')flyIn(d)}dr=[];if(n)note('Уся здобич уже в сумці','#ffd95e');
+ ltAll();
  let b=null;for(const r of[3.2,2.6,2,1.4])for(let i=0;i<8&&!b;i++){const a=-PI*.75+i*PI/4*(i&1?1:-1),x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(!sol(x,y)&&los(P.x,P.y,x,y))b=[x,y]}b=b||[P.x-.6,P.y-.6];
  const o={k:'pkg',x:b[0],y:b[1]};M.obj.push(o);PK={t:0,o,to,x:P.x,y:P.y};P.goal=null;P.mv=0;P.spin=0;P.leap=null;P.chg=null;banner=null;pr_=[];tel=[];document.body.classList.add('kd');kdDrone(60,3.4,.2);kdSnd(120,2200,2.2,.24);SN.zap();shake=.5}
 const pkOnce=(k,t,f)=>{if(PK&&PK.t>=t&&!PK[k]){PK[k]=1;f()}};
@@ -7011,7 +7015,7 @@ const ctP=control;control=function(){if(PK){In.f=false;In.r=In.l=0;In.d=-1;In.fb
 addEventListener('keydown',e=>{if(e.code=='Escape'&&PK&&PK.t>.6&&PK.t<PE[5]-.1&&mode=='play'){PK.t=PE[5]-.05;e.stopImmediatePropagation();e.preventDefault()}},true);
 const enP=enter;enter=function(){PK=null;document.body.classList.remove('kd','kt');return enP.apply(this,arguments)};
 // підібрав серце: дух приходить одразу; не підібрав: за кілька секунд
-const sgP=shadeGive;shadeGive=function(n){if(self.BOT||S.tw==3)return sgP(n);if(bWait())pkGo()};
+const sgP=shadeGive;shadeGive=function(n){if(self.BOT||S.tw==3)return sgP(n);ltWait(()=>{if(bWait())pkGo()})};
 let pkW=0;setInterval(()=>{if(self.BOT||!S||!P||DEMO||mode!='play'||PK||S.tw!=2||!bWait()||P.hp<=0||win>0||slow>0){pkW=0;return}pkW++;if(pkW==8)note('Забирай здобич. Дух ось-ось прийде по тебе.','#c0a0ff');if(pkW>(S.a.n==2?30:50))pkGo()},200);
 const naP=nextArea;nextArea=function(){if(!self.BOT&&bWait()){if(S.tw==3)bTalk();else pkGo();return}return naP()};
 const vcP=victory;victory=function(){if(self.BOT||S.a.pu==2||S.a.pu==1&&S.tw==3)return vcP();S.done=1;S.p.acts=1;save()};
@@ -7147,7 +7151,7 @@ const enG=enter;enter=function(){GS=null;XB=null;document.body.classList.remove(
 // вибух у тронній залі
 function godGo(){if(XB||S.a.gd||self.BOT)return;XB={t:0};P.goal=null;P.mv=0;banner=null;pr_=[];tel=[];document.body.classList.add('kd');kdDrone(50,3,.24);kdSnd(80,3200,2,.3)}
 const gOn=(O,k,t,f)=>{if(O.t>=t&&!O[k]){O[k]=1;f()}},gMe=()=>FEM.includes(S.p.cls),gSay=(x,t)=>say(P,x,'#e8f2ff',t||2.2);
-const gLoot=()=>{for(const d of[...dr]){if(d.k=='gold')S.p.gold+=d.v;else if(d.k=='item'){if(!put(d.i))S.p.gold+=gp(d.i)}else if(d.k=='gem')put(gemItem(d.g))}dr=[]};
+const gLoot=()=>ltAll();
 const stG=step;step=function(dt){stG(dt);if(!P||DEMO||mode!='play')return;
  if(XB){const O=XB;O.t+=dt;P.inv=1;P.goal=null;P.mv=0;if(Math.random()<.8){const a=rnd(0,TAU),r=rnd(4,9);fx.push({k:'kw',x:P.x+Math.cos(a)*r,y:P.y+Math.sin(a)*r,X:P.x-1.5,Y:P.y-1.5,z:rnd(0,60),t:.6,m:.6,c:pick(['#7ad4ff','#fff','#3a78e0']),w:rnd(2,6)})}shake=Math.max(shake,.1+O.t*.12);gOn(O,'a',.2,()=>{gLoot();gSay('Щось не так...',1.5)});gOn(O,'s',.9,()=>xAn('hurt',.5));for(let i=0;i<6;i++)gOn(O,'x'+i,1+i*.16,()=>{const a=rnd(0,TAU),r=rnd(1,4),x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;fx.push({k:'x',x,y,r:rnd(1.6,3),c:'#6ab8ff',t:.5,m:.5});SN.boom();puff(x,y,'#a8d8ff',10,4,20)});gOn(O,'z',2,()=>{flash=1.6;shake=1;SN.boom();fx.push({k:'x',x:P.x,y:P.y,r:9,c:'#c8ecff',t:.7,m:.7})});
   if(O.t>2.35){XB=null;document.body.classList.remove('kd');S.tw=6;S.a.ret=null;enter();save()}return}
@@ -7179,7 +7183,7 @@ const gg0=genGod;genGod=function(){const m=gg0();m.obj.push({k:'gch',x:GHR[0]+.2
 /* --- зв'язка: король → вибух → він → дух --- */
 const gWant=()=>!self.BOT&&S&&S.a&&S.a.n==2&&S.a.bd&&!S.a.gd;
 const pkG=pkGo;pkGo=function(to){if(!to&&(S.tw==6||XB))return;if(!to&&gWant()){godGo();return}return pkG(to)};
-const vcG=victory;victory=function(){vcG();if(gWant()&&S.tw==2)godGo()};
+const vcG=victory;victory=function(){vcG();if(gWant()&&S.tw==2)ltWait(()=>{if(gWant()&&S.tw==2)godGo()})};
 const bTG=bTalk;bTalk=function(){if(S.a.n==2&&S.a.gd&&!SHL.g){SHL.g=1;SHL[4]=[['b','Я встиг тебе впіймати. Він бачив тебе, а ти дихаєш.'],['h','Він наклав на мене прокляття. Я нічого не відчуваю.'],['b','І не відчуєш. Саме тому я чекав на тебе.'],...SHL[4]]}return bTG()};
 const tpG=testP;testP=function(){tpG();const b=document.createElement('button');b.textContent='Сцена після короля';b.onclick=()=>{SN.ui();newArea(2);S.a.sh=[1,1,1];S.a.bd=1;S.done=1;S.tw=6;show('play');enter()};$('mb').children[0].after(b)};
 
@@ -7865,7 +7869,7 @@ const bsA2=bossAI;bossAI=function(e,dt,dx,dy,d,sl,dm){if(!BM2[e.k])return bsA2(e
 FXD.anc=(f,a,b,lit)=>{const k=1-f.t/f.m,u=k<.45?k/.45:1-(k-.45)/.55,L=f.L*u,n=Math.max(2,L*3|0);for(let i=0;i<=n;i++){const[x,y]=iso(f.x+Math.cos(f.a)*L*i/n,f.y+Math.sin(f.a)*L*i/n);g.fillStyle='#120c0a';g.fillRect(x-3|0,y-27|0,7,5);g.fillStyle=i%2?'#a87048':'#6a4028';g.fillRect(x-2|0,y-26|0,i%2?5:3,i%2?2:3)}const[x,y]=iso(f.x+Math.cos(f.a)*L,f.y+Math.sin(f.a)*L);g.save();g.translate(x,y-25);g.rotate(NA_(f.a)+0);for(const[o,c]of[[2,'#120c0a'],[0,'#9a5a38']]){g.fillStyle=c;g.fillRect(-16-o,-3-o,32+o*2,6+o*2);pg(c,[10,-3-o],[14+o,-20-o],[4,-24-o],[20+o,-6],[22+o*2,0],[20+o,6],[4,24+o],[14+o,20+o],[10,3+o])}g.restore();lit(x,y-20,80,'#8ac8e8')};
 FXD.fbl=(f,a,b,lit)=>{const u=f.m-f.t,h=u<1?(1-u)**2*230:0,al=Math.min(1,f.t*3),y=b-h;g.globalAlpha=al;for(const[o,c]of[[2,'#141008'],[0,'#a8863c']])pg(c,[a-9-o,y-46-o],[a+9+o,y-46-o],[a+15,y-22],[a+25+o,y-4+o],[a-25-o,y-4+o],[a-15,y-22]);pg('#ffe8a0',[a-8,y-45],[a-3,y-45],[a-12,y-6],[a-20,y-6]);g.fillStyle='#5a4418';g.fillRect(a-24,y-7,48,3);C2(a,y,4,'#3a2c18',al);g.globalAlpha=1;lit(a,y-20,90,'#ffc860')};
 /* --- після боса: дух приходить сам --- */
-const bwA2=2;function a2Won(){S.a.bd=1;save();later(1.8,()=>{for(const d of[...dr]){if(d.k=='gold')S.p.gold+=d.v;else if(d.k=='item'){if(!put(d.i))S.p.gold+=gp(d.i)}else if(d.k=='gem')put(gemItem(d.g));if(d.k!='heal')flyIn(d)}dr=[];a2Spir()})}
+const bwA2=2;function a2Won(){S.a.bd=1;save();ltWait(()=>a2Spir())}
 // духа в другому акті немає: силу серця випиває саме кільце, і самоцвіт прокидається в ньому
 function a2Spir(){if(!A2()||!P)return;const i=A2I(),X=P.x-1.6,Y=P.y-1.6;P.goal=null;fx.push({k:'hrt',x:X,y:Y,t:2.4,m:2.4});ring(X,Y,2.4,'#7ad8ff',.8);kdDrone(60,3,.16);say(P,['Його серце. Ще тепле.','Дві половини. Нарешті разом.','Серце зими. Воно не хоче танути.'][i],'#cfeaff',1.7);
  later(1.7,()=>{ring(P.x,P.y,3,'#a8e4ff',.6);flash=.5;SN.zap();shake=.3;say(P,['Духу? Чуєш?.. Мовчить. А кільце прокинулося.','Духу, ти там? Нічого. Тільки кільце гріє палець.','Духу... Ні. Відповідає лише кільце.'][i],'#e0d4ff',2.6)});later(3.7,()=>{if(!A2()||S.a.pu==2||S.a.gt==S.a.n+1)return;if(mode!='play'){later(.4,a2Pick_);return}a2Pick_()});}
@@ -10698,6 +10702,21 @@ const glFz=goal_,fzGoal=()=>{if(JG)return JG.st<2?JG.o:null;const f=FZ();return 
 goal_=function(){if(!fzOn()||!P||!M)return glFz();const G=fzGoal(),w=FZ()<3&&M.fzw;return G&&w&&Math.hypot(w.x-G.x,w.y-G.y)>2.9?w:G};
 const mwFz=mWant;mWant=function(){return fzOn()&&P&&!['menu','sel','cine','pc'].includes(mode)?FZ()==1?'doom':'fin':mwFz()};
 const ptFz=portal;portal=function(){if(fzOn()&&!JG&&mode=='play'){need1('Порталам більше нікуди вести');return}return ptFz()};
+</script><script>// Здобич із босів: лежить, доки герой її підбере, а забуте на землі саме йде в сумку чи скриню
+let LTO=null,LTB=0,LTQ=null,LTC=0;
+const LTM=25,ltOn=()=>dr.filter(d=>d.bs&&d.x==d.x),ltBusy=()=>LTC<LTM/.15&&ltOn().length>0,
+ // непідібране записане в героєві: перезавантаження сторінки його не з'їсть
+ ltSync=()=>{if(S&&S.p&&LTO===S.p){const l=ltOn();if(l.length||S.p.lt)S.p.lt=l.map(d=>({k:d.k,i:d.i,g:d.g}))}};
+const dieL=die;die=function(e){const b=e&&!e.dead&&!DEMO&&e.d&&(e.d.boss||e.k=='bear');if(b){LTB=1;LTC=0}try{return dieL.apply(this,arguments)}finally{if(b){LTB=0;save()}}};
+const dropL=drop;drop=function(o){if(LTB&&(o.k=='item'||o.k=='gem'))o.bs=1;return dropL.apply(this,arguments)};
+const saveL=save;save=function(){ltSync();return saveL.apply(this,arguments)};
+function ltTake(L){const a=[];let st=0,sold=0;for(const d of L){if(!(d.k=='item'||d.k=='gem'))continue;const i=d.k=='item'?d.i:gemItem(d.g);if(!i)continue;a.push(d.k=='gem'?[tr(GEM[d.g.k].n),GEM[d.g.k].c]:[tr(nm(i)),rcl(i)]);if(put(i));else if(put(i,'stash'))st++;else{S.p.gold+=gp(i)||0;sold++}if(d.x!=null)d.x=NaN}
+ if(!a.length)return;stats();gain('#ffd95e',`<i class="ry"></i><h3>Здобич із боса</h3>`+a.slice(0,5).map((i,n)=>knL(n,'',`<b style="color:${i[1]}">${i[0]}</b>`)).join('')+knL(Math.min(5,a.length),'',sold?'Сумка й скриня повні, решту продано за золото':st?'Сумка повна, решта лежить у скрині':'Усе вже в сумці'),3.6)}
+// усе із землі до героя: золото в гаманець, речі в сумку
+function ltAll(){const L=[...dr];for(const d of L){if(d.k=='gold')S.p.gold+=d.v;if(d.k!='heal'&&d.k!='dsg')flyIn(d)}dr=dr.filter(d=>d.k=='dsg');ltTake(L);save()}
+function ltWait(f){LTQ=f;LTC=0}
+setInterval(()=>{if(!S||!P||DEMO||mode!='play'||P.hp<=0||win>0||slow>0)return;LTC++;const b=ltBusy();if(b){pkW=0;a2Rz=0}if(!LTQ)return;if(LTC==9&&b)note('Забирай здобич. Дух зачекає.','#ffd95e');if(LTC==12)for(const d of dr)if(d.k=='gold'){S.p.gold+=d.v;flyIn(d);d.x=NaN}if(LTC>12&&!b){const f=LTQ;LTQ=null;f()}},150);
+const enterL=enter;enter=function(){const p=S.p,L=LTO===p?ltOn():p.lt||[];LTO=null;LTQ=null;const r=enterL.apply(this,arguments);LTO=S.p;LTC=0;if(L.length&&p===S.p){if(S.tw==2&&S.a.bd&&!DEMO)for(const d of L)drop({k:d.k,i:d.i,g:d.g,bs:1},P.x,P.y);else ltTake(L);save()}return r};
 </script><script>// Нагороди, що діють назавжди: по одній за завдання в кожному акті. Герой сам вживає річ, і бонус лишається з ним.
 // S.p.qr[k]: 1 річ видано, 2 ужито. Правда саме тут, а річ у сумці лише її вигляд: зникла чи подвоїлась, rwFix виправить.
 ST.flk=['Сила фляг','%'];
@@ -11682,6 +11701,9 @@ size();if(!P&&mode=='menu')menu()})();
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":79,"t":"2026-12-27T12:02:20Z","l":[
+ ["Речі з босів більше не зникають: лежать, доки їх підбереш, а забуте саме йде в сумку або скриню", "Boss loot no longer vanishes: it stays until you pick it up, and anything left behind goes to your bag or stash"],
+ ["Бій з останнім босом: герой знову близько середини екрана", "Last boss fight: your hero is near the middle of the screen again"]]},
 {"n":78,"t":"2026-12-27T11:49:32Z","l":[]},
 {"n":77,"t":"2026-12-27T11:39:21Z","l":[]},
 {"n":76,"t":"2026-12-27T11:35:21Z","l":[
