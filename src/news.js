@@ -3,6 +3,10 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":89,"t":"2026-12-27T20:07:19Z","l":[
+ ["Нова міні-карта: рухається разом із героєм кожного кадру, а не ривками п’ять разів на секунду", "A new minimap: it moves with the hero every frame instead of jumping five times a second"],
+ ["Міні-карта без рамки: світлі контури стін, свій колір у кожному акті, нові значки, а відкрита земля проявляється хвилею", "The minimap has no frame: glowing wall outlines, its own color in every act, new icons, and new ground is revealed in a wave"],
+ ["Великі мапи на Tab і M намальовано так само", "The large maps on Tab and M are drawn the same way"]]},
 {"n":88,"t":"2026-12-27T19:49:47Z","l":[
  ["Хто пройшов гру до кінця, бачить у головному меню інший краєвид", "Anyone who has finished the game sees a different view in the main menu"],
  ["У самому кінці гри є ще одна сцена", "There is one more scene at the very end of the game"]]},
