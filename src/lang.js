@@ -4064,6 +4064,25 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Розлом|Rift
 Фінал: картини|Ending: pictures
 Фінал: асасін|Ending: assassin
+Фінал: підсумки|Ending: results
+Підсумки|Results
+приклад|example
+Звичайна|Normal
+Час у дорозі|Time on the road
+Рівень героя|Hero level
+Убито ворогів|Enemies slain
+Загибелей|Deaths
+Здолано босів|Bosses beaten
+Ухилень в останню мить|Last-moment dodges
+Найсильніший удар|Strongest hit
+год|h
+— і +: частину дороги гра ще не рахувала|— and +: the game did not count part of the road yet
+Легенда|Legend
+Гроза богів|Bane of gods
+Гордість табору|Pride of the camp
+Міцна рука|Steady hand
+Упертість|Stubborn
+Дорога скінчилась|The road is over
 Фінал: дім|Ending: home
 Кінець|The end
 Графіка|Graphics
