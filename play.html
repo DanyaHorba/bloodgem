@@ -1227,6 +1227,9 @@ Shift додає одразу п’ять.|Shift adds five at once.
 Втрачено золота|Gold lost
 Убиті вороги не повернуться.|Slain enemies will not return.
 Встати біля багаття|Rise at the campfire
+Встати перед босом|Rise before the boss
+Вийти з арени|Leave the arena
+Бос знову повен сил.|The boss is at full strength again.
 У меню|Main menu
 Короля повалено|The King has fallen
 Перший акт пройдено за|Act one completed in
@@ -9122,6 +9125,10 @@ const bsH=bossAI;bossAI=function(e,dt,dx,dy,d,sl,dm){const r=bsH(e,dt,dx,dy,d,sl
 const htH=hurt;hurt=function(d,src){return htH(DEMO||!S.a||!S.a.dt_?d:d*(1-Math.min(.7,S.a.dt_*.1)),src)};
 let dtW=0;setInterval(()=>{if(!S||!P||DEMO||!S.a)return;if(S.a.bd){S.a.dt_=0;return}if(P.hp<=0){if(!dtW){dtW=1;S.a.dt_=(S.a.dt_||0)+1}}else{if(dtW&&S.a.dt_>1&&mode=='play')note('Кільце тримає тебе міцніше: шкода менша на '+Math.round(Math.min(.7,S.a.dt_*.1)*100)+'%','#c0a0ff');if(mode=='play')dtW=0}},200);
 
+/* --- загинув на босі: встаєш на вході в його арену, бій ще не почато; вийти звідти можна лише тут --- */
+const diedH=died;died=function(){const b=S.tw==2&&!S.a.bd&&!S.vs&&!DEMO,g0=S.p.gold;diedH.apply(this,arguments);if(!b||mode!='msg')return;
+ const rs=S.a.rs;S.tw=2;S.a.rs=null;save();msg($('mt').textContent,'Втрачено золота: '+(g0-S.p.gold)+'. Бос знову повен сил.',[['Встати перед босом',enter],['Вийти з арени',()=>{S.tw=0;S.a.rs=rs;save();enter()}],['У меню',menu]])};
+
 /* --- жодних живих мерців: на півночі замість них крижані уламки й вовки --- */
 const mkZ=mkMob;mkMob=function(m){if(m.k=='mrz'){const e=mkZ({...m,k:'sgol'});e.hp=e.mx=e.mx*1.8;e.dm*=1.15;return e}return mkZ(m.k=='sghl'?{...m,k:'iwolf'}:m)};BSC.sgol=35;
 </script><script>// «Хто я?» У розмові з духом збоїть одне питання: з'являється ще в першому акті, щойно Лісника вбито й дух дає завдання в катакомбах, і чекає далі, доки його не поставлять. Воно веде туди, де нема ні кольору, ні імен.
@@ -12031,6 +12038,8 @@ if(mode=='menu'&&afDone())afLoad();
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":93,"t":"2026-12-27T20:34:52Z","l":[
+ ["Після смерті на босі встаєш одразу на вході в його арену, бій ще не почато. Можна й вийти назад до брами", "After dying to a boss you rise right at the entrance of its arena, before the fight. You can also leave, back to the gate"]]},
 {"n":92,"t":"2026-12-27T20:34:05Z","l":[
  ["Кінець гри перероблено: довкола порожнеча, усе падає, а не зникає, і новий вигляд здалеку", "The end of the game is reworked: emptiness all around, everything falls instead of vanishing, and a new distant view"]]},
 {"n":91,"t":"2026-12-27T20:27:09Z","l":[
