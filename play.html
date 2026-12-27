@@ -295,6 +295,9 @@ body.gp,body.gp *{cursor:none!important}#gpf{position:fixed;z-index:90;pointer-e
 #tkx.dzx #tkt{min-height:0;margin:2px 0 12px}#tkb.dzl{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px;max-height:min(330px,52vh);overflow-y:auto;padding:4px 6px 2px 2px;border-top:2px solid #4a3f2a;scrollbar-width:thin;scrollbar-color:#7a6c4e #0000}#tkb.dzl button{animation:none;background:none;box-shadow:none;border:0;border-image:none;text-align:left;text-shadow:1px 1px 0 #000;padding:5px 8px 5px 26px!important;position:relative;line-height:1.2;color:#d8b768;min-height:0;transform:none}#tkb.dzl button::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-4px;rotate:45deg;background:#e8b84a;box-shadow:0 0 0 1px #000,0 0 6px #e8a83a}#tkb.dzl button:is(:hover,:focus){color:#fff;background:#ffffff12;outline:0}#tkb.dzl button:focus-visible{box-shadow:inset 0 0 0 1px #a88c50}#tkb.dzl .hf{color:#a89468}#tkb.dzl .hf::before{background:#5a4620;box-shadow:0 0 0 1px #a88c50}#tkb.dzl .dn{color:#77705f}#tkb.dzl .dn::before{background:#1a1610;box-shadow:0 0 0 1px #57503f}#tkb.dzl .mn{grid-column:1/-1;color:#ffe9a8}#tkb.dzl .mn::before{background:#d8402c;box-shadow:0 0 0 1px #000,0 0 7px #ff6a3a}#tkb.dzl .by{grid-column:1/-1;position:sticky;bottom:-2px;color:#c8bfa8;background:#0c0a08;border-top:1px solid #3a3222;margin-top:3px}#tkb.dzl .by:is(:hover,:focus){background:#241f16;color:#fff}#tkb.dzl .by::before{background:#8a8272;box-shadow:0 0 0 1px #000}body.gp #tkb.dzl .by{position:relative;bottom:0}
 @media(max-width:860px){#tkb.dzl{grid-template-columns:1fr;max-height:min(330px,44vh)}}
 @media(max-width:620px){.dzt #tkx{left:3vw}.dzt #tkp{bottom:auto;top:calc(7vh + 10px);width:112px}.dzt #tkf{width:100%;height:auto}.dzt #tkn{font-size:16px}#tkb.dzl{max-height:46vh}}
+#nm.boss{transition:min-width .25s,opacity .25s}#nm.boss #nms,#nm.boss i{transition:opacity .25s}#nm.boss.ov{min-width:min(420px,44vw);padding:0 14px;background:#00000050;box-shadow:0 0 0 2px #0008,0 0 0 3px #8a6a3490}#nm.boss.ov i{opacity:.5}#nm.boss.ov #nmt{font-size:22px}#nm.boss.ov #nms{display:none}
+#ltm{width:max-content;margin:4px auto 0;min-width:250px;padding:3px 16px 9px;position:relative;background:#120e0ce0;box-shadow:0 0 0 2px #000,0 0 0 4px #8a6a34,0 0 0 6px #000;display:flex;gap:12px;align-items:center;justify-content:center;font-size:20px;color:#d8cfb4}#ltm[hidden]{display:none}#ltm b{font:400 34px/1 var(--rn);color:#ffd95e;min-width:42px;text-align:right}#ltm i{position:absolute;left:4px;right:4px;bottom:3px;height:4px;background:#c9a030;transform-origin:0 0}#ltm.lo b{color:#ff6a5a}#ltm.lo i{background:#a01c1c}
+body.ltm #kn{top:17%}
 </style><style>/* новий рівень: плита, пергаменти, воскові печатки. Малюнки дає level.js */
 #lvu{bottom:98px;width:max-content;max-width:98vw}
 #lvu .lvt{position:relative;width:312px;margin:0 auto}#lvu canvas{display:block;width:312px;height:160px;image-rendering:pixelated}
@@ -497,6 +500,8 @@ html{-webkit-text-size-adjust:none;text-size-adjust:none}
 #tcf{position:fixed;right:calc(240px + var(--r));bottom:calc(306px + var(--b));width:270px;z-index:5;text-align:left;padding:6px 12px 8px;background:#120e0cf2;box-shadow:0 0 0 2px #000,0 0 0 4px #c9a030,0 0 0 6px #000;font-size:17px;line-height:1.1;color:#e2d6b8}#tcf[hidden],.tc:not(.tcp) #tcf{display:none}#tcf b,#tcf i{font:400 19px var(--rn);color:#ffe070}#tcf i{color:#c8b890;margin-left:8px}#tcf span{display:block;margin-top:2px}#tcf::after{content:"";position:absolute;right:-18px;bottom:16px;border:8px solid #0000;border-left-color:#c9a030;border-right:0}
 /* чутливість квадратика: менше, число, більше */
 .sns{display:grid;grid-template-columns:58px 1fr 58px;align-items:stretch;gap:4px;background:#0c0a08;box-shadow:inset 0 0 0 2px #4a4438,0 0 0 2px #000}.sns span{display:flex;align-items:center;justify-content:center;gap:8px;font:400 19px var(--rn);color:#e2d6b8}.sns i{font-style:normal}.sns b{font-weight:400;font-size:26px;color:#ffe9a0;min-width:16px}.tc #msg #mb .sns button{color:#ffe9a0;padding:0;font-size:28px;min-height:46px;width:auto}
+.tc #ltm{min-width:190px;padding:1px 12px 7px;font-size:17px;gap:8px}.tc #ltm b{font-size:27px;min-width:34px}.tc #nm.boss.ov{min-width:min(300px,34vw)}.tc #nm.boss.ov #nmt{font-size:18px}
+.tc body.ltm #kn,body.tc.ltm #kn{top:122px}
 </style><style>/* версія гри: рядок #ver у меню, рядок #vrp у паузі, вікно #vrw */
 #ver{position:absolute;right:calc(22px + var(--r));top:14px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 #menu #ver button{min-width:0;width:auto;padding:4px 8px;font:400 18px/1.15 "Gemcrown Pixel",monospace!important;letter-spacing:0}
@@ -2261,7 +2266,8 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Здолай Костоправа в кінці катакомб.|Defeat the Bonesetter at the end of the catacombs.
 Поговори з духом. Він дасть нове завдання.|Talk to the spirit. He will give you a new quest.
 Дух забере тебе до себе|The spirit will take you to him
-Забирай здобич. Дух зачекає.|Take your loot. The spirit will wait.
+Забирай здобич|Take your loot
+Залишилося|Time left
 Здобич із боса|Boss loot
 Усе вже в сумці|All of it is in your bag
 Сумка повна, решта лежить у скрині|Your bag is full, the rest is in the stash
@@ -6392,7 +6398,7 @@ function hud(dt){const p=S.p;setT('hpt',Math.ceil(Math.max(0,P.hp))+' / '+sf.lif
  for(const[e,id]of slotEls()){const K=id&&id!='atk'&&SKL[id];e.classList.toggle('off',!!K&&P.mp<costOf(K));e.classList.toggle('on',!!K&&(p.au==id||P.bf[id]>0));stV(e,'--k',K&&K.cd?clamp((P.sk[id]||0)/K.cd,0,1).toFixed(3):0)}if((HDC.pt-=dt)<=0||HDC.f!==p.fl+'/'+p.ml+'/'+p.flm+'/'+p.mlm){HDC.pt=P.heal>0||P.hm>0?.04:.12;HDC.f=p.fl+'/'+p.ml+'/'+p.flm+'/'+p.mlm;pots(p)}buffs();{const i=p.eq.ds,e=$('ds'),k=['ds','d2','d3'].map(q=>p.eq[q]?p.eq[q].ds:'').join()+(p.rn||1)+(p.rg||0);if(e.k!==k){e.k=k;e.innerHTML=p.rg?`<img alt="" src="${ringIcon()}"><i></i><kbd>F</kbd>`:'<i></i><kbd>F</kbd>'}if(i){e.children[1].style.height=100-Math.round(P.de)+'%';e.classList.toggle('rdy',P.de>=DSP[i.ds].co)}}
  const n=S.a.sh.filter(Boolean).length;setT('obt',qText());setT('oba',(S.tw==3||S.tw==5?'':S.a.n>11?'Акт V: ':S.a.n>8?'Акт IV: ':S.a.n>5?'Акт III: ':A2()?'Акт II: ':'Акт I: ')+placeN()+(S.df?', '+DFN[S.df].toLowerCase():''));const gd=mode=='play'&&hov&&hov.hp==null&&hov.d?hov.d:null;if(gd!=wT){wT=gd;if(gd){tip(itTip(gd.k=='gem'?{gem:1,...gd.g,w:1,h:1}:gd.i,null,1),{getBoundingClientRect:()=>({left:In.mx,right:In.mx+20,top:In.my-30,bottom:In.my,width:20,height:30})},In.mx>innerWidth/2?'l':'r')}else if(mode=='play')$('tt').hidden=true}
  const e=hov&&hov.hp>0?hov:boss;$('nm').hidden=!e;$('nm').classList.toggle('boss',!!e&&e==boss);if(e){setT('nmt',e.nm);setT('nms',e.d.boss?'бос, рівень '+e.lv:(KND[e.k]||'нежить')+(e.cu?', проклятий':'')+', рівень '+e.lv);stV($('nmi'),'transform',`scaleX(${clamp(e.hp/e.mx,0,1).toFixed(4)})`);$('nmt').style.color=e.out||''}
- $('bn').hidden=!banner;$('bn').classList.toggle('bs',!!(banner&&banner.c));$('nm').classList.toggle('kg',!!boss&&boss.d.boss>1);if(banner){setT('bna',banner.a);setT('bnb',banner.b||'')}{const c=hov?'pointer':'default';if(cv.style.cursor!==c)cv.style.cursor=c}if((mmT-=dt)<=0){mmT=GF.l>1?.5:.2;mini($('mm'),24);if(big){const a=$('am');if(a.width!=innerWidth){a.width=innerWidth;a.height=innerHeight}mini(a,44)}}}
+ $('bn').hidden=!banner;$('bn').classList.toggle('bs',!!(banner&&banner.c));$('nm').classList.toggle('kg',!!boss&&boss.d.boss>1);{let v=0;if(boss&&e==boss&&M){const q=iso(boss.x,boss.y);v=q[1]-(S.a.n>8?190:120)<LH*.2&&Math.abs(q[0]-LW/2)<LW*.4}$('nm').classList.toggle('ov',!!v)}if(banner){setT('bna',banner.a);setT('bnb',banner.b||'')}{const c=hov?'pointer':'default';if(cv.style.cursor!==c)cv.style.cursor=c}if((mmT-=dt)<=0){mmT=GF.l>1?.5:.2;mini($('mm'),24);if(big){const a=$('am');if(a.width!=innerWidth){a.width=innerWidth;a.height=innerHeight}mini(a,44)}}}
 // фляги: рідина показує заряди, під час ковтка вона вирує
 function pots(p){for(const[i,v,m,c,on]of[['p1',p.fl,p.flm,'#e01830',P.heal>0],['p2',p.ml,p.mlm,'#2a5af0',P.hm>0]]){const e=$(i),cv=e.firstChild,x=cv.getContext('2d'),W=cv.width,H=cv.height,f=v/m;x.clearRect(0,0,W,H);for(let y=0;y<H;y++){const u=y/H,w=u<.2?4:u<.34?4+(u-.2)*50:Math.sqrt(Math.max(0,1-((u-.66)/.34)**2))*12;if(w<1)continue;const l=W/2-w|0,r=W/2+w|0,top=.3+(1-f)*.66+Math.sin(T*(on?14:3)+y)*.008;if(!on){const n=r-l,liq=u>top&&u>.24,h=Math.min(n-1,Math.max(1,Math.ceil(n*.28)));x.globalAlpha=1;x.fillStyle=liq?c:'#1a1614';x.fillRect(l+1,y,n-2,1);if(liq&&h>1){x.globalAlpha=.75;x.fillStyle='#ffffff';x.fillRect(l+1,y,h-1,1);x.globalAlpha=.7;x.fillStyle=c;x.fillRect(l+1,y,h-1,1)}x.globalAlpha=1;x.fillStyle='#a8a090';x.fillRect(l,y,1,1);x.fillRect(r-1,y,1,1);continue}for(let X=l;X<r;X++){const s=(X-l)/(r-l),liq=u>top&&u>.24;x.fillStyle=X==l||X==r-1?'#a8a090':liq?(on&&((X*7+y*3+(T*30|0))%11<2)?'#fff':s<.28?'#ffffff':c):'#1a1614';x.globalAlpha=liq&&s<.28?.75:1;x.fillRect(X,y,1,1);if(liq&&s<.28){x.globalAlpha=.7;x.fillStyle=c;x.fillRect(X,y,1,1)}}}x.globalAlpha=1;x.fillStyle='#7a5430';x.fillRect(W/2-5,0,10,4);for(let k=1;k<m&&m<9;k++){x.fillStyle='#0008';x.fillRect(W/2-11,H*(.96-.66*k/m)|0,22,1)}setT(i+'n',Math.floor(v+.001));e.classList.toggle('off',v<1);e.classList.toggle('on',!!on)}}
 // посилення: значок, час і пояснення при наведенні
@@ -10776,20 +10782,31 @@ goal_=function(){if(!fzOn()||!P||!M)return glFz();const G=fzGoal(),w=FZ()<3&&M.f
 const mwFz=mWant;mWant=function(){return fzOn()&&P&&!['menu','sel','cine','pc'].includes(mode)?FZ()==1||FZC&&!FZC.d?'doom':'fin':S&&S.a&&A5()&&S.tw==7&&mode=='cine'?'fin':mwFz()};
 const ptFz=portal;portal=function(){if(fzOn()&&!JG&&mode=='play'){need1('Порталам більше нікуди вести');return}return ptFz()};
 </script><script>// Здобич із босів: лежить, доки герой її підбере, а забуте на землі саме йде в сумку чи скриню
-let LTO=null,LTB=0,LTQ=null,LTC=0;
-const LTM=25,ltOn=()=>dr.filter(d=>d.bs&&d.x==d.x),ltBusy=()=>LTC<LTM/.15&&ltOn().length>0,
+let LTO=null,LTB=0,LTQ=null,LTC=0,LTT=0,LTP=0;
+const LTD=15,ltOn=()=>dr.filter(d=>d.bs&&d.x==d.x),
  // непідібране записане в героєві: перезавантаження сторінки його не з'їсть
  ltSync=()=>{if(S&&S.p&&LTO===S.p){const l=ltOn();if(l.length||S.p.lt)S.p.lt=l.map(d=>({k:d.k,i:d.i,g:d.g}))}};
-const dieL=die;die=function(e){const b=e&&!e.dead&&!DEMO&&e.d&&(e.d.boss||e.k=='bear');if(b){LTB=1;LTC=0}try{return dieL.apply(this,arguments)}finally{if(b){LTB=0;save()}}};
+const dieL=die;die=function(e){const b=e&&!e.dead&&!DEMO&&e.d&&(e.d.boss||e.k=='bear');if(b)LTB=1;try{return dieL.apply(this,arguments)}finally{if(b){LTB=0;save();if(e.d.boss)ltArm()}}};
 const dropL=drop;drop=function(o){if(LTB&&(o.k=='item'||o.k=='gem'))o.bs=1;return dropL.apply(this,arguments)};
 const saveL=save;save=function(){ltSync();return saveL.apply(this,arguments)};
 function ltTake(L){const a=[];let st=0,sold=0;for(const d of L){if(!(d.k=='item'||d.k=='gem'))continue;const i=d.k=='item'?d.i:gemItem(d.g);if(!i)continue;a.push(d.k=='gem'?[tr(GEM[d.g.k].n),GEM[d.g.k].c]:[tr(nm(i)),rcl(i)]);if(put(i));else if(put(i,'stash'))st++;else{S.p.gold+=gp(i)||0;sold++}if(d.x!=null)d.x=NaN}
  if(!a.length)return;stats();gain('#ffd95e',`<i class="ry"></i><h3>Здобич із боса</h3>`+a.slice(0,5).map((i,n)=>knL(n,'',`<b style="color:${i[1]}">${i[0]}</b>`)).join('')+knL(Math.min(5,a.length),'',sold?'Сумка й скриня повні, решту продано за золото':st?'Сумка повна, решта лежить у скрині':'Усе вже в сумці'),3.6)}
 // усе із землі до героя: золото в гаманець, речі в сумку
 function ltAll(){const L=[...dr];for(const d of L){if(d.k=='gold')S.p.gold+=d.v;if(d.k!='heal'&&d.k!='dsg')flyIn(d)}dr=dr.filter(d=>d.k=='dsg');ltTake(L);save()}
-function ltWait(f){LTQ=f;LTC=0}
-setInterval(()=>{if(!S||!P||DEMO||mode!='play'||P.hp<=0||win>0||slow>0)return;LTC++;const b=ltBusy();if(b){pkW=0;a2Rz=0}if(!LTQ)return;if(LTC==9&&b)note('Забирай здобич. Дух зачекає.','#ffd95e');if(LTC==12)for(const d of dr)if(d.k=='gold'){S.p.gold+=d.v;flyIn(d);d.x=NaN}if(LTC>12&&!b){const f=LTQ;LTQ=null;f()}},150);
-const enterL=enter;enter=function(){const p=S.p,L=LTO===p?ltOn():p.lt||[];LTO=null;LTQ=null;const r=enterL.apply(this,arguments);LTO=S.p;LTC=0;if(L.length&&p===S.p){if(S.tw==2&&S.a.bd&&!DEMO)for(const d of L)drop({k:d.k,i:d.i,g:d.g,bs:1},P.x,P.y);else ltTake(L);save()}return r};
+// Після смерті боса йде відлік LTD секунд, потім починається сцена чи перехід. Відкрита сумка й пауза його спиняють (mode не play).
+// Заговорити з духом або піти порталом можна й раніше.
+const ltDo=()=>S.tw==2&&S.a.bd&&!S.a.pu&&!S.a.esc&&!S.vs&&!self.BOT&&!DEMO&&(bWait()||gWant()||A2()),ltArm=()=>{LTT=ltDo()?LTD:0;LTC=0;LTP=performance.now()};
+function ltWait(f){LTQ=f;if(!(LTT>0))ltArm();if(!(LTT>0)){LTQ=null;f()}}
+{const e=document.createElement('div');e.id='ltm';e.hidden=true;e.innerHTML='<b></b><span></span><i></i>';$('top').append(e);
+let sh=0;const vis=v=>{if(v!=sh){sh=v;e.hidden=!v;document.body.classList.toggle('ltm',!!v)}};
+setInterval(()=>{const w=performance.now(),dt=Math.min(.5,Math.max(0,(w-LTP)/1000));LTP=w;if(!(LTT>0)||!S||!P){vis(0);return}
+ if(!ltDo()||PK||XB){LTT=0;LTQ=null;vis(0);return}
+ vis(mode=='play'||mode=='pan'?1:0);pkW=0;a2Rz=0;if(mode!='play'||P.hp<=0)return;
+ LTT-=dt;const c=LTC;LTC+=dt;if(c<1.8&&LTC>=1.8)for(const d of dr)if(d.k=='gold'){S.p.gold+=d.v;flyIn(d);d.x=NaN}
+ const n=Math.max(0,Math.ceil(LTT));setT2(e.children[0],n);setT2(e.children[1],tr(ltOn().length?'Забирай здобич':'Залишилося'));e.classList.toggle('lo',n<6);e.children[2].style.transform=`scaleX(${Math.max(0,LTT/LTD).toFixed(3)})`;
+ if(LTT<=0){LTT=0;vis(0);const f=LTQ;LTQ=null;if(f)f();if(!PK&&!XB&&mode=='play'&&ltDo()&&!A2())pkGo();else if(!f&&A2()&&ltDo())a2Spir()}},100);
+function setT2(o,t){t+='';if(o.textContent!=t)o.textContent=t}}
+const enterL=enter;enter=function(){const p=S.p,L=LTO===p?ltOn():p.lt||[];LTO=null;LTQ=null;LTT=0;const r=enterL.apply(this,arguments);LTO=S.p;ltArm();if(L.length&&p===S.p){if(S.tw==2&&S.a.bd&&!DEMO)for(const d of L)drop({k:d.k,i:d.i,g:d.g,bs:1},P.x,P.y);else ltTake(L);save()}return r};
 </script><script>// Нагороди, що діють назавжди: по одній за завдання в кожному акті. Герой сам вживає річ, і бонус лишається з ним.
 // S.p.qr[k]: 1 річ видано, 2 ужито. Правда саме тут, а річ у сумці лише її вигляд: зникла чи подвоїлась, rwFix виправить.
 ST.flk=['Сила фляг','%'];
@@ -11774,6 +11791,9 @@ size();if(!P&&mode=='menu')menu()})();
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":83,"t":"2026-12-27T12:19:48Z","l":[
+ ["Після смерті боса йде відлік 15 секунд, щоб забрати здобич, а тоді починається сцена", "After a boss dies you get 15 seconds to take the loot, then the scene begins"],
+ ["Смуга боса стає тонкою і прозорою, коли закриває його", "The boss bar turns thin and see-through when it covers him"]]},
 {"n":82,"t":"2026-12-27T12:14:04Z","l":[]},
 {"n":81,"t":"2026-12-27T12:11:18Z","l":[
  ["На телефоні кнопки більше не закривають останню сцену", "On a phone the buttons no longer cover the last scene"]]},
