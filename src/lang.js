@@ -4051,6 +4051,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Дім|Home
 Розлом|Rift
 Фінал: картини|Ending: pictures
+Фінал: асасін|Ending: assassin
 Фінал: дім|Ending: home
 Кінець|The end
 Графіка|Graphics
