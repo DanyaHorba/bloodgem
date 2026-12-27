@@ -2019,7 +2019,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Тоді дух приспав його особливим сувоєм. Рівно на п’ять тисяч років.|Then a spirit put him to sleep with a special scroll. For exactly five thousand years.
 Він спав під землею, і всі забули, що він там.|He slept beneath the earth, and everyone forgot he was there.
 П’ять тисяч років минуло. Він прокинувся.|Five thousand years have passed. He has awakened.
-Його слуги правлять ритуали. Кожен новий робить його сильнішим.|His servants perform rituals. Each new one makes him stronger.
+Його слуги правлять ритуали. Після кожного світ гниє ще дужче.|His servants perform rituals. After each one the world rots even more.
 Один ритуал правили над тобою. Гниль мала забрати тебе, але не змогла.|One ritual was performed on you. The rot was meant to take you, but it could not.
 Цього разу ніякого сну. Убий його до кінця, щоб він більше ніколи не прокинувся.|No more sleep this time. Kill him for good, so that he never wakes again.
 Ти чаклунка, вигнана з королівської вежі. Сувій, що приспав бога, написала жінка з твого роду.|You are a sorceress banished from the royal tower. The scroll that put the god to sleep was written by a woman of your bloodline.
@@ -4622,7 +4622,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Він виходить лише на світло. На кризі є три сигнальні вогні. Запали їх, і він сам нас знайде.|He only comes out to the light. There are three signal fires on the ice. Light them, and he will find us himself.
 Кільце саме давало мені камені.|The ring gave me the stones by itself.
 Я сховав їх у ньому наперед. На випадок, якщо загублю тебе.|I hid them in it beforehand. In case I lost you.
-Його слуги хапають перших, хто трапиться на дорозі, і годують ними бога. Тобою він удавився.|His servants grab the first people they meet on the road and feed them to the god. On you, he choked.
+Його слуги хапають перших, хто трапиться на дорозі, і віддають їх гнилі. Тобою вона вдавилася.|His servants grab the first people they meet on the road and give them to the rot. It choked on you.
 На півночі тане. Гниль ще не дійшла, але поспішай!|The north is melting. The rot is not there yet, but hurry!
 Я все це записую!|I am writing all of this down!
 Останній розділ. Не зіпсуй!|The last chapter. Do not spoil it!
@@ -6037,7 +6037,7 @@ const TALE={
   {s:'g2',x:'Він спав під землею, і всі забули, що він там.',w:6.4},
   {s:'g3',x:'П’ять тисяч років минуло. Він прокинувся.',w:6.6},
   {s:'g4',x:'Гниль розповзається від нього. Частина світу вже мертва, решта ще тримається.',w:8.6},
-  {s:'g5',x:'Його слуги правлять ритуали. Кожен новий робить його сильнішим.',w:8},
+  {s:'g5',x:'Його слуги правлять ритуали. Після кожного світ гниє ще дужче.',w:8},
   {s:'g6',x:'Один ритуал провели над тобою. Він мав тебе вбити.',w:9},
   {s:'g7',x:WHO[S&&S.p?S.p.cls:sel],w:9},
   {s:'v9',x:'Цього разу ніякого сну. Убий його до кінця, щоб він більше ніколи не прокинувся.',w:8.4},
@@ -6656,7 +6656,7 @@ MOB.hrt={n:'Серце гнилі',h:1.5,d:.5,v:0,r:.6};
 NPC.chron={n:'Літописець',t:'«Дай-но гляну, що ти приніс. Я пам’ятаю кожну річ у цьому краї.»'};VX.chron=[126,.15,.28,.1,.12];
 NQ.chron={hi:['Сідай. У мене є історія й немає чорнила.','Сто років у клітці, а почерк не зіпсувався.'],q:[
  ['Хто такий цей бог?',[['b','Його ім’я я записав і одразу з’їв сторінку. Такі імена краще не залишати на столі.'],['h','То ти знаєш, як його звати?'],['b','Знаю. І він знає, що я знаю. Тому й клітка.']]],
- ['Що ти пишеш про мене?',[['b','Поки що мало. Ритуал тебе не вбив, і це вже цікаво.'],['b','Його слуги хапають перших, хто трапиться на дорозі, і годують ними бога. Тобою він удавився.'],['b','І ще: зброю тримаєш трохи криво. Але сторінок у мене багато.']]],
+ ['Що ти пишеш про мене?',[['b','Поки що мало. Ритуал тебе не вбив, і це вже цікаво.'],['b','Його слуги хапають перших, хто трапиться на дорозі, і віддають їх гнилі. Тобою вона вдавилася.'],['b','І ще: зброю тримаєш трохи криво. Але сторінок у мене багато.']]],
  ['Як убити бога?',[['b','Так само, як і всіх: спершу забери серце. Свої він роздав сторожам. Три з них у цьому краї, одне в королівських грудях.']]]]};
 const mkM0=mkMob;mkMob=function(m){const e=mkM0(m);if(m.nm_)e.nm=m.nm_;if(m.k=='hrt')e.st='chase';return e};
 /* --- завдання --- */
@@ -12115,7 +12115,7 @@ if(self.gpStart){const g9=gpStart;gpStart=function(){if(mode=='talk'&&TK&&TK.lo=
 // Кожна картина складається з місця, переднього плану й окремих світел (вогонь, вікна, очі), які мерехтять незалежно. Тряски немає.
 const CIM={},cnAsk={},cnPic=(p,m)=>{const o={};let n=0;for(const k in m){if(k=='_'){o._=m._;continue}n++;const i=new Image();i.onload=i.onerror=()=>{if(!--n)CIM[p]=o};i.src=m[k];o[k]=i}};
 const cnLoad=p=>{if(CIM[p]||cnAsk[p])return;cnAsk[p]=1;const s=document.createElement('script');s.src='boss/c_'+p+'.js?r='+CNR;s.onerror=()=>{s.remove();setTimeout(()=>cnAsk[p]=0,3000)};document.head.append(s)};
-const CNR=1;// після перемальовування збільшити, щоб браузер не взяв старі картини
+const CNR=2;// після перемальовування збільшити, щоб браузер не взяв старі картини
 const CPK={intro:'intro'};// у якому файлі лежать картини показу
 const CNP=['intro','a1'];// які файли вже намальовано
 for(const[p,l]of Object.entries({a1:'a0 d0 a1 d1 a2 end',a2:'a3 a4 a5 a2end',a3:'a6 a6c a6t a6b a7 a8 a3f a3end',a4:'a9 a9b a10 a11 a4f a4end',fz:'fzk'}))if(CNP.includes(p))for(const i of l.split(' '))CPK[i]=p;
@@ -12124,11 +12124,11 @@ const cnKeep=p=>{for(const q in CIM)if(q!=p){delete CIM[q];cnAsk[q]=0}};
 // мерехтіння вогню: нерівне, без різких спалахів
 const cnFl=(t,s)=>.80+.11*Math.sin(t*7.3+s)+.07*Math.sin(t*12.7+s*2.3)+.05*Math.sin(t*3.1+s*5);
 const CNN={};// запасні полотна
-const cnMd=(W,H)=>W/H>1.9?.43:.5;// на широкому телефоні картина піднімається з-під тексту
+const cnMd=(W,H,c)=>W/H>1.9?c&&c[3]||.43:.5;// на широкому телефоні картина піднімається з-під тексту
 // шар: m 'l' додає світло; p наскільки він ближчий за дальній план
-function cnLay(x,W,H,i,c,p,a,l){if(!i||!i.width||a<=.004)return;const b=Math.max(W/640,H/360),z=b*(1+(c[2]-1)*p),X=320+(c[0]-320)*p,Y=180+(c[1]-180)*p;let ox=W/2-X*z,oy=H*cnMd(W,H)-Y*z;ox=clamp(ox,W-640*z,0);oy=clamp(oy,H-360*z,0);x.globalAlpha=Math.min(1,a);if(l)x.globalCompositeOperation='lighter';x.drawImage(i,ox,oy,640*z,360*z);x.globalCompositeOperation='source-over';x.globalAlpha=1;return[ox,oy,z]}
+function cnLay(x,W,H,i,c,p,a,l){if(!i||!i.width||a<=.004)return;const b=Math.max(W/640,H/360),z=b*(1+(c[2]-1)*p),X=320+(c[0]-320)*p,Y=180+(c[1]-180)*p;let ox=W/2-X*z,oy=H*cnMd(W,H,c)-Y*z;ox=clamp(ox,W-640*z,0);oy=clamp(oy,H-360*z,0);x.globalAlpha=Math.min(1,a);if(l)x.globalCompositeOperation='lighter';x.drawImage(i,ox,oy,640*z,360*z);x.globalCompositeOperation='source-over';x.globalAlpha=1;return[ox,oy,z]}
 // рух: стовпчик із n кадрів прямокутника [x,y,ш,в] картини; дробовий номер кадру плавно перетікає в наступний
-function cnAn(x,W,H,i,n,k,R,c,p,a,l,loop){if(!i||!i.width||a<=.004)return;const b=Math.max(W/640,H/360),z=b*(1+(c[2]-1)*p),ox=clamp(W/2-(320+(c[0]-320)*p)*z,W-640*z,0),oy=clamp(H*cnMd(W,H)-(180+(c[1]-180)*p)*z,H-360*z,0),h=i.height/n;k=loop?(k%n+n)%n:clamp(k,0,n-1);const f=GF.l>1?0:k-(k|0),q=(m,A)=>{if(A<=.004)return;x.globalAlpha=Math.min(1,A);x.drawImage(i,0,m*h,i.width,h,ox+R[0]*z,oy+R[1]*z,R[2]*z,R[3]*z)};if(GF.l>1)k=Math.round(k)%n;if(l)x.globalCompositeOperation='lighter';q(k|0,l?a*(1-f):a);if(f>0)q(((k|0)+1)%n,a*f);x.globalCompositeOperation='source-over';x.globalAlpha=1}
+function cnAn(x,W,H,i,n,k,R,c,p,a,l,loop){if(!i||!i.width||a<=.004)return;const b=Math.max(W/640,H/360),z=b*(1+(c[2]-1)*p),ox=clamp(W/2-(320+(c[0]-320)*p)*z,W-640*z,0),oy=clamp(H*cnMd(W,H,c)-(180+(c[1]-180)*p)*z,H-360*z,0),h=i.height/n;k=loop?(k%n+n)%n:clamp(k,0,n-1);const f=GF.l>1?0:k-(k|0),q=(m,A)=>{if(A<=.004)return;x.globalAlpha=Math.min(1,A);x.drawImage(i,0,m*h,i.width,h,ox+R[0]*z,oy+R[1]*z,R[2]*z,R[3]*z)};if(GF.l>1)k=Math.round(k)%n;if(l)x.globalCompositeOperation='lighter';q(k|0,l?a*(1-f):a);if(f>0)q(((k|0)+1)%n,a*f);x.globalCompositeOperation='source-over';x.globalAlpha=1}
 const cnSt=(u,T)=>{let i=0;while(i<T.length-1&&u>=T[i+1][0])i++;if(i==T.length-1)return T[i][1];const[a,b]=T[i],[c,d]=T[i+1];return u<a?b:mix(b,d,(u-a)/(c-a))};// ламана: час, кадр
 const cnCam=(u,d,A,B)=>{const k=calm?1:uE(u,-.6,d+.6);return[mix(A[0],B[0],k),mix(A[1],B[1],k),mix(A[2],B[2],k)]};
 // туман: безшовна смуга, що повільно пливе
@@ -12145,27 +12145,35 @@ const cnEnd=(x,W,H,u)=>{const w=CN&&CN.l[CN.i]&&CN.l[CN.i].w;if(!w||CN.id!='intr
 const cnS=(p,f,P='intro')=>{const o=SCN[p];return{draw(x,W,H,u,t){const I=CIM[P];if(!I)return o&&o.draw?o.draw(x,W,H,u,t):(x.fillStyle='#000',x.fillRect(0,0,W,H),undefined);x.fillStyle='#000';x.fillRect(0,0,W,H);x.imageSmoothingEnabled=GF.l<2;const T=calm?0:t,k=S?S.p.cls:sel;f(x,W,H,u+(CN&&CN.u0||0),T,I,k,CN&&CN.rn||0,u);x.imageSmoothingEnabled=false;x.globalAlpha=1;cnEnd(x,W,H,u);return{z:0}}}};
 for(const[k,f]of Object.entries({
  // бог на колінах: голова повільно хилиться, прапори тріпоче вітер, військо стоїть
- g1(x,W,H,u,t,I){const c=cnCam(u,8,[352,196,1.13],[322,172,1.03]);cnLay(x,W,H,I[1],c,1,1);cnAn(x,W,H,I['1h'],5,uE(u,1,6.6)*4,[300,0,260,215],c,1,1);cnFog(x,W,H,I.fg,t,H*.30,H*.42,14,.20,'#2a1c16');const n=[c[0]+(c[0]-322)*.5,c[1]+4,c[2]*1.02],R=[0,84,640,276];cnAn(x,W,H,I['1n'],8,t*9,R,n,1.25,1,0,1);cnAn(x,W,H,I['1f'],8,t*9,R,n,1.25,cnFl(t,1),1,1);cnDust(x,W,H,t,40,'#ff9a40','#ffd890',H*.5,W*.14,1,.02,.55,.75,1.0)},
+ g1(x,W,H,u,t,I){const c=cnCam(u,8,[338,168,1.10],[322,176,1.03]);c[3]=.54;cnLay(x,W,H,I[1],c,1,1);cnAn(x,W,H,I['1h'],5,uE(u,1.4,6.4)*4,[205,0,265,205],c,1,1);cnFog(x,W,H,I.fg,t,H*.30,H*.42,14,.20,'#2a1c16');const n=[c[0]+(c[0]-322)*.5,c[1]+4,c[2]*1.02,c[3]],R=[0,84,640,276];cnAn(x,W,H,I['1n'],8,t*9,R,n,1.25,1,0,1);cnAn(x,W,H,I['1f'],8,t*9,R,n,1.25,cnFl(t,1),1,1);cnDust(x,W,H,t,40,'#ff9a40','#ffd890',H*.5,W*.14,1,.02,.55,.75,1.0)},
  // дух читає сувій, бог засинає: повіки опускаються, світло в очах гасне
- gs(x,W,H,u,t,I){const c=cnCam(u,8,[320,186,1.04],[276,172,1.17]),B=[165,75,185,210],C=[380,135,185,210],e=uE(u,2.4,6.4)*4,f=uE(u,.2,1.8)*cnFl(t*.6,2),g=.92+.08*Math.sin(t*1.3);cnLay(x,W,H,I[2],c,1,1);cnAn(x,W,H,I['2a'],5,e,B,c,1,1);cnAn(x,W,H,I['2b'],6,t*4.5,C,c,1,1,0,1);cnLay(x,W,H,I['2s'],c,1,f,1);cnLay(x,W,H,I['2e'],c,1,(1-uE(u,3.2,6.6))*g,1);cnAn(x,W,H,I['2as'],5,e,B,c,1,f,1);cnAn(x,W,H,I['2ae'],5,e,B,c,1,(1-uE(u,4.4,6.8))*g,1);cnAn(x,W,H,I['2bs'],6,t*4.5,C,c,1,f,1,1);cnDust(x,W,H,t,34,'#8a93a8','#ffe0a0',-H*.10,8,1,.1,.9,.1,.8);if(GF.l<2&&!calm)for(let i=0;i<18;i++){const p=(u*.42+hash(i,91))%1,o=c[2]*Math.max(W/640,H/360),X=W/2+(460-c[0])*o,Y=H*cnMd(W,H)+(240-c[1])*o,Z=W/2+(262-c[0])*o,q=H*cnMd(W,H)+(165-c[1])*o;if(u<1.6)break;x.globalAlpha=Math.sin(p*PI)*.9;x.fillStyle=i%3?'#ffc060':'#fff0c0';x.fillRect(mix(X,Z,p)+Math.sin(p*9+i)*5|0,mix(Y,q,p)-Math.sin(p*PI)*(14+hash(i,92)*30)+hash(i,93)*26|0,2,1)}},
+ gs(x,W,H,u,t,I){const c=cnCam(u,8,[320,186,1.04],[276,172,1.17]),B=[140,30,200,280],C=[380,135,185,210],e=uE(u,2.4,6.4)*4,f=uE(u,.2,1.8)*cnFl(t*.6,2),g=.92+.08*Math.sin(t*1.3);c[3]=.5;cnLay(x,W,H,I[2],c,1,1);cnAn(x,W,H,I['2a'],5,e,B,c,1,1);cnAn(x,W,H,I['2b'],6,t*4.5,C,c,1,1,0,1);cnLay(x,W,H,I['2s'],c,1,f,1);cnLay(x,W,H,I['2e'],c,1,(1-uE(u,3.2,6.6))*g,1);cnAn(x,W,H,I['2as'],5,e,B,c,1,f,1);cnAn(x,W,H,I['2ae'],5,e,B,c,1,(1-uE(u,4.4,6.8))*g,1);cnAn(x,W,H,I['2bs'],6,t*4.5,C,c,1,f,1,1);cnDust(x,W,H,t,34,'#8a93a8','#ffe0a0',-H*.10,8,1,.1,.9,.1,.8);if(GF.l<2&&!calm)for(let i=0;i<18;i++){const p=(u*.42+hash(i,91))%1,o=c[2]*Math.max(W/640,H/360),X=W/2+(460-c[0])*o,Y=H*cnMd(W,H,c)+(240-c[1])*o,Z=W/2+(248-c[0])*o,q=H*cnMd(W,H,c)+(165-c[1])*o;if(u<1.6)break;x.globalAlpha=Math.sin(p*PI)*.9;x.fillStyle=i%3?'#ffc060':'#fff0c0';x.fillRect(mix(X,Z,p)+Math.sin(p*9+i)*5|0,mix(Y,q,p)-Math.sin(p*PI)*(14+hash(i,92)*30)+hash(i,93)*26|0,2,1)}},
  // хутір під рогами: трава хилиться, з димаря дим, хтось іде додому з ліхтарем
  g2(x,W,H,u,t,I){const c=cnCam(u,6.4,[296,184,1.08],[340,176,1.05]),o=cnLay(x,W,H,I[3],c,1,1),b=o[2];cnLay(x,W,H,I['3w'],c,1,.90+.10*Math.sin(t*2.1),1);if(GF.l<2)for(let i=0;i<26;i++){const s=i&1,p=(t*(.10+.03*hash(i,71))+hash(i,72))%1;x.globalAlpha=Math.sin(p*PI)*.20;x.fillStyle='#8d97ab';const r=(2+p*9)*b;x.beginPath();x.arc(o[0]+((s?209:113)+p*26+Math.sin(p*7+i)*3)*b,o[1]+((s?216:222)-p*46)*b,r,0,TAU);x.fill()}x.globalAlpha=1;
   {const p=u/6.4,X=o[0]+mix(372,292,p)*b,Y=o[1]+mix(287,262,p)*b,z=mix(.42,.32,p)*b,m=frame('merch','walk',(t*7|0)%8,1);x.globalAlpha=1;const w=m.width*z,h=m.height*z;cnHero(x,'merch','walk',(t*7|0)%8,1,X,Y,z,'rgba(6,8,16,.80)');x.globalCompositeOperation='lighter';x.globalAlpha=.55*cnFl(t,6);x.drawImage(glow(24,'#ffb050'),X-20*b*.8,Y-h*.45-14*b*.8,36*b*.8,28*b*.8);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#ffe0a0';x.fillRect(X-3*b|0,Y-h*.42|0,Math.max(1,b|0),Math.max(1,b|0))}
   cnFog(x,W,H,I.fg,t,H*.44,H*.34,14,.24,'#8e9ab4');cnAn(x,W,H,I['3n'],8,t*4.5,[0,170,640,190],c,1.7,1,0,1)},
- // око: здригається, розплющується, водить зіницею й кліпає
- g3(x,W,H,u,t,I){const c=cnCam(u,6.6,[320,180,1.02],[318,178,1.20]),B=[[0,0],[1.2,0],[1.45,1.4],[1.6,.4],[1.95,1],[2.5,5],[4.55,5],[4.66,0],[4.76,0],[4.95,5]],f=cnSt(u,B),i=f|0;cnLay(x,W,H,I['4'+'abcdef'[i]],c,1,1);if(f>i)cnLay(x,W,H,I['4'+'abcdef'[i+1]],c,1,f-i);if(f==5&&u>2.7){const g=cnSt(u,[[2.7,0],[2.95,0],[3.1,-3],[3.7,-3],[3.9,3],[4.4,3],[5.0,3],[5.3,0]]),a=Math.min(1,Math.abs(g)),k=g<0?mix(2,0,(-g-1)/2):mix(3,5,(g-1)/2);if(a>0)cnAn(x,W,H,I['4g'],6,g<0?clamp(k,0,2):clamp(k,3,5),[180,70,265,200],c,1,a)}if(!calm&&GF.l<2)for(let i=0;i<30;i++){const s=1.3+hash(i,31)*1.6,p=u-s;if(p<0||p>1.5)continue;x.globalAlpha=1;x.fillStyle=i%3?'#1d150f':'#4a3826';const z=2+hash(i,32)*3|0;x.fillRect((.12+hash(i,33)*.76)*W+p*(hash(i,34)-.5)*20|0,H*hash(i,35)*.5+p*p*H*.7|0,z,z)}},
+ // під землею: очі блимають у темряві шолома, спалахують, і гниль біжить корінням угору
+ g3(x,W,H,u,t,I){const c=cnCam(u,6.6,[322,176,1.02],[322,158,1.20]),f=cnSt(u,[[0,0],[1.2,0],[1.4,1.6],[1.55,.3],[1.9,1.2],[2.5,5]]),R=[205,20,235,270];c[3]=.5;cnLay(x,W,H,I['4a'],c,1,1);cnLay(x,W,H,I['4f'],c,1,uP(f,2.5,5));cnAn(x,W,H,I['4m'],6,f,R,c,1,1);
+  if(f==5&&u>2.9){const g=cnSt(u,[[2.9,2],[3.9,.4],[4.9,3.4],[6.6,2.6]]);cnAn(x,W,H,I['4g'],5,g,R,c,1,Math.min(1,(u-2.9)*4))}
+  cnLay(x,W,H,I['4r'],c,1,uE(u,2.7,4.6)*(.82+.18*Math.sin(t*2.3)),1);cnFog(x,W,H,I.fg,t,H*.40,H*.56,12,.16,'#1c2a18');
+  if(!calm&&GF.l<2)for(let i=0;i<34;i++){const s=1.2+hash(i,31)*2.2,p=u-s;if(p<0||p>1.5)continue;x.globalAlpha=1;x.fillStyle=i%3?'#1d150f':'#4a3826';const z=2+hash(i,32)*3|0;x.fillRect((.12+hash(i,33)*.76)*W+p*(hash(i,34)-.5)*20|0,H*hash(i,35)*.4+p*p*H*.7|0,z,z)}},
  // гниль повзе долиною
  g4(x,W,H,u,t,I){const c=cnCam(u,8.6,[330,186,1.12],[316,178,1.03]),o=cnLay(x,W,H,I[5],c,1,1);const L=cnRot(I['5d']),k=uP(u,1.1,7.2)*CNR_N,i=Math.min(L.length,k|0);if(i>0)cnLay(x,W,H,L[i-1],c,1,1);if(i<L.length&&k<CNR_N)cnLay(x,W,H,L[i],c,1,k-i);if(GF.l<2){const e=1-uE(u,4.8,6.4),b=o[2];for(let i=0;i<30&&e>0;i++){const p=(t*(.10+.03*hash(i,71))+hash(i,72))%1,s=i%3;x.globalAlpha=Math.sin(p*PI)*.16*e;x.fillStyle='#cfc0b0';x.beginPath();x.arc(o[0]+([484,520,560][s]-p*30+Math.sin(p*7+i)*3)*b,o[1]+([222,232,218][s]-p*44)*b,(1.5+p*7)*b,0,TAU);x.fill()}
    // птахи здіймаються з лісу, коли до нього доходить гниль
    x.fillStyle='#0c0a08';for(let i=0;i<16;i++){const p=(u-2.2-hash(i,41)*1.6)/4.2;if(p<0||p>1)continue;x.globalAlpha=Math.min(1,(1-p)*3);const X=o[0]+(150+hash(i,42)*130+p*(160+hash(i,43)*180))*b,Y=o[1]+(170-p*(120+hash(i,44)*70)+Math.sin(p*9+i)*6)*b,w=Math.sin(t*13+i*2)>0?1:-1;x.fillRect(X-2|0,Y+w|0,2,1);x.fillRect(X|0,Y|0,1,1);x.fillRect(X+1|0,Y+w|0,2,1)}x.globalAlpha=1}cnFog(x,W,H,I.fg,t,H*.02,H*.42,12,.18*uE(u,2,7),'#17160f')},
- // ритуал: ряси хитаються в лад, клітка гойдається над ямою
- g5(x,W,H,u,t,I){const c=cnCam(u,8,[320,170,1.03],[322,204,1.16]),B=[100,0,460,345],k=t*2.6,a=.35+.65*uE(u,.3,3.5)*(.86+.14*Math.sin(t*2.7)),b=cnFl(t,4);cnLay(x,W,H,I[6],c,1,1);cnAn(x,W,H,I['6a'],6,k,B,c,1,1,0,1);cnLay(x,W,H,I['6p'],c,1,a,1);cnLay(x,W,H,I['6c'],c,1,b,1);cnAn(x,W,H,I['6ap'],6,k,B,c,1,a,1,1);cnAn(x,W,H,I['6ac'],6,k,B,c,1,b,1,1);cnDust(x,W,H,t,44,'#c8b440','#fff0a0',H*.6,6,1,.30,.70,.55,.78)},
+ // ритуал: слуги хитаються довкола ями, а від неї по живій луці розходиться гниль; дерева лишаються голі
+ g5(x,W,H,u,t,I){const c=cnCam(u,8,[330,204,1.20],[320,180,1.02]),B=[150,95,365,205],o=cnLay(x,W,H,I[6],c,1,1),k=t*2.5,b=o[2],m=uE(u,1.5,3.2);cnAn(x,W,H,I['6a'],5,k,B,c,1,1,0,1);
+  const L=cnRot(I['6d'],'g5',176,106,1.05),q=uP(u,1.2,6.2)*CNR_N,i=Math.min(L.length,q|0);if(i>0)cnLay(x,W,H,L[i-1],c,1,1);if(i<L.length&&q<CNR_N)cnLay(x,W,H,L[i],c,1,q-i);cnAn(x,W,H,I['6b'],5,k,B,c,1,m,0,1);
+  cnLay(x,W,H,I['6l'],c,1,.10+.22*Math.max(0,Math.sin(t*2.5)),1);cnLay(x,W,H,I['6v'],c,1,uE(u,3,6)*(.75+.25*Math.sin(t*1.9)),1);cnFog(x,W,H,I.fg,t,H*.20,H*.44,14,.26*uE(u,2.4,6),'#20281a');
+  // листя осипається, щойно гниль доходить до дерев
+  if(!calm&&GF.l<2)for(let j=0;j<70;j++){const s=2.4+hash(j,81)*3,p=(u-s)/(1.6+hash(j,82));if(p<0||p>1)continue;const T=[[70,60],[195,75],[285,50],[375,70],[515,60],[600,80]][j%6];x.globalAlpha=1-p*p;x.fillStyle=['#3a4a1a','#5a4a1c','#2a2212'][j%3];x.fillRect(o[0]+(T[0]+(hash(j,83)-.5)*110+Math.sin(p*7+j)*8+p*14)*b|0,o[1]+(T[1]+(hash(j,84)-.5)*60+p*p*150)*b|0,2,1+j%2)}x.globalAlpha=1;
+  cnDust(x,W,H,t,34,'#8ab43a','#e4ffa0',H*.5,6,1,.40,.66,.50,.72)},
  // ніж над тобою: замах і удар, перед самим вістрям темрява
  g6(x,W,H,u,t,I){const c=cnCam(u,7,[320,196,1.03],[320,170,1.12]),k=uE(u,3.2,5.6),B=[170,30,310,330],f=cnSt(u,[[0,0],[2.6,0],[3.8,1],[5.3,2],[5.42,3],[5.52,4],[5.61,5],[5.69,6],[5.78,7]]),b=cnFl(t,3),a=.25+.75*k;cnLay(x,W,H,I[7],c,1,1);cnAn(x,W,H,I['7a'],8,f,B,c,1,1);cnLay(x,W,H,I['7c'],c,1,b,1);cnLay(x,W,H,I['7p'],c,1,a,1);cnAn(x,W,H,I['7ac'],8,f,B,c,1,b,1);cnAn(x,W,H,I['7ap'],8,f,B,c,1,a,1);cnFog(x,W,H,I.fg,t,H*.02,H*.6,10,.13,'#9fb2cc');cnDust(x,W,H,t,26,'#a8b6cc','#eef4ff',-H*.14,6,1,.3,.7,.05,.6);const d=uE(u,5.72,5.95);if(d>0){x.globalAlpha=d;x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalAlpha=1}},
  // ліс: герой підводиться серед тих, хто не встане; листя падає
  g7(x,W,H,u,t,I,k){const c=cnCam(u,9,[330,204,1.16],[322,184,1.04]),o=cnLay(x,W,H,I[8],c,1,1),b=o[2],f=Math.max(0,6-((u-2.6)*3.2|0)),w=u>6.6,z=Math.max(1,Math.round(b*1.02*4)/4);cnFog(x,W,H,I.fg,t,H*.36,H*.40,16,.22,'#93a6b8');cnHero(x,k,f>0?'die':w?'walk':'idle',f>0?f:w?(t*6|0)%8:(t*2.4|0)%4,w?6:u>5.2?[1,3][(u*1.3|0)%2]:2,o[0]+(338+(w?(u-6.6)*3:0))*b,o[1]+(252-(w?(u-6.6)*5:0))*b,z,'rgba(8,16,30,.52)');cnLay(x,W,H,I['8n'],c,1.5,1);cnDust(x,W,H,t,20,'#9fb4c4','#e4f0f4',-H*.12,10,1,.2,.85,.1,.7);if(!calm&&GF.l<2)for(let i=0;i<16;i++){const s=.05+.05*hash(i,81),p=(t*s+hash(i,82))%1,X=hash(i,83)*W+Math.sin(t*1.3+i*2)*16+p*30,q=Math.sin(t*3+i*1.7);x.globalAlpha=.9;x.fillStyle=i%3?'#2a1c10':'#5a3a1c';x.fillRect(X|0,p*H*1.05|0,1+Math.abs(q)*3|0,q>0?1:2)}},
  // дорога до нього: хмари пливуть, у них проступає тінь і розплющує очі
- v9(x,W,H,u,t,I,k){const c=cnCam(u,8.4,[322,196,1.12],[320,174,1.02]),o=cnLay(x,W,H,I[9],c,1,1),b=o[2],g=uE(u,2,5.4);cnFog(x,W,H,I.fg,t+40,H*-.08,H*.5,18,.30,'#1c0f12');cnLay(x,W,H,I['9g'],c,.94,g*(.86+.05*Math.sin(t*.9)));cnLay(x,W,H,I['9e'],c,.94,uE(u,4.8,5.6)*(.85+.15*Math.sin(t*2.2)),1);cnFog(x,W,H,I.fg,t,H*.10,H*.46,26,.26,'#3a1c18');const w=u<2.4,z=Math.max(1,Math.round(b*1.02*4)/4);cnHero(x,k,w?'walk':u>6.6?'cast':'idle',w?(t*7|0)%8:u>6.6?Math.min(4,(u-6.6)*6|0):(t*2.4|0)%4,6,o[0]+330*b,o[1]+(276-8*Math.min(1,u/2.4))*b,z,'rgba(26,10,8,.60)');cnAn(x,W,H,I['9n'],8,t*4,[120,190,160,170],c,1.35,1,0,1);cnDust(x,W,H,t,34,'#5a3a30','#ff9050',H*.2,W*.22,1,0,1,.2,.95)},
+ v9(x,W,H,u,t,I,k){const c=cnCam(u,8.4,[322,196,1.12],[320,174,1.02]),_=c[3]=.60,o=cnLay(x,W,H,I[9],c,1,1),b=o[2],g=uE(u,2,5.4);cnFog(x,W,H,I.fg,t+40,H*-.08,H*.5,18,.30,'#1c0f12');cnLay(x,W,H,I['9g'],c,.94,g*(.86+.05*Math.sin(t*.9)));cnLay(x,W,H,I['9e'],c,.94,uE(u,4.8,5.6)*(.85+.15*Math.sin(t*2.2)),1);cnFog(x,W,H,I.fg,t,H*.10,H*.46,26,.26,'#3a1c18');const w=u<2.4,z=Math.max(1,Math.round(b*1.02*4)/4);cnHero(x,k,w?'walk':u>6.6?'cast':'idle',w?(t*7|0)%8:u>6.6?Math.min(4,(u-6.6)*6|0):(t*2.4|0)%4,6,o[0]+330*b,o[1]+(276-8*Math.min(1,u/2.4))*b,z,'rgba(26,10,8,.60)');cnAn(x,W,H,I['9n'],8,t*4,[120,190,160,170],c,1.35,1,0,1);cnDust(x,W,H,t,34,'#5a3a30','#ff9050',H*.2,W*.22,1,0,1,.2,.95)},
  // назва: світло повзе по літерах
  v8(x,W,H,u,t,I){const c=cnCam(u,3.6,[320,180,1.10],[320,180,1.02]);cnLay(x,W,H,I[0],c,1,uE(u,0,.6));cnLay(x,W,H,I['0r'],c,1,uE(u,.1,.9)*(.9+.1*Math.sin(t*2)),1);cnAn(x,W,H,I['0l'],6,uE(u,.2,3.0)*4.4,[0,40,640,320],c,1,uE(u,.2,.9),1);cnFog(x,W,H,I.fg,t,H*.5,H*.5,16,.16,'#5a1410')}
 }))SCN[k]=cnS(k,f);
@@ -12211,8 +12219,8 @@ const CNA2={
  B5:{b:'b5',l:[['b5l',2]],A:[320,206,1.06],B:[320,170,1.12],f:[[.30,.42,70,.30,'#c8d4e2'],[.56,.40,110,.26,'#e0e8f0']],p:[cnSn(130,.45)]},
  B6:{b:'b6',l:[['b6l',2]],A:[320,172,1.12],B:[320,186,1.03],f:[.60,.30,6,.14,'#c8d4e2'],p:[[18,'#c8d8ec','#ffffff',-.05,.01,1,.05,.95,.1,.8]]},
  // за кригою тиснеться гниль: на другій репліці вона світиться дужче
- B7:{b:'b7',l:[['b7l',2],['b7m',(u,t,n,w)=>(n?.45+.75*uE(w,.2,2.4):.35)*(.82+.18*Math.sin(t*1.9))]],a:[['b7a','b7al',6,2.2,[120,60,350,275],2]],A:[320,186,1.03],B:[306,206,1.17],f:[.58,.34,8,.16,'#88b0d0'],p:[[30,'#a8d0f0','#ffffff',-.08,.01,1,.1,.9,.1,.8]],
-  z(x,W,H,u,t,I,E,n,w,c){cnAn(x,W,H,I.b7am,6,t*2.2,[120,60,350,275],c,1,(n?.45+.75*uE(w,.2,2.4):.35)*(.82+.18*Math.sin(t*1.9)),1,1)}},
+ B7:{b:'b7',l:[['b7l',2],['b7m',(u,t,n,w)=>(n?.45+.75*uE(w,.2,2.4):.35)*(.82+.18*Math.sin(t*1.9))]],a:[['b7a','b7al',4,1.5,[120,60,350,275],2]],A:[320,186,1.03],B:[306,206,1.17],f:[.58,.34,8,.16,'#88b0d0'],p:[[30,'#a8d0f0','#ffffff',-.08,.01,1,.1,.9,.1,.8]],
+  z(x,W,H,u,t,I,E,n,w,c){cnAn(x,W,H,I.b7am,4,t*1.5,[120,60,350,275],c,1,(n?.45+.75*uE(w,.2,2.4):.35)*(.82+.18*Math.sin(t*1.9)),1,1)}},
  // дух стоїть спиною, а коли говорить, обертається
  B8:{b:'b8',l:[['b8l',2],['b8m',(u,t,n)=>n?0:1]],A:[338,176,1.03],B:[262,204,1.20],f:[.46,.30,10,.18,'#7a4850'],
   z(x,W,H,u,t,I,E,n,w,c){const R=[95,185,205,175],k=n?uE(w,.1,1.7)*4:0;if(k<=0){cnAn(x,W,H,I.b8a,6,t*3.2,R,c,1,1,0,1);cnAn(x,W,H,I.b8al,6,t*3.2,R,c,1,.78+.22*Math.sin(t*1.4),1,1)}else{cnAn(x,W,H,I.b8t,5,k,R,c,1,1);cnAn(x,W,H,I.b8tm,5,k,R,c,1,.9+.1*Math.sin(t*2.3),1)}},p:[[12,'#a08090','#e0c0c0',.05,.02,1,.3,.9,.4,.8]]}};
@@ -12237,9 +12245,9 @@ const CNA3={
  CD:{b:'c9',l:[['c9l',1],['c9m',2]],a:[['c9a','c9al',6,5,[240,175,200,160],1]],A:[320,190,1.03],B:[320,176,1.12],
   z(x,W,H,u,t,I,E,n,w,c){const k=uE(u,1.2,5.4);x.globalAlpha=.80*k;x.fillStyle='#080a18';x.fillRect(0,0,W,H);x.globalAlpha=1;cnLay(x,W,H,I.c9l,c,1,k*cnFl(t,2)*.8,1);cnLay(x,W,H,I.c9m,c,1,k*.8,1);cnAn(x,W,H,I.c9al,6,t*5,[240,175,200,160],c,1,k*cnFl(t,2)*.8,1,1);if(calm)return;x.fillStyle='#06060a';for(let i=0;i<22;i++){const p=(u-1-hash(i,41)*2.4)/4;if(p<0||p>1)continue;const X=E[0]+(120+hash(i,42)*400+p*(hash(i,43)-.3)*320)*E[2],Y=E[1]+(130-p*(110+hash(i,44)*70)+Math.sin(p*9+i)*6)*E[2],q=Math.sin(t*13+i*2)>0?1:-1;x.fillRect(X-2|0,Y+q|0,2,1);x.fillRect(X|0,Y|0,1,1);x.fillRect(X+1|0,Y+q|0,2,1)}}},
  // корінь: жар біжить уздовж
- CA:{b:'ca',A:[230,190,1.20],B:[400,178,1.14],f:[.10,.40,8,.16,'#2a4038'],p:[cnEm(30,.10)],z(x,W,H,u,t,I,E,n,w,c){cnLay(x,W,H,I.cal,c,1,1,1);cnAn(x,W,H,I.caal,6,t*1.5,[0,60,580,275],c,1,1,1,1);cnLay(x,W,H,I.cam,c,1,.55+.45*Math.sin(t*.9),1);cnAn(x,W,H,I.caam,6,0,[0,60,580,275],c,1,.55+.45*Math.sin(t*.9),1)}},
+ CA:{b:'ca',A:[230,190,1.20],B:[400,178,1.14],f:[.10,.40,8,.16,'#2a4038'],p:[cnEm(30,.10)],z(x,W,H,u,t,I,E,n,w,c){cnLay(x,W,H,I.cal,c,1,1,1);cnAn(x,W,H,I.caal,5,t*1.3,[0,60,580,275],c,1,1,1,1);cnLay(x,W,H,I.cam,c,1,.55+.45*Math.sin(t*.9),1);cnAn(x,W,H,I.caam,5,0,[0,60,580,275],c,1,.55+.45*Math.sin(t*.9),1)}},
  // той самий корінь, коли Полоза вбито: жар гасне
- CE:{b:'ca',A:[330,184,1.06],B:[318,180,1.14],f:[.10,.40,6,.16,'#2a4038'],p:[[16,'#706050','#b0a080',.04,.01,1,.1,.9,.3,.9]],z(x,W,H,u,t,I,E,n,w,c){const k=1-uE(u,1.2,6);cnLay(x,W,H,I.cal,c,1,k,1);cnAn(x,W,H,I.caal,6,t*(.4+1.1*k),[0,60,580,275],c,1,k,1,1);cnLay(x,W,H,I.cam,c,1,.35,1);cnAn(x,W,H,I.caam,6,0,[0,60,580,275],c,1,.35,1)}},
+ CE:{b:'ca',A:[330,184,1.06],B:[318,180,1.14],f:[.10,.40,6,.16,'#2a4038'],p:[[16,'#706050','#b0a080',.04,.01,1,.1,.9,.3,.9]],z(x,W,H,u,t,I,E,n,w,c){const k=1-uE(u,1.2,6);cnLay(x,W,H,I.cal,c,1,k,1);cnAn(x,W,H,I.caal,5,t*(.4+1.0*k),[0,60,580,275],c,1,k,1,1);cnLay(x,W,H,I.cam,c,1,.35,1);cnAn(x,W,H,I.caam,5,0,[0,60,580,275],c,1,.35,1)}},
  // він повертає голову: спершу дивиться вбік, на другій репліці на тебе
  CB:{b:'cb',A:[320,190,1.02],B:[320,170,1.26],f:[.56,.44,10,.22,'#241c24'],p:[[14,'#806850','#d0c080',.05,.01,1,.2,.8,.3,.9]],z(x,W,H,u,t,I,E,n,w,c){const R=[100,0,460,310],k=n?uE(w,.5,3)*6:0;cnLay(x,W,H,I.cbl,c,1,1,1);cnAn(x,W,H,I.cba,7,k,R,c,1,1);cnAn(x,W,H,I.cbal,7,k,R,c,1,(n?.7+.5*uE(w,2,3.2):.5)*(.86+.14*Math.sin(t*2)),1)}},
  // вода сходить, хати виходять
@@ -12263,7 +12271,7 @@ const CNA4={
 for(const[p,o]of[['a1',CNA1],['a2',CNA2],['a3',CNA3],['a4',CNA4]])for(const k in o)SCN[k]=cnS(k,cnG(o[k]),p);
 // --- чотири картини фіналу: ті самі місця й слова, тільки тепер вони справді розпадаються (boss/c_fz.js; перша лишає картину з boss/fin.js) ---
 // шматок: картинка k на своєму місці, зсунута на dx dy, повернута на r навколо себе, збільшена в z
-function cnBit(x,W,H,I,k,c,p,dx,dy,r,a,z,px,py){const i=I[k],q=I._&&I._[k.replace(/l$/,'')];if(!i||!i.width||!q||a<=0)return;const b=Math.max(W/640,H/360),s=b*(1+(c[2]-1)*p),X=(px==null?q[0]+q[2]/2:px)+dx,Y=(py==null?q[1]+q[3]/2:py)+dy;x.globalAlpha=Math.min(1,a);x.setTransform(1,0,0,1,W/2+(X-320-(c[0]-320)*p)*s,H*cnMd(W,H)+(Y-180-(c[1]-180)*p)*s);if(r)x.rotate(r);z=(z||1)*s;x.drawImage(i,-q[2]*z/2,-q[3]*z/2,q[2]*z,q[3]*z);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}
+function cnBit(x,W,H,I,k,c,p,dx,dy,r,a,z,px,py){const i=I[k],q=I._&&I._[k.replace(/l$/,'')];if(!i||!i.width||!q||a<=0)return;const b=Math.max(W/640,H/360),s=b*(1+(c[2]-1)*p),X=(px==null?q[0]+q[2]/2:px)+dx,Y=(py==null?q[1]+q[3]/2:py)+dy;x.globalAlpha=Math.min(1,a);x.setTransform(1,0,0,1,W/2+(X-320-(c[0]-320)*p)*s,H*cnMd(W,H,c)+(Y-180-(c[1]-180)*p)*s);if(r)x.rotate(r);z=(z||1)*s;x.drawImage(i,-q[2]*z/2,-q[3]*z/2,q[2]*z,q[3]*z);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}
 // каміння летить у безодню
 function cnRck(x,W,H,t,n,v){if(GF.l>1)n=n/3|0;else if(GF.l)n=n/2|0;for(let j=0;j<n;j++){const z=.5+hash(j,7),y=((hash(j,5)*1.2+t*z*v)%1.2-.1)*H,a=((hash(j,6)+t*z*.008)%1)*W,w=(1+z*2.6)*Math.max(1,H/360)|0;x.fillStyle=j%3?'#1e1216':'#3c2624';x.fillRect(a|0,y|0,w+1,w);if(w>2){x.fillStyle='#8a5040';x.fillRect(a|0,y|0,w+1,1)}}}
 const cnF1=SCN.k1;
@@ -12379,6 +12387,9 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":101,"t":"2026-12-27T22:57:27Z","l":[
+ ["Бог у початкових сценах тепер такий, як у грі: роги, корона, шипи на плечах, очі в темряві", "The god in the opening now looks as he does in the game: antlers, crown, spikes on the shoulders, eyes in the dark"],
+ ["Ритуали слуг лише гноять світ: сцену й слова виправлено", "The rituals only rot the world: the scene and the words are corrected"]]},
 {"n":100,"t":"2026-12-27T22:54:03Z","g":[["Останній бос став велетнем із перших сцен гри", "The last boss became the giant from the opening scenes"]],"l":[
  ["Останній бос тепер такий самий, як у початкових сценах: величезний, із рогами, шипами на плечах і очима, що світяться", "The last boss now looks as he does in the opening scenes: huge, with horns, spikes on the shoulders and glowing eyes"],
  ["Перед боєм із ним герой спершу говорить. Розмову можна пропустити, а після смерті вона не повторюється", "Before the fight with him your hero talks first. The talk can be skipped, and it does not repeat after you die"]]},

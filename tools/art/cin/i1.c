@@ -1,19 +1,17 @@
 // Люди здолали бога: велет на колінах проти низького сонця, у спині списи, від рогів ланцюги
 #include "cin.h"
 #include "godhead.h"
-static V HD={15.5f,17.5f,42};
-static const float AS=4.7f;static V toA(V p){V q=mul(sub(p,add(HD,v(.3f,-1.2f,0))),1/AS);q=ry(q,.45f);return rz(q,.42f+.20f*T);}
-static float god(V p){float b=len(sub(p,v(-2,14,50)))-34;if(b>6)return b;
- float d=ell(rz(sub(p,v(-8,15,52)),-.42f),v(15,11.5f,9));               // спина
- d=smin(d,ell(sub(p,v(1.5f,20.5f,49)),v(8.5f,6.8f,7)),5);                 // плечі
- d=smin(d,ell(sub(p,v(-17,5,51)),v(9,9,9)),5);                         // таз
- d=smin(d,cap(p,v(5,18,45),v(9.5f,9,40),3.4f,2.4f),2);d=smin(d,cap(p,v(9.5f,9,40),v(6.5f,-1,36),2.5f,2.0f),1.2f); // рука в землю
- d=smin(d,cap(p,v(-2,20,55),v(9,9,60),3,2.4f),2);d=smin(d,cap(p,v(-20,3,46),v(-6,1,40),4.6f,3.2f),2.4f);
- d=smin(d,cap(p,v(4,21,47),v(11,21.5f,44),4.f,2.6f),2.5f);d=smin(d,cap(p,v(11,21.5f,44),HD,2.4f,1.7f),1);V h=rz(sub(p,HD),.35f+.20f*T);float k=ell(h,v(2.7f,3.4f,2.9f));k=smin(k,ell(sub(h,v(1.2f,-2.9f,-.6f)),v(1.7f,2.2f,1.8f)),1);d=smin(d,k,.9f);
- float r=rid(mul(p,.24f),4)-.55f;d-=r*1.5f+fbm(mul(p,1.1f),2)*.25f;
- for(int i=0;i<9;i++){V a=v(-15+i*2.6f,24.f-fabsf(i-5)*.9f,50+(i%3)*2-2);d=mn(d,cap(p,a,add(a,v(-4.f-h1(i)*2.5f,5.5f+h1(i+9)*4.f,(h1(i+4)-.5f)*5)),.95f,.06f));}
- return d*.8f;}
-static float spears(V p){float b=len(sub(p,v(-6,26,48)))-25;if(b>6)return b;float d=1e9;for(int i=0;i<13;i++){V a=v(-20+i*2.4f,17+h1(i*3)*5,46-h1(i)*5),t=norm(v(-.35f+h1(i+60)*1.0f,1,-.5f-h1(i+31)*.5f));float L=11+h1(i+12)*9;d=mn(d,cap(p,a,add(a,mul(t,L)),.17f,.15f));}return d;}
+static const float GS=5.1f;static V HD={6.5f,21.0f,46};
+static V toB(V p){V q=mul(sub(p,HD),1/GS);return ry(q,.30f);}
+static V toA(V p){V q=toB(p);q.y+=.55f;q=rx(q,-.30f-.42f*T);q=rz(q,.10f+.10f*T);q.y-=.55f;q.z+=.10f+.10f*T;return q;}
+// велет стоїть на колінах, руки розтягнуто ланцюгами, голова хилиться
+static void god(V p,H*h){float b=len(sub(p,v(HD.x,11,46)))-27;if(b>6){U(h,b,1);return;}V q=toB(p);H g={1e9,0};gbust(q,&g);ghead(toA(p),.0f,&g,0);V e=v(fabsf(q.x),q.y,q.z);
+ float d=ell(sub(q,v(0,-3.5f,.35f)),v(1.15f,1.0f,.85f));
+ for(int s=-1;s<2;s+=2){V a=v(s*1.95f,-1.75f,.1f),el=v(s*3.25f,-2.35f+.12f*s,-.15f),w=v(s*4.55f,-1.45f+.25f*s,-.35f);d=smin(d,smin(cap(q,a,el,.56f,.40f),cap(q,el,w,.42f,.30f),.12f),.2f);d=smin(d,ell(sub(q,add(w,v(s*.15f,.18f,0))),v(.30f,.34f,.26f)),.1f);d=mn(d,tor(rz(sub(q,mixv(el,w,.82f)),PI*.5f-s*.6f),.36f,.09f));}
+ d=smin(d,cap(e,v(.62f,-3.9f,.1f),v(1.15f,-4.6f,-1.2f),.62f,.50f),.2f);d=smin(d,cap(e,v(1.15f,-4.6f,-1.2f),v(1.05f,-4.9f,1.0f),.46f,.40f),.15f);
+ d-=(rid(mul(q,1.3f),4)-.55f)*.12f;float k=cl((-1.2f-q.y)/3.8f,0,1);float z=q.z-.95f-k*.5f-(sinf(q.x*2.6f)*.12f+ns(v(q.x*2,q.y*.7f,1))*.14f)*k;float c=mx(mx(fabsf(z)-.05f,e.x-1.5f-k*1.4f),mx(q.y+1.1f,-4.9f-q.y+ns(v(q.x*3,2,0))*.6f));
+ U(h,mn(g.d,mn(d*.7f,c*.6f))*GS*.92f,1);}
+static float spears(V p){float b=len(sub(p,v(HD.x,16,48)))-24;if(b>6)return b;float d=1e9;for(int i=0;i<11;i++){float s=i&1?1:-1;V a=v(HD.x+s*(2.5f+h1(i*3)*6.5f),HD.y-5.5f-h1(i*5)*8,HD.z+1.5f),t=norm(v(s*(.35f+h1(i+60)*.9f),.55f+h1(i+31)*.7f,.35f));float L=9+h1(i+12)*8;d=mn(d,cap(p,a,add(a,mul(t,L)),.17f,.14f));}return d;}
 static float chn(V p,V a,V b,float sag){V m=sub(b,a);float t=cl(dot(sub(p,a),m)/dot(m,m),0,1);V c=add(a,mul(m,t));c.y-=sag*4*t*(1-t);V q=sub(p,c);float dd=len(q);if(dd>1.5f)return dd-.6f;float s=t*len(m)/.85f;float f=s-floorf(s)-.5f;int o=(int)floorf(s)&1;V ax=norm(m),sd=norm(cross(ax,v(0,1,0))),up=cross(sd,ax);float al=f*.85f,x=dot(q,sd),y=dot(q,up);if(o){float z=x;x=y;y=z;}float qx=sqrtf(x*x+al*al*.45f)-.27f;return(sqrtf(qx*qx+y*y)-.10f)*.8f;}
 static float gnd(float x,float z){return fbm(v(x*.06f,3,z*.06f),3)*2.2f-1.2f;}
 // воїн зі спини
@@ -30,8 +28,9 @@ static const float MP[13][5]={{-6.1f,6.2f,.2f,1,0},{-5.0f,7.4f,.1f,1,0},{-4.2f,5
 static float rdg(float x,float z){return -.55f+.09f*fabsf(x)*.9f+fbm(v(x*.35f,1,z*.35f),4)*.55f-mx(z-8,0)*.35f;}
 // прапор: тканина на косому древку, подерта знизу
 static float flag(V p,V b,float h,float lean,float w,float sd,float*cloth){V t=norm(v(lean,1,.05f));float d=cap(p,b,add(b,mul(t,h)),.045f,.035f);V q=sub(p,add(b,mul(t,h*.96f)));float X=q.x*(w>0?1:-1),aw=fabsf(w);float dy=-q.y;float z=q.z+sinf(X*3.2f+sd-A*TAU)*.15f*X+sinf(X*7+dy*2-A*TAU*2)*.035f*X;dy+=sinf(X*4.1f+sd*2-A*TAU)*.07f*X;float hh=1.25f+ns(v(X*5,sd,2))*.45f-X*.22f+ns(v(X*17,sd,5))*.12f;float c=mx(fabsf(z)-.012f,mx(mx(-X-.02f,X-aw*(1+.12f*ns(v(dy*6,sd,9)))),mx(-dy-X*.10f,dy-hh)));V hq=v(X*2.4f,dy*2.4f,sd);float ho=ns(hq);c=mx(c,(ho-.70f)*.25f);*cloth=c*.5f;return d;}
-static H map(V p){H h={1e9,0};if(G&1){U(&h,god(p),1);U(&h,spears(p),2);U(&h,gantl(toA(p))*AS*.85f,3);
-  U(&h,chn(p,add(HD,v(7.5f,7.5f-2.2f*T,-1)),v(40,0,30),4),4);U(&h,chn(p,v(-9,24,46),v(-38,0,30),5),4);U(&h,chn(p,v(16,15,41),v(27,0,24),2),4);
+static H map(V p){H h={1e9,0};if(G&1){god(p,&h);U(&h,spears(p),2);U(&h,gantl(toA(p))*GS*.85f,3);
+  {V R=v(0,0,0);for(int s=-1;s<2;s+=2){V w=ry(v(s*4.6f,-1.35f+.25f*s,-.35f),-.30f);w=add(HD,mul(w,GS));U(&h,chn(p,w,v(HD.x+s*34,1,30),3.5f),4);U(&h,chn(p,w,v(HD.x+s*27,0,52),3),4);}}
+  U(&h,chn(p,add(HD,v(0,-4.6f,-3.2f)),v(HD.x-13,0,27),2.5f),4);
   float g=(p.y-gnd(p.x,p.z)-mx(0,(p.z-90)*.1f))*.7f;U(&h,g,5);
   // військо в долині
   if(p.y<5&&p.z>13&&p.z<40){float cs=1.5f;int ci=(int)floorf(p.x/cs),cj=(int)floorf(p.z/cs);float dm=.8f;for(int i=0;i<4;i++){int a=ci+(i&1?(p.x/cs-ci>.5f?1:-1):0),b=cj+(i&2?(p.z/cs-cj>.5f?1:-1):0);if(h2(a,b)<.38f)continue;V c=v((a+.5f+(h2(a+9,b)-.5f)*.5f)*cs,0,(b+.5f+(h2(a,b+9)-.5f)*.5f)*cs);c.y=gnd(c.x,c.z);V q=sub(p,c);float bb=len(sub(q,v(0,1.3f,0)))-2.6f;if(bb>1){dm=mn(dm,bb+.8f);continue;}float e=ell(sub(q,v(0,.95f,0)),v(.33f,.95f,.25f));e=smin(e,len(sub(q,v(0,1.75f,0)))-.17f,.08f);if(h2(a+3,b+4)>.4f)e=mn(e,cap(q,v(.35f,.3f,0),v(.35f+(h2(a,b+2)-.5f)*.9f,3.5f,0),.028f,.024f));dm=mn(dm,e);}U(&h,dm*.8f,6);}else if(p.z<13&&p.z>10)U(&h,mx(13-p.z,.3f),6);}
@@ -43,4 +42,4 @@ static V SD;static V sky(V d){float h=mx(d.y,-.05f);float s=mx(dot(d,SD),0);V c=
 static float fog(V p){float h=mx(p.y+1,0);return (.0044f*expf(-h*.045f)+.016f*expf(-h*.42f)*ss(6,20,p.z))*(1+fbm(v(p.x*.05f,p.y*.09f,p.z*.05f),3)*1.5f);}
 static void setup(void){C.ro=v(0,1.35f,-1.5f);C.ta=v(1.6f,5.2f,20);C.fov=1.03f;C.tmax=170;C.fogmax=120;C.steps=170;SD=norm(v(-.36f,.205f,1));
  C.nl=2;C.np=2;C.l[0]=(L){1,SD,.02f,mul(v(2.3f,1.25f,.55f),1.1f),0,1.0f};C.l[1]=(L){0,v(-2.6f,-.2f,4.4f),.35f,mul(v(1,.36f,.09f),2.2f),1,.4f};FOGA=v(.085f,.085f,.10f);C.giD=25;
- ginit(4);HD.y-=2.6f*T;HD.x+=.5f*T;}
+ ginit(4);}

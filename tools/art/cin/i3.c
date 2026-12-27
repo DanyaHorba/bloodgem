@@ -11,6 +11,7 @@ static const float GRV[9][3]={{2.3f,8.2f,.12f},{3.7f,9.6f,-.15f},{5.3f,8.7f,.08f
 static V toG(V p){V q=mul(sub(p,v(-6.6f,1.5f,41)),1/4.6f);q=ry(q,-.3f);q=rz(q,-.10f);return q;}
 static H map(V p){H h={1e9,0};if(G&1){U(&h,(p.y-ter(p.x,p.z))*.62f,1);
   {float b=len(sub(p,v(-6,13,41)))-17;if(b>2)U(&h,b,3);else U(&h,gantl(toG(p))*4.6f*.8f,3);}
+  {float b=len(sub(p,v(8,8,41)))-11;if(b>2)U(&h,b,3);else{float e=1e9;for(int i=0;i<7;i++){float x=3.0f+i*1.75f;V a=v(x,ter(x,40.5f)-1.f,40.5f);e=mn(e,gshard(p,a,add(a,v((i-3)*.75f,5.2f+2.6f*h1(i+2)-fabsf(i-3)*.75f,h1(i)-.5f)),.62f,i));}U(&h,e,3);}}
   for(int i=0;i<4;i++){V q=sub(p,v(HS[i][0],HY[i],HS[i][1]));float b=len(sub(q,v(0,1.3f,0)))-3.6f;if(b>1){U(&h,b,4);continue;}q=ry(q,HS[i][2]);int o;float d=house(q,HS[i][3],HS[i][4],HS[i][5],&o);U(&h,d,3+o);U(&h,win(q,HS[i][3],HS[i][4],HS[i][5]),6);}
   // тин
   if(p.z>14&&p.z<24&&p.x>-12&&p.x<-2.2f){float x=p.x/.42f;int i=(int)floorf(x);float X=(x-i-.5f)*.42f,z=16.2f+sinf(i*.35f)*.7f+i*-.04f;float y=ter(p.x,z);float d=cap(v(X,p.y-y,p.z-z),v(0,-.1f,0),v((h2(i,3)-.5f)*.12f,.72f+h2(i,1)*.22f,0),.045f,.03f);d=mn(d,cap(v(0,p.y-y,p.z-z),v(0,.48f,0),v(0,.481f,0),.035f,.035f));U(&h,d*.6f,3);}else if(p.y<3&&p.z>10&&p.z<28)U(&h,mx(mx(mx(14-p.z,p.z-24),mx(-12-p.x,p.x+2.2f)),.25f),3);

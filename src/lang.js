@@ -1460,7 +1460,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Тоді дух приспав його особливим сувоєм. Рівно на п’ять тисяч років.|Then a spirit put him to sleep with a special scroll. For exactly five thousand years.
 Він спав під землею, і всі забули, що він там.|He slept beneath the earth, and everyone forgot he was there.
 П’ять тисяч років минуло. Він прокинувся.|Five thousand years have passed. He has awakened.
-Його слуги правлять ритуали. Кожен новий робить його сильнішим.|His servants perform rituals. Each new one makes him stronger.
+Його слуги правлять ритуали. Після кожного світ гниє ще дужче.|His servants perform rituals. After each one the world rots even more.
 Один ритуал правили над тобою. Гниль мала забрати тебе, але не змогла.|One ritual was performed on you. The rot was meant to take you, but it could not.
 Цього разу ніякого сну. Убий його до кінця, щоб він більше ніколи не прокинувся.|No more sleep this time. Kill him for good, so that he never wakes again.
 Ти чаклунка, вигнана з королівської вежі. Сувій, що приспав бога, написала жінка з твого роду.|You are a sorceress banished from the royal tower. The scroll that put the god to sleep was written by a woman of your bloodline.
@@ -4063,7 +4063,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Він виходить лише на світло. На кризі є три сигнальні вогні. Запали їх, і він сам нас знайде.|He only comes out to the light. There are three signal fires on the ice. Light them, and he will find us himself.
 Кільце саме давало мені камені.|The ring gave me the stones by itself.
 Я сховав їх у ньому наперед. На випадок, якщо загублю тебе.|I hid them in it beforehand. In case I lost you.
-Його слуги хапають перших, хто трапиться на дорозі, і годують ними бога. Тобою він удавився.|His servants grab the first people they meet on the road and feed them to the god. On you, he choked.
+Його слуги хапають перших, хто трапиться на дорозі, і віддають їх гнилі. Тобою вона вдавилася.|His servants grab the first people they meet on the road and give them to the rot. It choked on you.
 На півночі тане. Гниль ще не дійшла, але поспішай!|The north is melting. The rot is not there yet, but hurry!
 Я все це записую!|I am writing all of this down!
 Останній розділ. Не зіпсуй!|The last chapter. Do not spoil it!
