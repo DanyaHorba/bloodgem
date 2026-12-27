@@ -80,14 +80,12 @@ def f1():
     g=nat('wa.png');b=np.array(Image.fromarray(g.astype(np.uint8)).crop((200,40,640,288)).resize((W,H),1)).astype(float)
     l=b.mean(2,keepdims=True);b=(l*.45+b*.55)*np.array([.60,.40,.42]);yy,xx=np.mgrid[0:H,0:W]
     p=np.clip(1.25-np.hypot((xx-330)/330,(yy-215)/165),0,1);b*=(.28+1.05*p)[...,None]
-    pool=np.clip((1.05-np.hypot((xx-330)/250,(yy-236)/66)+(vn(3,W,H,40)-.5)*.9)*4,0,1);b=lay(b,(44,4,10),pool*.86);sp=(vn(8,W,H,18)>.60)&(pool>.6);b[sp]=b[sp]*.6+np.array([120,22,26])*.4
-    m=np.maximum(crack(330,236,9,300,15,w=4.6),crack(330,240,8,120,6,w=2.2)*.8);b=lay(b,(10,2,6),np.clip(blur(m,1.6)*2.2,0,1));b2=glow(b,m,HOT,CORE)
+    u=(xx-325)*.94-(yy-205)*.34;w_=(xx-325)*.34+(yy-205)*.94;pool=np.clip((1.05-np.hypot(u/255,w_/74)+(vn(3,W,H,40)-.5)*.9)*4,0,1);b=lay(b,(44,4,10),pool*.86);sp=(vn(8,W,H,18)>.60)&(pool>.6);b[sp]=b[sp]*.6+np.array([120,22,26])*.4
+    m=np.maximum(crack(325,206,10,330,15,w=4.6),crack(330,214,8,130,6,w=2.2)*.8);b=lay(b,(10,2,6),np.clip(blur(m,1.6)*2.2,0,1));b2=glow(b,m,HOT,CORE)
     k=Image.open('/tmp/k1.png').convert('RGBA');bb=k.getbbox();k=k.crop(bb);s=560/k.width;k=k.resize((560,int(k.height*s)),1);k=np.array(k);k[...,3]=np.where(k[...,3]>110,255,0)
     sh=np.zeros((H,W));kx,ky=48,292-k.shape[0]+6;al=k[...,3]/255.;h=al.shape[0];
-    for i in range(h):# тінь лягає на землю
-        y=int(292-(h-i)*.42)+8
-        if 0<=y<H:sh[y,kx-14:kx-14+560]=np.maximum(sh[y,kx-14:kx-14+560],al[i])
-    b2=lay(b2,(8,2,6),blur(sh,2.5)*.7)
+    for q,o in((14,1.),(8,1.)):sh[ky+q:ky+q+h,kx+2:kx+562]=np.maximum(sh[ky+q:ky+q+h,kx+2:kx+562],al*o)# лежить: тінь одразу під тілом
+    b2=lay(b2,(8,2,6),np.clip(blur(sh,5)*1.15,0,.88))
     c=k.astype(float);c[...,:3]*=np.array([1.12,1.0,1.02])*(.80+.5*np.linspace(0,1,560))[None,:,None];r=(k[...,3]>0);rim=r&~np.roll(r,1,0);c[rim,:3]=c[rim,:3]*.5+np.array([255,150,110])*.5
     dark=r&(~np.roll(r,-1,0)|~np.roll(r,-1,1)|~np.roll(r,1,1));c[dark&~rim,:3]*=.35
     b2=over(b2,c,kx,ky);sav('1',vig(b2,.52,.6,.8));q=m.copy();a=np.zeros((H,W));a[ky:ky+h,kx:kx+560]=al;add('1g',q*(1-a),HOT,CORE)
@@ -106,7 +104,7 @@ def f3():
     rgba('3a',island(nat('w2.png'),330,150,250,112,41,230,10,.82,.60));rgba('3b',island(nat('w4.png'),290,170,240,120,44,230,-12,.88,.62));rgba('3c',island(nat('w3.png'),330,190,230,112,47,210,5,.78,.50))
 def f4():
     c=void(33,(9,5,16),(58,18,40),(255,120,70),330,150,240);yy,xx=np.mgrid[0:H,0:W]
-    for k,(f,cx,cy,x,y,sc,an,l) in enumerate((('w1.png',320,150,262,118,.30,5,.72),('w2.png',330,150,96,92,.24,-14,.6),('w4.png',300,160,462,86,.25,16,.6),('w3.png',330,190,176,196,.20,24,.5),('w5.png',300,150,420,186,.18,-22,.5))):
+    for k,(f,cx,cy,x,y,sc,an,l) in enumerate((('w1.png',320,150,264,62,.30,5,.72),('w2.png',330,150,74,70,.24,-14,.6),('w4.png',300,160,474,64,.25,16,.6),('w3.png',330,190,150,164,.20,24,.5),('w5.png',300,150,446,166,.18,-22,.5))):
         c=over(c,island(nat(f),cx,cy,200,105,60+k,190,an,l,sc),x,y)
     c=chunks(c,90,4,-10,300,1,4.5,.7);r=R(3)
     for i in range(16):# сліди падіння
@@ -116,9 +114,9 @@ def f4():
 def fpack():
     import io,base64,json
     o={};
-    for k,q in(('1',80),('1g',60),('2',80),('2g',60),('3',74),('3a',80),('3b',80),('3c',80),('4',74),('4a',80)):
+    for k,q in(('1',86),('1g',60),('2',80),('2g',60),('3',74),('3a',80),('3b',80),('3c',80),('4',74),('4a',80)):
         im=Image.open(f'/tmp/f{k}.png')
-        if k=='4a':im=im.crop((0,0,im.width,min(im.height,170)))
+        if k=='4a':im=im.crop((0,0,im.width,min(im.height,200)))
         b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6,alpha_quality=80);o[k]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode();print(k,im.size,len(b.getvalue()))
     s='fzPic('+json.dumps(o,separators=(',',':'))+');';open('/home/claude/bloodgem/boss/fin.js','w').write(s);print(len(s))
 if __name__=='__main__':

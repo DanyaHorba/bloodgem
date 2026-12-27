@@ -112,7 +112,7 @@ for(const n of[1,2,3,4])SCN['k'+n]={draw(x,W,H,u,t){x.fillStyle='#080308';x.fill
  if(n<3){x.globalCompositeOperation='lighter';x.globalAlpha=l>1?.4:(.38+.3*Math.sin(t*2.6)+.14*Math.sin(t*7.1))*Math.min(1,u*1.4);x.drawImage(I[n+'g'],0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
  if(n==1&&S){shd(492,268,20);man(S.p.cls,492,268,1.6,3)}
  if(n==3){dr('3b',318+u*1.2,52+e*14+u*3);dr('3a',22-u*1.6,74+e*20+u*4.2);dr('3c',196,150+e*26+u*6)}
- if(n==4){dr('4a',-52,232);if(S){shd(292,290,17);shd(356,286,13);man(S.p.cls,292,290,1.35,5);man('tin',356,278+Math.sin(t*2)*3,1.35,5,.92)}}
+ if(n==4){dr('4a',-52,196);if(S){shd(286,258,17);shd(352,254,13);man(S.p.cls,286,258,1.35,5);man('tin',352,246+Math.sin(t*2)*3,1.35,5,.92)}}
  // уламки летять униз, попіл здіймається вгору
  if(n>1)for(let j=0;j<(l>1?8:l?14:26);j++){const z=.5+hash(j,7),y=(hash(j,5)*420+t*z*70)%420-30,a=(hash(j,6)*660+t*z*5)%660-10,w=1+z*2.6|0;x.fillStyle=j%3?'#2a1a1e':'#4c3230';x.fillRect(a|0,y|0,w+1,w);if(w>2){x.fillStyle='#8a5c4c';x.fillRect(a|0,y|0,w+1,1)}}
  for(let j=0;j<(l>1?12:l?24:44);j++){const z=.5+hash(j,3);x.globalAlpha=.25+.5*Math.abs(Math.sin(t*2+j));x.fillStyle=j%3?'#ff6a3c':'#ffc890';x.fillRect((hash(j,1)*640+Math.sin(t+j)*12+640)%640|0,((hash(j,2)*360-t*18*z)%360+360)%360|0,z>1.2?2:1,z>1.2?2:1)}
