@@ -10659,11 +10659,9 @@ function fzHome(){const a=S.a,w=S.tw;let m;S.a={...a,n:0,ret:null};S.tw=1;try{m=
  m.dec=m.dec.map(d=>[d[0],d[1],'rub',0]);return Object.assign(m,{n:35,mobs:[],lights:[],lz:null,start:{x:FZH[0],y:FZH[1]},ex:{x:C,y:C}})}
 // безодня духа: той самий острівець, але печать згасла, свічок і мосту до воріт немає
 function fzAbyss(){const m=genCult(),C=56;m.obj=m.obj.filter(o=>o.k=='prop'&&o.x<C);m.dec=m.dec.map(d=>d[2]=='candle'?[d[0],d[1],'rub',0]:d);m.obj.push({k:'fzo',i:4,x:C+.5,y:C+.5},{k:'fza',x:C+4.6,y:C-2.4},{k:'fza',x:C-3.4,y:C+2.2});return Object.assign(m,{start:{x:C+3.2,y:C+4.6}})}
-const FZP=['tower','rar0','ship10','pil4','wl50','rib1','obl4','rg1','tw50','rt41','ban5','sp1','wl53','rib0','pl50'];
 function fzIsle(){const r=rng(515),m=a2Base(38,r),[X,Y]=FZI;m.dig(X,Y,10.2,1);
- // довкола висять уламки всіх земель, до них уже не дійти; після кінця немає вже й острова
+ // довкола порожнеча: від світу лишився сам острів; після кінця немає вже й острова
  if(S.a.ft){m.g.fill(0);m.wl.fill(0);m.obj=[];return Object.assign(m,{town:1,start:{x:X,y:Y},ex:{x:X,y:Y},cx:-99,cy:-99})}
- if(!S.a.ft)for(let i=0,k=0;i<48;i++){const a=i*2.4+r()*.5,R=12.8+r()*13.5,x=X+Math.cos(a)*R,y=Y+Math.sin(a)*R,z=1.3+r()*1.9;m.dig(x,y,z,.8);(m.isl=m.isl||[]).push({x,y,r:z,i});if(i%4&&Math.cos(a)+Math.sin(a)<.25){m.add('prop',x,y,{im:FZP[k++%FZP.length],ht:1});const j=(y|0)*N+(x|0);m.g[j]=0;m.wl[j]=4}}
  const blk=(x,y)=>{const j=(y|0)*N+(x|0);m.g[j]=0;m.wl[j]=4};
  FZA.forEach((a,i)=>{const x=X+Math.cos(a)*6.1,y=Y+Math.sin(a)*6.1;m.obj.push({k:'fzo',i,x,y});blk(x,y)});m.obj.push({k:'fzo',i:3,x:X,y:Y});blk(X,Y);
  for(let i=0;i<120;i++){const a=r()*TAU,q=Math.sqrt(r())*9.6,x=X+Math.cos(a)*q,y=Y+Math.sin(a)*q;if(m.g[(y|0)*N+(x|0)]&&q>1.7)m.dec.push([x,y,r()<.8?'fzgr'+(r()*3|0):'rub',0])}
@@ -10714,19 +10712,22 @@ function fzDome(LG){if(FZC&&FZC.b){fzShards();return}const k=clamp((T-FZD-.3)/1.
 const aiFz=air;air=function(n,LG){const f=FZ();if(!f||dzOn())return aiFz(n,LG);if(!calm&&!GF.l){const W=LW+60,H=LH+60,wr=(v,m)=>((v%m)+m)%m;for(let i=0;i<(f==3?34:60);i++){const s=hash(i,95),z=.5+s,x=wr(hash(i,93)*W-cam[0]*(.9+s*.25)+Math.sin(T*.6+i)*12*z,W)-30,y=wr(hash(i,94)*H-cam[1]*(.9+s*.25)+T*(14+22*s)*(f==3?1:-1),H)-30;g.globalAlpha=.3+s*.4;g.fillStyle=i%7||f==3?(i%2?'#6e6866':'#9a9490'):'#ff8a40';g.fillRect(x|0,y|0,s>.7?2:1,s>.7?2:1)}g.globalAlpha=1}if(f==3&&FZD)fzDome(LG)};
 /* --- земля відлущується навмання, звідусіль; цілою лишається тільки стежка від героя до мети --- */
 let FZW=0,FZO=[0,0,0,0,0],FZT=0,FZX=0;
-function fzCut(X,Y,R,keep){let n=0;for(let y=Y-R|0;y<=Y+R;y++)for(let x=X-R|0;x<=X+R;x++){const i=y*N+x;if(!(M.g[i]||M.wl[i])||Math.hypot(x+.5-X,y+.5-Y)>R+hash(x,y)*.6||keep(x+.5,y+.5,i))continue;M.g[i]=0;M.wl[i]=0;fgHole(x,y);if(n++%2==0&&A5D.length<(GF.l>1?40:90))A5D.push({x:x+.5,y:y+.5,z:0,v:-rnd(.6,3.6),s:5+hash(x,y)*8,c:pick(['#4a4446','#5e5658','#2e2a2c'])})}
- if(!n)return 0;const gone=o=>!(['jgt','fzt','jsky'].includes(o.k)||o.n=='tin'||['fzo','frs'].includes(o.k))&&Math.hypot(o.x-X,o.y-Y)<R+.5&&!M.g[(o.y|0)*N+(o.x|0)]&&!M.wl[(o.y|0)*N+(o.x|0)]&&!keep(o.x,o.y,(o.y|0)*N+(o.x|0));for(const o of[...M.obj])if(gone(o)&&(o.k=='npc'||o.k=='guard'||o.k=='merch'))fzGo(o);else if(gone(o)&&o.k=='prop'&&FZ()==3)fzDn(o,ob(o.im),rnd(-1,1));else if(gone(o)&&o.k!='fzd')M.obj.splice(M.obj.indexOf(o),1);M.dec=M.dec.filter(d=>M.g[(d[1]|0)*N+(d[0]|0)]);if(FLC.m===M)FLC.gap=GF.l?90:55;flcStale(X,Y,R-.4);return n}
+function fzCut(X,Y,R,keep){let n=0;for(let y=Y-R|0;y<=Y+R;y++)for(let x=X-R|0;x<=X+R;x++){const i=y*N+x;if(!(M.g[i]||M.wl[i])||Math.hypot(x+.5-X,y+.5-Y)>R+hash(x,y)*.6||keep(x+.5,y+.5,i))continue;M.g[i]=0;M.wl[i]=0;fgHole(x,y);if(n++%2==0&&!(FLI&&FZ()==3&&!dzOn())&&A5D.length<(GF.l>1?40:90))A5D.push({x:x+.5,y:y+.5,z:0,v:-rnd(.6,3.6),s:5+hash(x,y)*8,c:pick(['#4a4446','#5e5658','#2e2a2c'])})}
+ if(!n)return 0;const gone=o=>!(['jgt','fzt','jsky'].includes(o.k)||o.n=='tin'||['fzo','frs'].includes(o.k))&&Math.hypot(o.x-X,o.y-Y)<R+.5&&!M.g[(o.y|0)*N+(o.x|0)]&&!M.wl[(o.y|0)*N+(o.x|0)]&&!keep(o.x,o.y,(o.y|0)*N+(o.x|0));for(const o of[...M.obj])if(gone(o)&&(o.k=='npc'||o.k=='guard'||o.k=='merch'))fzGo(o);else if(gone(o)&&o.k=='prop'&&FZ()==3)fzDn(o,ob(o.im),rnd(-1,1));else if(gone(o)&&o.k!='fzd')M.obj.splice(M.obj.indexOf(o),1);const isl=FZ()==3&&!dzOn();M.dec=M.dec.filter(d=>{if(M.g[(d[1]|0)*N+(d[0]|0)])return 1;if(isl&&GF.l<2&&OBJ[d[2]])fzOff(ob(d[2]),d[0],d[1],rnd(-1.4,1.4),rnd(150,260));return 0});if(isl)fzSlab(X,Y,R);if(FLC.m===M)FLC.gap=GF.l?90:55;flcStale(X,Y,R-.4);return n}
+// те, що відірвалося від острова, летить униз на очах
+const fzOff=(im,x,y,r,gr)=>{if(M.obj.length>50)M.obj=M.obj.filter(o=>o.k!='fzf'||o.x>-90);if(im&&M.obj.length<(GF.l>1?60:130))M.obj.push({k:'fzf',im,x,y,t:T,r,gr})};
+function fzSlab(X,Y,R){const n=GF.l>1?1:R>1.5?2:1;if(FLI)for(let i=0;i<n;i++)fzOff(FLI['d'+(8+(Math.random()*4|0))],X+rnd(-.5,.5)*R,Y+rnd(-.5,.5)*R,rnd(-.5,.5),rnd(120,190))}
 const FZQ=new Int32Array(N*N),FZB_=new Int32Array(N*N);
 // клітинки, які чіпати не можна: під ногами, біля мети й найкоротша стежка між ними
 function fzSafe(){const S_=new Uint8Array(N*N),mark=(x,y,r)=>{for(let v=-r|0;v<=r;v++)for(let u=-r|0;u<=r;u++)if(Math.hypot(u,v)<=r+.3){const i=((y|0)+v)*N+(x|0)+u;if(i>=0&&i<N*N)S_[i]=1}},f=FZ(),u=T-FZT;for(const d of dr)mark(d.x,d.y,1);
- if(f==3){mark(...FZI,FZR+.2);mark(P.x,P.y,2.2);for(const s of M.isl||[])if(!(s.i&1))mark(s.x,s.y,s.r+1.2);return S_}// половина уламків тримається до зламу бар'єра
+ if(f==3){mark(...FZI,FZR+.2);mark(P.x,P.y,2.2);return S_}
  // удома під ногами щосекунди менше землі
  mark(P.x,P.y,f==1?clamp(4-u*.3,1.6,4):2.6);const G=JG&&JG.o||f&&fzGoal()||M.obj.find(o=>o.n=='tin');if(!G)return S_;mark(G.x,G.y,f==1?clamp(5-u*.35,2.2,4):f==2?3:4);
  FZB_.fill(-1);const s=(P.y|0)*N+(P.x|0),t=(G.y|0)*N+(G.x|0);let h=0,n=0,e=-1;FZQ[n++]=s;FZB_[s]=s;while(h<n){const i=FZQ[h++];if(Math.abs(i%N-t%N)+Math.abs((i/N|0)-(t/N|0))<3){e=i;break}for(const k of[1,-1,N,-N,N+1,N-1,-N+1,-N-1]){const j=i+k;if(FZB_[j]<0&&M.g[j]&&(k==1||k==-1||k==N||k==-N||M.g[i+(k>0?N:-N)]&&M.g[j-(k>0?N:-N)])){FZB_[j]=i;FZQ[n++]=j}}}
  for(let i=e;i>=0&&i!=s;i=FZB_[i])mark(i%N,i/N|0,1.2);
  // стрілка веде в обхід дірок: остання точка стежки, до якої можна йти прямо
  const L=[];for(let i=e;i>=0&&i!=s;i=FZB_[i])L.push(i);M.fzw=null;for(let q=L.length-1;q>=0&&L.length-q<16;q--){const x=L[q]%N+.5,y=(L[q]/N|0)+.5,n=Math.ceil(Math.hypot(x-P.x,y-P.y)*3);let ok=1;for(let k=1;k<=n&&ok;k++){const X=mix(P.x,x,k/n),Y=mix(P.y,y,k/n);if(sol(X-.35,Y-.35)||sol(X+.35,Y+.35)||sol(X-.35,Y+.35)||sol(X+.35,Y-.35))ok=0}if(ok||!M.fzw)M.fzw={x,y}}return S_}
-function fzFall(dt){if((FZW-=dt)>0)return;const f=FZ(),u=T-FZT;FZW=f==1?rnd(.05,.12)*(GF.l>1?1.5:1):f==2?rnd(.1,.26):f==3?FZD?rnd(.35,1):rnd(.1,.24):rnd(.07,.2);const S_=fzSafe(),O=f==3?{x:FZI[0],y:FZI[1]}:P,R=f==3?FZD&&Math.random()<.5?20:5:18;
+function fzFall(dt){if((FZW-=dt)>0)return;const f=FZ(),u=T-FZT;FZW=f==1?rnd(.05,.12)*(GF.l>1?1.5:1):f==2?rnd(.1,.26):f==3?FZD?rnd(.35,1):rnd(.1,.24):rnd(.07,.2);const S_=fzSafe(),O=f==3?{x:FZI[0],y:FZI[1]}:P,R=f==3?4.4:18;
  for(let q=0;q<60;q++){const w=rnd(0,TAU),r=(f==3?FZR:2)+Math.sqrt(Math.random())*R,x=O.x+Math.cos(w)*r|0,y=O.y+Math.sin(w)*r|0,i=y*N+x;if(x<3||y<3||x>N-4||y>N-4||!(M.g[i]||M.wl[i])||S_[i])continue;fzCut(x+.5,y+.5,f==1?rnd(1.2,2.4+Math.min(1.4,u*.2)):f==0?rnd(.9,3):rnd(.8,f==3?1.7:2.1),(a,b,j)=>S_[j]);if(Math.random()<.3)kdSnd(150,50,.7,.08*clamp(1.2-r/24,.2,1)*(f==3&&FZD?.5:1));return}}
 /* --- тріщини в землі: ростуть від місця навсібіч, над проваллям не малюються --- */
 let FZCR=[];function fzCr(x,y,w,len,t,d,sub){const l=[[x,y]];let a=w;for(let q=0;q<len;){const s=rnd(.6,1.2);q+=s;a+=rnd(-.55,.55);a=mix(a,w,.25);x+=Math.cos(a)*s;y+=Math.sin(a)*s;l.push([x,y]);if(!sub&&GF.l<2&&len>3&&Math.random()<.3)fzCr(x,y,a+(Math.random()<.5?-1:1)*rnd(.6,1.1),rnd(1.5,3.5),t+d*q/len,1.2,1)}if(FZCR.length<130)FZCR.push({l,t,d,x:l[0][0],y:l[0][1]})}
@@ -10759,7 +10760,7 @@ for(const n of[1,2,3,4])SCN['k'+n]={draw(x,W,H,u,t){x.fillStyle='#080308';x.fill
  if(n>1)for(let j=0;j<(l>1?8:l?14:26);j++){const z=.5+hash(j,7),y=(hash(j,5)*420+t*z*70)%420-30,a=(hash(j,6)*660+t*z*5)%660-10,w=1+z*2.6|0;x.fillStyle=j%3?'#2a1a1e':'#4c3230';x.fillRect(a|0,y|0,w+1,w);if(w>2){x.fillStyle='#8a5c4c';x.fillRect(a|0,y|0,w+1,1)}}
  for(let j=0;j<(l>1?12:l?24:44);j++){const z=.5+hash(j,3);x.globalAlpha=.25+.5*Math.abs(Math.sin(t*2+j));x.fillStyle=j%3?'#ff6a3c':'#ffc890';x.fillRect((hash(j,1)*640+Math.sin(t+j)*12+640)%640|0,((hash(j,2)*360-t*18*z)%360+360)%360|0,z>1.2?2:1,z>1.2?2:1)}
  x.globalAlpha=1;x.restore()}};
-function fzArt(){if(!FZG._fin){FZG._fin=1;const s=document.createElement('script');s.src='boss/fin.js';s.onerror=()=>{s.remove();FZG._fin=0};document.head.append(s)}for(const[k,o]of[['a2','tower'],['a4','rar0']])if(!OBJ[o]&&!FZG['_'+k]){FZG['_'+k]=1;const s=document.createElement('script');s.src='boss/'+k+'.js';document.head.append(s)}}
+function fzArt(){if(!FZG._fin){FZG._fin=1;const s=document.createElement('script');s.src='boss/fin.js';s.onerror=()=>{s.remove();FZG._fin=0};document.head.append(s)}if(!FZG._fal){FZG._fal=1;const s=document.createElement('script');s.src='boss/fall.js';s.onerror=()=>{s.remove();FZG._fal=0};document.head.append(s)}}
 const enFz=enter;enter=function(){
  // збереження з попередніх версій фіналу починають новий від дому; нагороду, яку вже дали, вдруге не дає
  if(S&&S.a&&A5()&&S.tw==7&&S.a.fin&&S.a.fv!=3){if(S.a.fv!=2)S.a.fz=0;S.a.fv=3;delete S.a.fs;if(S.a.ft){S.a.ft=0;S.a.frw=1}}
@@ -10796,7 +10797,7 @@ const FZE=[['b','Тримає.'],['h','Що там, за ним?'],['b','Ніч�
  ['h','Куди тепер?'],['b','Нікуди. П’ять тисяч років я завжди знав, де двері. Дверей більше немає.'],['h','Отже, це кінець.'],['b','Так. Це кінець.',1],
  ['b','Ну, значит, никуда не опаздываем. Тут как раз на троих.','drink','s'],['b','Я не пив п’ять тисяч років.'],['b','Тем более.','stand','s'],['h','Лишаймося.'],['b','Лишаймося.']];
 for(const l of FZE)if(l[3])DZR.add(l[1]);
-for(const l of['О. Живые. А я думал, это меня одного штормит.','Лёг в лесу. Проснулся, леса нет. Бутылка есть.','Держу! Или он меня держит.','За тех, кого нет.','А вот теперь опаздываем.','Ну, за нас.','Долго падаем.'])DZR.add(l);
+for(const l of['О-о-о...','О. Живые. А я думал, это меня одного штормит.','Лёг в лесу. Проснулся, леса нет. Бутылка есть.','Держу! Или он меня держит.','За тех, кого нет.','А вот теперь опаздываем.','Ну, за нас.','Долго падаем.'])DZR.add(l);
 function fzTalk(){if(FZ()!=3||S.a.ft||FZC||M.ft2)return;if(mode!='play'){later(.5,fzTalk);return}M.ft1=T;tkOpen({fz:1,sp:'tin',nm:NPC.tin.n,vx:'tin',l:FZE,bt:[['Лишитися',()=>{TK=null;M.ft2=T;show('play');P.goal=null;const s=fzS();if(s){s.m='drink';s.a=0}
  later(1.6,()=>fzSev('За тех, кого нет.',3));later(5,()=>fzSay('За тих, хто був.',2.6));later(7.6,fzBreak)}]]})}
 function fzEnd(){if(FZ()!=3||S.a.ft)return;if(mode!='play'){later(.5,fzEnd);return}S.a.ft=1;S.done=1;S.p.acts=5;const p=S.p;if(!S.a.frw){S.a.frw=1;p.pt+=3;p.gold+=25000;dots()}S.a.fp=0;save();fzLast()}
@@ -10825,10 +10826,8 @@ function fzFin(dt){const C=FZC,[X,Y]=FZI,o=fzT(),s=fzS();C.t+=dt;P.inv=1;P.hp=sf
  if(!C.b){FZBT-=dt;if(FZBT<=0){FZBT=.34;if(FZB.length<6)FZB.push({t:T,f:rnd(0,TAU),q:rnd(.25,1.25),s:rnd(6,12)})}}
  fzEv('a',.1,()=>{SN.boom();kdSnd(900,120,.8,.16);kdDrone(41,6,.22)});
  fzEv('b0',1,()=>fzSay('Ні. Тільки не зараз. Він тріскає!',2.4));
- // усе довкола: уламки земель тріскаються й розпадаються один за одним, аж до самого падіння
- fzEv('is',.3,()=>{FZCR=[];for(let i=0,n=GF.l>1?6:10;i<n;i++)fzCr(X+rnd(-1,1),Y+rnd(-1,1),i/n*TAU+rnd(-.2,.2),rnd(6,10),T+1.6+i*.55,3.4);const L=(M.isl||[]).filter(s=>{for(let y=-2;y<3;y++)for(let x=-2;x<3;x++){const i=((s.y|0)+y)*N+(s.x|0)+x;if(M.g[i]||M.wl[i])return 1}});L.sort(()=>Math.random()-.5);L.forEach((s,i)=>{s.t=1.2+i/Math.max(1,L.length)*14.6;s.w=0;s.n=0;for(let q=0;q<(GF.l>1?1:2);q++)fzCr(s.x,s.y,rnd(0,TAU),s.r+1.4,T+Math.max(0,s.t-2.6),1.8,1)});C.is=L;});
- for(const s of C.is||[])if(t>s.t&&s.n<7&&(s.w-=dt)<=0){s.w=.17;const e=++s.n>6;fzCut(s.x+(e?0:rnd(-1,1)*s.r),s.y+(e?0:rnd(-1,1)*s.r),e?s.r+2.2:rnd(.9,1.6),()=>0);if(s.n==1||e)kdSnd(e?120:190,40,.9,.1)}
- if((C.sk=(C.sk||0)-dt)<=0){C.sk=GF.l>1?.7:.3;const w=rnd(0,TAU),r=rnd(9,24);if(A5D.length<80)A5D.push({x:X+Math.cos(w)*r,y:Y+Math.sin(w)*r,z:-330,v:rnd(1,3),s:rnd(4,12),c:pick(['#3a3c4a','#4a4c5a','#2c2e3a'])})}
+ // тріщини йдуть островом від вогню до країв
+ fzEv('is',.3,()=>{FZCR=[];for(let i=0,n=GF.l>1?6:10;i<n;i++)fzCr(X+rnd(-1,1),Y+rnd(-1,1),i/n*TAU+rnd(-.2,.2),rnd(6,10),T+1.6+i*.55,3.4);});
  for(const e of[...M.obj])if((e.k=='prop'||e.k=='fzo'&&(e.i!=3||t>15.9))&&!M.g[(e.y|0)*N+(e.x|0)]&&!M.wl[(e.y|0)*N+(e.x|0)])fzDn(e,ob(e.k=='prop'?e.im:e.i==3?'fzcool':'fzst'+e.i),rnd(-1,1));
  fzEv('c',3.6,()=>say(P,'Портал! Хоч кудись!','#ffe0b0',1.8));
  fzEv('e',5,()=>{fzSay('Нікуди ж... Пробую!',1.8);C.p={k:'fzr',x:FZQP[0],y:FZQP[1],t:T};M.obj.push(C.p);kdDrone(58,5,.18);SN.zap()});
@@ -10845,12 +10844,13 @@ function fzFin(dt){const C=FZC,[X,Y]=FZI,o=fzT(),s=fzS();C.t+=dt;P.inv=1;P.hp=sf
  if(s){if(t>8.8&&t<12.8&&s.m!='sway'){s.m='sway';s.a=0}s.a=(s.a||0)+dt}
  fzEv('l',13,()=>{if(s){s.m='drink';s.a=0}fzSev('Ну, за нас.',2)});
  // земля обривається від краю до середини
- if(C.b&&t<17.6&&(C.w-=dt)<=0){C.w=GF.l>1?.16:.09;const R=mix(FZR+3,2,clamp((t-9.4)/7.4,0,1)),q=[P,t<15.8&&s||0,o||0];for(let i=0;i<8;i++){const w=rnd(0,TAU),r=R+rnd(0,3.2);if(fzCut(X+Math.cos(w)*r,Y+Math.sin(w)*r,rnd(.9,1.9),(a,b)=>q.some(z=>z&&Math.hypot(a-z.x,b-z.y)<1.7))){if(Math.random()<.4)kdSnd(150,45,.7,.09);break}}}
+ if(C.b&&t<17.6&&(C.w-=dt)<=0){C.w=GF.l>1?.16:.09;const R=mix(FZR+3,2,clamp((t-9.4)/7.4,0,1)),q=[P,s||0,o||0];for(let i=0;i<8;i++){const w=rnd(0,TAU),r=R+rnd(0,3.2);if(fzCut(X+Math.cos(w)*r,Y+Math.sin(w)*r,rnd(.9,1.9),(a,b)=>q.some(z=>z&&Math.hypot(a-z.x,b-z.y)<1.7))){if(Math.random()<.4)kdSnd(150,45,.7,.09);break}}}
  fzEv('n',14.6,()=>fzSay('Я міг би злетіти. Та вже нікуди.',2));
- fzEv('m',15.8,()=>{if(!s)return;fzCut(s.x,s.y,2,(a,b)=>[P,o].some(z=>z&&Math.hypot(a-z.x,b-z.y)<1.5));fzDn(s,fzBody('frsev','cast',5,s.dir||1),-.5,110)});
  // останній клаптик тріскається під ногами, і вони починають падати
  fzEv('n1',16.4,()=>{say(P,'Тримайтесь!','#ffe0b0',1.4);SN.boom();for(let i=0;i<6;i++)fzCr(P.x,P.y,i*TAU/6,2.6,T,.9,1)});
- fzEv('o',17.6,()=>{fzCut(X,Y,12,()=>0);SN.boom();kdSnd(200,28,2.6,.26);kdDrone(33,16,.22);fzDn({x:P.x,y:P.y},frame(S.p.cls,'hurt',1,P.dir||0),.4,85);P.hid=1;if(o)fzDn(o,frame('tin','idle',1,o.dir||2),-.28,70);for(const e of[...M.obj])if(e.k=='fzo'||e.k=='prop')fzDn(e,ob(e.k=='prop'?e.im:e.i==3?'fzcool':'fzst'+e.i),rnd(-1,1));M.dec=[];FZCR=[]});
+ // спершу відламується клаптик під Сєвою, за ним решта
+ fzEv('m',16.9,()=>{if(!s)return;fzCut(s.x,s.y,2.4,(a,b)=>[P,o].some(z=>z&&Math.hypot(a-z.x,b-z.y)<1.5));fzOff(FLI&&FLI.d9,s.x-.3,s.y-.3,.2,58);fzDn(s,fzBody('frsev','sway',2,s.dir||1),-.22,58);fzSev('О-о-о...',1.6)});
+ fzEv('o',17.6,()=>{fzOff(FLI&&FLI.d10,P.x-.3,P.y-.3,-.2,62);fzCut(X,Y,12,()=>0);SN.boom();kdSnd(200,28,2.6,.26);kdDrone(33,16,.22);fzDn({x:P.x,y:P.y},frame(S.p.cls,'hurt',1,P.dir||0),.22,62);P.hid=1;if(o)fzDn(o,frame('tin','cast',4,o.dir||2),-.14,54);for(const e of[...M.obj])if(e.k=='fzo'||e.k=='prop')fzDn(e,ob(e.k=='prop'?e.im:e.i==3?'fzcool':'fzst'+e.i),rnd(-1,1));M.dec=[];FZCR=[]});
  // камера падає слідом, але відстає
  if(t>17.6){const v=(t-17.6)*4.6*dt;P.x+=v;P.y+=v}
  fzEv('p',18.9,()=>fdOut(700,1));
@@ -10858,29 +10858,38 @@ function fzFin(dt){const C=FZC,[X,Y]=FZI,o=fzT(),s=fzS();C.t+=dt;P.inv=1;P.hp=sf
 function fzOver(){if(!FZC)return;document.body.classList.remove('fe');P.hid=1;M.obj=[];if(M.g)M.g.fill(0);const C=FZC;FZC={...C,d:1,u:99};fzEnd();FZC=null}
 const fzSkip=()=>{if(FZC&&mode=='play'&&FZC.t>.6)fzOver()};
 const qdFe=qDraw;qDraw=function(e,a,b,put,lit){
- if(e.k=='fzf'){const u=T-e.t,y=b-6*u+e.gr*u*u,im=e.im;if(!im||y>LH+260)return 1;const h=(im.oy||im.height)*.5;g.save();g.translate(a|0,y-h|0);g.rotate(e.r*u*2.2);g.drawImage(im,-im.width/2|0,h-(im.oy||im.height)|0);g.restore();return 1}
+ if(e.k=='fzf'){const u=T-e.t,y=b-6*u+e.gr*u*u,im=e.im;if(!im)return 1;if(y>LH+260){e.x=e.y=-99;return 1}const h=(im.oy||im.height)*.5;g.save();g.translate(a|0,y-h|0);g.rotate(e.r*u*2.2);g.drawImage(im,-im.width/2|0,h-(im.oy||im.height)|0);g.restore();return 1}
  if(e.k=='fzr'){// портал росте ривками й гасне перед самим героєм
   const t=T-e.t,x=FZC&&FZC.x?T-FZC.x:0,u=uE(t,.2,4.2);let w=(4+u*44)*(1+Math.sin(T*31)*.1+(hash(T*9|0,3)<.25?-.35:0)),h=112*uE(t,.1,1)*(1+Math.sin(T*23)*.04);if(x){const v=clamp(x/.35,0,1);w=v<1?w*(1+v*.5):0;h*=1-v*.96}
   if(w<2||h<2)return 1;const o=fzT();if(o&&!x){const[p,q]=iso(o.x,o.y);g.save();g.globalCompositeOperation='lighter';for(let i=0;i<4;i++){g.globalAlpha=.55;g.strokeStyle=['#6a48c8','#b890ff','#e8dcff'][i%3];g.lineWidth=1+i%2;g.beginPath();g.moveTo(p+(i%2?9:-9),q-44);for(let j=1;j<=7;j++){const z=j/7;g.lineTo(mix(p,a,z)+Math.sin(T*15+j*2+i)*6*(1-z),mix(q-44,b-h/2,z)-Math.sin(z*PI)*(10+i*6))}g.stroke()}g.restore()}
   jgPort(a,b,w,h,0,1);lit(a,b-60,80+170*u*(x?0:1),'#8a50ff');return 1}
  return qdFe(e,a,b,put,lit)};
-/* --- падіння: троє летять униз, світло над ними меншає --- */
-function fzDrop(u){const W=LW,H=LH,l=GF.l,m=clamp(u/11.8,0,1);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.fillStyle='#04050b';g.fillRect(0,0,W,H);
- // отвір, з якого вони випали
- const lx=W*.5+Math.sin(u*.5)*W*.03,ly=mix(H*.1,-H*.1,m),lr=mix(H*1.9,H*.3,Math.pow(m,.8));g.globalCompositeOperation='lighter';for(const[r,o,c]of[[lr*1.5,.7,'#5a2238'],[lr,.75,'#a03440'],[lr*.55,.7,'#e0684a'],[lr*.25,.7,'#ffc8a0']]){const i=glow(96,c);g.globalAlpha=o*(1-m*.6);g.drawImage(i,lx-r,ly-r,r*2,r*2)}
- // повітря свистить угору
- for(let i=0;i<(l>1?16:l?34:64);i++){const s=hash(i,31),z=.4+s*1.3,x=hash(i,32)*W,L=(20+60*z)*(1-m*.4),y=H+L-(hash(i,33)*(H+L*2)+u*620*z)%(H+L*2);g.globalAlpha=(.07+.16*s)*(1-m*.7);g.fillStyle=s>.7?'#ffc8a8':'#8a90b8';g.fillRect(x|0,y|0,1+(z>1.3?1:0),L|0)}g.globalCompositeOperation='source-over';
- // уламки острова й земель падають поруч
- const S_=['tower','rib1','ship10','fzst0','rar0','rt41','obl4','fzst1','pil4','tw50','rg1','sp1'].filter(k=>OBJ[k]),n=l>1?5:l?8:12;for(let i=0;i<n&&S_.length;i++){const im=ob(S_[i%S_.length]),z=.35+hash(i,41)*.75,P0=5+hash(i,42)*5,k=(u*(.5+z*.5)+hash(i,43)*P0)%P0/P0,x=W*(hash(i,44)<.5?.02+.3*hash(i,45):.68+.3*hash(i,45)),y=H*1.35-k*H*1.8,q=z*(1-m*.35);g.save();g.globalAlpha=(.35+.5*z)*(1-m*.8);g.translate(x,y);g.rotate((hash(i,46)-.5)*u*1.5+i);g.drawImage(im,-im.width*q/2,-im.height*q/2,im.width*q,im.height*q);g.restore()}
- for(let i=0;i<(l>1?10:l?20:34);i++){const z=.4+hash(i,51),k=(u*.55*z+hash(i,52))%1,x=hash(i,53)*W,y=H*1.1-k*H*1.25,s=2+z*5,w=u*(hash(i,54)*4-2)+i;g.globalAlpha=1-m*.75;pg(i%3?'#1e1c28':'#38323e',[x+Math.cos(w)*s,y+Math.sin(w)*s],[x+Math.cos(w+1.9)*s,y+Math.sin(w+1.9)*s],[x+Math.cos(w+3.6)*s*1.2,y+Math.sin(w+3.6)*s])}
- // троє
- const man=(k,an,i,d,x,y,r,z0,t0,gl)=>{const f=fzBody(k,an,i,d),v=clamp((u-t0)/1.5,0,1);if(v>=1)return;const z=z0*H/360*(1-m*.42)*(1-v*.55),h=(f.oy||f.height)*.5;if(gl){g.globalCompositeOperation='lighter';g.globalAlpha=.55*(1-v);const q=glow(96,gl),w=46*z;g.drawImage(q,x-w,y-w,w*2,w*2);g.globalCompositeOperation='source-over'}g.save();g.globalAlpha=1-v;g.translate(x,y+v*v*H*.12);g.rotate(r);g.drawImage(f,-f.width*z/2,(h-(f.oy||f.height))*z,f.width*z,f.height*z);g.restore()},sp=uE(u,.6,7);
- // великі брили зовсім близько: миготять повз
- for(let i=0;i<(l>1?2:3);i++){const c=((u+i*1.9)/5.7)|0,k=((u+i*1.9)%5.7)/.95;if(k>1||u<1)continue;const sd=hash(i,c+61)<.5?-1:1,x=W*(.5+sd*(.36+.14*hash(i,c+62))),y=H*(1.4-k*1.9),z=H*(.2+.16*hash(i,c+63)),w=u*.7*sd+i;g.globalAlpha=1-m*.6;const v=[];for(let j=0;j<7;j++){const a=w+j*TAU/7,q=z*(.62+.5*hash(j,c*3+i));v.push([x+Math.cos(a)*q,y+Math.sin(a)*q*.8])}pg('#0d0c15',...v);g.strokeStyle='#3c3a4c';g.lineWidth=2;g.beginPath();g.moveTo(...v[3]);g.lineTo(...v[4]);g.lineTo(...v[5]);g.stroke();g.lineWidth=1}
- man('frsev','cast',3+(u*2|0)%3,1,W*(.56+.11*sp),H*(.62+.05*Math.sin(u*1.3)),.5+u*.42,2.5,8.4,'#5a3a30');
- man('tin','idle',(u*6|0)%4,1,W*(.44-.10*sp),H*(.38+.04*Math.sin(u*1.1+1)),-.35-.18*Math.sin(u*.9),2.7,10.2,'#6a48c8');
- man(S.p.cls,'hurt',1,(u*2.2|0)%8,W*(.5+.01*Math.sin(u)),H*(.52+.03*Math.sin(u*1.7)),-.3+u*.3,2.8,11.8,'#6a3230');
- g.globalAlpha=Math.max(clamp(1-u/1.1,0,1),clamp((u-13)/1.1,0,1));g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1;cam=[0,0];crush();q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,tx.width,tx.height);
+/* --- падіння здалеку: куски острова й троє між ними (малюнки boss/fall.js) --- */
+let FLI=null;function fallPic(m){const p={};let n=0;for(const k in m){n++;const i=new Image();i.onload=()=>{if(!--n)FLI=p};i.src=m[k];p[k]=i}}
+// повернутий малюнок печеться один раз на кут, тож у польоті нічого не мерехтить
+const FLR={},flRot=(id,im,a,rim)=>{const n=((Math.round(a/TAU*36)%36)+36)%36,k=id+n;if(FLR[k])return FLR[k];const d=Math.ceil(Math.hypot(im.width,im.height))+2,mk=()=>{const c=cnv(d,d),x=c.getContext('2d');x.imageSmoothingEnabled=false;return[c,x]},[c,x]=mk();x.translate(d/2,d/2);x.rotate(n*TAU/36);x.drawImage(im,-im.width/2|0,-im.height/2|0);if(!rim)return FLR[k]=c;
+ // світло згори: край і легкий холодний відтінок кладуться вже після повороту
+ x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=rim;x.fillRect(0,0,d,d);const[e,y]=mk();y.drawImage(c,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#7f9ed6';y.fillRect(0,0,d,d);y.globalCompositeOperation='source-over';y.drawImage(c,0,1);return FLR[k]=e};
+const FLC_=[[5,262,58,-3,-24,.02],[3,436,84,8,-17,.05],[2,206,106,-8,-12,-.04],[1,322,92,1,-13,.03],[6,520,150,7,-9,-.06],[4,408,186,10,5,.07],[7,150,214,-7,8,-.08],[10,300,150,-4,-30,.3],[8,356,142,5,-36,-.4],[11,250,176,-9,-6,.5],[9,462,232,8,12,-.3],[8,560,60,4,-20,.2],[11,90,120,-5,-15,-.3]];
+function fzDrop(u){const W=LW,H=LH,l=GF.l;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.fillStyle='#04050b';g.fillRect(0,0,W,H);const s=Math.max(W/640,H/360);g.save();g.translate((W-640*s)/2|0,(H-360*s)/2|0);g.scale(s,s);
+ const pan=clamp((u-.4)/11.6,0,1),e=pan*pan*(3-2*pan);if(FLI)g.drawImage(FLI.d0,0,-Math.round(400*e));
+ const px=(x,y,w,h,c,a)=>{g.globalAlpha=a==null?1:a;g.fillStyle=c;g.fillRect(x|0,y|0,w,h)},t=u+.7*(Math.exp(-u*1.4)-1)*.6,out=clamp((u-10.6)/3,0,1);
+ // дрібне каміння далеко позаду, повільне
+ for(let i=0;i<(l>1?14:l?26:44);i++){const z=.3+hash(i,51)*.7,y=(hash(i,52)*420-u*(10+26*z)*(1-out*.8)+4200)%420-30,w=1+z*2.2|0;px((hash(i,53)*640+Math.sin(u*.4+i)*3),y,w+(i&1),w,i%3?'#2c3044':'#454a62',.4+.5*z)}
+ // куски острова: одні відстають, інші обганяють
+ if(FLI)for(const[k,x,y,vx,vy,w]of FLC_){const X=x+vx*t,Y=y+vy*t+out*out*vy*2+Math.sin(u*.8+x)*1.5,a=w*t*1.1;if(Y<-110||Y>470)continue;const c=flRot('d'+k,FLI['d'+k],a);g.globalAlpha=1;g.drawImage(c,X-c.width/2|0,Y-c.height/2|0)}
+ // скалки купола ще блимають довкола
+ for(let i=0;i<(l>1?6:l?12:22);i++){const y=(hash(i,61)*400-u*(18+20*hash(i,62))+4000)%400-20,b=Math.sin(u*(2+hash(i,63)*3)+i*2);if(b>.1)px(90+hash(i,64)*470,y,b>.8?2:1,b>.8?2:1,'#c4d8ff',b*.8)}
+ // троє: ледь розлітаються, тягнуться одне до одного, а тоді темрява їх забирає
+ const man=(k,an,i,d,x0,y0,x1,y1,a,dl,rim,gl)=>{const q=1-Math.pow(1-clamp(u/4.2,0,1),3),f=fzBody(k,an,i,d);if(!f)return 0;const v=Math.max(0,u-10.4-dl),x=mix(x0,x1,q)+Math.sin(u*.7+dl*5)*5,y=mix(y0,y1,q)+Math.sin(u*.9+dl*7)*4+v*v*36;if(y>430)return 0;if(gl){g.globalAlpha=.5;const G=glow(64,gl);g.globalCompositeOperation='lighter';g.drawImage(G,x-34,y-34,68,68);g.globalCompositeOperation='source-over'}
+   const c=flRot(k+an+i+'|'+d,f,a,rim);g.globalAlpha=1;g.drawImage(c,x-c.width/2|0,y-c.height/2|0);return[x,y]};
+ const T_=man('tin','cast',4,1,300,116,242,170,-.75+.20*Math.sin(u*.6),.55,'rgba(120,110,210,.22)','#4a3a90');if(T_)for(let i=0;i<(l>1?5:12);i++){const z=(u*.7+hash(i,71))%1;px(T_[0]-4+hash(i,72)*10+Math.sin(u*3+i)*4*z,T_[1]-8-z*46,z<.5?2:1,z<.5?2:1,i%3?'#5a48a0':'#9a86e0',(1-z)*.8)}
+ const V=man('frsev','die',5,1,338,128,402,214,.25+u*.16,0,'rgba(120,150,220,.12)');if(V){const c=u*2.1,x=V[0]+30+Math.sin(u*.8)*4,y=V[1]-26-Math.sin(u*.6)*5;for(let j=-3;j<4;j++)px(x+Math.cos(c)*j,y+Math.sin(c)*j,j>1?1:2,j>1?1:2,j>1?'#7ab08a':j==-2?'#a8d8b4':'#3a6a4c')}
+ man(S.p.cls,'die',4,1,318,124,322,192,-.35-u*.10,.95,'rgba(120,150,220,.10)');
+ // пил і травинки зблизу
+ for(let i=0;i<(l>1?8:l?16:26);i++){const z=hash(i,81),y=(hash(i,82)*460-u*(70+90*z)*(1-out*.85)+9200)%460-40;px(hash(i,83)*640+Math.sin(u+i)*6,y,1+(z>.7),2+z*4|0,i%4?'#5a6480':'#6c9a86',.35+.35*z)}
+ g.restore();
+ g.globalAlpha=Math.max(clamp(1-u/.9,0,1),clamp((u-13.1)/1.1,0,1));g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1;cam=[0,0];crush();q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,tx.width,tx.height);
  const k=tx.k||1;q.textAlign='center';for(const[s,a,b,c]of[['Долго падаем.',1.8,4,'#ffe9b0'],['А дна й не видно.',4.9,7,'#ffe0b0'],['Тепер справді тихо.',8.4,11,'#d8c8ff']]){const v=Math.min((u-a)*4,(b-u)*4,1);if(v<=0)continue;q.globalAlpha=v;q.font=`${24*k}px ${FNT}`;q.lineWidth=24*k*.2;q.strokeStyle='#000';q.strokeText(tr(s),tx.width/2,tx.height*.2);q.fillStyle=c;q.fillText(tr(s),tx.width/2,tx.height*.2)}q.globalAlpha=1}
 const drFe=draw;draw=function(){if(FZC&&FZC.d&&!DEMO){fzDrop(FZC.u);return}drFe()};
 const ctFe=control;control=function(){if(FZC){In.f=false;In.r=In.l=0;In.d=-1;In.fb=0;In.qb=null;return null}return ctFe()};
@@ -12022,6 +12031,8 @@ if(mode=='menu'&&afDone())afLoad();
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":92,"t":"2026-12-27T20:34:05Z","l":[
+ ["Кінець гри перероблено: довкола порожнеча, усе падає, а не зникає, і новий вигляд здалеку", "The end of the game is reworked: emptiness all around, everything falls instead of vanishing, and a new distant view"]]},
 {"n":91,"t":"2026-12-27T20:27:09Z","l":[
  ["Остання сцена гри оновлена: інший погляд і новий напис з анімацією", "The last scene of the game is updated: a new view and a new animated title"]]},
 {"n":90,"t":"2026-12-27T20:12:27Z","g":[["Самоцвіти Відчаю тепер можна посилювати", "Gems of Despair can now be strengthened"]],"l":[
