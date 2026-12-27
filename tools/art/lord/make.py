@@ -21,10 +21,15 @@ def job(j):
 def face():# портрет для розмови
     f='/tmp/l_face.raw';q=[int(v) for v in subprocess.run([X,'idle','.1','1','120',f,'2'],capture_output=True,text=True,env={**os.environ,'EL':'0','YW':'1.6'}).stdout.split()];W,H,OX,OY=q[-4:];b=np.fromfile(f,np.uint8).reshape(H,W,8);cx,cy=OX+q[15]+4,OY+q[16]-22;r=128;c=b[cy-r:cy+r,cx-r:cx+r];y,x=np.mgrid[0:2*r,0:2*r];v=np.clip(1-np.hypot(x-r*.85,y-r*.7)/(r*1.5),0,1)[...,None];g=v*np.array([66,60,38])+np.array([10,9,8]);m=c[...,3:4]>0;o=np.where(m,c[...,:3],g).astype(float);e=((c[...,5]>200)*255).astype(np.uint8);e=np.asarray(Image.fromarray(e).filter(ImageFilter.GaussianBlur(9))).astype(float)/255;o=np.clip(o*.92+e[...,None]*np.array([170,235,40])*1.5,0,255).astype(np.uint8);b=io.BytesIO();Image.fromarray(o).resize((180,180),Image.LANCZOS).save(b,'WEBP',quality=88);return b.getvalue()
 FA=face();open('/tmp/lord_face.webp','wb').write(FA)
-if len(sys.argv)>2:sys.exit()
+if 'face' in sys.argv:sys.exit()
 from concurrent.futures import ThreadPoolExecutor as TP
 os.environ['OMP_NUM_THREADS']='1'
-with TP(4) as p_:O=list(p_.map(job,J));pickle.dump(O,open('/tmp/lord_o.pkl','wb'));O.sort(key=lambda f:-f[3].shape[0]);AW=2400;MX=4800
+if 'again' in sys.argv:O=pickle.load(open('/tmp/lord_o.pkl','rb'))# лише перескласти аркуші з готових кадрів
+else:
+    with TP(4) as p_:O=list(p_.map(job,J));pickle.dump(O,open('/tmp/lord_o.pkl','wb'))
+LUT=(255*(np.arange(256)/255)**.88+.5).astype(np.uint8)# трохи світліші тіні
+for f in O:f[3][...,:3]=LUT[f[3][...,:3]]
+O.sort(key=lambda f:-f[3].shape[0]);AW=2400;MX=4800
 S=[[]];x=y=h=0
 for f in O:
     H,W=f[3].shape[:2]

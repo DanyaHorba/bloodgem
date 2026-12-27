@@ -30,7 +30,9 @@ const tlLd=talkL;talkL=function(){const k=TK,L=k&&k.e&&k.e.k=='lord';if(L){if(!k
 function lordSk(){let b=$('tks');if(!b){b=document.createElement('button');b.id='tks';b.textContent='Пропустити';b.onclick=e=>{e.stopPropagation();SN.ui();lordSkip()};$('tkx').append(b)}b.hidden=!(TK&&TK.lo==1&&$('tkb').hidden)}
 function lordSkip(){const k=TK;if(!k||k.lo!=1||!$('tkb').hidden)return;k.i=k.l.length-1;talkL();k.t=99;$('tkt').textContent=tr(k.l[k.i][1]);talkBt()}
 const tbLd=talkBt;talkBt=function(){const r=tbLd();lordSk();return r};
-const tkLd=talkTick;talkTick=function(dt){tkLd(dt);if(TK&&TK.lo)lordTk()};
+const tkLd=talkTick;talkTick=function(dt){tkLd(dt);if(!TK||!TK.lo)return;lordTk();
+ // іскри, пил і кільця від пробудження живуть і під час розмови
+ for(const f of fx)if(f.k=='p'){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=160*dt;if(f.z<0)f.z=0}else if(f.k=='r')f.t-=dt;if(fx.length)fx=fx.filter(f=>f.t>0)};
 const teLd=talkE;talkE=function(go){const e=TK&&TK.e&&TK.e.k=='lord'?TK.e:null;if(e)lordUp();const r=teLd(go);
  // бій обрали, поки він ще підводиться: спершу встане
  if(e&&go){const w=3.1-(T-LRI.t);if(w>.1){e.tr=w;e.up_=1}}return r};
