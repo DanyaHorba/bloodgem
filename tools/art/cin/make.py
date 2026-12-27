@@ -39,7 +39,7 @@ def fogstrip(w=512,h=192,seed=5):
     a=np.fft.ifft2(np.fft.fft2(r.normal(size=(h,w)))*f**-1.75*(f>1.5)).real;a=(a-a.mean())/a.std();a=np.clip(a*.33+.28,0,1)*np.sin(np.linspace(0,np.pi,h))[:,None]**1.2
     return webp(np.ones((h,w,3)),30,a)
 def feath(crop,m=9):
-    x0,y0,x1,y1=crop;w,h=x1-x0,y1-y0;X=np.arange(w)+.5;Y=np.arange(h)+.5;f=lambda v,n,a,b:np.minimum(1 if a==0 else v/m,1 if b else(n-v)/m)
+    x0,y0,x1,y1=crop;w,h=x1-x0,y1-y0;X=np.arange(w)+.5;Y=np.arange(h)+.5;f=lambda v,n,a,b:np.minimum(1 if a==0 else v/m,1 if b else(n-v)/m)+0*v
     r=np.clip(np.minimum(f(X,w,x0,x1==W)[None],f(Y,h,y0,y1==H)[:,None]),0,1);r[0]=r[-1]=0;return r # крайні рядки порожні, щоб сусідні кадри стовпчика не просвічували
 def patch(s,spp,crop,fr,ex=1,sat=1,h=3,cl=.35,vig=.25,**k):
     # рух: той самий кадр, перемальований у прямокутнику crop для кількох фаз; fr перелік {'a':фаза} чи {'t':хід}
@@ -89,10 +89,52 @@ def a1(q):
     o['h']=webp(np.concatenate([passes('a1d',n(12),1.0,t=t)[0][0]for t in(0,.2,.4,.6,.8)]),80);r,al,de=passes('a1d',n(16),1.0,t=1);o['i'],o['il']=webp(r[0]),webp(r[1])
     r,al,de=passes('a1e',n(16),1.1,a=0);B=(170,60,560,360);o['j'],o['jl']=webp(r[0]),webp(hole(r[1],B));S=patch('a1e',n(12),B,[{'a':x}for x in(0,.33,.67,1)],1.1);o['ja'],o['jal']=webp(S[0][0],76,S[0][1]),webp(S[1],74)
     r,al,de=passes('a1f',n(16),1.05,t=-1);B=(60,20,560,360);o['k']=webp(r[0]);S=patch('a1f',n(10),B,[{'a':round(i/9,3),'t':round(i/11,3)}for i in range(12)],1.05);o['ka'],o['kal']=webp(S[0][0],74,S[0][1]),webp(S[1],70);r2=passes('a1f',n(8),1.05,t=-1)[0][1];o['kl']=webp(hole(r2,B))
-    return o
+    o['fg']=fogstrip();return o
+def sc(o,q,k,s,ex=1.,t=0,crop=None,fr=None,g=0xffff,n0=14,n1=9,only=0,near=0,vig=.25,q0=80,q1=74):
+    # одна сцена: k місце, kl km kn окремі світла, ka рух, kal kam kan світла в русі, kf передній план
+    n=lambda s:max(3,int(s*q));r,al,de=passes(s,n(n0),ex,t=t,h=3,g=g,vig=vig);o[k]=webp(r[0],q0)
+    for i,x in enumerate(r[1:]):o[k+'lmn'[i]]=webp(hole(x,crop)if crop else x,72)
+    if crop:
+        S=patch(s,n(n1),crop,fr,ex,g=g,vig=vig,**({}if any('t'in x for x in fr)else{'t':t}))
+        if not only:o[k+'a']=webp(S[0][0],q1,S[0][1])
+        for i,x in enumerate(S[1:]):o[k+'a'+'lmn'[i]]=webp(x,q1-6)
+    if near:r,al=cut(s,n(12),near,ex,h=3,t=t);o[k+'f']=webp(r[0],78,al)
+def a2(q):
+    o={};S=lambda*a,**k:sc(o,q,*a,**k)
+    S('b0','a2a',1.0,0,(30,95,262,352),lp(6));S('b1','a2a',1.0,1,(285,195,445,305),lp(6));S('b2','a2a',1.0,2,(165,55,585,312),[{'a':round(i/9,3)}for i in range(10)],n1=8)
+    S('b3','a2b',1.0,0,(245,70,440,285),lp(8));S('b4','a2b',.95,1);S('b5','a2c',.95,0);S('b6','a2c',1.0,1)
+    S('b7','a2d',.9,0,(120,60,470,335),lp(6));B=(95,185,300,360);S('b8','a2e',1.0,0,B,lp(6))
+    R=patch('a2e',max(3,int(9*q)),B,st(0,.25,.5,.75,1),1.0);o['b8t']=webp(R[0][0],76,R[0][1]);o['b8tm']=webp(R[2],70)
+    o['fg']=fogstrip();return o
+def a3(q):
+    o={};S=lambda*a,**k:sc(o,q,*a,**k)
+    S('c0','a3a',1.0,0);S('c1','a3a',1.0,1);S('c2','a3a',1.0,2,(180,60,600,262),lp(5));S('c3','a3c',1.0,0,(200,100,450,262),st(0,.17,.33,.5,.67,.83,1))
+    S('c4','a3d',1.0,0);S('c6','a3d',1.0,1);S('c5','a3e',1.05,0,(60,0,580,300),st(0,.2,.4,.6,.8,1))
+    S('c7','a3f',1.2,0,(60,80,640,330),lp(6),n1=8);S('c8','a3f',1.0,1,(255,150,450,360),lp(6));S('c9','a3g',1.0,0,(240,175,440,335),lp(6))
+    S('ca','a3h',1.15,0,(0,60,580,335),lp(6),only=1,n1=8);S('cb','a3i',1.0,0,(100,0,560,310),st(0,.17,.33,.5,.67,.83,1));S('cc','a3b',1.0,0,(0,170,640,360),st(0,.2,.4,.6,.8,1))
+    o['fg']=fogstrip();return o
+def a4(q):
+    o={};S=lambda*a,**k:sc(o,q,*a,**k);H=lambda*t:[{'a':x}for x in t]
+    S('d0','a4a',1.0,0,(365,15,562,195),H(0,.25,.5,.75,1),g=1,near=2);S('d1','a4b',1.0,0,(90,0,350,212),st(0,.12,.3,.5,.75,1));S('de','a4b',1.0,1)
+    S('d2','a4c',1.0,0,(200,190,445,285),lp(6));S('d8','a4c',.9,1,(200,190,445,285),lp(6));S('d3','a4d',1.0,0,(95,80,260,205),lp(6))
+    S('d4','a4e',1.1,0,(0,0,235,300),lp(5),n1=8);S('d5','a4e',1.1,1,(0,0,640,335),lp(7),n1=8);S('d6','a4g',1.0,0,(125,140,310,315),lp(5));S('d7','a4g',1.05,1,(125,140,310,315),lp(5))
+    S('d9','a4f',1.0,0,(140,80,420,340),st(0,.12,.3,.5,.75,1));S('df','a4f',1.0,1)
+    o['fg']=fogstrip();return o
+def bb(o,k,s,q,g,t=0,ex=1.,spp=12,n=0,only=None):
+    # шар, обрізаний по предмету; куди його ставити, лежить у '_'
+    P,al,de=ren(s,max(3,int(spp*q)),g=g,fog=0,t=t);al=np.clip(al,0,1);r,al=cut(s,max(3,int(spp*q)),g,ex,h=3,t=t);ys,xs=np.where(al>.02);x0,x1,y0,y1=max(0,xs.min()-1),min(W,xs.max()+2),max(0,ys.min()-1),min(H,ys.max()+2)
+    o[k]=webp(r[0][y0:y1,x0:x1],80,al[y0:y1,x0:x1]);o.setdefault('_',{})[k]=[int(x0),int(y0),int(x1-x0),int(y1-y0)]
+    if len(r)>1 and r[1][y0:y1,x0:x1].max()>.05:o[k+'l']=webp(r[1][y0:y1,x0:x1],72)
+def fz(q):
+    o={};P,al,de=ren('f2',4,g=0);o['v2']=webp(look(den(tone(P[0],1.),3),.35,.35),80);P,al,de=ren('f3',4,g=0);o['v3']=webp(look(den(tone(P[0],1.),3),.35,.35),80)
+    for i in range(7):bb(o,f'p{i}','f2',q,1<<i,0,1.1)
+    for k,g in('n',1),('d',2),('f',4),('s',8):bb(o,k,'f3',q,g,0,1.05)
+    bb(o,'t','f3',q,16,1,1.05,16)
+    o['fg']=fogstrip();return o
 if __name__=='__main__':
     nm=sys.argv[1];q=float(sys.argv[2])if len(sys.argv)>2 else 1.;o=globals()[nm](q)
     d=f'{O}/{nm}';os.makedirs(d,exist_ok=True)
-    for k,b in o.items():open(f'{d}/{k}.webp','wb').write(b)
-    s='cnPic("'+nm+'",'+json.dumps({k:'data:image/webp;base64,'+base64.b64encode(b).decode()for k,b in o.items()},separators=(',',':'))+');\n'
+    for k,b in o.items():
+        if k!='_':open(f'{d}/{k}.webp','wb').write(b)
+    s='cnPic("'+nm+'",'+json.dumps({k:b if k=='_'else'data:image/webp;base64,'+base64.b64encode(b).decode()for k,b in o.items()},separators=(',',':'))+');\n'
     open(f'{D}/../../../boss/c_{nm}.js','w').write(s);print(nm,len(s),{k:len(b)for k,b in o.items()})

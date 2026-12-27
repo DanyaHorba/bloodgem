@@ -3,7 +3,7 @@
 #include "flora.h"
 #define MO ((int)(T+.5f))
 static float edge(float z){return -1.3f+1.6f*sinf(z*.21f)+.10f*z;}
-static float ter(float x,float z){return fbm(v(x*.13f,5,z*.13f),4)*1.1f+fbm(v(x*1.1f,1,z*1.1f),2)*.08f+.022f*x*x*ss(3,9,fabsf(x));}
+static float ter(float x,float z){return fbm(v(x*.13f,5,z*.13f),4)*1.1f+fbm(v(x*1.1f,1,z*1.1f),2)*.08f+.0045f*x*x*ss(3,9,fabsf(x));}
 static float snow(float x,float z){if(MO==2)return 0;float e=MO==0?-1.6f+.05f*z:edge(z);return ss(.7f,-.7f,x-e-fbm(v(x*.6f,3,z*.6f),4)*2.4f);}
 static const float TR[14][4]={{3.4f,8.6f,.46f,.05f},{6.9f,10.f,.6f,-.03f},{1.5f,13.5f,.42f,-.05f},{5.0f,15,.55f,.04f},{9.5f,15,.7f,0},{2.7f,20,.5f,.03f},{7.2f,21,.6f,-.04f},{-.2f,24,.5f,.05f},{4.6f,28,.6f,0},{11,24,.7f,.03f},{-3.6f,9.6f,.5f,.04f},{-6.4f,12.5f,.62f,-.04f},{-3.2f,18,.5f,-.03f},{-7.2f,21,.6f,.03f}};
 static float shard(V p,V a,V e,float r,float sd){V ab=sub(e,a);float L=len(ab);V d=mul(ab,1/L),q=sub(p,a);float t=dot(q,d);V o=sub(q,mul(d,t)),u=norm(cross(d,v(.3f,.1f,1))),w=cross(d,u);float an=atan2f(dot(o,w),dot(o,u))+sd,s=TAU/6;an-=floorf(an/s+.5f)*s;float k=cl(t/L,0,1),R=r*(1-.45f*k)*(k>.72f?(1-(k-.72f)/.28f):1);return mx(len(o)*cosf(an)-R,mx(-t-r,t-L))*.75f;}
