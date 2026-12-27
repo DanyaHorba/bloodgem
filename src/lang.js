@@ -4248,7 +4248,20 @@ Safari не вміє розгортати гру на весь екран, ал�
 Бар’єр|Barrier
 Печать|Seal
 Вогнище|Campfire
-Порталам більше нікуди вести|Portals have nowhere left to lead`;
+Порталам більше нікуди вести|Portals have nowhere left to lead
+Приціл: сам|Aim: auto
+Приціл: ручний|Aim: manual
+Приціл|Aim
+сам: гра цілить у найближчого ворога|auto: the game aims at the nearest enemy
+ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Поверни палець на середину, щоб передумати|manual: drag a button toward the enemy and let go. The big button strikes while you drag. Bring the finger back to the middle to cancel
+Приціл сам: гра цілить у найближчого ворога.|Aim is automatic: the game targets the nearest enemy.
+Приціл ручний: тягни кнопку в бік ворога й відпускай. Велика кнопка б’є, поки тягнеш. Поверни палець на середину, щоб передумати.|Aim is manual: drag a button toward the enemy and let go. The big button strikes while you drag. Bring the finger back to the middle to cancel.
+Кнопка з самоцвітом|The gem button
+сила персня: бий ворогів, доки не засвітиться, і тисни|the power of the ring: strike enemies until it glows, then press
+Сила персня|Power of the ring
+Торкнись самоцвіту, коли він світиться. Силу дають удари по ворогах.|Tap the gem when it glows. Striking enemies charges it.
+порожній|empty
+готовий|ready`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
