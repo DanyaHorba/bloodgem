@@ -28,7 +28,7 @@ def version():
     m.update(json.dumps([[l,g]for l,g in[(new,big),*((b['l'],b.get('g',[]))for b in old)]if l],ensure_ascii=False).encode());h=m.hexdigest()[:12]
     if h==was['h']:v={k:was[k]for k in'nth'}
     else:
-        n=was['n']+1;t=here['t']if here.get('h')==h and here.get('n')==n else datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+        n=was['n']+1;t=here['t']if here.get('h')==h and here.get('n')==n else datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         v={'n':n,'t':t,'h':h};old.insert(0,{'n':n,'t':t,'l':new,**({'g':big}if big else{})})
         if not new:print('УВАГА: у src/news.js немає рядка про цю зміну. Якщо гравець її помітить, додай (див. CLAUDE.md).')
     for b in old:
