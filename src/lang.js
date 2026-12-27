@@ -4264,8 +4264,8 @@ Safari не вміє розгортати гру на весь екран, ал�
 Більша чутливість|Higher sensitivity
 натисни кнопку, і гра вдарить найближчого ворога. Потягни її, і вдарить у той бік|press a button and the game strikes the nearest enemy. Drag it to strike that way
 Натисни кнопку, і гра вдарить найближчого ворога. Потягни її, і вдарить у той бік.|Press a button and the game strikes the nearest enemy. Drag it to strike that way.
-ти сам водиш квадратик, і все летить рівно туди. Велика кнопка б’є, поки тягнеш, уміння летить, коли відпустиш|you move the square yourself and everything flies right there. The big button strikes while you drag, a skill flies when you let go
-Ти сам водиш квадратик, і все летить рівно туди. Велика кнопка б’є, поки тягнеш, уміння летить, коли відпустиш.|You move the square yourself and everything flies right there. The big button strikes while you drag, a skill flies when you let go.
+просто натисни, і герой вдарить найближчого ворога. Потягни кнопку, і удар полетить рівно у квадратик. Квадратик стоїть там, де ти його лишив|just press and the hero strikes the nearest enemy. Drag the button and the strike flies right into the square. The square stays where you left it
+Просто натисни, і герой вдарить найближчого ворога. Потягни кнопку, і удар полетить рівно у квадратик. Квадратик стоїть там, де ти його лишив.|Just press and the hero strikes the nearest enemy. Drag the button and the strike flies right into the square. The square stays where you left it.
 Кнопка з самоцвітом|The gem button
 сила персня: бий ворогів, доки не засвітиться, і тисни|the power of the ring: strike enemies until it glows, then press
 Сила персня|Power of the ring

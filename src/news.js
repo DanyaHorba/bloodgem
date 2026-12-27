@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":75,"t":"2026-12-27T10:32:20Z","l":[
+ ["Телефон, приціл «квадратик»: він стоїть на місці, коли герой ходить. Просто натиснеш кнопку, і герой б’є найближчого ворога.", "Phone, square aim: the square stays in place while the hero walks. Just press a button and the hero strikes the nearest enemy."]]},
 {"n":74,"t":"2026-12-27T10:23:43Z","l":[
  ["Телефон: повернувся квадратик, він показує, куди піде удар. Жовтої стрілки більше немає.", "Phone: the little square is back and shows where the strike will go. The yellow arrow is gone."],
  ["Телефон: у паузі два приціли на вибір, «авто» і «квадратик», і чутливість від 1 до 9.", "Phone: the pause menu offers two aims, auto and square, and a sensitivity from 1 to 9."]]},
