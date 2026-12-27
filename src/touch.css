@@ -1,0 +1,80 @@
+/* Телефон лежачи (body.tc ставить touch.js, і лише він). Заввишки сторінка тут близько 540 пікселів, див. початок index.html. */
+html{-webkit-text-size-adjust:none;text-size-adjust:none}
+.tc{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;position:fixed;inset:0}
+:root{--l:0px;--r:0px;--b:0px}
+.tc canvas#c{touch-action:none}.tc button,.tc img{-webkit-touch-callout:none;-webkit-user-select:none}.tc #cg,.tc #t{left:0;top:0}
+.tc .pan,.tc #mp,.tc #feat,.tc #msg,.tc .pg,.tc #fsm,.tc .acs{touch-action:pan-y;overscroll-behavior:contain}.tc .it,.tc .slot,.tc .rs,.tc #trb .sk{touch-action:none}
+.tc:not(.gp) kbd{display:none!important}
+#tcw{display:none}.tcp #tcw{display:block}
+/* стік */
+#tcs{position:fixed;left:calc(34px + var(--l));bottom:calc(30px + var(--b));width:152px;height:152px;background:var(--tcs) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none;opacity:.42;z-index:3}#tcs.on{opacity:.8}
+#tcs i{position:absolute;left:38px;top:38px;width:76px;height:76px;background:var(--tck) 0 0/100% 100%;image-rendering:pixelated}
+/* кнопки бою стоять дугами довкола удару */
+.tc #hud{left:0;right:0;transform:none;width:auto;height:0;bottom:0;z-index:3}.tc #base{position:static;display:block;height:0;padding:0;background:none;box-shadow:none}
+.tc #xpb{left:0;right:0;bottom:0;height:6px;box-shadow:0 -2px #000}.tc #rl{display:none}
+.tc #base .gp{display:contents}
+.tc #base .sk,.tc #base .pot,.tc #tcr{position:fixed;margin:0;border-radius:50%;width:74px!important;height:74px!important;box-shadow:none!important;background:#0c0a08;padding:9px;overflow:visible;right:calc(var(--x)*1px - 37px + var(--r));bottom:calc(var(--y)*1px - 37px + var(--b));touch-action:none;filter:none;translate:none;transform:none;opacity:.92}
+.tc #base .sk::before,.tc #base .pot::before,#tcr::before{content:"";position:absolute;inset:0;background:var(--tcr) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none;z-index:1}
+.tc #base .sk img,.tc #base .sk::after{border-radius:50%}.tc #base .sk::after{inset:8px}.tc #base .sk b{right:-2px;top:-2px;z-index:2}.tc #base .sk.on::before,.tc #base .pot.on::before,.tc #ds.rdy::before{filter:sepia(1) saturate(3) brightness(1.5)}
+.tc #base .dn,.tc #tcr.dn{opacity:1;scale:.93}.tc #base .dn::before,#tcr.dn::before{filter:brightness(1.5)}
+.tc #base #sl{--x:92;--y:92;width:124px!important;height:124px!important;right:calc(30px + var(--r));bottom:calc(30px + var(--b));padding:15px}.tc #base #sl::after{inset:14px}
+#tcr{--x:226;--y:64}#tcr canvas{display:block;width:44px;height:44px;margin:5px auto 0;image-rendering:pixelated}#tcr u{position:absolute;left:14px;right:14px;bottom:-3px;display:flex;gap:3px;z-index:2;text-decoration:none}#tcr s{flex:1;height:8px;background:linear-gradient(90deg,#d8c060 calc(var(--f,1)*100%),#1c1712 0);box-shadow:0 0 0 2px #000}#tcr.off canvas{opacity:.35}
+.tc #sr{--x:205;--y:160}.tc #q0{--x:122;--y:218}.tc #q1{--x:318;--y:92}.tc #q2{--x:300;--y:186}.tc #q3{--x:234;--y:258}.tc #q4{--x:44;--y:262}
+.tc #ds{--x:146;--y:306}.tc #base #ds i{inset:9px;bottom:auto;border-radius:0}
+.tc #p1{--x:410;--y:56}.tc #p2{--x:410;--y:142}.tc #base .pot canvas{object-fit:contain}.tc #base .pot b{right:2px;top:-2px;z-index:2}
+.tcp #q .sk:not(:has(img)),.tcp #ds:not(:has(img)){display:none!important}
+#tcg{position:fixed;right:calc(470px + var(--r));bottom:calc(22px + var(--b));min-width:140px;height:62px;padding:0 20px;font:400 24px var(--rn);color:#ffe9a0;touch-action:none;z-index:4;border:22px solid #2a2624;border-width:0 14px;border-image:var(--lvf) 13 fill/14px;background:none;box-shadow:none;image-rendering:pixelated}
+/* верх: кулі, сторінки, мапа, завдання */
+.tc .orb{position:fixed;top:8px;bottom:auto;width:92px;height:92px}.tc .orb canvas{width:92px;height:92px}.tc #oL{left:calc(10px + var(--l))}.tc #oR{left:calc(108px + var(--l));right:auto}.tc #oL::after{inset:5px}
+.tc .orb span{left:0!important;right:0!important;bottom:-20px;min-width:0;line-height:17px;font-size:17px;translate:none}.tc .orb i{display:none}.tc .orb b{padding:0 5px!important}.tc #hes{display:none}
+.tc #mn{position:fixed;left:calc(212px + var(--l));top:8px;gap:6px!important;z-index:6}.tc #mn button{height:46px;padding:0 7px!important;font-size:17.5px;min-width:52px}.tc #bL{display:none}.tc #mn button[data-n]:not([data-n=""])::after{top:-6px;right:-8px}
+.tc #mm{width:176px!important;height:148px!important;right:calc(10px + var(--r))!important;top:10px!important;pointer-events:auto}
+.tc #ob{left:calc(10px + var(--l));right:auto;top:124px!important;width:230px;text-align:left}.tc #oba{font-size:16px;margin-bottom:3px;padding-bottom:2px;border-width:1px}.tc .qq{padding:3px 8px 4px 20px;margin:0 0 4px;background:linear-gradient(270deg,#0000,#07080cb8 30%,#07080ce0);pointer-events:auto}.tc .qq b{font-size:17px}.tc .qq span{font-size:15px;line-height:1.05;margin-top:1px}.tc .qq::after{left:5px;right:auto;top:8px;width:7px;height:7px}
+.tc .qq:nth-child(n+3){display:none}
+.tc #bfs{left:calc(212px + var(--l));top:64px;gap:6px}.tc #bfs div{width:34px;height:34px}
+.tc #log{left:calc(260px + var(--l));top:112px;font-size:17px}.tc #top{top:62px;left:200px;right:200px}.tc #nm{min-width:220px;padding:1px 14px}.tc #nm small{font-size:15px;line-height:1}.tc #nm.boss{min-width:min(440px,46vw)}.tc #nm.boss #nmt{font-size:22px}
+.tc #bn{top:27%}.tc #bna{font-size:38px}.tc #bn.bs #bna{font-size:48px}.tc #hwd{left:calc(24px + var(--l));bottom:calc(196px + var(--b));transform:none;font-size:22px}
+.tc #fps{left:calc(212px + var(--l));top:104px}.tc #gfo{top:120px}.tc #adm{left:calc(212px + var(--l));bottom:auto;top:108px}
+.tc #lvu{bottom:4px;left:37%;scale:.8;transform-origin:50% 100%}.tc #lvu .lc{display:none}.tc #wmap h2{display:none}.tc.bwz #ob{visibility:hidden}.tc.bwz #tcw{filter:grayscale(1)}.tc #kn{top:30px;scale:.86;transform-origin:50% 0}
+/* поки відкрито вікно чи сцену, кнопок бою немає */
+.tc:not(.tcp) #base .sk,.tc:not(.tcp) #base .pot{display:none}.tc:not([data-m=play]):not([data-m=pan]) #mn,.tc:not(.tcp) .orb{display:none}.tc[data-m=pan] #ob,.tc[data-m=pan] #mm,.tc[data-m=pan] #bfs{visibility:hidden}
+.tc[data-m=pan] #hud{z-index:7}.tc[data-m=pan] #mn{left:calc(12px + var(--l))}.tc[data-m=talk] #hudw,.tc[data-m=msg] #hudw,.tc[data-m=talk] #top{visibility:hidden}
+/* вікна */
+.tc .pan{top:62px;translate:none;max-height:calc(var(--ih) - 68px);border-width:18px;padding:8px 10px 6px;width:min(470px,49vw)}.tc .pl{left:max(calc(6px + var(--l)),calc(50vw - 520px))}.tc .pr{right:max(calc(6px + var(--r)),calc(50vw - 520px))}
+.tc .pan>.x{display:none}#tcx{display:none;position:fixed;right:calc(10px + var(--r));top:8px;height:46px;z-index:7;font:400 20px var(--rn);padding:0 16px}.tc[data-m=pan] #tcx{display:block}
+.tc .hint{font-size:16px;line-height:1.05}
+/* сумка: ліворуч герой, праворуч речі */
+.tc[data-p=" inv"] #inv{left:50%;right:auto;translate:-50% 0;width:min(940px,calc(100vw - 12px - var(--l) - var(--r)));display:grid;grid-template-columns:372px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 18px;align-items:start}
+.tc[data-p=" inv"] #inv #doll{grid-row:1/4;grid-column:1;grid-template-rows:104px 110px 72px!important;margin:6px 0 0 4px!important}.tc[data-p=" inv"] #inv #gw,.tc[data-p=" inv"] #inv #gl,.tc[data-p=" inv"] #inv .act{grid-column:2}
+.tc[data-p=" inv"] #inv #gw{width:min(100%,calc((var(--ih) - 226px)/.6));justify-self:center;margin-top:6px}
+.tc[data-p$=" inv"]:not([data-p=" inv"]) #doll{display:none!important}.tc #inv .act button{height:46px;font-size:18px}.tc .act button{min-height:44px}
+.tcm{outline:3px solid #ffe070!important;outline-offset:-1px;z-index:1}.tc #trb .tcm{outline-offset:4px;border-radius:50%}
+/* підказка з кнопками */
+.tc #tt{max-width:min(380px,44vw);max-height:calc(var(--ih) - 12px);overflow:hidden;font-size:17px;padding:8px 12px}.tc #tt.tca{pointer-events:auto;overflow:auto;touch-action:pan-y;padding-bottom:0}.tc #tt:has(.cmp .old){max-width:min(560px,66vw)}.tc #tt .pic{padding:4px 12px;margin-bottom:5px}.tc #tt .pic img{height:62px!important}.tc #tt #dmc{width:200px;height:120px}
+.tcb{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 0;margin-top:4px;background:linear-gradient(#0000,#000 22%)}.tcb button{flex:1 1 auto;min-height:48px;padding:4px 14px;font:400 21px var(--rn);line-height:1.05}.tcb .go{color:#ffe9a0;box-shadow:inset 0 0 0 2px #c9a030,0 0 0 2px #000}.tcb .no{opacity:.5}
+.tcsl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:4px 0 12px}.tcsl button{width:54px;height:66px;padding:3px;font-size:14px;line-height:1}.tcsl img{display:block;width:46px;height:46px;margin:0 auto;image-rendering:pixelated}.tcsl button:not(:has(img)){display:grid;align-items:end}
+/* уміння */
+/* у Safari полотно накривало ліву гілку */.tc #trb{isolation:isolate}.tc #trc{z-index:-1}
+.tc #tree{width:min(960px,calc(100vw - 12px - var(--l) - var(--r)))!important;translate:-50% 0!important}.tc #trb{height:calc(var(--ih) - 192px)!important;min-height:0}.tc #tree .hint{display:none}.tc #trh{font-size:20px;margin:0 0 4px}.tc #trg{margin:2px 0 0;font-size:16px}.tc #pts{margin-top:0!important}.tc .nd .sk{width:48px!important;height:48px!important}.tc .nd{font-size:15px}
+/* герой */
+.tc[data-p="char "] #char{left:50%;translate:-50% 0;width:min(900px,calc(100vw - 12px - var(--l) - var(--r)));column-count:2;column-gap:24px}.tc .at{grid-template-columns:1fr 62px 56px;font-size:19px}.tc .at button{height:44px;font-size:24px}.tc #chs{break-inside:avoid}
+/* доля, мапи, книга */
+.tc #fsm{top:62px;left:calc(8px + var(--l));width:210px;max-height:calc(var(--ih) - 110px);font-size:16px;padding:0 6px 4px;border-width:16px}.tc #ffd{left:calc(8px + var(--l));top:8px}.tc #ffd button{display:block;height:42px}.tc #ffd #fse{width:150px;height:42px}.tc .slot{font-size:16px}.tc #ftop{top:52px;padding:0;background:none}.tc #ftop h2{display:none}.tc #fpt{font-size:19px}.tc #fbt{right:calc(8px + var(--r));top:8px}.tc #fbt button{height:42px;font-size:17px;padding:0 10px}.tc #fhp{font-size:16px}
+.tc #mpc,.tc #wcl{right:calc(14px + var(--r));height:48px}.tc #mwd{left:calc(14px + var(--l));height:48px}.tc #mhi{bottom:12px;font-size:18px}
+.tc #bk{height:calc(var(--ih) - 96px)}.tc #bkb button{height:46px}
+/* меню й повідомлення */
+.tc #menu{padding:6px 20px calc(8px + var(--b))}.tc #menu .col{grid-template-columns:1fr 1fr;width:620px;gap:9px}.tc #menu .col>button{font-size:23px;min-height:52px;padding-block:5px}.tc #menu .col .bt{grid-column:1/3;grid-template-columns:repeat(4,1fr)}.tc #menu .col .bt button{font-size:19px;min-height:46px}.tc #menu button small{font-size:15px;line-height:1.05}.tc #menu #mact{font-size:20px;margin-top:0}
+.tc #dev{left:calc(18px + var(--l));bottom:14px;width:104px;font-size:15px}.tc #dev img{width:76px;height:88px}.tc #dev b{font-size:24px}.tc #menu #bkm{display:block;left:auto;right:calc(22px + var(--r));bottom:16px;width:76px;font-size:16px}.tc #bkm img{width:76px;height:76px}.tc #lgb{left:calc(14px + var(--l));min-height:46px;min-width:58px}
+.tc #sel{padding:8px 20px calc(10px + var(--b))}.tc #sel h2{font-size:28px}.tc #cn{font-size:28px}.tc #sel button{min-height:52px}
+.tc #msg{padding:8px calc(16px + var(--l)) 8px calc(16px + var(--r));justify-content:safe center;overflow:auto}.tc #msg h2,.tc #feat h2{font-size:34px;line-height:1.05}.tc #msg p{margin:4px 0 10px}.tc #msg #mb button{min-height:46px;font-size:22px}
+.tc #msg #mb:has(>:nth-child(4)){grid-template-columns:1fr 1fr;width:min(640px,94vw)}.tc #msg #mb:has(>:nth-child(9)){grid-template-columns:repeat(3,1fr);width:min(860px,96vw)}
+.tch{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;text-align:left;font-size:18px;line-height:1.15}.tch b{color:var(--gold);text-align:right;font-weight:400}.tc #msg #mp:has(.tch){max-width:760px}
+.tc #tkx{bottom:14px;min-height:150px;padding:12px 20px;left:calc(max(3vw,50% - 560px) + 176px)}.tc #tkp{bottom:14px;width:150px}.tc #tkf{width:150px;height:150px}.tc #tkt{font-size:22px;min-height:52px;margin:4px 0 8px}.tc #tkb button{min-height:50px;font-size:20px!important}
+.tc #cbox{min-height:130px;padding:14px 24px 10px}.tc #cskip{min-height:48px;right:calc(16px + var(--r))}
+.tc #fc button{padding:8px!important}.tc #fok{min-height:50px}.tc #feat{justify-content:safe center!important}
+#tcrot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0a0807;color:var(--gold);text-align:center;font:400 26px var(--rn)}#tcrot[hidden]{display:none}#tcrot canvas{display:block;width:192px;height:192px;margin:0 auto 18px;image-rendering:pixelated}#tcrot b{font-weight:400}
+/* джойстик на телефоні забирає місце пальців */
+.tc.gp #tcw{display:none}
+/* вибір самоцвіту: усе й кнопка мають стати в 540 пікселів */
+.tc #feat.gsx{padding:4px 14px}.tc #feat.gsx h2{font-size:26px}.tc #feat.gsx>p{font-size:16px;margin:0 0 4px!important}.tc #feat.gsx .gty button{padding:4px 10px!important}.tc #feat.gsx .gty small{min-height:28px}.tc #feat.gsx .gls{margin-top:14px}.tc #feat.gsx .gls img{width:76px!important;height:76px!important}.tc #feat.gsx .gls button::before{top:38px}.tc #feat.gsx .gls button::after{top:74px}.tc #feat.gsx .gls .on{transform:translateY(-4px) scale(1.12)}
+.tc #feat.gsx #fdm{min-height:150px!important}.tc #feat.gsx .gsd #dmc{width:240px;margin:4px 0 0}.tc #feat.gsx #fok{position:sticky;bottom:4px;margin-top:4px;flex:none;z-index:3}

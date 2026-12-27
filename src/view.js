@@ -4,12 +4,14 @@ let amV=null;const ambL=Th=>{const t=A4()&&a4Ph()?[206,186,178]:M.lz&&S.a.n>5&&M
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Графіка, яку вибрав гравець: 0 повна, 1 легка, 2 найлегша. Решта лежить у gfx.js.
 let gfSkip=()=>false; // справжня в gfx.js
-const GF={l:0,cap:0,fps:0};try{const v=JSON.parse(localStorage.getItem('gc_gfx')||'0');if(v===1||v===2)GF.l=v;GF.cap=localStorage.getItem('gc_cap')=='1'?1:0;GF.fps=localStorage.getItem('gc_fps')=='1'?1:0}catch(e){}
+const GF={l:0,cap:0,fps:0};try{const v=JSON.parse(localStorage.getItem('gc_gfx')||'0');if(v===1||v===2)GF.l=v;GF.cap=localStorage.getItem('gc_cap')=='1'?1:0;GF.fps=localStorage.getItem('gc_fps')=='1'?1:0;
+// телефон без власного вибору: слабкому найлегша, решті легка
+if(TCH&&localStorage.getItem('gc_gfx')==null)GF.l=!/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&((navigator.deviceMemory||4)<5||(navigator.hardwareConcurrency||4)<5)?2:1}catch(e){}
 // Фінальне зведення до палітри рахує відеокарта; якщо її немає або результат інший, усе рахує процесор.
 const cv=$('c'),GPU_=(()=>{const F=/[?&#]cpu/.test(location.href),FG_=/[?&#]gpu/.test(location.href);if(F)return null;try{const c=document.createElement('canvas');c.id='cg';const G=c.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,failIfMajorPerformanceCaveat:!FG_});if(!G)return null;const I=G.getExtension('WEBGL_debug_renderer_info'),R=I?G.getParameter(I.UNMASKED_RENDERER_WEBGL):'';if(!FG_&&/swiftshader|llvmpipe|software|basic render/i.test(R))return null;return{c,G}}catch(e){return null}})(),g=(CNW.r=!GPU_,cv.getContext('2d',{willReadFrequently:!GPU_,alpha:false})),tx=$('t'),q=tx.getContext('2d');let LW=640,LH=360,sc=2,dp=1,cam=[0,0],dark=cnv(8,8),dg=dark.getContext('2d',{willReadFrequently:!GPU_}),dk2=cnv(8,8),d2=dk2.getContext('2d',{willReadFrequently:!GPU_}),labels=[],hov=null;
-const PAN=74; // видима частина екрана вища за нижню панель
+const PAN=TCH?0:74; // видима частина екрана вища за нижню панель
 let bCam=0,ZM=0,baseSc=2;
-function size(){dp=window.devicePixelRatio||1;const W=innerWidth,H=innerHeight;baseSc=Math.max(1,Math.ceil(Math.max(H/335,W/700)*dp-.05));sc=clamp(baseSc+ZM,Math.max(1,Math.ceil(W*dp/1100)),baseSc+4);LW=Math.ceil(W*dp/sc);LH=Math.ceil(H*dp/sc);cv.width=dark.width=LW;cv.height=dark.height=LH;dk2.width=LW+1>>1;dk2.height=LH+1>>1;cv.style.width=LW*sc/dp+'px';cv.style.height=LH*sc/dp+'px';const td=Math.min(2,dp);tx.width=W*td;tx.height=H*td;tx.k=td}
+function size(){dp=tcDp();const W=innerWidth,H=innerHeight;baseSc=Math.max(1,Math.ceil(Math.max(H/335,W/700)*dp-.05));sc=clamp(baseSc+ZM,Math.max(1,Math.ceil(W*dp/1100)),baseSc+4);LW=Math.ceil(W*dp/sc);LH=Math.ceil(H*dp/sc);cv.width=dark.width=LW;cv.height=dark.height=LH;dk2.width=LW+1>>1;dk2.height=LH+1>>1;cv.style.width=LW*sc/dp+'px';cv.style.height=LH*sc/dp+'px';const td=Math.min(2,dp);tx.width=W*td;tx.height=H*td;tx.k=td}
 addEventListener('resize',size);size();
 const iso=(x,y)=>[(x-y)*16-cam[0],(x+y)*8-cam[1]],toWorld=(cx,cy)=>{const x=cx*dp/sc+cam[0],y=cy*dp/sc+cam[1];return[(x/16+y/8)/2,(y/8-x/16)/2]};
 const LGT={};function glow(r,c){const id=r+c;if(LGT[id])return LGT[id];const o=cnv(r*2,Math.round(r*1.4)),x=o.getContext('2d'),q=hx(c);x.scale(1,.7);const G=x.createRadialGradient(r,r,0,r,r,r);for(let i=0;i<=8;i++){const t=i/8,a=Math.pow(1-t,1.7);G.addColorStop(t,`rgba(${q},${a})`)}x.fillStyle=G;x.fillRect(0,0,r*2,r*2);return LGT[id]=o}

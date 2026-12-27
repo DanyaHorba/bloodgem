@@ -63,13 +63,14 @@ const tpGp=tip;tip=function(h,el,side){tpGp(h,el,side);GMP.te=el;gpTp()};
 /* --- бій --- */
 let gpG=null;
 function gpFace(){const k=sc/dp,[a,b]=iso(P.x,P.y),x=(P.lx-P.ly)*16,y=(P.lx+P.ly)*8,l=Math.hypot(x,y)||1;return[a*k,b*k,x/l,y/l,k]}
-function gpAim(rx,ry){const m=Math.hypot(rx,ry),[a,b,fx_,fy_,k]=gpFace(),dx=m?rx/m:fx_,dy=m?ry/m:fy_,id=GMP.b[6]?S.p.b.r:In.d>=0?S.p.b.q[In.d]:'atk',K=!id||id=='atk'?null:SKL[id],ml=isMel(K),R=ml?reach()+(m?1.4:2.4):9.5,hz=boss&&boss.hz;let t=null,bc=1e9;
+function gpAim(rx,ry,id=GMP.b[6]?S.p.b.r:In.d>=0?S.p.b.q[In.d]:'atk'){const m=Math.hypot(rx,ry),[a,b,fx_,fy_,k]=gpFace(),dx=m?rx/m:fx_,dy=m?ry/m:fy_,K=!id||id=='atk'?null:SKL[id],ml=isMel(K),R=ml?reach()+(m?1.4:2.4):9.5,hz=boss&&boss.hz;let t=null,bc=1e9;
  for(const e of es){if(e.hp<=0||e.sleep||e.tr>0||e.lp)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d-e.r>R)continue;const[p,q]=iso(e.x,e.y);if(p<4||p>LW-4||q+e.top/2<4||q>LH)continue;const vx=p*k-a,vy=q*k-b,l=Math.hypot(vx,vy)||1,w=Math.acos(clamp((vx*dx+vy*dy)/l,-1,1));if(m&&w>(d<1.8?.75:.42))continue;if(!los(P.x,P.y,e.x,e.y))continue;
   const c=(m?w*6+d*.25:d+w*1.1+(e.st=='idle'?3:0))-(e==gpG?m?.6:1.2:0)+(hz&&e==boss?20:0);if(c<bc){bc=c;t=e}}
  gpG=t;if(t){const[p,q]=iso(t.x,t.y);In.mx=p*k;In.my=(q+t.top/2)*k}else{const r=(m?50+m*105:90)*k;In.mx=clamp(a+dx*r,4,innerWidth-4);In.my=clamp(b+dy*r,4,innerHeight-4)}
  gpR.hidden=!(m&&!t);if(m&&!t)gpR.style.transform=`translate(${In.mx|0}px,${In.my|0}px)`}
 const GPW={npc:'Говорити',merch:'Говорити',frn:'Говорити',frs:'Говорити',svo:'Говорити',svt:'Говорити',svh:'Тягнути',svb:'Зірвати',chest:'Відчинити',stash:'Відчинити',book:'Читати',gate:'Зайти',tp:'Зайти',portal:'Зайти',frg:'Зайти',jgt:'Зайти',abp:'Зайти'};
-function gpNear(){let o=null,bd=2.6,w='';if(!KD&&!PK&&!WG&&P.hp>0){for(const d of dr)if(d.k=='item'||d.k=='gem'){const l=Math.hypot(d.x-P.x,d.y-P.y);if(l<bd){bd=l;o=d}}if(o)w='Підняти';else if(near){o=near;w=GPW[near.k]||'Торкнутися'}}gpP.hidden=!o;if(!o)return;const[a,b]=iso(o.x,o.y),k=sc/dp,s=gpP.lastChild;if(gpP.w!=w+LANG+gpB(0)){gpP.w=w+LANG+gpB(0);gpP.firstChild.textContent=gpB(0);s.textContent=w}gpP.style.transform=`translate(${a*k|0}px,${b*k+14|0}px) translateX(-50%)`}
+function gpObj(){let o=null,bd=2.6,w='';if(!KD&&!PK&&!WG&&P.hp>0){for(const d of dr)if(d.k=='item'||d.k=='gem'){const l=Math.hypot(d.x-P.x,d.y-P.y);if(l<bd){bd=l;o=d}}if(o)w='Підняти';else if(near){o=near;w=GPW[near.k]||'Торкнутися'}}return[o,w]}
+function gpNear(){const[o,w]=gpObj();gpP.hidden=!o;if(!o)return;const[a,b]=iso(o.x,o.y),k=sc/dp,s=gpP.lastChild;if(gpP.w!=w+LANG+gpB(0)){gpP.w=w+LANG+gpB(0);gpP.firstChild.textContent=gpB(0);s.textContent=w}gpP.style.transform=`translate(${a*k|0}px,${b*k+14|0}px) translateX(-50%)`}
 function gpRel(){for(const i in GMP.h){const c=GMP.h[i];delete GMP.h[i];gpKey(c,0)}In.l=In.r=0;In.sh=0;if(GMP.mv){GMP.mv=0;kd()}gpP.hidden=gpR.hidden=true;gpG=null}
 function gpPlay(b,e,a){for(const i in GPK){if(e[i]&&!GMP.h[i]){if(i==1&&!a[0]&&!a[1]){const[x,y,u,v,k]=gpFace();In.mx=x+u*90*k;In.my=y+v*90*k}GMP.h[i]=GPK[i];gpKey(GPK[i],1);if(gpUi())return}else if(!b[i]&&GMP.h[i]){delete GMP.h[i];gpKey(GPK[i],0)}}
  if(e[9]){gpKey('Escape',1);gpKey('Escape',0);if(gpUi())return}if(!S||!P)return;

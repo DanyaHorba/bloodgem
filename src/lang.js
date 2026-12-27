@@ -4211,7 +4211,56 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Можна тримати героїв у хмарі: заходиш за нікнеймом і паролем деінде, і вони вже там. Якщо ні, усе лишиться в цьому браузері, як було.|You can keep your heroes in the cloud: sign in anywhere with a nickname and password, and they are there. If not, everything stays in this browser as before.
 Лишити тут|Keep them here
  год | h 
- хв| min`;
+ хв| min
+Рівні інших умінь цього древа додають по 3% шкоди.|Levels of other skills in this tree add 3% damage each.
+Поверни телефон боком|Turn your phone sideways
+Торкнись тут і тягни, щоб іти|Touch here and drag to walk
+Тягнути|Pull
+Зірвати|Pick
+Одягти|Equip
+Зняти|Take off
+Вийняти|Take out
+Впізнати сувоєм (є|Identify with a scroll (have
+Продати за|Sell for
+До скрині|To the stash
+До куба|To the cube
+До сумки|To the bag
+Випити|Drink
+З’їсти|Eat
+Притулити до серця|Press to your heart
+Стиснути в кулаці|Clench in your fist
+Повернути очко за|Return the point for
+Повернути вузол|Return the node
+Взяти|Take
+Взяти, очок|Take, points
+Купити за|Buy for
+Викинути|Drop
+Підняти рівень|Raise the level
+Вивчити|Learn
+На кнопку|Put on a button
+Сильна|Strong
+Лівий палець|Left finger
+ходити: торкнись ліворуч і тягни|walk: touch on the left and drag
+Велика кнопка|Big button
+звичайний удар, утримуй|normal attack, hold it
+Кнопки довкола|Buttons around it
+вміння, які ти поставив|the skills you put there
+Потягни кнопку|Drag a button
+ударити в той бік, інакше гра сама бере найближчого|strike that way, otherwise the game takes the nearest enemy
+Чобіт|Boot
+перекат крізь ворогів, три поспіль|roll through enemies, three in a row
+Фляги|Flasks
+здоров’я й мана|life and mana
+Дотик|Tap
+підняти річ, заговорити, відчинити|pick up an item, talk, open
+Мапа вгорі|Map at the top
+велика мапа з телепортами|the big map with waypoints
+Завдання вгорі|Quests at the top
+журнал|journal
+Safari не вміє розгортати гру на весь екран, але іконка вміє.|Safari cannot show the game full screen, but an icon can.
+У меню сторінки торкнись «Поширити», далі «На Початковий екран», «Відкрити як вебпрограму» й «Додати».|In the page menu tap Share, then Add to Home Screen, Open as Web App and Add.
+Потім відкривай гру тією іконкою. Герої там свої: щоб перенести їх, увійди в той самий акаунт у хмарі.|Then open the game from that icon. It keeps its own heroes: to bring yours over, sign in to the same cloud account.
+Цей браузер не вміє розгортати гру.|This browser cannot show the game full screen.`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
@@ -4219,7 +4268,7 @@ const LC=new Map();
 function tr(s){if(LANG=='uk'||!s||!CYR.test(s))return s;let r=LC.get(s);if(r==null){r=s.replace(LRX,m=>{const v=LMAP.get(m)??LLOW.get(m.toLowerCase()),c=m[0];return c==c.toUpperCase()?v[0].toUpperCase()+v.slice(1):c!=c.toUpperCase()&&!LMAP.has(m)?v[0].toLowerCase()+v.slice(1):v});if(LC.size>4000)LC.clear();LC.set(s,r)}return r}
 // вузли сторінки перекладаються самі, оригінал зберігається для перемикання назад
 const LO=new WeakMap();
-function lNode(n){if(n.nodeType==3){const o=LO.get(n);if(o&&n.data===o.t&&o.l==LANG)return;const b=o&&n.data===o.t?o.b:n.data;if(!CYR.test(b))return;const t=tr(b);LO.set(n,{b,t,l:LANG});if(n.data!==t)n.data=t}else if(n.nodeType==1){if(n.tagName=='SCRIPT'||n.tagName=='STYLE')return;for(const a of['aria-label','title'])if(n.hasAttribute(a)){const k='l'+a[0],v=n.getAttribute(a),b=n[k]&&n[k].t==v?n[k].b:v,t=tr(b);n[k]={b,t};if(t!=v)n.setAttribute(a,t)}for(const c of n.childNodes)lNode(c)}}
+function lNode(n){if(n.nodeType==3){if(n.parentNode&&/^(SCRIPT|STYLE|PLAINTEXT)$/.test(n.parentNode.nodeName))return;const o=LO.get(n);if(o&&n.data===o.t&&o.l==LANG)return;const b=o&&n.data===o.t?o.b:n.data;if(!CYR.test(b))return;const t=tr(b);LO.set(n,{b,t,l:LANG});if(n.data!==t)n.data=t}else if(n.nodeType==1){if(n.tagName=='SCRIPT'||n.tagName=='STYLE')return;for(const a of['aria-label','title'])if(n.hasAttribute(a)){const k='l'+a[0],v=n.getAttribute(a),b=n[k]&&n[k].t==v?n[k].b:v,t=tr(b);n[k]={b,t};if(t!=v)n.setAttribute(a,t)}for(const c of n.childNodes)lNode(c)}}
 new MutationObserver(l=>{for(const m of l){if(m.type=='childList')m.addedNodes.forEach(lNode);else lNode(m.target)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 function setLang(l){LANG=l;LC.clear();document.documentElement.lang=l;try{localStorage.setItem('bg_lang',JSON.stringify(l))}catch(e){}lNode(document.body);if(typeof langUI=='function')langUI()}
 if(LANG!='uk')setLang(LANG);
