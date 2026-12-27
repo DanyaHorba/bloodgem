@@ -12117,9 +12117,9 @@ if(self.gpStart){const g9=gpStart;gpStart=function(){if(mode=='talk'&&TK&&TK.lo=
 // Кожна картина складається з місця, переднього плану й окремих світел (вогонь, вікна, очі), які мерехтять незалежно. Тряски немає.
 const CIM={},cnAsk={},cnPic=(p,m)=>{const o={};let n=0;for(const k in m){if(k=='_'){o._=m._;continue}n++;const i=new Image();i.onload=i.onerror=()=>{if(!--n)CIM[p]=o};i.src=m[k];o[k]=i}};
 const cnLoad=p=>{if(CIM[p]||cnAsk[p])return;cnAsk[p]=1;const s=document.createElement('script');s.src='boss/c_'+p+'.js?r='+CNR;s.onerror=()=>{s.remove();setTimeout(()=>cnAsk[p]=0,3000)};document.head.append(s)};
-const CNR=2;// після перемальовування збільшити, щоб браузер не взяв старі картини
+const CNR=3;// після перемальовування збільшити, щоб браузер не взяв старі картини
 const CPK={intro:'intro'};// у якому файлі лежать картини показу
-const CNP=['intro','a1'];// які файли вже намальовано
+const CNP=['intro','a1','a2'];// які файли вже намальовано
 for(const[p,l]of Object.entries({a1:'a0 d0 a1 d1 a2 end',a2:'a3 a4 a5 a2end',a3:'a6 a6c a6t a6b a7 a8 a3f a3end',a4:'a9 a9b a10 a11 a4f a4end',fz:'fzk'}))if(CNP.includes(p))for(const i of l.split(' '))CPK[i]=p;
 // картин у пам'яті лишається стільки, скільки треба зараз: чужий акт забуваємо
 const cnKeep=p=>{for(const q in CIM)if(q!=p){delete CIM[q];cnAsk[q]=0}};
@@ -12215,7 +12215,7 @@ const CNA2={
  B0:{b:'b0',l:[['b0l',(u,t)=>cnFl(t*1.6,3)]],a:[['b0a','b0al',6,3.4,[30,95,232,257],(u,t)=>cnFl(t*1.6,3)]],A:[250,214,1.20],B:[324,182,1.03],f:[[.40,.40,34,.30,'#c4d0de'],[.62,.36,60,.24,'#dfe8f2']],p:[cnSn(90,.30)]},
  B1:{b:'b1',l:[['b1l',1]],a:[['b1a','b1al',6,5.5,[285,195,160,110],1]],A:[318,182,1.03],B:[352,214,1.24],f:[.44,.34,20,.20,'#7f92ae'],p:[cnSn(60,.16)]},
  // корабель справді пливе
- B2:{b:'b2',l:[['b2l',1]],a:[['b2a','b2al',10,u=>uP(u,.2,13)*9,[165,55,420,257],1]],A:[300,190,1.08],B:[336,184,1.05],f:[.50,.26,14,.18,'#e0d8d8'],p:[cnSn(16,.06)]},
+ B2:{b:'b2',A:[300,190,1.08],B:[336,184,1.05],f:[.50,.26,14,.18,'#e0d8d8'],p:[cnSn(16,.06)],z(x,W,H,u,t,I,E,n,w,c){const X=-46+Math.min(u,30)*5.2,y=Math.sin(t*1.1)*1.6,r=.018*Math.sin(t*.8),q=I._.b2s;if(GF.l<2)cnBit(x,W,H,I,'b2s',c,1,X,q[3]*.70-y,-r,.20,1,null,null,-.42);cnBit(x,W,H,I,'b2s',c,1,X,y,r,1);x.globalCompositeOperation='lighter';cnBit(x,W,H,I,'b2sl',c,1,X,y,r,cnFl(t,3));x.globalCompositeOperation='source-over';cnFog(x,W,H,I.fg,t+20,H*.52,H*.24,20,.22,'#e8e0dc')}},
  B3:{b:'b3',a:[['b3a',0,8,4.6,[245,70,195,215]]],A:[322,196,1.03],B:[326,170,1.20],f:[.52,.36,12,.24,'#a8b8cc'],p:[cnSn(50,.05)]},
  B4:{b:'b4',A:[326,168,1.18],B:[320,186,1.04],f:[.54,.36,6,.18,'#a8b8cc'],p:[[26,'#c8d8ec','#ffffff',-.07,.01,1,.05,.95,.0,.8]]},
  B5:{b:'b5',l:[['b5l',2]],A:[320,206,1.06],B:[320,170,1.12],f:[[.30,.42,70,.30,'#c8d4e2'],[.56,.40,110,.26,'#e0e8f0']],p:[cnSn(130,.45)]},
@@ -12225,7 +12225,7 @@ const CNA2={
   z(x,W,H,u,t,I,E,n,w,c){cnAn(x,W,H,I.b7am,4,t*1.5,[120,60,350,275],c,1,(n?.45+.75*uE(w,.2,2.4):.35)*(.82+.18*Math.sin(t*1.9)),1,1)}},
  // дух стоїть спиною, а коли говорить, обертається
  B8:{b:'b8',l:[['b8l',2],['b8m',(u,t,n)=>n?0:1]],A:[338,176,1.03],B:[262,204,1.20],f:[.46,.30,10,.18,'#7a4850'],
-  z(x,W,H,u,t,I,E,n,w,c){const R=[95,185,205,175],k=n?uE(w,.1,1.7)*4:0;if(k<=0){cnAn(x,W,H,I.b8a,6,t*3.2,R,c,1,1,0,1);cnAn(x,W,H,I.b8al,6,t*3.2,R,c,1,.78+.22*Math.sin(t*1.4),1,1)}else{cnAn(x,W,H,I.b8t,5,k,R,c,1,1);cnAn(x,W,H,I.b8tm,5,k,R,c,1,.9+.1*Math.sin(t*2.3),1)}},p:[[12,'#a08090','#e0c0c0',.05,.02,1,.3,.9,.4,.8]]}};
+  z(x,W,H,u,t,I,E,n,w,c){const R=[95,185,205,175],k=n?uE(w,.1,1.7)*4:0;if(k<=0){cnAn(x,W,H,I.b8a,6,t*3.2,R,c,1,1,0,1);cnAn(x,W,H,I.b8al,6,t*3.2,R,c,1,.78+.22*Math.sin(t*1.4),1,1)}else{cnAn(x,W,H,I.b8t,5,k,R,c,1,1);cnAn(x,W,H,I.b8tl,5,k,R,c,1,.78+.22*Math.sin(t*1.4),1);cnAn(x,W,H,I.b8tm,5,k,R,c,1,.9+.1*Math.sin(t*2.3),1)}},p:[[12,'#a08090','#e0c0c0',.05,.02,1,.3,.9,.4,.8]]}};
 const cnEm=(n,v)=>[n,'#ff8a30','#ffd890',v||.16,.04,1,.05,.95,.3,1];// жарини
 const CNA3={
  C0:{b:'c0',l:[['c0l',2]],A:[404,190,1.18],B:[300,184,1.05],f:[.46,.30,12,.18,'#c8b8b8'],p:[cnEm(20),cnSn(12,.04)]},
@@ -12273,7 +12273,7 @@ const CNA4={
 for(const[p,o]of[['a1',CNA1],['a2',CNA2],['a3',CNA3],['a4',CNA4]])for(const k in o)SCN[k]=cnS(k,cnG(o[k]),p);
 // --- чотири картини фіналу: ті самі місця й слова, тільки тепер вони справді розпадаються (boss/c_fz.js; перша лишає картину з boss/fin.js) ---
 // шматок: картинка k на своєму місці, зсунута на dx dy, повернута на r навколо себе, збільшена в z
-function cnBit(x,W,H,I,k,c,p,dx,dy,r,a,z,px,py){const i=I[k],q=I._&&I._[k.replace(/l$/,'')];if(!i||!i.width||!q||a<=0)return;const b=Math.max(W/640,H/360),s=b*(1+(c[2]-1)*p),X=(px==null?q[0]+q[2]/2:px)+dx,Y=(py==null?q[1]+q[3]/2:py)+dy;x.globalAlpha=Math.min(1,a);x.setTransform(1,0,0,1,W/2+(X-320-(c[0]-320)*p)*s,H*cnMd(W,H,c)+(Y-180-(c[1]-180)*p)*s);if(r)x.rotate(r);z=(z||1)*s;x.drawImage(i,-q[2]*z/2,-q[3]*z/2,q[2]*z,q[3]*z);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}
+function cnBit(x,W,H,I,k,c,p,dx,dy,r,a,z,px,py,fl){const i=I[k],q=I._&&I._[k.replace(/l$/,'')];if(!i||!i.width||!q||a<=0)return;const b=Math.max(W/640,H/360),s=b*(1+(c[2]-1)*p),X=(px==null?q[0]+q[2]/2:px)+dx,Y=(py==null?q[1]+q[3]/2:py)+dy;x.globalAlpha=Math.min(1,a);x.setTransform(1,0,0,1,W/2+(X-320-(c[0]-320)*p)*s,H*cnMd(W,H,c)+(Y-180-(c[1]-180)*p)*s);if(r)x.rotate(r);if(fl)x.scale(1,fl);z=(z||1)*s;x.drawImage(i,-q[2]*z/2,-q[3]*z/2,q[2]*z,q[3]*z);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}
 // каміння летить у безодню
 function cnRck(x,W,H,t,n,v){if(GF.l>1)n=n/3|0;else if(GF.l)n=n/2|0;for(let j=0;j<n;j++){const z=.5+hash(j,7),y=((hash(j,5)*1.2+t*z*v)%1.2-.1)*H,a=((hash(j,6)+t*z*.008)%1)*W,w=(1+z*2.6)*Math.max(1,H/360)|0;x.fillStyle=j%3?'#1e1216':'#3c2624';x.fillRect(a|0,y|0,w+1,w);if(w>2){x.fillStyle='#8a5040';x.fillRect(a|0,y|0,w+1,1)}}}
 const cnF1=SCN.k1;
@@ -12389,6 +12389,9 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":103,"t":"2026-12-27T23:20:13Z","l":[
+ ["Кат-сцени другого акту намальовано наново, і вони рухаються: корабель пливе, дзвін гойдається, сніг і туман ідуть", "The act two cutscenes are redrawn and they move: the ship sails, the bell swings, snow and fog drift"],
+ ["У сцені ритуалу прибрано білий квадрат на пагорбі", "The white square on the hill in the ritual scene is gone"]]},
 {"n":102,"t":"2026-12-27T22:59:40Z","l":[
  ["Останнього боса краще видно: тіло світліше, іскри від пробудження більше не зависають у розмові", "The last boss is easier to see: a lighter body, and the sparks from his waking no longer hang still during the talk"]]},
 {"n":101,"t":"2026-12-27T22:57:27Z","l":[

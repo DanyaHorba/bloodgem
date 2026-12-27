@@ -102,10 +102,10 @@ def sc(o,q,k,s,ex=1.,t=0,crop=None,fr=None,g=0xffff,n0=14,n1=9,only=0,near=0,vig
     if near:r,al=cut(s,n(12),near,ex,h=3,t=t);o[k+'f']=webp(r[0],78,al)
 def a2(q):
     o={};S=lambda*a,**k:sc(o,q,*a,**k)
-    S('b0','a2a',1.0,0,(30,95,262,352),lp(6));S('b1','a2a',1.0,1,(285,195,445,305),lp(6));S('b2','a2a',1.0,2,(165,55,585,312),[{'a':round(i/9,3)}for i in range(10)],n1=8)
+    S('b0','a2a',1.0,0,(30,95,262,352),lp(6));S('b1','a2a',1.0,1,(285,195,445,305),lp(6));S('b2','a2f',1.0,2,g=1);bb(o,'b2s','a2f',q,2,2,1.0,14)
     S('b3','a2b',1.0,0,(245,70,440,285),lp(8));S('b4','a2b',.95,1);S('b5','a2c',.95,0);S('b6','a2c',1.0,1)
     S('b7','a2d',.9,0,(120,60,470,335),lp(4),n0=11,n1=7);B=(95,185,300,360);S('b8','a2e',1.0,0,B,lp(6))
-    R=patch('a2e',max(3,int(9*q)),B,st(0,.25,.5,.75,1),1.0);o['b8t']=webp(R[0][0],76,R[0][1]);o['b8tm']=webp(R[2],70)
+    R=patch('a2e',max(3,int(9*q)),B,st(0,.25,.5,.75,1),1.0);o['b8t']=webp(R[0][0],76,R[0][1]);o['b8tl']=webp(R[1],70);o['b8tm']=webp(R[2],70)
     o['fg']=fogstrip();return o
 def a3(q):
     o={};S=lambda*a,**k:sc(o,q,*a,**k)
