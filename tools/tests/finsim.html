@@ -1,8 +1,8 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Перевірка фіналу</title>
-<!-- ?z=-1 від смерті останнього боса, 0 дім, 1 безодня, 2 острів; &ft=1 острів після розмови; &touch=1 як на телефоні; &g=0..2 рівень графіки; &c=клас &l=en &free=1 без сценарію (грати самому). Герой тимчасовий, збереження не чіпає. Підсумок у window.R і в заголовку, там само найдовші кадри -->
+<!-- ?z=-1 від смерті останнього боса, 0 дім, 1 безодня, 2 острів; &ft=1 острів після розмови; &touch=1 як на телефоні боком (&w= ширина при висоті 540); &g=0..2 рівень графіки; &c=клас &l=en &free=1 без сценарію (грати самому). Герой тимчасовий, збереження не чіпає. Підсумок у window.R і в заголовку, там само найдовші кадри -->
 <style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}</style><iframe id="f"></iframe>
 <script>
-const q=new URLSearchParams(location.search),f=document.getElementById('f'),z=q.get('z')==null?-1:+q.get('z');f.src='../../play.html?'+(q.get('touch')?'touch&':'')+Date.now();
+const q=new URLSearchParams(location.search),f=document.getElementById('f'),z=q.get('z')==null?-1:+q.get('z');if(q.get('touch')){f.name='vsm';f.style.width=(q.get('w')||960)+'px';f.style.height='540px'}f.src='../../play.html?'+(q.get('touch')?'touch&':'')+Date.now();
 f.onload=()=>setTimeout(()=>{const d=f.contentDocument,e=d.createElement('script');e.textContent=`
 save=()=>{};AK.cur='Т';${q.get('l')?`setLang('en');`:''}window.ERR=[];addEventListener('error',e=>ERR.push(e.message+' '+e.lineno+':'+e.colno));
 S={v:2,p:newHero('${/^[a-z]{3}$/.test(q.get('c')||'')?q.get('c'):'sor'}'),a:null};Object.assign(S.p,{pr:1,kd:1,rg:1,wk:1,chr:1,lv:48,acts:4,god:1});
