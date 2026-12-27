@@ -4043,74 +4043,13 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Глянь униз. Шматки не летять назад.|Look down. The pieces are not flying back.
 Він же мертвий.|But he is dead.
 Закрий. І подивися, що на мені трималося.|Close me. And see what was hanging on me.
-Берег обсипається. Де наші?|The shore is crumbling. Where are our people?
-Дім. Чому так тихо?|Home. Why is it so quiet?
-Це північ. Точніше, шматок півночі.|This is the north. Or rather, a piece of the north.
-Пустеля. Сонця над нею вже немає.|The desert. There is no sun above it any more.
-Його замок. Навіть він не встояв.|His castle. Even it did not stand.
-Тихо. Але це інша тиша.|Quiet. But this is a different quiet.
-Небо чуже. Зате воно є.|The sky is strange. But at least there is one.
-Небо падає!|The sky is falling!
-Тримайтеся за руки!|Hold hands, everyone!
-Мені не боляче. Дивно.|It does not hurt. Strange.
-Ми ж перемогли?|But we won, didn’t we?
-Не дивися вниз.|Do not look down.
-Я не чую своїх ніг.|I cannot feel my legs.
-Там, удома, хтось лишився?|Is anyone left back home?
-Суп... не доварився.|The soup... is not done yet.
 Залізо сиплеться, як пісок. І я теж.|The iron is running like sand. And so am I.
-Бинтів вистачило б. Рани немає.|I had enough bandages. There is no wound.
-Варта... вільна.|The watch... is dismissed.
-Я не бачу своїх рук.|I cannot see my hands.
-Світло стояло, доки стояла я.|The light stood as long as I did.
-Крига ж зійшла. Ми мали пливти додому.|But the ice is gone. We were going to sail home.
-Зажди, я не дописав!|Wait, I have not finished writing!
-Чуєш? Їх більше не чути.|Listen. You cannot hear them any more.
-Він мертвий. Чому гине все інше?|He is dead. Why is everything else dying?
-Бо він був порожнечею. І кришкою над нею теж.|Because he was the void. And the lid over it, too.
-Ми думали, що зачиняємо діру. А ми витягли корок.|We thought we were closing a hole. We pulled the cork.
 Ти знав?|Did you know?
-П’ять тисяч років я думав, як його вбити. І жодного разу не подумав, що буде далі.|For five thousand years I thought about how to kill him. Not once did I think about what comes after.
-Відкрився розлом|A rift has opened
-Іди в розлом|Step into the rift
-Розпалити вогонь (G)|Light the fire (G)
-Згасле вогнище (G)|Dead campfire (G)
-Книга Літописця|The Chronicler’s book
-Кухоль|Mug
-Під попелом одна жаринка. Ще дихає.|One ember under the ash. Still breathing.
-Жаринка в тебе|You carry the ember
-Молот на місці. Бити нікому.|The hammer is in its place. No one left to swing it.
-Остання сторінка: «І герой повернувся додому». Далі порожньо.|The last page: “And the hero came home.” After that, nothing.
-Кухоль Сєви. Порожній. Оце якраз не дивно.|Sieva’s mug. Empty. That, at least, is no surprise.
-Жаринка ще тепла.|The ember is still warm.
-Ну що ж. Спочатку.|Well then. From the beginning.
-Старого світу більше немає.|The old world is no more.
 Лишитися біля вогню|Stay by the fire
-Прислухайся|Listen
-Знайди вогнище|Find the campfire
-Біжи, доки є земля|Run while there is still ground
-Іди до каменів і розпали вогонь|Go to the stones and light the fire
 Дім|Home
 Розлом|Rift
-Інший вимір|Another dimension
-Фінал: берег|Ending: shore
 Фінал: дім|Ending: home
-Фінал: розломи|Ending: rifts
-Фінал: інший вимір|Ending: another dimension
-Ковадло|Anvil
 Кінець|The end
-Мертвий. А світ розлазиться на шматки. Там унизу всі наші!|He is. And the world is peeling apart. All our people are down there!
-Відкривай. Стрибаємо разом.|Open it. We jump together.
-Ходімо додому.|Let us go home.
-Якщо він ще є. Портал витримає двох. Не відставай!|If it is still there. The portal will hold two. Keep up!
-Стрибай! Я за тобою!|Jump! I am right behind you!
-Бо кричати вже нікому.|Because no one is left to scream.
-Не зупиняйся. Воно сиплеться звідусіль.|Do not stop. It is falling apart on every side.
-Я пам’ятаю її зеленою.|I remember when it was green.
-П’ять тисяч років я боявся цього замку.|For five thousand years I feared this castle.
-Я не знаю цього місця. Уперше за п’ять тисяч років.|I do not know this place. The first time in five thousand years.
-Тут уже нічого немає. Далі розломами.|There is nothing left here. On through the rifts.
-Кращої знахідки я не мав.|You are the best thing I ever found.
 Графіка|Graphics
 Графіка: повна|Graphics: full
 Графіка: легка|Graphics: light
@@ -4260,7 +4199,55 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Safari не вміє розгортати гру на весь екран, але іконка вміє.|Safari cannot show the game full screen, but an icon can.
 У меню сторінки торкнись «Поширити», далі «На Початковий екран», «Відкрити як вебпрограму» й «Додати».|In the page menu tap Share, then Add to Home Screen, Open as Web App and Add.
 Потім відкривай гру тією іконкою. Герої там свої: щоб перенести їх, увійди в той самий акаунт у хмарі.|Then open the game from that icon. It keeps its own heroes: to bring yours over, sign in to the same cloud account.
-Цей браузер не вміє розгортати гру.|This browser cannot show the game full screen.`;
+Цей браузер не вміє розгортати гру.|This browser cannot show the game full screen.
+Мертвий. А світ розлазиться на шматки. Увесь.|He is. And the world is peeling apart. All of it.
+Відкривай. Додому, зараз же!|Open it. Home, right now!
+Фінал: безодня|Ending: abyss
+Фінал: острів|Ending: island
+Останній острів|The last island
+Стати на печать (G)|Step on the seal (G)
+Поставити бар’єр (G)|Raise the barrier (G)
+Вогнище (G)|Campfire (G)
+Дім! Де всі?|Home! Where is everyone?
+За вогнище! Біжи! Мені треба кілька вдихів!|Past the campfire! Run! I need a few breaths!
+Зараз! Воно падає!|Now! It is falling!
+Тут ти давав мені завдання.|This is where you gave me my tasks.
+П’ять тисяч років я чекав тут. Тепер і чекати нема де.|I waited here for five thousand years. Now there is no place left to wait.
+Печаті вистачить на один стрибок.|The seal has one jump left in it.
+Стань на печать. Її вистачить на один стрибок.|Stand on the seal. It has one jump left in it.
+Там є острів. Останній.|There is an island. The last one.
+Сєво? Ти як тут?|Sieva? How did you get here?
+Потім! Воно йде сюди. Каміння, швидко!|Later! It is coming here. The stones, quick!
+Капітане... я тримав ворота.|Captain... I held the gate.
+Ти повертаєшся... Я ж казав, що ти повернешся.|You came back... I told them you would.
+Не чіпай мене. Розсиплюся.|Do not touch me. I will fall apart.
+Тримає.|It holds.
+Що там, за ним?|What is out there, behind it?
+Нічого. Ні лісу, ні пустелі, ні півночі.|Nothing. No forest, no desert, no north.
+І таверни.|No tavern either.
+Ми ж перемогли. Він мертвий.|But we won. He is dead.
+Він був порожнечею. І кришкою над нею теж. Ми витягли корок.|He was the void. And the lid over it, too. We pulled the cork.
+Куди тепер?|Where to now?
+Нікуди. П’ять тисяч років я завжди знав, де двері. Дверей більше немає.|Nowhere. For five thousand years I always knew where the door was. There are no more doors.
+Отже, це кінець.|So this is the end.
+Так. Це кінець.|Yes. This is the end.
+Я не пив п’ять тисяч років.|I have not had a drink in five thousand years.
+Лишаймося.|Let us stay.
+Лишитися|Stay
+За тих, хто був.|To those who were.
+Бар’єр стоїть. Я рахую кожну тріщину.|The barrier stands. I count every crack.
+П’ять тисяч років я був сам. Утрьох краще.|I was alone for five thousand years. Three is better.
+Он там був ліс. Я його пам’ятаю.|There was a forest over there. I remember it.
+Спи, якщо хочеш. Я посторожу.|Sleep if you want. I will keep watch.
+Світу більше немає. Є острів, вогонь і троє біля нього.|The world is no more. There is an island, a fire and three of us beside it.
+Біжи до духа|Run to the spirit
+Стань на печать|Step on the seal
+Постав бар’єр|Raise the barrier
+Тримаю!|Holding!
+Другий мій!|The second one is mine!
+Бар’єр|Barrier
+Печать|Seal
+Вогнище|Campfire`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
