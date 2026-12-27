@@ -4249,6 +4249,13 @@ Safari не вміє розгортати гру на весь екран, ал�
 Печать|Seal
 Вогнище|Campfire
 Порталам більше нікуди вести|Portals have nowhere left to lead
+Версії гри|Game versions
+Оновити гру|Update the game
+Оновлюю гру|Updating the game
+Спробувати ще раз|Try again
+Зачекай трохи, гра відкриється знову.|Wait a moment, the game will open again.
+Нова версія не завантажилася. Перевір інтернет. Герой і ця версія нікуди не поділися.|The new version did not load. Check your internet. Your hero and this version are still here.
+Браузер не дає зберегти героя, тому гра не оновлюється, щоб нічого не загубити.|The browser will not save your hero, so the game is not updating, to lose nothing.
 Приціл: сам|Aim: auto
 Приціл: ручний|Aim: manual
 Приціл|Aim

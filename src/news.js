@@ -1,0 +1,188 @@
+// Усі версії гри від першого дня, найновіша зверху. Вікно й рядок у меню малює version.js.
+// Видима зміна = новий блок НА САМОМУ ВЕРХУ списку, без номера й дати: {"l":[["українською","in English"]]},
+// "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
+// Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
+const NEWS=[
+{"n":73,"t":"2026-12-27T10:13Z","l":[
+ ["У головному меню й у паузі видно версію гри й коли її оновлено. За дотиком є недавні й глобальні зміни.", "The main menu and the pause menu show the game version and when it was updated. Press it for recent and major changes."],
+ ["Гра сама каже, коли на сайті є новіша версія, і вміє оновитися.", "The game tells you when a newer version is out, and it can update itself."]]},
+{"n":72,"t":"2026-12-27T10:02Z","l":[
+ ["Телефон: у ручному прицілі гра зовсім не цілить за тебе.", "Phone: with manual aim the game does not aim for you at all."]]},
+{"n":71,"t":"2026-12-27T09:58Z","l":[
+ ["Телефон: кнопки спрацьовують із першого дотику.", "Phone: buttons work on the first touch."],
+ ["Приціл на вибір: гра цілить сама або цілиш ти.", "Choose your aim: the game aims for you, or you aim yourself."],
+ ["Кругла кнопка персня показує самоцвіт і чи готова сила.", "The round ring button shows the gem and whether its power is ready."]]},
+{"n":70,"t":"2026-12-27T09:49Z","g":[["Новий фінал із новою музикою.", "A new ending with new music."]],"l":[
+ ["Фінал зроблено наново, з новою музикою.", "The ending is made anew, with new music."]]},
+{"n":69,"t":"2026-12-27T09:31Z","g":[["Гра на телефоні.", "The game on a phone."]],"l":[
+ ["Гра на телефоні: стік, кнопки й вікна під палець, легша графіка, повний екран.", "The game on a phone: a stick, buttons and windows sized for a finger, lighter graphics, full screen."],
+ ["Англійська мова більше не заважає грі запуститися.", "English no longer stops the game from starting."]]},
+{"n":68,"t":"2026-12-26T21:53Z","l":[
+ ["У «Легенді» тепер 50 розмов.", "The Legend now has 50 conversations."]]},
+{"n":67,"t":"2026-12-26T21:35Z","l":[
+ ["Числа над кулею мани, як над здоров’ям.", "Numbers above the mana globe, like the ones above health."]]},
+{"n":66,"t":"2026-12-26T21:04Z","g":[["Вхід із хмари: твої герої на будь-якому пристрої.", "Cloud sign-in: your heroes on any device."]],"l":[
+ ["Акаунт у хмарі: герої на будь-якому пристрої за ніком і паролем.", "A cloud account: your heroes on any device with a nickname and password."]]},
+{"n":65,"t":"2026-12-26T21:02Z","g":[["Графіка для слабких комп’ютерів.", "Graphics for weak computers."]],"l":[
+ ["Меню «Графіка» для слабких комп’ютерів: три рівні, лічильник FPS, межа 30 кадрів.", "A Graphics menu for weak computers: three levels, an FPS counter, a 30-frame limit."]]},
+{"n":64,"t":"2026-12-26T20:12Z","l":[
+ ["Курсор тепер наконечник списа.", "The cursor is now a spearhead."],
+ ["У «Легенді» вже 30 розмов.", "The Legend now has 30 conversations."]]},
+{"n":63,"t":"2026-12-26T20:01Z","l":[
+ ["Курсор: маленька темна латна рука.", "The cursor: a small dark armoured hand."]]},
+{"n":62,"t":"2026-12-26T19:37Z","g":[["Бої стали важчими.", "Fights became harder."]],"l":[
+ ["Бої важчі: удари сильніші, боси б’ють частіше. Здоров’я ворогів те саме.", "Fights are harder: blows hit harder, bosses attack more often. Enemy health is the same."],
+ ["Перед важким ударом на землі видно коло.", "A circle on the ground warns of a heavy blow."],
+ ["Після смерті боса герой уже не гине, а портал не губиться.", "After a boss dies the hero no longer dies, and the portal does not get lost."]]},
+{"n":61,"t":"2026-12-26T18:56Z","l":[
+ ["Курсор тепер проста червона стрілка, на 20% менша.", "The cursor is now a simple red arrow, 20% smaller."]]},
+{"n":60,"t":"2026-12-26T18:39Z","l":[
+ ["Гра має власний курсор: латна рукавиця.", "The game has its own cursor: an armoured glove."]]},
+{"n":59,"t":"2026-12-26T15:20Z","g":[["Теперішня назва: Vesperith.", "The present name: Vesperith."]],"l":[
+ ["Нова назва: Vesperith.", "A new name: Vesperith."],
+ ["Меню знову відкривається зі збереженням актів III-V.", "The menu opens again with saves from acts III-V."]]},
+{"n":58,"t":"2026-12-26T13:42Z","l":[
+ ["У «Легенді» цілі розмови Дані з Claude й рамка для власного фото, яке бачиш лише ти.", "The Legend has whole conversations between Danya and Claude, and a frame for your own photo that only you can see."]]},
+{"n":57,"t":"2026-12-26T10:00Z","g":[["Самоцвіти Відчаю: 56 різних сил.", "Gems of Despair: 56 different powers."]],"l":[
+ ["Самоцвіти Відчаю: камені з рунами й 56 різних сил, усі рівні між собою.", "Gems of Despair: stones with runes and 56 different powers, all evenly matched."]]},
+{"n":56,"t":"2026-12-26T09:22Z","l":[
+ ["Новий фінал гри.", "A new ending for the game."]]},
+{"n":55,"t":"2026-12-25T22:33Z","l":[
+ ["У «Легенді» тепер те, що Даня казав Claude, поки робив гру.", "The Legend now holds what Danya said to Claude while making the game."]]},
+{"n":54,"t":"2026-12-25T19:24Z","l":[
+ ["Велике вікно «Легенда про Даню» з чотирма розділами й живими сценами.", "A large \"Legend of Danya\" window with four sections and live scenes."]]},
+{"n":53,"t":"2026-12-25T19:18Z","g":[["Перекат крізь ворогів.", "Rolling through enemies."]],"l":[
+ ["Перекат крізь ворогів: три поспіль, далі вони повертаються по одному.", "Roll through enemies: three in a row, then they come back one at a time."]]},
+{"n":52,"t":"2026-12-25T19:12Z","l":[
+ ["«Хто я?» з’являється ще в першому акті, перстень Безіменного росте разом із героєм.", "\"Who am I?\" appears already in act one, and the Ring of the Nameless grows with the hero."]]},
+{"n":51,"t":"2026-12-25T19:08Z","l":[
+ ["Вигук Сєви над головою зникає, щойно починається розмова.", "The shout above Sieva’s head disappears as soon as the talk begins."]]},
+{"n":50,"t":"2026-12-25T19:05Z","l":[
+ ["Удар мишею більше не залипає після двох кнопок одразу.", "A mouse attack no longer sticks after two buttons at once."]]},
+{"n":49,"t":"2026-12-25T18:59Z","g":[["Плавна гра без ривків і Сєва в актах II-V.", "Smooth play without stutter, and Sieva in acts II-V."]],"l":[
+ ["Гра плавніша: без ривків, без тряски екрана й зупинок від ударів.", "The game is smoother: no stutter, no screen shake, no pauses on hits."],
+ ["Сєва трапляється в актах II-V: дев’ять зустрічей із завданнями.", "Sieva turns up in acts II-V: nine meetings with quests."]]},
+{"n":48,"t":"2026-12-25T17:44Z","l":[
+ ["Портрети друзів намальовано наново.", "Portraits of the friends are redrawn."]]},
+{"n":47,"t":"2026-12-25T17:37Z","l":[
+ ["Друзям у таборі можна ставити питання, приблизно по десять кожному.", "You can ask the friends in the camp questions, about ten for each."],
+ ["Сєва хитається, п’є, падає й хропе.", "Sieva sways, drinks, falls down and snores."]]},
+{"n":46,"t":"2026-12-25T16:54Z","g":[["Нове підвищення рівня з каменю й пергаменту.", "A new level-up of stone and parchment."]],"l":[
+ ["Нове підвищення рівня: кам’яна плита, пергаменти, воскові печатки.", "A new level-up: a stone slab, parchments, wax seals."],
+ ["Древо вмінь тепер із каменю.", "The skill tree is now made of stone."]]},
+{"n":45,"t":"2026-12-25T16:44Z","l":[
+ ["Нагороди назавжди: по одній за завдання в кожному акті.", "Permanent rewards: one for a quest in every act."]]},
+{"n":44,"t":"2026-12-25T16:43Z","l":[
+ ["Друзі в таборі говорять справжніми фразами й не повторюються.", "Friends in the camp speak in real phrases and do not repeat themselves."],
+ ["Сайт: нові краєвиди з гри, живий вогонь, герої біля вогнища.", "Website: new views from the game, live fire, heroes around it."]]},
+{"n":43,"t":"2026-12-25T15:11Z","l":[
+ ["Події різних актів тепер сходяться між собою, підказки дії показують G.", "Events in different acts now agree with each other, and action hints show G."]]},
+{"n":42,"t":"2026-12-25T14:58Z","g":[["Гра джойстиком.", "Gamepad play."]],"l":[
+ ["У всю гру можна грати джойстиком.", "The whole game can be played with a gamepad."],
+ ["Вибір Лучниці більше не дає помилки.", "Choosing the Huntress no longer causes an error."]]},
+{"n":41,"t":"2026-12-25T14:46Z","l":[
+ ["Крізь ворогів не пройти, повз них не пробігти.", "You cannot walk through enemies or run past them."],
+ ["Удари ворогів можуть ненадовго приголомшити, але не раз за разом.", "Enemy blows can briefly stun you, but not again and again."]]},
+{"n":40,"t":"2026-12-25T14:18Z","g":[["Нова графіка: герої, вороги й земля в усіх актах.", "New graphics: heroes, enemies and ground in every act."]],"l":[
+ ["Герої, люди й вороги намальовані детальніше.", "Heroes, people and enemies are drawn in more detail."],
+ ["Нова земля в усіх актах, тіні від вогню, туман, сліди бою.", "New ground in every act, shadows from fire, fog, marks of battle."]]},
+{"n":39,"t":"2026-12-25T13:54Z","l":[
+ ["Історію героя виправлено: старі слова про предка прибрано.", "The hero’s story is corrected: old words about an ancestor are gone."]]},
+{"n":38,"t":"2026-12-25T13:43Z","g":[["Табір друзів і камінь шляхів.", "The camp of friends and the Waystone."]],"l":[
+ ["Табір друзів: Данило, Дмитро, Вова й Сєва, із завданням про кубок.", "The camp of friends: Danylo, Dmytro, Vova and Sieva, with a quest about a cup."],
+ ["Камінь шляхів переносить між пройденими місцями.", "The Waystone takes you between places you have cleared."]]},
+{"n":37,"t":"2026-12-25T13:32Z","l":[
+ ["Прибрано зайві й застарілі репліки.", "Extra and outdated lines are gone."],
+ ["Сайт: нова сторінка з історією гри.", "Website: a new page with the history of the game."]]},
+{"n":36,"t":"2026-12-25T13:03Z","l":[
+ ["Нові люди в таборах, м’які переходи землі, меню змінюється разом з актом.", "New people in camps, soft ground transitions, and a menu that changes with the act."],
+ ["Виправлено прикликаних істот.", "Summoned creatures are fixed."]]},
+{"n":35,"t":"2026-12-25T11:55Z","g":[["П’ятий акт: Blood Crown.", "Act five: Blood Crown."]],"l":[
+ ["Відкрито п’ятий акт: Blood Crown.", "Act five is open: Blood Crown."]]},
+{"n":34,"t":"2026-12-25T10:21Z","l":[
+ ["У безодню духа можна зайти з таборів, питання до нього лише там.", "The spirit’s abyss can be entered from camps, and you ask your questions only there."]]},
+{"n":33,"t":"2026-12-25T10:07Z","l":[
+ ["Ведмеді друїда трохи сильніші.", "The druid’s bears are a little stronger."]]},
+{"n":32,"t":"2026-12-25T10:01Z","l":[
+ ["Рівні йдуть частіше, між актами прямий шлях, ліс живіший.", "Levels come more often, acts connect directly, and the forest is livelier."],
+ ["Зомбі прибрано, з’явилася легенда про розробника.", "Zombies are gone, and the developer’s legend is here."]]},
+{"n":31,"t":"2026-12-25T09:53Z","l":[
+ ["Боси й вороги сильніші, переходи між локаціями без вивісок.", "Bosses and enemies are stronger, and paths between areas have no signs."]]},
+{"n":30,"t":"2026-12-25T09:17Z","g":[["Четвертий акт: Hollow Dawn.", "Act four: Hollow Dawn."]],"l":[
+ ["Відкрито четвертий акт: Hollow Dawn.", "Act four is open: Hollow Dawn."]]},
+{"n":29,"t":"2026-12-25T08:03Z","g":[["Нова назва: Hollowmire.", "A new name: Hollowmire."]],"l":[
+ ["Нова назва: Hollowmire, і назва в меню горить.", "A new name: Hollowmire, and the title burns in the menu."],
+ ["Новий баланс, речі додають рівні вмінням.", "New balance, and items add skill levels."],
+ ["Блекота лікується слабше.", "Henbane heals less."]]},
+{"n":28,"t":"2026-12-24T20:11Z","l":[
+ ["Вихід із палацу після другого акту, коротші чекання після босів.", "A way out of the palace after act two, shorter waits after bosses."],
+ ["Збереження, які застрягли, знову працюють.", "Stuck saves work again."]]},
+{"n":27,"t":"2026-12-24T19:42Z","l":[
+ ["Виправлено босів, портали духа й стрілку до мети.", "Fixed bosses, spirit portals and the goal arrow."],
+ ["Нова дорога крізь відлигу, третій акт має кінець.", "A new road through the thaw, and act three has an ending."]]},
+{"n":26,"t":"2026-12-24T18:34Z","l":[
+ ["Портал після кожного боса, табір удвічі більший.", "A portal after every boss, a camp twice as big."],
+ ["Самоцвіти не закінчуються, між актами немає написів про кінець.", "Gems never run out, and there are no \"end of act\" signs between acts."]]},
+{"n":25,"t":"2026-12-24T18:07Z","l":[
+ ["Карта світу без рівних смуг, із рваними берегами.", "The world map lost its straight stripes and got ragged shores."]]},
+{"n":24,"t":"2026-12-24T18:00Z","g":[["Третій акт: Red Fever.", "Act three: Red Fever."]],"l":[
+ ["Відкрито третій акт: Red Fever. Червоний ліс, аванпост друїдів, три локації, три боси.", "Act three is open: Red Fever. A red forest, the Druid Outpost, three areas, three bosses."]]},
+{"n":23,"t":"2026-12-24T15:52Z","l":[
+ ["Локації більші, карта світу намальована заново.", "Areas are bigger, and the world map is redrawn."],
+ ["Портал від духа й нові самоцвіти.", "A portal from the spirit and new gems."]]},
+{"n":22,"t":"2026-12-24T14:14Z","l":[
+ ["На карті світу з’явився Палац хуртовини.", "The Blizzard Palace is on the world map."]]},
+{"n":21,"t":"2026-12-24T13:49Z","l":[
+ ["Замерзла північ на карті світу, назви вогнів і позначка боса.", "The frozen north on the world map, names of the fires and a boss marker."]]},
+{"n":20,"t":"2026-12-24T13:27Z","l":[
+ ["Більше історії в другому акті.", "More story in act two."]]},
+{"n":19,"t":"2026-12-24T12:52Z","g":[["Другий акт: Cold Blood.", "Act two: Cold Blood."]],"l":[
+ ["Відкрито другий акт: Cold Blood.", "Act two is open: Cold Blood."]]},
+{"n":18,"t":"2026-12-24T12:13Z","l":[
+ ["Самоцвіти більше не зникають, у кожного героя свої ефекти.", "Gems no longer disappear, and every hero has their own effects."]]},
+{"n":17,"t":"2026-12-24T11:31Z","l":[
+ ["Нові боси, лісова дорога, самоцвіти для кожного героя.", "New bosses, a forest road, gems for every hero."]]},
+{"n":16,"t":"2026-12-24T10:42Z","l":[
+ ["Завдання йдуть по одному, з’явилися скриня для речей і велика брама.", "Quests come one at a time; there is a stash and a great gate."],
+ ["Перший акт має свій кінець.", "Act one has its own ending."]]},
+{"n":15,"t":"2026-12-24T09:10Z","g":[["Древо долі, карта світу й Копійниця.", "The Tree of Fate, the world map and the Spearmaiden."]],"l":[
+ ["Новий герой: Копійниця.", "A new hero: the Spearmaiden."],
+ ["Велике древо долі, карта світу, нове підвищення рівня.", "The great Tree of Fate, a world map, a new level-up."],
+ ["Вороги сильніші.", "Enemies are stronger."]]},
+{"n":14,"t":"2026-12-24T07:57Z","g":[["Дух із безодні, який дає завдання й сили.", "The spirit from the abyss, who gives quests and powers."]],"l":[
+ ["Завдання й сили тепер дає дух.", "Quests and powers now come from the spirit."]]},
+{"n":13,"t":"2026-12-24T07:39Z","l":[
+ ["Гра починається в лісі, у безодні чекає дух, з’явився портал у табір.", "The game starts in a forest, a spirit waits in the abyss, and there is a portal to camp."],
+ ["Ліва кнопка миші завжди б’є.", "The left mouse button always attacks."]]},
+{"n":12,"t":"2026-12-24T07:16Z","l":[
+ ["Нова маленька мапа. Скрині треба відчиняти самому.", "A new minimap. Chests are now opened by hand."]]},
+{"n":11,"t":"2026-12-24T07:07Z","l":[
+ ["Один шрифт у всій грі.", "One font across the whole game."]]},
+{"n":10,"t":"2026-12-24T07:03Z","l":[
+ ["Новий початок, самоцвіти з босів, нові рухи героїв і ворогів.", "A new opening, gems from bosses, new hero and enemy animations."],
+ ["Підправлено баланс.", "Balance adjusted."]]},
+{"n":9,"t":"2026-12-23T21:57Z","g":[["Нова історія й нова назва: Descendant.", "A new story and a new name: Descendant."]],"l":[
+ ["Нова назва: Descendant. Нова історія, три великі завдання й три табори.", "A new name: Descendant. A new story, three big quests and three camps."],
+ ["Великі арени, гра працює швидше.", "Large arenas, and the game runs faster."]]},
+{"n":8,"t":"2026-12-23T21:02Z","l":[
+ ["Одне кільце на три самоцвіти.", "One ring for three gems."],
+ ["Свій пролог у кожного героя, біг, нова мапа й стрілка до завдання.", "A prologue for each hero, running, a new map and a quest arrow."]]},
+{"n":7,"t":"2026-12-23T20:49Z","l":[
+ ["Святилище культу, кільця Відчаю й таємниця брам.", "The cult sanctuary, Rings of Despair and the secret of the gates."]]},
+{"n":6,"t":"2026-12-23T20:39Z","l":[
+ ["Зілля п’ються клавішами 1 і 2.", "Potions are on keys 1 and 2."]]},
+{"n":5,"t":"2026-12-23T20:36Z","l":[
+ ["Нові боси, завдання й більший табір.", "New bosses, quests and a bigger camp."],
+ ["Зброя з гніздами під самоцвіти.", "Weapons with sockets for gems."]]},
+{"n":4,"t":"2026-12-23T20:00Z","g":[["Відчай, древа вмінь і відкриті локації.", "Despair, skill trees and open areas."]],"l":[
+ ["З’явився Відчай і нові древа вмінь.", "Despair and new skill trees."],
+ ["Відкриті локації, мапа з телепортами, розмови з людьми.", "Open areas, a map with teleports, talks with people."]]},
+{"n":3,"t":"2026-12-23T19:26Z","g":[["Музика, голоси й англійська мова.", "Music, voices and English."]],"l":[
+ ["Музика й голоси, перекид, розмови з босами.", "Music and voices, a dodge roll, talks with bosses."],
+ ["Пролог, пароль для акаунта, англійська мова.", "A prologue, account passwords, English language."]]},
+{"n":2,"t":"2026-12-23T18:49Z","g":[["Гра переїхала в браузер.", "The game moved to the browser."]],"l":[
+ ["Гра тепер просто в браузері, нічого не треба встановлювати.", "The game now runs right in the browser, nothing to install."],
+ ["Новий бій і акаунти.", "New combat and accounts."]]},
+{"n":1,"t":"2026-12-23T18:08Z","g":[["Перша версія гри, тоді ще Bloodgem.", "The first version of the game, back then Bloodgem."]],"l":[
+ ["Перша версія гри: Bloodgem для Windows.", "The first version of the game: Bloodgem for Windows."]]}
+];
