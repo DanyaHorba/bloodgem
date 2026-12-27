@@ -16,6 +16,7 @@ a5Load(()=>{${q.get('ar')&&q.get('ar')<6?(q.get('ar')<3?'newArea':'a2New'):'a3Ne
  (async()=>{while(!W.GO)await zz(200);await zz(1500);if(z<0)E("later(1,()=>{if(boss){boss.hp=1;S.p.god=1}})");
   let last='',mx=[0,0,0,0],n=0,sum=0,p=performance.now();const fr=t=>{const k=Math.max(0,E('FZ()'));if(W.document.hasFocus||1){const v=t-p;p=t;if(v<900){mx[k]=Math.max(mx[k],v);n++;sum+=v}}requestAnimationFrame(fr)};requestAnimationFrame(fr);const t0=performance.now();
   while(performance.now()-t0<24e4){await zz(60);const m=E('mode');
+   if(m=='talk'&&q.get('esc')&&E('!!TK.fz')){log('Escape у розмові');W.document.body.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',bubbles:true}));await zz(300);continue}
    if(m=='talk'){if(E("$('tkb').hidden")){log('·',E("$('tkn').textContent+': '+tr(TK.l[TK.i][1])"));E("TK.t=99");await zz(120);E("if($('tkb').hidden)talkN()")}else{log('['+E("[...$('tkb').children].map(b=>b.textContent).join(' | ')")+']');E("$('tkb').children[0].click()")}continue}
    if(m=='cine'){const x=E('tr(CN.l[CN.i].x)');await zz(1800);if(E("mode=='cine'")){E('CN.t=99');await zz(150);log('картина:',W.document.getElementById('cx').textContent==x?x:'НЕ ТОЙ ТЕКСТ');W.document.getElementById('cine').click()}continue}
    if(m=='msg'){log('КІНЕЦЬ:',E("$('mt').textContent+' / '+$('mp').textContent"));break}

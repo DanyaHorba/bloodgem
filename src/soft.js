@@ -1,0 +1,9 @@
+// М'які переходи: екран гасне перед стрибком в інше місце й повільно світлішає після нього, а худ на цей час схований.
+const FD=document.createElement('div');FD.id='fd';document.body.append(FD);let fdOn=0,fdT=0,fdP=0;
+function fdOut(ms,hold){fdOn=1;clearTimeout(fdT);FD.style.transition='opacity '+ms+'ms linear';FD.style.opacity=1;if(!hold)fdT=setTimeout(()=>fdIn(400),ms+1500)}// не лишиться чорним, навіть якщо щось пішло не так
+function fdIn(ms){fdOn=0;clearTimeout(fdT);FD.style.transition='none';FD.style.opacity=1;void FD.offsetWidth;FD.style.transition='opacity '+ms+'ms ease-out';FD.style.opacity=0}
+function fdOff(){fdOn=0;clearTimeout(fdT);FD.style.transition='none';FD.style.opacity=0}
+const enSf=enter;enter=function(){const r=enSf.apply(this,arguments);if(!DEMO){fdIn(650);document.body.classList.add('pt');clearTimeout(fdP);fdP=setTimeout(()=>document.body.classList.remove('pt'),900)}return r};
+const shSf=show;show=function(m){const r=shSf.apply(this,arguments);if(fdOn&&m!='play'&&m!='pan')fdIn(500);return r};
+const slSf=slide;slide=function(){const r=slSf.apply(this,arguments);if(CN&&CN.id=='fzk')fdIn(900);return r};
+const stSf=step;step=function(dt){stSf(dt);if(DEMO||fdOn||mode!='play')return;if(JG&&JG.st>1&&JG.t>JT[3]+(JG.ice?JL_:2.3)-.36||PK&&PK.t>PE[5]-.36)fdOut(330)};

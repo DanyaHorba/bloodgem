@@ -1722,12 +1722,10 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Здолай Костоправа в кінці катакомб.|Defeat the Bonesetter at the end of the catacombs.
 Поговори з духом. Він дасть нове завдання.|Talk to the spirit. He will give you a new quest.
 Дух забере тебе до себе|The spirit will take you to him
-Забирай здобич|Take your loot
+Забирай, бо пропаде|Take it or lose it
+Тримайтесь!|Hold on!
+А дна й не видно.|I can't even see the bottom.
 Залишилося|Time left
-Здобич із боса|Boss loot
-Усе вже в сумці|All of it is in your bag
-Сумка повна, решта лежить у скрині|Your bag is full, the rest is in the stash
-Сумка й скриня повні, решту продано за золото|Bag and stash are full, the rest was sold for gold
 Знову ти...|You again...
 Забирай здобич. Дух ось-ось прийде по тебе.|Grab the loot. The spirit is about to come for you.
 Ти виконав завдання. Лісник мертвий.|You have completed the quest. The Woodsman is dead.
