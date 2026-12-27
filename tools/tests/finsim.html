@@ -23,7 +23,7 @@ a5Load(()=>{${q.get('ar')&&q.get('ar')<6?(q.get('ar')<3?'newArea':'a2New'):'a3Ne
   st.textContent='';window.R=o;document.title='ШАРИ '+o.join(', ')};
  if(q.get('menu')){(async()=>{while(!W.GO)await zz(200);E("HR.h={sor:{...S,p:{...S.p,acts:5}}};HR.last='sor';sel='sor';store=()=>true;menu()");document.title='МЕНЮ'})();return} // головне меню того, хто пройшов гру
  if(q.get('pic')){(async()=>{while(!W.GO||!E('FZIMG&&AFI'))await zz(200);E(`fzCine(()=>show('play'));CN.i=${(q.get('pic')|0)-1};slide()`);document.title='КАРТИНА';if(q.get('css'))ovCost()})();return} // одна картина стоїть на екрані
- if(q.get('talk'))setTimeout(()=>E("if(mode=='feat')show('play');fzTalk()"),3000);if(q.get('free'))return;
+ if(q.get('talk'))setTimeout(()=>E("if(mode=='feat')show('play');fzTalk()"),3000);if(q.get('css'))setTimeout(ovCost,6000);if(q.get('free'))return;
  (async()=>{while(!W.GO)await zz(200);await zz(1500);if(z<0)E("later(1,()=>{if(boss){boss.hp=1;S.p.god=1}})");
   let last='',mx=[0,0,0,0],n=0,sum=0,p=performance.now();const fr=t=>{const k=Math.max(0,E('FZ()'));if(W.document.hasFocus||1){const v=t-p;p=t;if(v<900){mx[k]=Math.max(mx[k],v);n++;sum+=v}}requestAnimationFrame(fr)};requestAnimationFrame(fr);const t0=performance.now();
   while(performance.now()-t0<24e4){await zz(60);const m=E('mode');
