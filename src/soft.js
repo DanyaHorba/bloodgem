@@ -9,5 +9,7 @@ const slSf=slide;slide=function(){const r=slSf.apply(this,arguments);if(CN&&CN.i
 const stSf=step;step=function(dt){stSf(dt);if(DEMO||fdOn||mode!='play')return;if(JG&&JG.st>1&&JG.t>JT[3]+(JG.ice?JL_:2.3)-.36||PK&&PK.t>PE[5]-.36)fdOut(330)};
 /* щойно перейшов в інше місце: друге натискання тієї ж кнопки не кидає назад */
 let NVT=-1;const nvOk=()=>self.BOT||DEMO||T>=NVT||NVT-T>2;
-{const e0=enter;enter=function(){const r=e0.apply(this,arguments);NVT=T+.8;return r};const w0=wpGo;wpGo=function(){const r=w0.apply(this,arguments);NVT=T+.8;return r};
+{const e0=enter;enter=function(){const r=e0.apply(this,arguments);NVT=T+.8;
+ // на дорозі ще небезпечно: після перезапуску напис каже, де герой і куди йти
+ if(S&&S.tw==7&&M&&M.mobs&&M.mobs.length&&banner&&/^Тут безпечно/.test(banner.b)){const q=qTrack()[0];banner={t:3.2,a:q&&q.t||placeN(),b:qText()}}if(fzOn())banner=null;return r};const w0=wpGo;wpGo=function(){const r=w0.apply(this,arguments);NVT=T+.8;return r};
  const a0=act;act=function(){if(nvOk())return a0.apply(this,arguments)};const p0=portal;portal=function(){if(nvOk())return p0.apply(this,arguments)}}

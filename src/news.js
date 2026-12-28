@@ -3,6 +3,12 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":114,"t":"2026-12-28T11:57:41Z","l":[
+ ["П'ятий акт, небо: якщо вийти з гри одразу після третьої битви ангелів, арка до боса все одно відчиниться", "Act five, the sky: the arch to the boss now opens even if you quit right after the third angel battle"],
+ ["Питання «Хто я?»: перезапуск гри посеред останніх питань більше не лишає героя в білому полі назавжди", "The \"Who am I?\" question: restarting during the final questions no longer traps the hero in the white field"],
+ ["Невисоке вікно й ноутбук: усі кнопки головного меню вміщаються на екрані", "Short windows and laptops: every main menu button now fits on the screen"],
+ ["Після перезапуску на дорозі напис каже, де ти й куди йти, а не «Тут безпечно»", "After a restart on the road the caption tells where you are and where to go instead of \"You are safe here\""],
+ ["Дар друїдів показує справжню нагороду: 2 очки вмінь", "The druids' gift shows the real reward: 2 skill points"]]},
 {"n":113,"t":"2026-12-28T11:21:11Z","l":[
  ["Портал на дорогах з другого до п'ятого акту більше не викидає героя за край світу, у темряву", "The portal no longer throws the hero off the edge of the world on the roads of acts two to five"],
  ["Портал у безодні духа більше не ламає гру в пізніх актах", "Using the portal in the spirit's abyss no longer breaks the game in the later acts"],

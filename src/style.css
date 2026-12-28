@@ -53,7 +53,7 @@ b,strong,h1,h2,h3,th{font-weight:400}img,canvas,.pan,button,#base,#pick{image-re
 .pan,button,#base,#pick{background-size:192px 192px}button{box-shadow:inset 2px 2px #8a7d62,inset -2px -2px #14100c,0 0 0 2px #000}
 .pan{width:min(462px,49vw)}.orb{background:none;box-shadow:none;padding:0;border-radius:0}.orb canvas{display:block;width:132px;height:132px}
 #mn{gap:4px}#mn button{padding:4px 5px 2px}.sk{width:52px;height:52px}#q .sk,.pot{width:39px;height:39px}.nd .sk{width:52px;height:52px}.gp{gap:8px}
-#tt{font-size:18px;line-height:1.12;max-width:340px}.pan{line-height:1.15}#chs{columns:2;font-size:18px;line-height:1.1}.it img,.slot img,.ware img,.sock img{image-rendering:pixelated}
+#tt{font-size:18px;line-height:1.12;max-width:340px}.pan{line-height:1.15}#chs{columns:2;font-size:18px;line-height:1.1}#chs div:nth-child(2){flex-wrap:wrap}#chs div:nth-child(2) b{margin-left:auto;white-space:nowrap}.it img,.slot img,.ware img,.sock img{image-rendering:pixelated}
 .at{padding:3px 0}.nd{line-height:.95}#nm i{background:#8a0c14}*{text-shadow:none!important}#ob,#log,#top,#bn,#menu,.orb span{text-shadow:2px 2px #000!important}kbd,.pot b,em{text-shadow:1px 1px #000,-1px 1px #000,1px -1px #000,-1px -1px #000!important}
 #menu{padding-bottom:3vh}#menu p{line-height:1.1}@media(max-width:1000px){#mn button{font-size:12px}}
 

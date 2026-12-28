@@ -152,7 +152,7 @@ const spA5=step;step=function(dt){spA5(dt);if(!P||DEMO||!S.a||mode!='play'||P.hp
  if((a.esc||a.n==15)&&!a.bd&&!a5Ph()&&Math.random()<dt*.12){shake=Math.max(shake,.35);SN.boom()}};
 const a5Ally=(x,y,i)=>{if(al.filter(a=>a.k=='ang').length>5)return;for(let q=0;q<12&&sol(x,y);q++){x=P.x+rnd(-2,2);y=P.y+rnd(-2,2)}al.push({id:'ang'+(i==null?'':i)+Math.random(),k:'ang',x,y,hp:sf.life*3,mx:sf.life*3,m:.8,d:{},st:'chase',mv:0,fr:0,sd:rnd(0,9),dir:2,v:5,r:.42,cd:rnd(0,.6),t:0,hit:0,gh:.72});ring(x,y,1.8,'#ffe8b0',.5);puff(x,y,'#fff4dc',14,2.4,50)};
 const a5Rise=(x,y,k)=>{if(sol(x,y)||sol(x+.3,y+.3)||sol(x-.3,y-.3))return;const m=mkMob({k:k||pick(AREA[S.a.n].m)[0],el:0,x,y,lv:lvA(S.a.n)+1,pk:-5,id:null});m.st='chase';m.cd=.8;m.sum=1;es.push(m);puff(x,y,'#ff4a40',12,2.4,14);ring(x,y,1.3,'#ff5a50',.5);return m};
-const enA5=enter;enter=function(){A5G=A5Z=A5K=null;A5B={};A5D=[];const r=enA5.apply(this,arguments);if(A5()&&P){if(S.a.n==15&&(S.tw==0||S.tw==2))for(let i=0;i<3;i++)if(S.a.bn[i])a5Ally(P.x+rnd(-2,2),P.y+rnd(-2,2),i);if(S.a.n==15&&S.tw==2&&!S.a.bd)M.obj.push({k:'npc',n:'tin',x:P.x-1.6,y:P.y+1,tmp:1,fw:1})}return r};
+const enA5=enter;enter=function(){A5G=A5Z=A5K=null;A5B={};A5D=[];if(A5()&&S.a.n==15&&S.a.st==1&&a5Dn())S.a.st=2;const r=enA5.apply(this,arguments);if(A5()&&P){if(S.a.n==15&&(S.tw==0||S.tw==2))for(let i=0;i<3;i++)if(S.a.bn[i])a5Ally(P.x+rnd(-2,2),P.y+rnd(-2,2),i);if(S.a.n==15&&S.tw==2&&!S.a.bd)M.obj.push({k:'npc',n:'tin',x:P.x-1.6,y:P.y+1,tmp:1,fw:1})}return r};
 let A5D=[];
 /* --- тронна зала: сувій, крик, утеча --- */
 function a5Aren(dt){const e=boss,t=M.obj.find(o=>o.k=='npc'&&o.fw);

@@ -2820,6 +2820,8 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Акт IV. Третя локація|Act IV. Third area
 Голодні ями|Hungry pits
 Жива печатка|Living seal
+Дар друїдів|Gift of the druids
+Щойно ж тут був шинок...|There was a tavern here just now...
 Дар каравану|Gift of the caravan
 Тож ходімо.|Then let us go.
 Далі буде|To be continued
