@@ -16,7 +16,7 @@ im=Image.open(D/'nul.png').convert('RGBA');ic=[]
 for box in((114,58,166,110),(112,56,168,112)):
     b=io.BytesIO();im.crop(box).resize((box[2]-box[0])*2 if 0 else (208 if box[0]==114 else 224,)*2,0).save(b,'PNG',optimize=True);ic.append('data:image/png;base64,'+base64.b64encode(b.getvalue()).decode())
 css='<style>'+rd('veil.css')+rd('jump.css')+'</style>'
-js='<script>const VNI='+repr(ic)+';\n'+esc(rd('veil.js'))+'</script>\n<script>'+esc(rd('jump.js'))+'</script>'
+js='<script>const VNI='+repr(ic)+';\n'+esc(rd('stab.js')+rd('veil.js'))+'</script>\n<script>'+esc(rd('jump.js'))+'</script>'
 i=h.index('</head><body>\n<canvas id="c"');h=h[:i]+css+h[i:]
 i=h.rindex('</body>');h=h[:i]+js+'\n'+h[i:]
 (R/'playtest.html').write_text(h,encoding='utf-8');print('playtest.html',len(h))
