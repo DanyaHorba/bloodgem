@@ -20,3 +20,8 @@ body.vl #mm,body.vl #ob,body.vl #am{visibility:hidden}
 .tc #vpl{left:50%;top:auto;bottom:84px;transform:translateX(-50%);padding:6px 12px 6px 6px}.tc #vpl img{width:40px;height:46px}.tc #vpl b{font-size:20px}.tc #vpl small{font-size:15px}
 
 body.vnd #talk canvas,body.vnd #talk img{filter:brightness(.42) contrast(1.25) saturate(.25)}
+
+#vru{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:20;max-width:min(860px,72vw);padding:6px 16px;background:#08080cd8;box-shadow:0 0 0 2px #000,0 0 0 3px #4a4a5a;color:#e8ecff;font-size:20px;line-height:1.2;text-align:center;pointer-events:none}#vru.w{color:#ffb0a0}body:not(.vl) #vru{display:none}
+.tc #vru{bottom:auto;top:44px;font-size:15px;max-width:56vw;padding:3px 10px}
+body.vcn #hudw,body.vcn #ltm{opacity:0;pointer-events:none}
+body.vcn #tcw,body.vcn #tcf{opacity:0;pointer-events:none}
