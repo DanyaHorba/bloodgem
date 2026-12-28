@@ -4,7 +4,7 @@ const CIM={},cnAsk={},cnPic=(p,m)=>{const o={};let n=0;for(const k in m){if(k=='
 const cnLoad=p=>{if(CIM[p]||cnAsk[p])return;cnAsk[p]=1;const s=document.createElement('script');s.src='boss/c_'+p+'.js?r='+CNR;s.onerror=()=>{s.remove();setTimeout(()=>cnAsk[p]=0,3000)};document.head.append(s)};
 const CNR=3;// після перемальовування збільшити, щоб браузер не взяв старі картини
 const CPK={intro:'intro'};// у якому файлі лежать картини показу
-const CNP=['intro','a1','a2','a3'];// які файли вже намальовано
+const CNP=['intro','a1','a2','a3','a4'];// які файли вже намальовано
 for(const[p,l]of Object.entries({a1:'a0 d0 a1 d1 a2 end',a2:'a3 a4 a5 a2end',a3:'a6 a6c a6t a6b a7 a8 a3f a3end',a4:'a9 a9b a10 a11 a4f a4end',fz:'fzk'}))if(CNP.includes(p))for(const i of l.split(' '))CPK[i]=p;
 // картин у пам'яті лишається стільки, скільки треба зараз: чужий акт забуваємо
 const cnKeep=p=>{for(const q in CIM)if(q!=p){delete CIM[q];cnAsk[q]=0}};
@@ -17,7 +17,7 @@ function cnLay(x,W,H,i,c,p,a,l){if(!i||!i.width||a<=.004)return;const b=Math.max
 // рух: стовпчик із n кадрів прямокутника [x,y,ш,в] картини; дробовий номер кадру плавно перетікає в наступний
 function cnAn(x,W,H,i,n,k,R,c,p,a,l,loop){if(!i||!i.width||a<=.004)return;const b=Math.max(W/640,H/360),z=b*(1+(c[2]-1)*p),ox=clamp(W/2-(320+(c[0]-320)*p)*z,W-640*z,0),oy=clamp(H*cnMd(W,H,c)-(180+(c[1]-180)*p)*z,H-360*z,0),h=i.height/n;k=loop?(k%n+n)%n:clamp(k,0,n-1);const f=GF.l>1?0:k-(k|0),q=(m,A)=>{if(A<=.004)return;x.globalAlpha=Math.min(1,A);x.drawImage(i,0,m*h,i.width,h,ox+R[0]*z,oy+R[1]*z,R[2]*z,R[3]*z)};if(GF.l>1)k=Math.round(k)%n;if(l)x.globalCompositeOperation='lighter';q(k|0,l?a*(1-f):a);if(f>0)q(((k|0)+1)%n,a*f);x.globalCompositeOperation='source-over';x.globalAlpha=1}
 const cnSt=(u,T)=>{let i=0;while(i<T.length-1&&u>=T[i+1][0])i++;if(i==T.length-1)return T[i][1];const[a,b]=T[i],[c,d]=T[i+1];return u<a?b:mix(b,d,(u-a)/(c-a))};// ламана: час, кадр
-const cnCam=(u,d,A,B)=>{const k=calm?1:uE(u,-.6,d+.6);return[mix(A[0],B[0],k),mix(A[1],B[1],k),mix(A[2],B[2],k)]};
+const cnCam=(u,d,A,B)=>{const k=calm?1:uE(u,-.6,d+.6);return[mix(A[0],B[0],k),mix(A[1],B[1],k),mix(A[2],B[2],k),A[3]]};
 // туман: безшовна смуга, що повільно пливе
 function cnFog(x,W,H,I,t,y,h,v,a,c){if(GF.l>1||!I||!I.width||a<=0)return;const k='f'+c;let f=CNN[k];if(!f){f=CNN[k]=cnv(I.width,I.height);const q=f.getContext('2d');q.drawImage(I,0,0);q.globalCompositeOperation='source-in';q.fillStyle=c;q.fillRect(0,0,f.width,f.height)}const w=h*f.width/f.height,o=((t*v)%w+w)%w;x.globalAlpha=a;for(let X=-o;X<W;X+=w)x.drawImage(f,X,y,w+1,h);x.globalAlpha=1}
 // порошинки, іскри, грудки: [скільки, колір, колір, вгору, вбік, розмір]
@@ -143,7 +143,7 @@ const cnSd=n=>[n,'#c86848','#ffb090',.02,.55,1,-.2,.9,.25,1];// пісок за 
 const CNA4={
  D0:{b:'d0',a:[['d0a',0,5,(u,t)=>cnPP(t*1.3,5),[365,15,197,180]]],n:[['d0f',1.55]],A:[296,196,1.05],B:[348,176,1.16],f:[[.46,.26,40,.22,'#a03828'],[.60,.30,70,.18,'#c05038']],p:[cnSd(60)]},
  // око розплющується, на другій репліці світло вже повне: стій у тіні каменя
- D1:{b:'d1',A:[306,176,1.03],B:[300,190,1.16],p:[cnSd(46)],h:[362,304,1.0,6,'rgba(20,4,6,.62)'],f:[.56,.30,50,.16,'#c05038'],
+ D1:{b:'d1',A:[306,176,1.03,.62],B:[300,190,1.16],p:[cnSd(46)],h:[362,304,1.0,6,'rgba(20,4,6,.62)'],f:[.56,.30,50,.16,'#c05038'],
   m:['de',(u,t,n)=>n?1:uE(u,2.2,3.8)],a:[['d1a',0,6,(u,t,n)=>n?5:cnSt(u,[[1.4,0],[1.9,1],[2.3,.5],[3.6,5]]),[90,0,260,212]]]},
  D2:{b:'d2',l:[['d2l',1]],a:[['d2a','d2al',6,5.5,[200,190,245,95],1]],A:[320,182,1.02],B:[322,212,1.30],f:[.56,.28,16,.16,'#702018'],p:[cnEm(24,.14)]},
  D3:{b:'d3',l:[['d3l',(u,t)=>(1-.72*uE(u,1,7))*cnFl(t*.5,2)]],a:[['d3a','d3al',6,3,[95,80,165,125],1]],A:[398,196,1.16],B:[300,182,1.04],f:[.50,.32,18,.20,'#703028'],p:[cnSd(26)]},
