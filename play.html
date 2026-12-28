@@ -11829,7 +11829,7 @@ const mk=(id,t,h)=>{const e=document.createElement(t||'div');e.id=id;e.innerHTML
 const W=mk('tcw','div','<div id="tcs"><i></i></div><button id="tcg" hidden></button><button id="tcr" aria-label="Перекат"><canvas width="22" height="22"></canvas><u><s></s><s></s><s></s></u></button>');B.append(W);
 // чобіт на кнопці перекату: той самий, що на планці перекатів
 {const x=$('tcr').firstChild.getContext('2d'),A=['.####....','.####....','.####....','.####....','.####....','.#####...','.#######.','.########','.########','.###.####'];A.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!='#')return;const l=r[i-1]!='#',u=(A[j-1]||'')[i]!='#';x.fillStyle=j==9?'#34221a':l||u?'#d8a468':'#9a6a3e';x.fillRect(i*2+3,j*2+1,2,2)}));x.fillStyle='#b8a888';for(const[a,b,w]of[[0,5,3],[0,11,2],[0,17,3]])x.fillRect(a,b,w,1)}
-const bT=mk('bT','button','Портал');$('mn').append(bT);bT.onclick=()=>{panels(null,null);portal()};
+const bT=mk('bT','button','Портал');$('mn').append(bT);bT.onclick=()=>{if(performance.now()<(TC.pl||0))return;panels(null,null);portal();TC.pl=performance.now()+900};
 // одна кнопка «Закрити» на всі вікна, у куті, де в бою мапа
 const cl=mk('tcx','button','Закрити');cl.onclick=()=>{SN.ui();panels(null,null)};B.append(cl);
 const rot=mk('tcrot','div','<div><canvas width="64" height="64"></canvas><b>Поверни телефон боком</b></div>');rot.hidden=true;B.append(rot);
@@ -11891,9 +11891,10 @@ function poke(x,y){for(const[a,b]of[[0,0],[0,-14],[0,14],[-14,0],[14,0],[-20,-20
 // Кнопки не чекають на click браузера: його немає, коли на склі вже лежить інший палець (стік), а Safari не шле його й тоді, коли палець ледь здригнувся.
 // Кнопки екрана бою спрацьовують від відпускання пальця одразу, решта кнопок за мить, якщо браузер сам не впорався. Зайвий click після цього гаситься.
 const HB='#mn button,#tcx,#mm,#obq,#gfo button,#adm,#tcf',near_=(x,y)=>{let r=null,d=15;if(y<80)for(const b of $('mn').children){const q=b.getBoundingClientRect();if(!q.width)continue;const l=Math.hypot(Math.max(q.left-x,0,x-q.right),Math.max(q.top-y,0,y-q.bottom));if(l<d){d=l;r=b}}return r};
-function hit(q){if(!q.el.isConnected||q.el.disabled||!q.el.getClientRects().length)return;TC.sk={t:performance.now()+450,x:q.x,y:q.y};q.el.click()}
-addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest)return;const k=TC.sk;if(k&&performance.now()<k.t&&Math.hypot(e.clientX-k.x,e.clientY-k.y)<40){e.stopImmediatePropagation();e.preventDefault();return}TC.nc=e.target.closest('button');TC.nt=performance.now()},true);
-addEventListener('pointerdown',e=>{const t=e.target;TC.pt=e.pointerType;if(!t.closest)return;if(!$('tt').hidden&&!t.closest('#tt')&&!t.closest('#pick')){TC.old=TC.el;tipOff()}else TC.old=null;
+// Табір на телефоні будується й пів секунди, тож click браузера може прийти аж після переходу: гасимо його за дотиком, а не лише за часом (live, до наступного дотику)
+function hit(q){if(!q.el.isConnected||q.el.disabled||!q.el.getClientRects().length)return;const k=TC.sk={live:1,t:0,x:q.x,y:q.y};q.el.click();k.t=performance.now()+450}
+addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest)return;const k=TC.sk;if(k&&(k.live&&e.detail||performance.now()<k.t&&Math.hypot(e.clientX-k.x,e.clientY-k.y)<40)){e.stopImmediatePropagation();e.preventDefault();return}TC.nc=e.target.closest('button');TC.nt=performance.now()},true);
+addEventListener('pointerdown',e=>{const t=e.target;TC.pt=e.pointerType;if(TC.sk)TC.sk.live=0;if(!t.closest)return;if(!$('tt').hidden&&!t.closest('#tt')&&!t.closest('#pick')){TC.old=TC.el;tipOff()}else TC.old=null;
  // перший палець на склі: усе, що лишилося від загублених дотиків, прибрати
  if(e.pointerType=='touch'&&e.isPrimary){TC.pin.clear();for(const q of TC.pr.values())q.el.classList.remove('dn');TC.pr.clear();TC.pz=null;if(TC.bt.size||TC.st)rel()}
  if(e.pointerType=='touch')TC.pin.set(e.pointerId,[e.clientX,e.clientY]);
@@ -12412,6 +12413,8 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":112,"t":"2026-12-28T11:03:19Z","l":[
+ ["Телефон: портал більше не кидає туди й одразу назад.", "Phone: the portal no longer throws you there and straight back."]]},
 {"n":111,"t":"2026-12-28T09:51:22Z","l":[]},
 {"n":110,"t":"2026-12-28T09:49:20Z","l":[]},
 {"n":109,"t":"2026-12-28T09:47:52Z","l":[
