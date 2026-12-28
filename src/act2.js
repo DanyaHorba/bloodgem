@@ -215,7 +215,7 @@ function a2Go(n){a2Load(()=>{a2New(n);if(self.BOT){S.tw=0;const s=genArea(n,S.a.
 const a2Can=h=>!!(h&&h.p&&h.p.acts>=1);
 setInterval(()=>{if(mode=='sel'?a2Can(HR.h[sel]):S&&S.a&&S.a.n>0&&S.a.n<6)a2Load()},900);
 /* --- решта: портал, смерть, музика, розкадровка --- */
-const ptA2=portal;portal=function(){if(!A2())return ptA2();if(mode!='play'||P.hp<=0||P.leap||P.chg)return;if(S.tw==2||boss){need1('З арени є лише один вихід');return}const d=Math.hypot(P.x-M.cx,P.y-M.cy);if(d<10){if(S.a.ret){const[x,y]=S.a.ret;S.a.ret=null;wpGo(x,y)}else need1('Ти вже в таборі');return}if(A2G){need1('Не кидай вогонь');return}S.a.ret=[P.x,P.y];wpGo(M.cx+.5,M.cy+2);note('Натисни T ще раз, щоб повернутися туди, де був.')};
+const ptA2=portal;portal=function(){if(!A2())return ptA2();if(mode!='play'||P.hp<=0||P.leap||P.chg)return;if(!(M.cx>0)){need1(S.tw==7?'Спершу знайди вхід':'Портал відкриє лише дух');return}if(S.tw==2||boss){need1('З арени є лише один вихід');return}const d=Math.hypot(P.x-M.cx,P.y-M.cy);if(d<10){if(S.a.ret){const[x,y]=S.a.ret;S.a.ret=null;wpGo(x,y)}else need1('Ти вже в таборі');return}if(A2G){need1('Не кидай вогонь');return}S.a.ret=[P.x,P.y];wpGo(M.cx+.5,M.cy+2);note('Натисни T ще раз, щоб повернутися туди, де був.')};
 const ddA2=died;died=function(){if(A2()&&S.tw==2){S.tw=0;const o=genArea(S.a.n,S.a.seed).obj.find(o=>o.k=='a2g');S.a.rs=[o.x,o.y+4]}return ddA2()};
 const mwA2=mWant;mWant=function(){if(!A2()||!P||['menu','sel','pc'].includes(mode))return mwA2();if(mode=='cine')return S.a.pu==2&&S.a.n==5?'doom':'ice'+A2I();return S.tw==2&&boss?'boss2':'ice'+A2I()};
 const trkA=(k,o)=>{TRK[k]=o;o.ml=o.mel.split('|').map(b=>b.trim().split(/\s+/).map(v=>v=='.'?0:+v));o.al=o.ar?o.ar.split(' ').map(v=>v=='.'?-1:+v):[]};

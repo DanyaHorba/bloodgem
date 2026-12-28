@@ -3,6 +3,10 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":113,"t":"2026-12-28T11:21:11Z","l":[
+ ["Портал на дорогах з другого до п'ятого акту більше не викидає героя за край світу, у темряву", "The portal no longer throws the hero off the edge of the world on the roads of acts two to five"],
+ ["Портал у безодні духа більше не ламає гру в пізніх актах", "Using the portal in the spirit's abyss no longer breaks the game in the later acts"],
+ ["Випадкове друге натискання одразу після переходу не кидає героя назад", "An accidental second press right after travelling no longer sends the hero back"]]},
 {"n":112,"t":"2026-12-28T11:03:19Z","l":[
  ["Телефон: портал більше не кидає туди й одразу назад.", "Phone: the portal no longer throws you there and straight back."]]},
 {"n":111,"t":"2026-12-28T09:51:22Z","l":[]},
