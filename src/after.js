@@ -42,7 +42,7 @@ SCN.k6={draw(x,W,H,u){x.fillStyle='#000';x.fillRect(0,0,W,H);iceLogo(u);if(calm)
 const ICC=document.createElement('canvas');ICC.id='ice';ICC.hidden=true;ICC.setAttribute('role','img');ICC.setAttribute('aria-label','Vesperith II');document.body.append(ICC);
 let ICE=null;const ICT=1.9,ICB=4.7,ICZ=2,ICP=110;// холод рушає, крижане полум'я ламається, клітинка вогню, місце внизу для уламків
 const ICF=[[34,6,4],[84,12,5],[146,28,6],[204,62,10],[240,116,22],[252,176,58],[255,226,140]],ICI=[[10,20,38],[26,46,74],[52,84,118],[94,132,164],[152,184,206],[214,230,240]];
-function iceMake(){const I=TLI;if(!I)return;const W=I.W,H=I.H,k=devicePixelRatio||1,z=Math.max(1,Math.floor(Math.min(innerWidth*.93*k/W,innerHeight*.86*k/H)))/k;ICC.width=W;ICC.height=H+ICP;ICC.style.width=W*z+'px';ICC.style.height=(H+ICP)*z+'px';ICC.style.marginTop=ICP*z*.5+'px';
+function iceMake(){const I=TLI;if(!I)return;const W=I.W,H=I.H,k=devicePixelRatio||1,z0=Math.min(innerWidth*.93*k/W,innerHeight*.86*k/H),z=Math.max(1,z0<2.9?Math.floor(z0*2)/2:Math.floor(z0))/k;ICC.width=W;ICC.height=H+ICP;ICC.style.width=W*z+'px';ICC.style.height=(H+ICP)*z+'px';ICC.style.marginTop=ICP*z*.5+'px';
  const n=W/ICZ|0,m=H/ICZ|0,T=new Float32Array(W*H),CT=new Float32Array(n*m),src=[],g=ICC.getContext('2d');for(let p=0;p<W*H;p++)T[p]=ICT+I.t[p*4]/255*2.4;
  const A=(i,j)=>j<m&&I.h[(j*ICZ*W+i*ICZ)*4+3]>0;for(let j=0;j<m;j++)for(let i=0;i<n;i++){CT[j*n+i]=ICT+I.t[((j*ICZ+1)*W+i*ICZ)*4+2]/255*2.4;if(A(i,j)&&!A(i,j+1)&&(j>62||hash(i,j)<.6))src.push([i,j,j>62?1:.72])}
  const fc=document.createElement('canvas');fc.width=W;fc.height=H;ICE={g,W,H,n,m,T,CT,src,ht:new Float32Array(n*m),sm:new Float32Array(n*m),im:g.createImageData(W,H),mk:Uint8Array.from({length:W*H},(_,p)=>I.h[p*4+3]||I.c[p*4+3]||I.t[p*4+1]?1:0),ms:0,fc,fg:fc.getContext('2d'),t:0,u:0,ch:null,em:[],dr:[]}}
@@ -72,7 +72,7 @@ function iceLogo(u){if(!ICE)iceMake();const o=ICE;if(!o)return;if(ICC.hidden)ICC
   // мить перед зламом: лишаємо окремо полум'я, без літер
   if(v>4.3&&!o.ch&&!calm){const f=o.fg.getImageData(0,0,W,H),a=f.data;for(let p=3;p<a.length;p+=4)if(cold[p])a[p]=0;const k=o.fc;o.fc=document.createElement('canvas');o.fc.width=W;o.fc.height=H;o.fg=o.fc.getContext('2d');o.fg.putImageData(f,0,0);o.ch=iceBreak(o);o.fc=k;o.fg=k.getContext('2d')}}
  g.clearRect(0,0,W,H+ICP);g.imageSmoothingEnabled=false;
- if(fall&&o.ch)for(const c of o.ch){const e=v-ICB-c.s;g.save();if(e<=0)g.drawImage(c.e,Math.round(c.x-c.e.width/2),Math.round(c.y-c.e.height/2));else{g.translate(Math.round(c.x+c.v*e),Math.round(c.y+c.z*e+330*e*e));g.rotate(c.w*e);g.globalAlpha=clamp(3.1-e*2.6,0,1);g.drawImage(c.e,-c.e.width/2|0,-c.e.height/2|0)}g.restore()}
+ if(fall&&o.ch)for(const c of o.ch){const e=v-ICB-c.s;g.save();if(e<=0)g.drawImage(c.e,Math.round(c.x-c.e.width/2),Math.round(c.y-c.e.height/2));else{const y=c.y+c.z*e+330*e*e;g.translate(Math.round(c.x+c.v*e),Math.round(y));g.rotate(c.w*e);g.globalAlpha=clamp((H+ICP-14-y)/70,0,1);g.drawImage(c.e,-c.e.width/2|0,-c.e.height/2|0)}g.restore()}
  g.drawImage(o.fc,0,0);o.ms+=(performance.now()-now-o.ms)*.2;if(calm)return;
  // друзки й сніговий пил від зламу
  if(fall&&o.ch){g.fillStyle='#c8dcea';for(let i=0;i<(GF.l>1?30:120);i++){const c=o.ch[i%Math.max(1,o.ch.length)];if(!c)break;const e=v-ICB-c.s;if(e<0||e>1.1)continue;g.globalAlpha=(1-e/1.1)*(.4+.6*hash(i,121));const s=hash(i,122)>.8?2:1;g.fillRect(c.x+(hash(i,123)-.5)*(20+e*110)|0,c.y+(hash(i,124)-.6)*(16+e*60)+190*e*e*hash(i,125)|0,s,s)}g.globalAlpha=1}
