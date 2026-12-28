@@ -4,59 +4,47 @@
 <link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:Mire;src:url(img/title.woff2) format("woff2");font-display:swap}@font-face{font-family:RuneT;src:url(img/text.woff2) format("woff2");font-display:swap}@font-face{font-family:Rune;src:url(img/rune.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html{background:#02050b}body{margin:0;color:#dcecf8;font:20px/1.5 RuneT,Georgia,serif;overflow-x:clip}a{color:inherit}:focus-visible{outline:3px solid #a8dcff;outline-offset:3px}
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html{background:#04070c}body{margin:0;color:#d3dde6;font:20px/1.5 RuneT,Georgia,serif;overflow-x:clip}a{color:inherit}:focus-visible{outline:3px solid #a8dcff;outline-offset:3px}
 main{position:relative;min-height:max(100svh,600px);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
-#fl{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-nav{position:relative;z-index:3;align-self:stretch;display:flex;align-items:center;gap:24px;padding:14px max(3vw,16px) 0}nav a{color:#c4d6e6;text-decoration:none;padding:6px 2px;border-bottom:2px solid #0000;white-space:nowrap}nav a:hover{color:#fff}nav a[aria-current]{color:#d4efff;border-color:#4c9ce0}#lg{margin-left:auto;font:inherit;font-size:17px;color:#fff;background:#02050bcc;border:1px solid #4c7ca8;padding:5px 14px;cursor:pointer}#lg:hover{background:#0c2440}
-h1{position:relative;z-index:2;align-self:stretch;display:flex;justify-content:center;margin:clamp(6px,4.5svh,60px) 0 -5svh;line-height:0}h1 canvas{flex:none;pointer-events:none}
-#tx{position:relative;z-index:2;margin:auto 0 0;padding:20px 20px clamp(36px,6svh,80px);text-shadow:0 2px 0 #02050b,0 0 12px #02050b,0 0 26px #02050b}
-#tx .big{margin:0;font:400 clamp(34px,4.6vw,72px)/1.08 Rune,serif;color:#e6f6ff;text-wrap:balance}#tx p{margin:16px auto 0;max-width:46ch;font-size:clamp(20px,1.7vw,26px);text-wrap:balance}
-.btn{display:inline-block;margin-top:clamp(22px,3.4svh,38px);padding:14px 38px 16px;font:400 28px/1.1 Rune,serif;text-decoration:none;color:#eaf7ff;text-shadow:0 2px 0 #061428;background:linear-gradient(#356c98,#17406a 55%,#0c2442);box-shadow:inset 0 2px #a8dcff66,inset 0 -3px #061428,0 0 0 2px #02050b,0 0 0 4px #5c86a8,0 0 0 6px #02050b;transition:filter .2s,transform .2s}.btn:hover{filter:brightness(1.25);transform:translateY(-2px)}
-@media(prefers-reduced-motion:no-preference){#tx>*{animation:fr 1.2s 2.4s both}#tx>:nth-child(2){animation-delay:2.8s}#tx>:nth-child(3){animation-delay:3.2s}@keyframes fr{from{opacity:0;transform:translateY(14px)}}}
-@media(max-width:560px){nav{gap:12px;font-size:16px}#lg{font-size:15px;padding:4px 9px}h1{margin-top:13svh}}
+#fl{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}main:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#04070c00,#04070ccc 70%);pointer-events:none}
+nav{position:relative;z-index:3;align-self:stretch;display:flex;align-items:center;gap:24px;padding:14px max(3vw,16px) 0;text-shadow:0 2px 0 #04070c,0 0 10px #04070c}nav a{color:#b9c6d2;text-decoration:none;padding:6px 2px;border-bottom:2px solid #0000;white-space:nowrap}nav a:hover{color:#fff}nav a[aria-current]{color:#e2edf6;border-color:#7f9bb8}#lg{margin-left:auto;font:inherit;font-size:17px;color:#e2edf6;background:#070c13d9;border:1px solid #5a6f84;padding:5px 14px;cursor:pointer}#lg:hover{background:#1a2735}
+h1{position:relative;z-index:2;align-self:stretch;display:flex;justify-content:center;margin:clamp(0px,1.5svh,30px) 0 0;line-height:0}h1 canvas{flex:none;image-rendering:pixelated;cursor:pointer}h1.no{font:400 clamp(44px,10vw,130px)/1.2 Mire,serif;color:#c3d4e2}
+#tx{position:relative;z-index:3;margin:auto 0 0;padding:10px 20px clamp(14px,3svh,44px);text-shadow:0 2px 0 #04070c,0 0 10px #04070c,0 0 22px #04070c}
+#tx .big{margin:0;font:400 clamp(34px,4.4vw,68px)/1.08 Rune,serif;color:#e8eff5;text-wrap:balance}#tx p{margin:14px auto 0;max-width:46ch;font-size:clamp(20px,1.7vw,26px);color:#d3dde6;text-wrap:balance}
+.btn{display:block;width:min(400px,92vw);aspect-ratio:200/56;margin:clamp(10px,2svh,24px) auto 0;padding:min(31px,7.1vw) 0 0;font:400 min(28px,6.6vw)/1.1 Rune,serif;text-decoration:none;color:#e8f1f8;text-shadow:0 2px 0 #04070c;background:url(img/v2/btn.webp) 0 0/100% 100%;image-rendering:pixelated;transition:filter .2s}.btn:hover{filter:brightness(1.35)}.btn:active{filter:brightness(.85)}
+@media(prefers-reduced-motion:no-preference){#tx>*{animation:fr .9s 2.5s both}#tx>:nth-child(2){animation-delay:2.8s}#tx>:nth-child(3){animation-delay:3.1s}@keyframes fr{from{opacity:0}}}
+@media(max-width:700px){nav{gap:12px;font-size:16px}#lg{font-size:15px;padding:4px 9px}h1{margin-top:9svh}}
 </style></head><body>
 <main><canvas id="fl" aria-hidden="true"></canvas>
 <nav><a href="index.html">Гра</a><a href="history.html">Історія</a><a href="vesperith2.html" aria-current="page">Vesperith II</a><button id="lg" type="button">English</button></nav>
 <h1 aria-label="Vesperith II"><canvas id="ice"></canvas></h1>
 <div id="tx"><p class="big">Вийде приблизно у 2027 році</p><p>Це друга частина Vesperith. Графіка в ній буде оновлена.</p><a class="btn" href="play.html">Грати в першу частину</a></div>
 </main>
-<script src="ice.js?2"></script><script>{
+<script src="ice.js?3"></script><script>{
 const E=new Map(`Гра|Game
 Історія|History
 Вийде приблизно у 2027 році|Coming around 2027
 Це друга частина Vesperith. Графіка в ній буде оновлена.|This is the second Vesperith. Its graphics will be updated.
 Грати в першу частину|Play the first one`.split('\n').map(l=>l.split('|'))),B=document.getElementById('lg'),N=[],w=document.createTreeWalker(document.body,4);let n,en=false;while(n=w.nextNode()){const t=n.data.trim();if(E.has(t))N.push([n,t,E.get(t)])}
 const set=v=>{en=v;for(const[n,a,b]of N)n.data=v?b:a;document.documentElement.lang=v?'en':'uk';B.textContent=v?'Українська':'English';try{localStorage.setItem('bg_lang',JSON.stringify(v?'en':'uk'))}catch(e){}};B.onclick=()=>set(!en);try{if(JSON.parse(localStorage.getItem('bg_lang'))=='en')set(true)}catch(e){}
-// Замерзле море до обрію: лід, тріщини, брили по краях, у кризі відбивається напис. Усе рахується тут, без картинок.
-const C=document.getElementById('fl'),g=C.getContext('2d'),IC=document.getElementById('ice'),L=iceStart(IC);let W=0,H=0,Z=4,HY=0,BG=null,RF=null,FL=[],SD=[];
-const hs=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},sm=t=>t*t*(3-2*t),ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=sm(x-i),b=sm(y-j);return(hs(i,j)*(1-a)+hs(i+1,j)*a)*(1-b)+(hs(i,j+1)*(1-a)+hs(i+1,j+1)*a)*b};
-const PL=['#02050b','#040b17','#081627','#0d233c','#143555','#205076','#35739c','#5f9fc4','#a0d0e8','#e4f6ff'].map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-const crack=(u,v)=>{let a=9,b=9;const i=Math.floor(u),j=Math.floor(v);for(let q=-1;q<2;q++)for(let p=-1;p<2;p++){const d=Math.hypot(i+p+hs(i+p,j+q)-u,j+q+hs(i+p+91,j+q)-v);if(d<a){b=a;a=d}else if(d<b)b=d}return b-a};
-function make(){const R=C.getBoundingClientRect(),ir=IC.getBoundingClientRect();Z=innerWidth<700?3:Math.max(4,Math.round(R.width/420));W=C.width=Math.ceil(R.width/Z);H=C.height=Math.ceil(R.height/Z);HY=Math.round((ir.top-R.top+ir.height*.80)/Z);
- const V=new Float32Array(W*H),cx=W/2,sp=Math.min(W*.5,190);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v;const dx=(x-cx)/sp;if(y<HY){const d=(HY-y)/H;v=.02+.27*Math.exp(-dx*dx*.9-d*d*16)+.05*Math.exp(-d*30)*ns(x*.05,3)}
-  else{const q=y-HY+1.5,z=62/q,u=(x-cx)*z/62*1.0,f=Math.min(1,q/16);v=.10+.30*Math.exp(-dx*dx*.8-q/34)+.10*(ns(u*1.3+9,z*1.6)-.5)*f+.12*(ns(u*4,z*5)-.5)*f*f;
-   // сніг лежить плямами, з-під нього видно темний лід
-   const s=ns(u*.7+40,z*.9)*.65+ns(u*2.6,z*3.1)*.35;if(s>.55)v+=Math.min(.16,(s-.55)*1.5)*(.45+.55*f);
-   const wx=u*.62+(ns(u*2,z*2)-.5)*.35,wz=z*.62+(ns(u*2+7,z*2)-.5)*.35,k=crack(wx,wz),t=.022+.10/q;if(k<t)v+=(.30*(1-k/t))*f;else if(k<t*2.4)v-=.07*f;const k2=crack(wx*3.1+5,wz*3.1);if(k2<.05)v+=.09*f*f}
-  V[y*W+x]=v}
- // пасмо торосів на обрії
- for(let x=0;x<W;x++){const h=Math.round(1+3.2*Math.pow(ns(x*.09,1),2)*2+2*Math.pow(ns(x*.37,5),3)*2.4);for(let j=0;j<h;j++)V[(HY-j)*W+x]=j==h-1?.46-.25*Math.min(1,Math.abs(x-cx)/sp*.7):.10+.05*hs(x,j)}
- // брили льоду: світла грань до напису, темна назовні
- const sh=(bx,by,h,wd,ln,sd)=>{const d=Math.sign(cx-bx),B=Math.round(by);for(let j=-3;j<h;j++){const y=B-j;if(y<0||y>=H)continue;const t=Math.max(0,j/h),x0=bx+ln*t*h,e=wd*(1-.55*t)*(.93+.14*hs(sd,j/5|0)),m=x0-d*e*(.18-.5*t)+Math.sin(sd+t*5)*e*.10;for(let x=Math.ceil(x0-e);x<=x0+e;x++){if(x<0||x>=W)continue;const a=(x-x0)/e,top=h*(.80+.20*a*(sd%2?1:-1)*Math.sign(ln||1))-2.5*hs(sd+9,x/3|0),lt=(x-m)*d>0;if(j>top)continue;if(j<ns(x*.22+sd,2)*h*.13)continue;const q=Math.abs(x-m)/e;let v=lt?.30+.30*t-.12*q:.06+.13*t+.06*q;v+=(ns(x*.10+sd*7,(j+x*(lt?.7:-.7))*.13)-.5)*(lt?.24:.12);if(Math.abs(x-m)<.6)v+=.22;if(j>top-1.6)v=lt?.88:.62;else if(lt&&Math.abs(a)>1-1.4/e)v=.60;else if(!lt&&Math.abs(a)>1-1.2/e)v=.02;if(crack(x*.05+sd*3,j*.04)<.03)v+=lt?.20:.12;const f=Math.min(1,j/(h*.32));y<H&&(V[y*W+x]=v*(.45+.55*f)+.05*(1-f))}}
-  // замет біля підніжжя
-  for(let x=Math.floor(bx-wd*1.7);x<bx+wd*1.7;x++){if(x<0||x>=W)continue;const u=(x-bx)/(wd*1.7),k=(1-u*u)*h*.13*(.6+.8*ns(x*.13,sd));if(k<1.5)continue;for(let j=0;j<k;j++){const y=B-j,f=Math.min(1,(j+.5)/k*1.5);if(y>=0&&y<H)V[y*W+x]=j>k-1.2?.46-.10*Math.abs(u):V[y*W+x]*(1-f)+f*(.22+.16*j/k+.10*(ns(x*.2,j*.5)-.5))}}};
- const S=Math.min(1.1,W/340)*Math.min(1.15,H/215),n=W<200;for(const s of[-1,1]){const X=k=>cx+s*(cx-k*S);for(const[k,by,h,w,l,d]of(s<0?[[40,.74,40,11,.35,3],[2,.80,92,21,.16,6],[56,.86,34,15,.55,9],[16,.95,74,27,.30,12],[74,1.03,30,20,.62,15]]:[[34,.77,58,14,-.10,24],[2,.82,70,18,.30,27],[62,.90,24,14,.60,30],[20,1.0,82,26,.22,33],[80,1.05,26,18,.5,36]]))sh(X(k*(n?.5:1)),H*by,h*S*(n?.95:1),w*S,-s*l,d)}
- BG=document.createElement('canvas');BG.width=W;BG.height=H;const b=BG.getContext('2d'),I=b.createImageData(W,H),d=I.data;for(let y=0,p=0;y<H;y++)for(let x=0;x<W;x++,p++){const v=Math.max(0,Math.min(.999,V[p]))*(PL.length-1),i=Math.floor(v),c=PL[Math.min(PL.length-1,i+(v-i>(BY[(y&3)*4+(x&3)]+.5)/16?1:0))];d[p*4]=c[0];d[p*4+1]=c[1];d[p*4+2]=c[2];d[p*4+3]=255}b.putImageData(I,0,0);
- RF=document.createElement('canvas');RF.width=W;RF.height=Math.max(8,Math.round(ir.height/Z*.62));
- FL=Array.from({length:Math.min(110,W*H/700|0)},(_,i)=>[hs(i,1)*W,hs(i,2)*H,.35+hs(i,3)*1.1,hs(i,4)*7]);SD=Array.from({length:26},(_,i)=>[hs(i,11)*W,Math.pow(hs(i,12),1.6),8+hs(i,13)*26,.8+hs(i,14)*1.8])}
-function draw(t,k){if(!BG)return;g.globalAlpha=1;g.drawImage(BG,0,0);
- // відбиття напису в кризі
- const r=RF.getContext('2d'),h=RF.height,iw=Math.round(IC.width/IC.height*h/.62),ih=IC.height;r.clearRect(0,0,W,h);r.save();r.scale(1,-1);r.drawImage(IC,0,0,IC.width,ih*.8,(W-iw)/2,-h,iw,h);r.restore();r.save();r.globalCompositeOperation='source-atop';r.fillStyle='rgba(58,138,214,.6)';r.fillRect(0,0,W,h);r.restore();
- for(let y=0;y<h&&HY+1+y<H;y++){g.globalAlpha=.42*Math.pow(1-y/h,1.2);const o=Math.round(Math.sin(y*.55+t*1.1)*(.4+y*.035)+(hs(y,3)-.5)*y*.05);g.drawImage(RF,0,y,W,1,o,HY+1+y,W,1)}
- // поземок і сніг
- g.fillStyle='#a0d0e8';for(const s of SD){s[0]-=s[3]*(.5+s[1])*k;if(s[0]<-s[2])s[0]=W+s[2];const y=Math.round(HY+3+s[1]*(H-HY-4)+Math.sin(t*.8+s[2])*1.5);g.globalAlpha=.10+.12*s[1];g.fillRect(Math.round(s[0]),y,Math.round(s[2]*(.4+s[1])),1);g.fillRect(Math.round(s[0]+s[2]*.2),y-1,Math.round(s[2]*(.15+s[1]*.3)),1)}
- g.fillStyle='#e4f6ff';for(const f of FL){f[0]-=f[2]*.75*k;f[1]+=f[2]*.34*k+Math.sin(t+f[3])*.08;if(f[0]<0)f[0]+=W;if(f[1]>H)f[1]-=H;g.globalAlpha=.18+f[2]*.38;g.fillRect(f[0]|0,f[1]|0,f[2]>1.2?2:1,1)}g.globalAlpha=1}
-const all=()=>{L.draw(L.calm?9:0);make();draw(1,0)};all();document.fonts.load('80px Mire','Vesperith').then(()=>{all();if(L.calm)setTimeout(()=>{L.draw(9);make();draw(1,0)},80);else{let t0=0,q=0;const f=n=>{requestAnimationFrame(f);t0=t0||n;const u=(n-t0)/1000;L.draw(u);if(n-q>62){q=n;draw(u,1)}};requestAnimationFrame(f)}});
-let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{L.draw(9);make();draw(1,0)},120)})
+// Замерзле море намальовано наперед (tools/art/cin/v2.c): 0 холодне, 1 освітлене написом, що горить; l широке, p вузьке для телефону.
+const $=i=>document.getElementById(i),C=$('fl'),g=C.getContext('2d'),RF=document.createElement('canvas'),rf=RF.getContext('2d'),IM={};let W=0,H=0,HY=0,K='l',ox=0,oy=0,sc=2;
+const pic=k=>new Promise(r=>{const i=new Image();i.onload=()=>{IM[k]=i;r(1)};i.onerror=()=>r(0);i.src='img/v2/'+k+'.webp'});
+function fit(){const R=C.getBoundingClientRect();K=R.width<R.height*.9?'p':'l';const i=IM[K+0];if(!i){pic(K+0).then(()=>{fit();draw(9)});pic(K+1);return}
+ sc=Math.max(R.width/i.width,R.height/i.height);W=C.width=Math.ceil(R.width/sc);H=C.height=Math.ceil(R.height/sc);ox=(i.width-W)/2|0;
+ // обрій лягає під літери
+ const r=ICC.getBoundingClientRect(),y=(r.top-R.top+r.height*(158/346))/sc;oy=Math.round(clamp(i.height*.507-y,0,i.height-H));HY=Math.round(i.height*.507)-oy}
+function draw(u){const i=IM[K+0],h=IM[K+1];if(!i||!W)return;g.globalAlpha=1;g.drawImage(i,-ox,-oy);
+ // заграва: гасне зліва направо, разом із полум'ям
+ const r=ICC.getBoundingClientRect(),bx=C.getBoundingClientRect().left;if(h&&u<4.2){const f=clamp(u/.7,0,1)*(.86+.09*Math.sin(u*17)*Math.sin(u*7.3)+.05*Math.sin(u*31)),n=30,w=Math.ceil(W/n);for(let k=0;k<n;k++){const q=(bx+(k+.5)*w*sc-r.left)/r.width,a=f*clamp(1-(u-2.05-clamp(q,-.1,.85)*1.35)/.6,0,1);if(a<=.01)continue;g.globalAlpha=a;const x=k*w,z=Math.min(w,W-x);if(z>0)g.drawImage(h,x+ox,oy,z,H,x,0,z,H)}}
+ // відбиток напису в кризі
+ if(TLI&&ICE){const iw=Math.round(r.width/sc),ih=Math.round(r.height/sc*(210/346)),x0=Math.round((r.left-bx)/sc),hh=Math.min(ih,H-HY);if(RF.width!=iw||RF.height!=ih){RF.width=iw;RF.height=ih}rf.clearRect(0,0,iw,ih);rf.save();rf.scale(1,-1);rf.drawImage(ICC,0,0,ICC.width,210,0,-ih,iw,ih);rf.restore();g.globalCompositeOperation='lighter';for(let y=0;y<hh;y++){g.globalAlpha=.30*Math.pow(1-y/ih,1.1);g.drawImage(RF,0,y,iw,1,x0+Math.round(Math.sin(y*.5+u*1.1)*(.3+y*.02)+(hash(y,3)-.5)*y*.05),HY+3+y,iw,1)}g.globalCompositeOperation='source-over'}
+ // завірюха налітає, тоді вщухає
+ const e=calm?1:clamp((u-3)/1.4,0,1),v=calm?0:1500*(Math.min(u,3)-1.5)+Math.max(0,u-3)*34+700*(1-Math.pow(1-e,2)),b=calm?1:.35+.65*clamp((u-1.4)/.5,0,1),n=Math.min(130,W*H/2200|0);for(let k=0;k<n;k++){const a=hash(k,101),z=.45+a*.8,X=((hash(k,102)*(W+90)+v*z)%(W+90)+W+90)%(W+90)-45,Y=((hash(k,103)*(H+30)+v*z*.13*(1-e)+u*z*(12+10*e)+Math.sin(u*1.4+k)*4)%(H+30)+H+30)%(H+30)-15,L=(1-e)*(u>1.4?1:0)*(10+16*a*a)*z,m=L>3?3:1;g.fillStyle=a>.6?'#dfeaf4':'#8ba3ba';for(let q=0;q<m;q++){g.globalAlpha=(.14+.46*a)*b*(1-q*.3);g.fillRect(X-q*L/3|0,Y-q*L*.1|0,Math.max(1,L/3)|0,e>.9&&a>.8?2:1)}}g.globalAlpha=1}
+const all=u=>{iceLogo(u);fit();draw(u)};let t0=0,q=0,ms=0;
+const ttl=new Promise(r=>{const s=document.createElement('script');s.src='boss/ttl.js?1';s.onload=()=>{const h=setInterval(()=>{if(TLI){clearInterval(h);r(1)}},30)};s.onerror=()=>r(0);document.head.append(s)});
+const N0=innerWidth<innerHeight*.9?'p':'l';Promise.all([ttl,pic(N0+0),pic(N0+1)]).then(([ok])=>{if(!ok){const h=document.querySelector('h1');h.className='no';h.textContent='Vesperith II'}
+ if(calm||!ok){if(ok)iceLogo(7.9);fit();draw(9);return}all(0);const f=n=>{requestAnimationFrame(f);t0=t0||n;const u=(n-t0)/1000;iceLogo(Math.min(u,7.9));if(n-q>Math.max(u<6?42:66,Math.min(200,ms*4))){q=n;const z=performance.now();draw(u);ms+=(performance.now()-z-ms)*.2}};requestAnimationFrame(f);
+ ICC.onclick=()=>{ICE=null;t0=0}});
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{ICE=null;if(TLI)iceLogo(7.9);fit();draw(9)},120)})
 }</script></body></html>

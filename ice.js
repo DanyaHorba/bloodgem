@@ -1,34 +1,43 @@
-// Напис Vesperith II для сайту: ті самі літери з льоду, що в грі (src/after.js, iceMake та iceLogo). Зміниться там, онови й тут.
-const iceStart=(()=>{let ICC;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,hash=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
-// двох І у шрифті замало: свій контур, важкий, як літера V, із рогом назовні. [x,y] пряма, [cx,cy,x,y] дуга
-const ICQ=1.1,ICP=[[-.215,-.875],[-.185,-.79,-.115,-.765],[-.02,-.752],[.055,-.762],[.112,-.742],[.078,-.70,.074,-.58],[.066,-.34,.074,-.14],[.078,-.05,.112,.004],[.02,-.006],[-.135,.012],[-.082,-.05,-.076,-.14],[-.072,-.35,-.076,-.52],[-.082,-.655,-.165,-.70],[-.205,-.745,-.215,-.875]];
-function iceII(x,X,Y,f,m){const q=[ICP[0]];let c=ICP[0];for(const p of ICP.slice(1)){const e=p.slice(-2),n=Math.max(1,Math.round(Math.hypot(e[0]-c[0],e[1]-c[1])/.022));for(let i=1;i<=n;i++){const t=i/n,u=1-t;q.push(p.length>2?[0,1].map(k=>u*u*c[k]+2*t*u*p[k]+t*t*e[k]):[0,1].map(k=>mix(c[k],e[k],t)))}c=e}
- x.beginPath();q.forEach((p,i)=>{const j=i%(q.length-1)?.013:0;x.lineTo(X+m*(p[0]+(hash(i,4-m)-.5)*j)*f,Y+(p[1]+(hash(i,14-m)-.5)*j)*f)});x.closePath()}
-function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-let ICE=null;function iceMake(){const T_='Vesperith',g=ICC.getContext('2d'),k=Math.min(2,devicePixelRatio||1),mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c};let F=Math.min(innerHeight*.24,230);g.font='100px Mire';const wW=g.measureText(T_).width/100||5,w1=wW+.20+.684*ICQ;F=Math.min(F,innerWidth*(innerWidth<700?.93:.8)/w1);
- const cw=Math.ceil(w1*F+F*.6),ch=Math.ceil(F*2.3);ICC.style.width=cw+'px';ICC.style.height=ch+'px';const W=ICC.width=Math.round(cw*k),H=ICC.height=Math.round(ch*k),f=F*k,bx=W/2,by=f*1.18,x0=(W-w1*f)/2,xW=x0+wW*f/2,xI=[wW+.20+.215*ICQ,wW+.20+.469*ICQ].map(a=>x0+a*f),yI=by+f*.03,r=rng(77);
- const paint=(x,X,Y,f,w,n,go)=>{x.lineJoin='round';const G=x.createLinearGradient(0,Y-f*.82,0,Y+f*.12);[[0,'#f6fcff'],[.18,'#b4dcf6'],[.44,'#4c8cc4'],[.72,'#1a4478'],[1,'#0a1c3a']].forEach(c=>G.addColorStop(...c));x.fillStyle=G;go(0);x.save();x.globalCompositeOperation='source-atop';x.strokeStyle='rgba(240,250,255,.62)';x.lineWidth=f*.014;go(1);
-  // тріщини й іній усередині літер
-  x.lineWidth=Math.max(1,f*.006);for(let i=0;i<n;i++){let a=X+r()*w,b=Y-f*.8+r()*f*.9;x.strokeStyle=r()<.6?'rgba(225,244,255,.35)':'rgba(6,20,44,.45)';x.beginPath();x.moveTo(a,b);for(let j=0;j<4;j++){a+=(r()-.5)*f*.14;b+=(r()-.3)*f*.10;x.lineTo(a,b)}x.stroke()}x.restore()};
- const L=mk(W,H),L2=mk(W,H),x=L.getContext('2d'),x2=L2.getContext('2d');x.font=`${f}px Mire`;x.textAlign='center';paint(x,x0,by,f,wW*f,62,s=>s?x.strokeText(T_,xW,by+f*.012):x.fillText(T_,xW,by));
- paint(x2,xI[0]-.2*f,yI,f*ICQ,.75*f,12,s=>xI.forEach((X,i)=>{iceII(x2,X,yI+(s?f*.012:0),f*ICQ,i?-1:1);s?x2.stroke():x2.fill()}));
- const Z=Math.max(3,Math.round(f/58)),n=Math.ceil(W/Z),m=Math.ceil(H/Z),M=mk(n,m),y=M.getContext('2d',{willReadFrequently:true});y.scale(1/Z,1/Z);y.font=x.font;y.textAlign='center';y.fillText(T_,xW,by);xI.forEach((X,i)=>{iceII(y,X,yI,f*ICQ,i?-1:1);y.fill()});const eI=(x0+(wW+.1)*f)/Z;const d=y.getImageData(0,0,n,m).data,on=(i,j)=>i>=0&&j>=0&&i<n&&j<m&&d[(j*n+i)*4+3]>110,bot=[],src=[];
- for(let i=0;i<n;i++)for(let j=1;j<m-1;j++)if(on(i,j)&&!on(i,j+1)){const low=j*Z>by-f*.16;if(!low||i<eI)bot.push([i,j,low?1:0]);if(low)src.push([i,j,i>eI?1.1:0])}
- // бурульки: густо внизу літер, рідше під перекладинами
- const S_=[],used=[];bot.sort(()=>r()-.5);for(const[i,j,low]of bot){const X=i*Z,big=r();if(S_.length>66||!low&&r()<.55||used.some(q=>Math.abs(q[0]-X)<f*(low?.034:.05)&&Math.abs(q[1]-j)<9))continue;used.push([X,j]);S_.push({x:X+Z/2,y:(j+1)*Z-f*.045,l:f*(low?.13+.56*Math.pow(big,2.2):.05+.11*big),w:f*(low?.018+.020*r()+.020*big:.010+.010*big),k:r(),s:.9+r()*2.2+(i>eI?.8:0),d:1+r()*1.6,b:(r()-.5)*f*.02})}
- xI.forEach((X,i)=>[[-.112,.52,.034,2],[-.062,.24,.024,2.7],[.002,.36,.030,2.3],[.066,.17,.021,3]].forEach(([a,l,w,z],j)=>{if(i)l*=[.62,1.5,1.25,1][j];S_.push({x:X+(i?-a:a)*f*ICQ,y:yI-f*.045,l:l*f,w:w*f,k:r(),s:z+i*.25,d:1.2+r()*1.3,b:(r()-.5)*f*.02})}));
- const ht=new Float32Array(n*m),fc=mk(n,m),fg=fc.getContext('2d');ICE={g,W,H,f,bx,by,L,L2,S:S_,n,m,Z,ht,fc,fg,im:fg.createImageData(n,m),src,t:0,u:-1,sp:Array.from({length:26},()=>[r()*W,by-f*.75+r()*f*.8,r()*7])};document.fonts.load('80px Mire',T_).then(()=>{if(ICE&&!ICE.ok){iceMake();ICE.ok=1}})}
-function iceLogo(u){if(!ICE)iceMake();const o=ICE;const now=performance.now();if(o.q&&now-o.q<45)return;o.q=now;const{g,W,H,f,n,m,Z,ht}=o,v=calm?9:u;
- // холодна пара стікає вниз
- if(!calm){o.t+=.045;for(const[i,j,h]of o.src){if(v<h)continue;const z=(.42+.30*Math.sin(i*.21+o.t*1.4)*Math.sin(i*.06-o.t)+Math.random()*.26)*clamp((v-h-.5)/1.6,0,1);const p=j*n+i;if(z>ht[p])ht[p]=z}for(let j=m-1;j>0;j--)for(let i=0;i<n;i++){const a=Math.max(0,Math.min(n-1,i+Math.round((Math.random()-.5)*4.2+Math.sin(o.t*.6+j*.12)*.8)));ht[j*n+i]=Math.max(0,ht[(j-1)*n+a]*.62+ht[(j-1)*n+i]*.38-.005-Math.random()*.016)}}
- const d=o.im.data;for(let p=0;p<n*m;p++){const z=ht[p],q=p*4;if(z<.05){d[q+3]=0;continue}d[q]=110+z*110;d[q+1]=160+z*80;d[q+2]=220+z*35;d[q+3]=Math.min(120,z*190)}o.fg.putImageData(o.im,0,0);
- g.clearRect(0,0,W,H);g.imageSmoothingEnabled=false;
- g.save();g.globalCompositeOperation='lighter';g.translate(W/2,o.by);g.scale(1,.16);const G=g.createRadialGradient(0,0,0,0,0,W*.5);G.addColorStop(0,`rgba(60,130,220,${.26*clamp(v/1.4,0,1)})`);G.addColorStop(1,'rgba(10,40,120,0)');g.fillStyle=G;g.fillRect(-W/2,-W,W,W*2);g.restore();
- g.imageSmoothingEnabled=true;g.drawImage(o.fc,0,0,n*Z,m*Z);g.imageSmoothingEnabled=false;
- for(const s of o.S){const k=clamp((v-s.s)/s.d,0,1);if(k<=0)continue;const e=1-Math.pow(1-k,2.4),l=s.l*e,w=s.w*Math.min(1,k*3),X=s.x,Y=s.y;const R=q=>w*(.55*Math.pow(1-q,4)+.80*(1-q)*(1+.20*Math.sin(q*(9+s.k*7)+s.k*9)))+.4,cx_=q=>X+s.b*q*q,tri=(a,b,c)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<=8;i++){const q=i/8;g.lineTo(cx_(q)-R(q)*a,Y+l*q)}for(let i=8;i>=0;i--){const q=i/8;g.lineTo(cx_(q)+R(q)*b,Y+l*q)}g.fill()};g.globalAlpha=.8;tri(1.3,1.35,'#030c1a');g.globalAlpha=.93;tri(1,1,'#2f6ba6');tri(1,.25,'#6fb0de');tri(.82,-.30,'#c4e8fb');g.globalAlpha=1;g.fillStyle='#ffffff';g.fillRect(cx_(.2)-R(.2)*.55,Y+l*.08,Math.max(1,w*.16),l*.42);
-  if(k==1){const z=(v*.5+s.d*3+s.s)%3;if(z<.5){const h=z/.5;g.globalAlpha=1-h*.6;g.fillStyle='#e8f6ff';g.fillRect(X+s.b-1,Y+l+h*h*f*.5,Math.max(2,Z*.5),Math.max(2,Z*.8));g.globalAlpha=1}}}
- // літери проступають смугою інею знизу вгору, дві І замерзають останніми
- for(const[c,z]of[[o.L,.15],[o.L2,1.15]]){const a=clamp((v-z)/1.5,0,1),y0=(o.by+f*.16)-(f*1.22)*a;if(v<z)continue;g.globalAlpha=clamp((v-z+.15)*1.6,0,1);if(a<1){g.save();g.beginPath();for(let i=0,s=f*.09;i*s<W+s;i++){const h=y0+(hash(i,61)-.5)*f*.18;i?g.lineTo(i*s,h):g.moveTo(0,h)}g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.clip();g.drawImage(c,0,0);g.restore()}else g.drawImage(c,0,0);g.globalAlpha=1}
- // іскри на гранях
- for(const[a,b,c]of o.sp){const z=Math.sin(v*1.7+c*3);if(z<.86||v<2)continue;const p=(z-.86)/.14*f*.035;g.globalAlpha=(z-.86)/.14;g.fillStyle='#fff';g.fillRect(a-p,b-1,p*2,2);g.fillRect(a-1,b-p,2,p*2)}g.globalAlpha=1;}
-return c=>{ICC=c;addEventListener('resize',()=>{ICE=null;if(calm)iceLogo(9)});return{calm,draw:iceLogo,base:()=>ICE&&ICE.by/ICE.H}}})();
+// Напис Vesperith II для сайту. Складено з src/after.js: python3 tools/site/ice.py, руками не правити. Літери в boss/ttl.js.
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,GF={l:0},clamp=(v,a,b)=>v<a?a:v>b?b:v,hash=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},ICC=document.getElementById('ice');
+let TLI=null;function ttlPic(m){const p={};let n=3;for(const k in m){const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);p[k]=x.getImageData(0,0,i.width,i.height).data;p.W=i.width;p.H=i.height;if(!--n)TLI=p};i.src=m[k]}}
+let ICE=null;const ICT=1.9,ICB=4.7,ICZ=2,ICP=110;// холод рушає, крижане полум'я ламається, клітинка вогню, місце внизу для уламків
+const ICF=[[34,6,4],[84,12,5],[146,28,6],[204,62,10],[240,116,22],[252,176,58],[255,226,140]],ICI=[[10,20,38],[26,46,74],[52,84,118],[94,132,164],[152,184,206],[214,230,240]];
+function iceMake(){const I=TLI;if(!I)return;const W=I.W,H=I.H,k=devicePixelRatio||1,z0=Math.min(innerWidth*(innerWidth<700?.98:.86)*k/W,Math.max(innerHeight,560)*.66*k/H),z=Math.max(1,z0<2.9?Math.floor(z0*2)/2:Math.floor(z0))/k;ICC.width=W;ICC.height=H+ICP;ICC.style.width=W*z+'px';ICC.style.height=(H+ICP)*z+'px';ICC.style.marginBottom=-ICP*z+'px';
+ const n=W/ICZ|0,m=H/ICZ|0,T=new Float32Array(W*H),CT=new Float32Array(n*m),src=[],g=ICC.getContext('2d');for(let p=0;p<W*H;p++)T[p]=ICT+I.t[p*4]/255*2.4;
+ const A=(i,j)=>j<m&&I.h[(j*ICZ*W+i*ICZ)*4+3]>0;for(let j=0;j<m;j++)for(let i=0;i<n;i++){CT[j*n+i]=ICT+I.t[((j*ICZ+1)*W+i*ICZ)*4+2]/255*2.4;if(A(i,j)&&!A(i,j+1)&&(j>62||hash(i,j)<.6))src.push([i,j,j>62?1:.72])}
+ const fc=document.createElement('canvas');fc.width=W;fc.height=H;ICE={g,W,H,n,m,T,CT,src,ht:new Float32Array(n*m),sm:new Float32Array(n*m),im:g.createImageData(W,H),mk:Uint8Array.from({length:W*H},(_,p)=>I.h[p*4+3]||I.c[p*4+3]||I.t[p*4+1]?1:0),ms:0,fc,fg:fc.getContext('2d'),t:0,u:0,ch:null,em:[],dr:[]}}
+// вогонь: язики тягне вітром, а де вже холод, там клітинка лишається, як була
+function iceSim(o,v){const{n,m,ht,CT}=o;o.t+=.045;const ig=clamp(v/.55,0,1),wd=.35*Math.sin(o.t*.7)+1.5*Math.pow(clamp((v-1.25)/.7,0,1),2);
+ for(const[i,j,s]of o.src){const p=j*n+i;if(CT[p]<v)continue;const z=(.70+.34*Math.sin(i*.19+o.t*2.3)*Math.sin(i*.067-o.t*1.5)+Math.random()*.30)*ig*s;if(z>ht[p])ht[p]=Math.min(1.1,z)}
+ for(let j=0;j<m-1;j++)for(let i=0;i<n;i++){const p=j*n+i;if(CT[p]<v)continue;const q=i+Math.round((Math.random()-.5)*2.2-wd*(.6+Math.random()*.8)),a=q<0||q>=n?0:ht[p-i+n+q],b=ht[p+n];ht[p]=Math.max(0,a*.62+b*.38-.007-Math.random()*.024)}}
+// замерзле полум'я розбите на брили: кожна падає сама
+function iceBreak(o){const{n,m,ht,W,H}=o,c=[],L=[];for(let k=0;k<4000&&c.length<(GF.l>1?34:74);k++){const i=Math.random()*n|0,j=Math.random()*m|0;if(ht[j*n+i]>.2)c.push([i,j])}
+ const d=o.fg.getImageData(0,0,W,H).data;for(const[i,j]of c)L.push({x0:W,y0:H,x1:0,y1:0,p:[],X:i*ICZ,Y:j*ICZ});if(!L.length)return[];
+ for(let y=0;y<H;y+=1)for(let x=0;x<W;x+=1){const p=(y*W+x)*4;if(!d[p+3])continue;let b=1e9,k=0;for(let q=0;q<c.length;q++){const a=L[q].X-x,e=(L[q].Y-y)*.62,D=a*a+e*e;if(D<b){b=D;k=q}}const l=L[k];l.p.push(x,y,p);if(x<l.x0)l.x0=x;if(x>l.x1)l.x1=x;if(y<l.y0)l.y0=y;if(y>l.y1)l.y1=y}
+ return L.filter(l=>l.p.length>18).map((l,k)=>{const w=l.x1-l.x0+1,h=l.y1-l.y0+1,e=document.createElement('canvas');e.width=w;e.height=h;const x=e.getContext('2d'),i=x.createImageData(w,h);for(let a=0;a<l.p.length;a+=3){const q=((l.p[a+1]-l.y0)*w+l.p[a]-l.x0)*4,p=l.p[a+2];i.data[q]=d[p];i.data[q+1]=d[p+1];i.data[q+2]=d[p+2];i.data[q+3]=255}x.putImageData(i,0,0);
+  return{e,x:l.x0+w/2,y:l.y0+h/2,s:hash(k,111)*.34+Math.abs(l.x0-150)/W*.5,v:(hash(k,112)-.5)*46,w:(hash(k,113)-.5)*5,z:-8-hash(k,114)*34}})}
+function iceLogo(u){if(!ICE)iceMake();const o=ICE;if(!o)return;if(ICC.hidden)ICC.hidden=false;const v=calm?7:u,now=performance.now(),fall=v>ICB&&v<ICB+1.7;if(o.q&&now-o.q<Math.max(GF.l>1?80:fall?14:32,Math.min(110,o.ms*2.6)))return;o.q=now;
+ const{g,W,H,n,m,T,CT,ht,sm}=o,I=TLI,d=o.im.data,hot=I.h,cold=I.c,lit=v<ICB;
+ if(!calm&&v<4.2){let k=Math.min(4,Math.max(1,Math.round((v-o.u)/.04)));o.u=v;while(k--)iceSim(o,v);for(let j=1;j<m-1;j++)for(let i=1,p=j*n+1;i<n-1;i++,p++)sm[p]=(ht[p]*2+ht[p-1]+ht[p+1]+ht[p-n]+ht[p+n])/6}
+ if(v<ICB+.2||v>7.9||!o.st){const ig=clamp(v/.6,0,1),fl=.88+.12*Math.sin(v*17)*Math.sin(v*7.3),D=new Uint32Array(d.buffer),mk=o.mk;o.st=v>=ICB+.2;
+  for(let y=0,p=0;y<H;y++){const j=Math.min(m-1,y/ICZ|0);for(let x=0;x<W;x++,p++){if(!mk[p]&&sm[j*n+(x/ICZ|0)]<=.1){D[p]=0;continue}const q=p*4,e=v-T[p],c=j*n+(x/ICZ|0),h=sm[c],by=(x+y&1)*.35,fz=v>CT[c];let R=0,G=0,B=0,A=0;
+    if(e>0){if(cold[q+3]){A=255;R=cold[q];G=cold[q+1];B=cold[q+2];if(e<.12){const k=1-e/.12;R+=(236-R)*k;G+=(246-G)*k;B+=(252-B)*k}}
+     else if(e<.2&&I.t[q+1]){const k=(1-e/.2)*I.t[q+1]/255*(x>436?1:.6);R=160;G=204;B=230;A=255*k|0}}
+    if(fz&&lit&&!(e>0&&cold[q+3])&&h>.15&&A<200&&!hot[q+3]){const a=sm[c+1]-sm[c-1],b=(sm[c+n]||0)-(sm[c-n]||0),z=ICI[clamp(1+h*1.7+(a*.9+b*.7)*9+by,0,5)|0];R=z[0];G=z[1];B=z[2];A=255}
+    if(e<=0){if(hot[q+3]){A=255;const k=ig*fl*(.92+.55*Math.min(1,h));R=hot[q]*k;G=hot[q+1]*k;B=hot[q+2]*k;if(h>.5&&y>104){const z=ICF[Math.min(6,h*6.4+by|0)],w=Math.min(.8,(h-.5)*1.7)*clamp((y-104)/46,0,1);R+=(z[0]-R)*w;G+=(z[1]-G)*w;B+=(z[2]-B)*w}}
+     else if(h>.10&&!fz){const z=ICF[Math.min(6,h*6.4+by|0)];R=z[0];G=z[1];B=z[2];A=255}}
+    if(v>8.1&&A){const k=Math.ceil(clamp((8.35+x/W*.95-v)/.42,0,1)*5)/5;R*=k;G*=k;B*=k}
+    d[q]=R;d[q+1]=G;d[q+2]=B;d[q+3]=A}}
+  o.fg.putImageData(o.im,0,0);
+  // мить перед зламом: лишаємо окремо полум'я, без літер
+  if(v>4.3&&!o.ch&&!calm){const f=o.fg.getImageData(0,0,W,H),a=f.data;for(let p=3;p<a.length;p+=4)if(cold[p])a[p]=0;const k=o.fc;o.fc=document.createElement('canvas');o.fc.width=W;o.fc.height=H;o.fg=o.fc.getContext('2d');o.fg.putImageData(f,0,0);o.ch=iceBreak(o);o.fc=k;o.fg=k.getContext('2d')}}
+ g.clearRect(0,0,W,H+ICP);g.imageSmoothingEnabled=false;
+ if(fall&&o.ch)for(const c of o.ch){const e=v-ICB-c.s;g.save();if(e<=0)g.drawImage(c.e,Math.round(c.x-c.e.width/2),Math.round(c.y-c.e.height/2));else{const y=c.y+c.z*e+330*e*e;g.translate(Math.round(c.x+c.v*e),Math.round(y));g.rotate(c.w*e);g.globalAlpha=clamp((H+ICP-14-y)/70,0,1);g.drawImage(c.e,-c.e.width/2|0,-c.e.height/2|0)}g.restore()}
+ g.drawImage(o.fc,0,0);o.ms+=(performance.now()-now-o.ms)*.2;if(calm)return;
+ // друзки й сніговий пил від зламу
+ if(fall&&o.ch){g.fillStyle='#c8dcea';for(let i=0;i<(GF.l>1?30:120);i++){const c=o.ch[i%Math.max(1,o.ch.length)];if(!c)break;const e=v-ICB-c.s;if(e<0||e>1.1)continue;g.globalAlpha=(1-e/1.1)*(.4+.6*hash(i,121));const s=hash(i,122)>.8?2:1;g.fillRect(c.x+(hash(i,123)-.5)*(20+e*110)|0,c.y+(hash(i,124)-.6)*(16+e*60)+190*e*e*hash(i,125)|0,s,s)}g.globalAlpha=1}
+ // іскри, поки горить; їх теж зносить вітром
+ if(v<3.2){if(v>.3&&o.em.length<40){const s=o.src[Math.random()*o.src.length|0];if(CT[s[1]*n+s[0]]>v)o.em.push([s[0]*ICZ,s[1]*ICZ,.5+Math.random(),1,Math.random()*7])}const w=2.6*Math.pow(clamp((v-1.25)/.7,0,1),2);o.em=o.em.filter(e=>{e[0]+=Math.sin(v*4+e[4])*.5+w*(1+e[2]);e[1]-=e[2]*1.5;e[3]-=.022;if(e[3]<=0)return false;g.fillStyle=e[3]>.55?'#ffc860':'#d8481a';g.fillRect(e[0]|0,e[1]|0,1,e[2]>1.1?2:1);return true})}
+ // тиша: з шапок здуває сніжинки, з бурульки зривається крапля
+ if(v>5.2&&v<8.4){if(o.dr.length<(GF.l>1?8:26)&&Math.random()<.5){const x=24+Math.random()*510|0;for(let y=20;y<130;y++)if(cold[(y*W+x)*4+3]){o.dr.push([x,y,.4+Math.random()*.8,1,Math.random()*7]);break}}o.dr=o.dr.filter(e=>{e[0]+=e[2]*1.1;e[1]+=.12+Math.sin(v*3+e[4])*.35;e[3]-=.016;if(e[3]<=0)return false;g.globalAlpha=e[3]*.8;g.fillStyle='#dce8f2';g.fillRect(e[0]|0,e[1]|0,1,1);return true});g.globalAlpha=1}}
