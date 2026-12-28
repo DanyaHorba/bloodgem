@@ -13,3 +13,5 @@ let NVT=-1;const nvOk=()=>self.BOT||DEMO||T>=NVT||NVT-T>2;
  // на дорозі ще небезпечно: після перезапуску напис каже, де герой і куди йти
  if(S&&S.tw==7&&M&&M.mobs&&M.mobs.length&&banner&&/^Тут безпечно/.test(banner.b)){const q=qTrack()[0];banner={t:3.2,a:q&&q.t||placeN(),b:qText()}}if(fzOn())banner=null;return r};const w0=wpGo;wpGo=function(){const r=w0.apply(this,arguments);NVT=T+.8;return r};
  const a0=act;act=function(){if(nvOk())return a0.apply(this,arguments)};const p0=portal;portal=function(){if(nvOk())return p0.apply(this,arguments)}}
+// вихід у меню скасовує все відкладене: удари й сцени старого походу не наздоганяють іншого героя
+{const m0=menu;menu=function(){lat.length=0;return m0.apply(this,arguments)}}

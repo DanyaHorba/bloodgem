@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":115,"t":"2026-12-28T12:15:57Z","l":[
+ ["Вихід у меню посеред бою більше не переносить удари старого бою на іншого героя", "Leaving to the menu mid-fight no longer carries that fight's delayed hits over to another hero"]]},
 {"n":114,"t":"2026-12-28T11:57:41Z","l":[
  ["П'ятий акт, небо: якщо вийти з гри одразу після третьої битви ангелів, арка до боса все одно відчиниться", "Act five, the sky: the arch to the boss now opens even if you quit right after the third angel battle"],
  ["Питання «Хто я?»: перезапуск гри посеред останніх питань більше не лишає героя в білому полі назавжди", "The \"Who am I?\" question: restarting during the final questions no longer traps the hero in the white field"],
