@@ -19,9 +19,15 @@ def look(a,cl=.35,vig=.25,cont=1.,crop=None):
     a=np.clip((a-.5)*cont+.5,0,1);y,x=np.mgrid[-1:1:H*1j,-1:1:W*1j];x0,y0,x1,y1=crop or(0,0,W,H);y,x=y[y0:y1,x0:x1],x[y0:y1,x0:x1];r=(x*x*.8+y*y*.7);return a*(1-vig*np.clip(r-.25,0,1))[...,None]
 def webp(a,q=82,al=None):
     im=Image.fromarray(u8(a)if al is None else np.dstack([u8(a),u8(al)]));b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6,alpha_quality=80);return b.getvalue()
+FIRE={'a1b','a2g','a3g','a4c','f2'}
+def hot(x,p,s):
+    # полум'я яскравіше за екран, тому стискання світла робить його білим: повертаємо жовте в серці й жар на кінчиках
+    if s not in FIRE:return x
+    r,g,b=p[...,0],p[...,1],p[...,2];k=np.clip((r-1.1)/1.1,0,1)*(r>2*b);u=np.clip((g/np.maximum(r,1e-3)-.22)/.28,0,1)
+    return x*np.dstack([np.ones_like(k),1-k*(.56-.38*u),1-k*(.92-.24*u)]).astype(np.float32)
 def passes(s,spp,ex=1,sat=1,h=7,cl=.35,vig=.25,**k):
     c=k.get('crop');P,al,de=ren(s,spp,**k);b=look(den(tone(P[0],ex,sat),h),cl,vig,crop=c);r=[b]
-    for p in P[1:]:r.append(np.clip(look(den(tone(P[0]+p,ex,sat),h),cl,vig,crop=c)-b-.004,0,1))
+    for p in P[1:]:r.append(np.clip(hot(look(den(tone(P[0]+p,ex,sat),h),cl,vig,crop=c),p,s)-b-.004,0,1))
     return r,al,de
 def under(p,al):
     # на краю предмета крізь пів пікселя видно небо: віднімаємо його, інакше довкола постатей світла облямівка
@@ -31,7 +37,7 @@ def under(p,al):
     return np.clip((p-(1-al[...,None])*S)/np.maximum(al,.12)[...,None],0,None)
 def cut(s,spp,g,ex=1,sat=1,h=7,cl=.3,**k): # передній шар із прозорістю
     P,al,de=ren(s,spp,g=g,fog=0,**k);al=np.clip(al,0,1);A=np.maximum(al,.02)[...,None];z=under(P[0],al);r=[look(den(tone(z,ex,sat),h),cl,0)]
-    for p in P[1:]:r.append(np.clip(look(den(tone(z+p/A,ex,sat),h),cl,0)-r[0],0,1)*al[...,None])
+    for p in P[1:]:r.append(np.clip(hot(look(den(tone(z+p/A,ex,sat),h),cl,0),p/A,s)-r[0],0,1)*al[...,None])
     return r,al
 def fogstrip(w=512,h=192,seed=5):
     # безшовний туман: шум із потрібним спектром, розтягнутий уздовж
@@ -45,7 +51,7 @@ def patch(s,spp,crop,fr,ex=1,sat=1,h=3,cl=.35,vig=.25,**k):
     # рух: той самий кадр, перемальований у прямокутнику crop для кількох фаз; fr перелік {'a':фаза} чи {'t':хід}
     R=[]
     for q in fr:
-        P,al,de=ren(s,spp,crop=crop,**{**k,**q});L=lambda z:look(den(tone(z,ex,sat),h),cl,vig,crop=crop);b=L(P[0]);R.append([b]+[np.clip(L(P[0]+p)-b-.004,0,1)for p in P[1:]])
+        P,al,de=ren(s,spp,crop=crop,**{**k,**q});L=lambda z:look(den(tone(z,ex,sat),h),cl,vig,crop=crop);b=L(P[0]);R.append([b]+[np.clip(hot(L(P[0]+p),p,s)-b-.004,0,1)for p in P[1:]])
     f=feath(crop);n=len(fr);S=[np.concatenate([r[i]for r in R])for i in range(len(R[0]))];F=np.concatenate([f]*n)
     return[(S[0],F)]+[x*F[...,None]for x in S[1:]]
 def hole(img,crop):x0,y0,x1,y1=crop;img=img.copy();img[y0:y1,x0:x1]*=1-feath(crop)[...,None];return img
@@ -102,7 +108,7 @@ def sc(o,q,k,s,ex=1.,t=0,crop=None,fr=None,g=0xffff,n0=14,n1=9,only=0,near=0,vig
     if near:r,al=cut(s,n(12),near,ex,h=3,t=t);o[k+'f']=webp(r[0],78,al)
 def a2(q):
     o={};S=lambda*a,**k:sc(o,q,*a,**k)
-    S('b0','a2a',1.0,0,(30,95,262,352),lp(6));S('b1','a2a',1.0,1,(285,195,445,305),lp(6));S('b2','a2f',1.0,2,g=1);bb(o,'b2s','a2f',q,2,2,1.0,14)
+    S('b0','a2a',1.0,0,(30,95,262,352),lp(6));S('b1','a2g',1.0,1,(285,195,445,305),lp(6));S('b2','a2f',1.0,2,g=1);bb(o,'b2s','a2f',q,2,2,1.0,14)
     S('b3','a2b',1.0,0,(245,70,440,285),lp(8));S('b4','a2b',.95,1);S('b5','a2c',.95,0);S('b6','a2c',1.0,1)
     S('b7','a2d',.9,0,(120,60,470,335),lp(4),n0=11,n1=7);B=(95,185,300,360);S('b8','a2e',1.0,0,B,lp(6))
     R=patch('a2e',max(3,int(9*q)),B,st(0,.25,.5,.75,1),1.0);o['b8t']=webp(R[0][0],76,R[0][1]);o['b8tl']=webp(R[1],70);o['b8tm']=webp(R[2],70)
