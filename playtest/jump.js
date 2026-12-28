@@ -13,7 +13,7 @@ const L=[
  ['Прохід біля духа',0,()=>{abyss(0,V(K0));at(60.6,58.8,1,0)},()=>{fresh(0,V(K0));S.tw=1;enter();near_(obj(o=>o.sp)||obj(o=>o.k=='cool'))},'Увійди в портал до духа. Прохід праворуч'],
  ['Статуя в кінці проходу',0,()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},()=>{abyss(0,V(K0));at(60.6,58.8,1,0)},'Пройди до кінця й бий статую, поки не розсиплеться'],
  ['Чорний із статуї: «Вибачайся»',0,()=>{abyss(0,V(K0));at(80.4,58.8,1,0);vBrk()},()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},'Удар статую'],
- ['Поламане місце: лист і шифр',0,()=>{abyss(0,V(K0));vGo(9,[79.5,58.6])},()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},'Удар статую й говори з чорним'],
+ ['Поламане місце: порваний лист і шестеро',0,()=>{abyss(0,V(K0));vGo(9,[79.5,58.6])},()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},'Удар статую й говори з чорним'],
  ['За краєм першого табору',0,()=>{edge();vGo(10,[45.8,57])},()=>{edge();at(49,57.6)},'Іди вліво, у порожнє місце між двома вогнями'],
  ['Поле: герой висить, п’ять загадок',0,()=>{edge();S.a.vr=[1,45.8,57,0];S.tw=11;enter()},()=>{edge();vGo(10,[45.8,57])},'Підійди до чорного, що сидить'],
  ['Сєва: «Хто такий чорний силует?»',0,()=>frc(V([1,1,0],{w:2}),()=>sev(1)),()=>frc(V([1,1,0]),()=>sev(0)),'Заговори з Сєвою й тричі постав червоне питання'],
@@ -37,7 +37,7 @@ const cl=el('div','jcl');for(const k of CK){const b=el('button',k==cls?'on':'');
 L.forEach((q,i)=>{const r=el('div','jr');r.append(el('span','',(i+1)+'. '+q[0]));const a=el('button','','Одразу туди'),b=el('button','','Біля входу');a.onclick=()=>go(i,0);b.onclick=()=>go(i,1);if(!q[3]){b.style.visibility='hidden'}r.append(a,b);box.append(r)});
 document.body.append(bar,box,A,H);for(const e of[bar,box])for(const t of['pointerdown','mousedown','touchstart','touchmove','click','wheel'])e.addEventListener(t,v=>v.stopPropagation(),{passive:true});
 // правильні відповіді видно одразу
-setInterval(()=>{let t='';if(S&&S.p&&S.p.vl&&vT==9){t=S.p.vl.k[0]?'':'Відповідь: '+v9D().m}else if(S&&S.p&&S.p.vl&&vT==15&&!S.p.vl.k[2]&&!VG){t=M.dg>2?'Відповідь: забери уламок із руки':M.sp?'Відповідь: іди слідом крові вліво вгору й копай тричі':'Відповідь: лопата праворуч, біля сухого дерева'}else if(S&&S.p&&S.p.vl&&vT==11&&!S.p.vl.k[1]){const r=S.p.vl.r||0;if(V11[r])t='Відповідь на загадку '+(r+1)+': '+(V11[r].a.length==5?V11[r].a:+V11[r].a)}if(A.textContent!=t)A.textContent=t;A.hidden=!t;bar.classList.toggle('dn',mode=='play'||mode=='pan');if(vT&&!H.hidden)hint('')},250);
+setInterval(()=>{let t='';if(S&&S.p&&S.p.vl&&vT==9){const v=S.p.vl;if(v.h9==2&&!v.k[0]){const[x,y]=V9P[v9Q.indexOf(5)],[a,b]=iso(x,y),[c,d]=iso(P.x,P.y);t='Відповідь: торкнись того, що без тіні '+['→','↘','↓','↙','←','↖','↑','↗'][(Math.round(Math.atan2(b-d,a-c)/PI*4)+8)%8]}else t=v.k[0]?'':'Відповідь: '+v9D().join(' / ')}else if(S&&S.p&&S.p.vl&&vT==15&&!S.p.vl.k[2]&&!VG){t=M.dg>2?'Відповідь: забери уламок із руки':M.sp?'Відповідь: іди слідом крові вліво вгору й копай тричі':'Відповідь: лопата праворуч, біля сухого дерева'}else if(S&&S.p&&S.p.vl&&vT==11&&!S.p.vl.k[1]){const r=S.p.vl.r||0;if(V11[r])t='Відповідь на загадку '+(r+1)+': '+(V11[r].a.length==5?V11[r].a:+V11[r].a)}if(A.textContent!=t)A.textContent=t;A.hidden=!t;bar.classList.toggle('dn',mode=='play'||mode=='pan');if(vT&&!H.hidden)hint('')},250);
 self.JMP={go,L,set:c=>cls=c};
 // одразу відкрити список, без акаунтів і меню
 const t0=setInterval(()=>{if(typeof S=='undefined'||!document.body)return;if(['menu','msg'].includes(mode)&&!P){clearInterval(t0);if(mode=='msg')menu();box.hidden=false}},200)})();
