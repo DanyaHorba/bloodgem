@@ -28,13 +28,13 @@ function rwFix(){const p=S.p,q=p.qr;if(!q||D&&D.i.qr)return;const no=l=>l.some(i
 let rwC=0,rwN=0;
 function rwGive(){if(boss||win||knT>0||JG||PK||KD||GS||WG||A5Z||A5K||S.a.esc||P.fall!=null||![0,1,3,4,7].includes(S.tw))return;const p=S.p,q=p.qr=p.qr||{};rwFix();const L=RWK.filter(k=>!q[k]&&rwDue(k));if(!L.length)return;const G=[];for(const k of L)if(put(rwMk(k))){q[k]=1;G.push(k)}
  if(G.length<L.length&&T>rwN){rwN=T+40;note('Сумка повна. Звільни клітинку, на тебе чекає нагорода.','#ff8a7a')}if(!G.length)return;save();dots();SN.loot(4);xAn('pick',.34);
- if(G.length>1)gain('#ffd060',`<i class="ry"></i><h3>Нагороди за виконані завдання</h3>`+G.map((k,i)=>knL(i,rwIc(k),RWD[k].n)).join('')+'<div class="bx">Вони в сумці. Кожна діє назавжди, щойно її вжити.</div>',6);
- else{const k=G[0],R=RWD[k];gain(R.c,`<i class="ry"></i><h3>${R.fr}</h3><img class="ic" alt="" src="${rwIc(k,1)}"><h2>${R.n}</h2><div class="bx">${rwT(k)}<br>Річ у сумці. Подіє назавжди, щойно її вжити.</div>`,5)}}
+ if(G.length>1)gainS('#ffd060',`<i class="ry"></i><h3>Нагороди за виконані завдання</h3>`+G.map((k,i)=>knL(i,rwIc(k),RWD[k].n)).join('')+'<div class="bx">Вони в сумці. Кожна діє назавжди, щойно її вжити.</div>',6);
+ else{const k=G[0],R=RWD[k];gainS(R.c,`<i class="ry"></i><h3>${R.fr}</h3><img class="ic" alt="" src="${rwIc(k,1)}"><h2>${R.n}</h2><div class="bx">${rwT(k)}<br>Річ у сумці. Подіє назавжди, щойно її вжити.</div>`,5)}}
 const spRw=step;step=function(dt){spRw(dt);if(!P||DEMO||!S||!S.a||mode!='play'||P.hp<=0)return;if((rwC-=dt)<=0){rwC=.7;rwGive()}};const enRw=enter;enter=function(){rwC=1.8;return enRw.apply(this,arguments)};
 /* --- ужити --- */
 function rwUse(i){const p=S.p,k=i.qr,R=RWD[k];if(!P||P.hp<=0||!R)return;if(!p.qr||p.qr[k]!=1){rwFix();redraw();return}p.qr[k]=2;p.bag=p.bag.filter(z=>z.qr!=k);const h=sf.life;stats();P.hp=Math.min(sf.life,P.hp+Math.max(0,sf.life-h));save();panels(null,null);slots();dots();xAn(R.an,.62);if(R.an=='drink')SN.drop();
  later(.55,()=>{SN.lvl();flash=Math.max(flash,.3);fx.push({k:'lp',x:P.x,y:P.y,t:2.1,m:2.1},{k:'u',x:P.x,y:P.y,c:R.c,t:1.4,m:1.4,s:2});ring(P.x,P.y,2.2,'#fff',.5);later(.16,()=>ring(P.x,P.y,4,R.c,.8));for(let j=0;j<(calm?0:34);j++){const w=j/34*TAU;fx.push({k:'p',x:P.x+Math.cos(w)*2.6,y:P.y+Math.sin(w)*2.6,z:4,vx:-Math.cos(w)*3.4,vy:-Math.sin(w)*3.4,vz:110,c:j%3?R.c:'#fff',t:.9,b:3})}});
- gain(R.c,`<i class="ry"></i><h3>Це з тобою назавжди</h3><img class="ic" alt="" src="${rwIc(k,1)}"><h2>${rwT(k)}</h2><div class="bx">${R.n}</div>`,4.2)}
+ gainS(R.c,`<i class="ry"></i><h3>Це з тобою назавжди</h3><img class="ic" alt="" src="${rwIc(k,1)}"><h2>${rwT(k)}</h2><div class="bx">${R.n}</div>`,4.2)}
 /* --- сумка: ужити можна, а продати, сховати, викинути ні --- */
 const rwNo=()=>note('Цю річ не продаси, не сховаєш і не загубиш. Її можна лише вжити.','#ffd95e');
 const slRw=sell;sell=function(i){return i.qr?rwNo():slRw(i)};const toRw=tossOut;tossOut=function(o){if(o.i&&o.i.qr){rwNo();return}return toRw(o)};

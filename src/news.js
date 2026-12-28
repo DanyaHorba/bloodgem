@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":116,"t":"2026-12-28T14:46:51Z","l":[
+ ["Нагороди, що діють назавжди, показує маленька плашка збоку, а не вікно посеред екрана", "Permanent rewards now show on a small plate at the side instead of a window in the middle of the screen"]]},
 {"n":115,"t":"2026-12-28T12:15:57Z","l":[
  ["Вихід у меню посеред бою більше не переносить удари старого бою на іншого героя", "Leaving to the menu mid-fight no longer carries that fight's delayed hits over to another hero"]]},
 {"n":114,"t":"2026-12-28T11:57:41Z","l":[

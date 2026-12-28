@@ -44,3 +44,7 @@ body.gp #lvu .lc div{width:236px;padding-right:72px;background-size:236px 72px}b
 /* печатки з кількістю вільних очок на кнопках унизу */
 #mn button[data-n]:not([data-n=""])::after{right:-9px;top:-15px;min-width:28px;height:28px;padding:0;background:var(--lvw) 50%/28px 28px no-repeat;box-shadow:none;color:#ffe2bc;text-shadow:0 -1px #3a0608!important;font-size:16px;line-height:27px;text-align:center;image-rendering:pixelated}
 @media(prefers-reduced-motion:reduce){#lvu *,#lvu,#kn{animation:none!important}}
+
+/* маленька плашка збоку: те, що дають назавжди */
+#kn.sd{left:16px;top:44%;transform:none;min-width:0;width:max-content;max-width:min(350px,42vw);padding:0 8px 2px;border-width:18px;text-align:left;z-index:21;animation:sdI .3s steps(6) both}#kn.sd.out{animation:sdO .35s steps(7) both}@keyframes sdI{from{opacity:0;translate:-30px 0}}@keyframes sdO{to{opacity:0;translate:-30px 0}}#kn.sd::before,#kn.sd::after,#kn.sd>.ry{display:none}#kn.sd h3{font-size:18px}#kn.sd h2{font-size:23px;line-height:1.1}#kn.sd .bx{font-size:17px;line-height:1.2;margin-top:2px;padding:0}#kn.sd .ln{font-size:19px;min-height:26px;justify-content:flex-start}#kn.sd .ln kbd{height:30px;line-height:9px;font-size:16px;min-width:32px}#kn.sd:has(>.ic){column-gap:14px}#kn.sd:has(>.ic)>.ic{width:46px;height:46px;margin:8px 4px 8px 4px}
+body.ltm #kn.sd{top:44%}.tc #kn.sd,.tc body.ltm #kn.sd,body.tc.ltm #kn.sd{left:8px;top:104px;scale:.8;transform-origin:0 0}
