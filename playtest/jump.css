@@ -3,4 +3,4 @@
 .jhd{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#ffd060;font:400 20px "Gemcrown Pixel",monospace}.jhd b{font-weight:400}.jcl{display:flex;flex-wrap:wrap;gap:6px}.jcl .on{background:#5a4418!important;color:#fff!important}
 .jr{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font:400 20px "Gemcrown Pixel",monospace;color:#e8dfc4;border-top:1px solid #3a3226;padding-top:7px}.tc #jx button{min-height:44px}
 #ja,#jh{position:fixed;z-index:94;left:50%;transform:translateX(-50%);max-width:94vw;width:max-content;font:400 18px/1.2 "Gemcrown Pixel",monospace;padding:4px 12px;pointer-events:none;background:#000c;text-align:center}#ja{top:46px;color:#a8f0a0}#jh{top:46px;color:#ffe9a0}
-.tc #jb.dn{top:auto;bottom:4px}
+.tc #jb.dn{top:auto;bottom:4px;left:31%}
