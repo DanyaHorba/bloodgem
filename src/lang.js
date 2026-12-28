@@ -3136,7 +3136,8 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Вставай. А то проспиш власну смерть.|Get up. Or you will sleep through your own death.
 Ти розбив мої лати. Дякую. Вони тиснули.|You broke my armour. Thank you. It was tight.
 Ти розбила мої лати. Дякую. Вони тиснули.|You broke my armour. Thank you. It was tight.
-У них ти був гарніший.|You looked better in it.
+А корона не тисне?|And the crown, is it not tight?
+Вона приросла.|It has grown into me.
 Люди різали людей на моїх вівтарях. Думали, я від того міцнішаю.|People cut people open on my altars. They thought it made me stronger.
 А хіба ні?|Did it not?
 Ні. Я навіть не просив. Від тих ножів гнив лише ваш світ.|No. I never even asked. Those knives only made your own world rot.

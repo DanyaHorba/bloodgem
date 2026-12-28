@@ -3695,7 +3695,8 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Вставай. А то проспиш власну смерть.|Get up. Or you will sleep through your own death.
 Ти розбив мої лати. Дякую. Вони тиснули.|You broke my armour. Thank you. It was tight.
 Ти розбила мої лати. Дякую. Вони тиснули.|You broke my armour. Thank you. It was tight.
-У них ти був гарніший.|You looked better in it.
+А корона не тисне?|And the crown, is it not tight?
+Вона приросла.|It has grown into me.
 Люди різали людей на моїх вівтарях. Думали, я від того міцнішаю.|People cut people open on my altars. They thought it made me stronger.
 А хіба ні?|Did it not?
 Ні. Я навіть не просив. Від тих ножів гнив лише ваш світ.|No. I never even asked. Those knives only made your own world rot.
@@ -5585,7 +5586,7 @@ let SAY=[],LSM=!!GPU_;
 let FLC={m:null,c:new Map()};
 function floorChunk(cx,cy,n,t){const o=cnr(256,130),x=o.getContext('2d'),wet=[],wall=[];let any=0;for(let v=0;v<8;v++)for(let u=0;u<8;u++){const X=cx*8+u,Y=cy*8+v;if(X>=N||Y>=N)continue;const i=Y*N+X,w=M.wl[i];if(!M.g[i]&&!w)continue;if(M.g[i]||OPN(n)){const c=n==2&&Math.abs(X-(M.ex.x|0))<2&&Math.abs(Y-M.ex.y)<8.5,fi=(Y&15)*16+(X&15);x.drawImage(c?t.c[(X-(M.ex.x|0)+1)*2+(Y&1)]:((M.lz&&t['f'+M.lz[i]])||t.f)[fi],(u-v+7)*16,(u+v)*8);any=1;if(n>5&&!M.g[i]&&!(M.lz&&M.lz[i]==2)){const X_=(u-v+7)*16,Y_=(u+v)*8;x.fillStyle=M.lz&&M.lz[i]==1?'rgba(4,14,6,.42)':'rgba(16,3,4,.58)';for(let q=0;q<16;q++){const h=q<8?q*2+2:(15-q)*2+2;x.fillRect(X_+16-h,Y_+q,h*2,1)}}if(!c&&(M.lz&&M.lz[i]?M.lz[i]==2&&n>5&&!M.g[i]:t.f.wet[fi]))wet.push(X,Y)}if(w&&w<4)wall.push(X,Y,i)}return{o:any?o:null,wet,wall}}
 function floorDraw(){} // сама земля малюється в rich.js
-function draw(){SAY=[];const n=S.tw==8?20:S.tw==7?(S.a.n>11?M.n:S.a.n>2?S.a.n:0):S.tw>2&&S.tw!=5?1:S.a.n>11?M.n:S.a.n,t=scene(n),Th=TH[n];cam=[Math.round((P.x-P.y)*16-LW/2),Math.round((P.x+P.y)*8-(LH-PAN*dp/sc*.8)/2-14)];if(mode=='talk'&&TK&&TK.e){const z=TK.z*TK.z*(3-2*TK.z)*.72,e=TK.e;cam[0]+=Math.round((e.x-P.x-e.y+P.y)*16*z);cam[1]+=Math.round((e.x-P.x+e.y-P.y)*8*z)-10-(BS[e.k]?Math.round((e.k=='lord'?104:64)*z):0)}if(S.tw==6)cam[1]-=96;if(S.tw==8)cam[1]-=78;if(S.tw==2){const V=LH-PAN*dp/sc*.8,on=boss&&boss.hp>0,u=on?clamp(.5-(boss.x-P.x+boss.y-P.y)*8/(V*.5),0,1):0;bCam+=((on?(boss&&boss.k=='lord'?Math.min(110,V*.3):Math.min(S.a.n>8?84:58,V*.2))*(.35+.65*u):0)-bCam)*.05;cam[1]-=Math.round(bCam)}else bCam=0;if(self.NZR_)cam[1]-=Math.round(64*Math.min(1,self.NZR_*3));if(M.arc&&S.tw==7){const l=Math.hypot(P.x-M.arc[0],P.y-M.arc[1]);cam[1]-=Math.round(92*clamp((17-l)/7,0,1))}
+function draw(){SAY=[];const n=S.tw==8?20:S.tw==7?(S.a.n>11?M.n:S.a.n>2?S.a.n:0):S.tw>2&&S.tw!=5?1:S.a.n>11?M.n:S.a.n,t=scene(n),Th=TH[n];cam=[Math.round((P.x-P.y)*16-LW/2),Math.round((P.x+P.y)*8-(LH-PAN*dp/sc*.8)/2-14)];if(mode=='talk'&&TK&&TK.e){const z=TK.z*TK.z*(3-2*TK.z)*.72,e=TK.e;cam[0]+=Math.round((e.x-P.x-e.y+P.y)*16*z);cam[1]+=Math.round((e.x-P.x+e.y-P.y)*8*z)-10-(BS[e.k]?Math.round((e.k=='lord'?104:64)*z):0)}if(S.tw==6)cam[1]-=96;if(S.tw==8)cam[1]-=78;if(S.tw==2){const V=LH-PAN*dp/sc*.8,on=boss&&boss.hp>0,u=on?clamp(.5-(boss.x-P.x+boss.y-P.y)*8/(V*.5),0,1):0;bCam+=((on?(boss&&boss.k=='lord'?Math.min(118,V*.38):Math.min(S.a.n>8?84:58,V*.2))*(.35+.65*u):0)-bCam)*.05;cam[1]-=Math.round(bCam)}else bCam=0;if(self.NZR_)cam[1]-=Math.round(64*Math.min(1,self.NZR_*3));if(M.arc&&S.tw==7){const l=Math.hypot(P.x-M.arc[0],P.y-M.arc[1]);cam[1]-=Math.round(92*clamp((17-l)/7,0,1))}
  g.imageSmoothingEnabled=false;g.fillStyle=Th.bg;g.fillRect(0,0,LW,LH);const L=[],LG=[],lit=(a,b,r,c)=>LG.push([a,b,r,c]);labels=[];
  const s0=Math.floor(cam[1]/8)-2,s1=Math.ceil((cam[1]+LH)/8)+14,d0=Math.floor(cam[0]/16)-3,d1=Math.ceil((cam[0]+LW)/16)+3,ps=P.x+P.y,[px,py]=iso(P.x,P.y);
  richVoid(n);floorDraw(n,t,L);
@@ -12091,7 +12092,7 @@ const mwAf=mWant;mWant=function(){return mode=='cine'&&afN()?'cold':mwAf()};
 /* --- адмін --- */
 const tsAf=testP;testP=function(){tsAf();const box=$('mb');if(adT!='Акт V'||!box.querySelector('.adt'))return;const b=document.createElement('button');b.textContent=tr('Фінал: асасін');b.style.color='#a8dcff';b.onclick=()=>{SN.ui();fzArt();fzCine(()=>show('play'));const h=setInterval(()=>{if(!CN||CN.id!='fzk')return;if(!AFI)return;clearInterval(h);CN.i=4;slide()},120);setTimeout(()=>clearInterval(h),15e3)};box.append(b)};
 if(mode=='menu'&&afDone())afLoad();
-</script><script>// Весперіт у небесному вимірі: той самий велетень, що в кат-сценах. Малюнок boss/vesper.js робить tools/art/lord.
+</script><script>// Весперіт у небесному вимірі: той самий бог, що в кат-сценах (корона, роги, темрява в шоломі). Малюнок boss/vesper.js робить tools/art/lord.
 // Спершу він спить згорблений, наче пагорб із рогами; розмова будить його, він підводиться, і лише тоді бій. Після смерті героя він уже стоїть.
 BFR.rise=FR.rise=10;let LPH=0,LRI=null;
 function lordSet(m,im,cr,face){let n=im.length+cr.length;const I=[],C=[],put=(L,i,u)=>{const q=new Image();q.onload=()=>{const c=cnr(q.width,q.height);c.getContext('2d').drawImage(q,0,0);L[i]=c;if(--n)return;
@@ -12106,7 +12107,7 @@ const spLd=sprite;sprite=function(k,an,i,dir,x,y,o){const im=spLd(k,an,i,dir,x,y
  if(an=='rise')dir=LDR(dir);const a_=BFR[an]?an:an=='shout'||an=='hurt'?'cast':'idle',q=BS.lord.m[a_+Math.max(0,Math.min(BFR[a_]-1,i|0))+'_'+bMir[dir]];if(!q)return im;
  const p=q[7],s=bFl[dir]?-1:1,[a,b]=iso(x,y),z=o&&o.z||0,al=(o&&o.a||1)*(an=='die'?Math.max(0,1-i/5):an=='rise'?[0,.35,.8][i]??1:1);if(al<=0)return im;
  g.save();g.globalCompositeOperation='lighter';const pu=.82+.18*Math.sin(T*5),G=(X,Y,r,c,v)=>{const l=glow(r,c);g.globalAlpha=Math.min(1,v*al);g.drawImage(l,Math.round(a+s*X-l.width/2),Math.round(b+Y-z-l.height/2))};
- for(const j of[0,3])if(p[j+2]){G(p[j],p[j+1],26,'#a8f020',.75*pu);if(GF.l<2){g.globalAlpha=.7*al*pu;g.fillStyle='#eaff9a';g.fillRect(Math.round(a+s*p[j])-6,Math.round(b+p[j+1]-z),12,1)}}
+ for(const j of[0,3])if(p[j+2]){G(p[j],p[j+1],17,'#a8f020',.62*pu)}
  if(p[8]&&an!='rise'){const v=.35+LPH*.28+Math.pow(Math.max(0,Math.sin(T*(2.6+LPH))),6)*.35;G(p[6],p[7],34+LPH*12,'#8ad018',v)}
  g.restore();return im};
 /* --- сон і пробудження --- */
@@ -12116,7 +12117,7 @@ function lordUp(){if(LRI)return;const e=es.find(z=>z.k=='lord');if(!e)return;LRI
 function lordTk(){const O=LRI,e=O&&O.e;if(!e||e.hp<=0)return;const t=T-O.t,on=(n,s,f)=>{if(t>=s&&O.a<n){O.a=n;f()}};
  on(1,.3,()=>SN.know&&SN.know());on(2,1.25,()=>{SN.boom();puff(e.x,e.y,'#5a6a2a',26,4,40);puff(e.x,e.y,'#4a4236',22,3.4,30)});on(3,1.9,()=>puff(e.x,e.y,'#6a5a40',24,4.5,70));if(t>3.4&&e.up_)e.up_=0;on(4,2.4,()=>{vox('lord',9);SN.boom();ring(e.x,e.y,4,'#a8e030',.7);ring(e.x,e.y,7,'#5a7a18',1);for(let i=0;i<(calm?6:26);i++){const a=rnd(0,TAU),v=rnd(1,5);fx.push({k:'p',x:e.x,y:e.y,z:rnd(60,190),vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:rnd(10,90),c:pick(['#5a7a22','#3a3226','#8a9a40','#c2ee3a']),t:rnd(.6,1.3),b:2})}})}
 /* --- розмова: дух теж говорить (четвертий знак 't'), кнопка пропуску одразу веде до вибору --- */
-DLG.lord=[['h','Тут порожньо. Лише пагорб із рогами.'],['b','Це не пагорб.',0,'t'],['b','П’ять тисяч років спав. І однаково хтось та й розбудить.'],['h','Вставай. А то проспиш власну смерть.'],['b','Ти розбив мої лати. Дякую. Вони тиснули.'],['h','У них ти був гарніший.'],['b','Люди різали людей на моїх вівтарях. Думали, я від того міцнішаю.'],['h','А хіба ні?'],['b','Ні. Я навіть не просив. Від тих ножів гнив лише ваш світ.'],['h','Поверни його, яким він був.'],['b','Я нічого не ламаю. Я просто порожній, і все падає в мене.'],['h','Тоді я тебе закрию.'],['b','Закрий. І подивися, що на мені трималося.'],['b','Спробуй. Разом зі своїм крилатим братом.']];
+DLG.lord=[['h','Тут порожньо. Лише пагорб із рогами.'],['b','Це не пагорб.',0,'t'],['b','П’ять тисяч років спав. І однаково хтось та й розбудить.'],['h','Вставай. А то проспиш власну смерть.'],['b','Ти розбив мої лати. Дякую. Вони тиснули.'],['h','А корона не тисне?'],['b','Вона приросла.'],['b','Люди різали людей на моїх вівтарях. Думали, я від того міцнішаю.'],['h','А хіба ні?'],['b','Ні. Я навіть не просив. Від тих ножів гнив лише ваш світ.'],['h','Поверни його, яким він був.'],['b','Я нічого не ламаю. Я просто порожній, і все падає в мене.'],['h','Тоді я тебе закрию.'],['b','Закрий. І подивися, що на мені трималося.'],['b','Спробуй. Разом зі своїм крилатим братом.']];
 const LDJ=[['h','Може, ще поспиш? Років із тисячу.'],['b','...'],['b','Ні. Я виспався.',1]];
 const lordBt=j=>[['Битися',()=>talkE(1)],...(j?[['Може, ще поспиш?',()=>{const e=TK.e;TK=null;tkOpen({e,sp:'lord',nm:e.d.n,vx:'lord',l:LDJ,lo:2,bt:lordBt(0),z:1})}]]:[]),['Ще мить',()=>talkE(0)]];
 const tlLd=talkL;talkL=function(){const k=TK,L=k&&k.e&&k.e.k=='lord';if(L){if(!k.lo){k.lo=1;if(gMe())k.l=k.l.map(l=>[l[0],l[1].replace('Ти розбив ','Ти розбила '),...l.slice(2)]);k.bt=lordBt(1);LRI=null}const s=k.l[k.i][3]=='t';k.sp=k.vx=s?'tin':'lord';k.nm=s?NPC.tin.n:k.e.d.n;if(k.i>1||k.lo>1)lordUp()}const r=tlLd();lordSk();return r};
@@ -12411,6 +12412,9 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":109,"t":"2026-12-28T09:47:52Z","l":[
+ ["Останній бос у бою тепер такий самий, як у кат-сценах: корона, роги, темрява в шоломі, кристали на плечах і подертий плащ", "The last boss in the fight now looks as he does in the cutscenes: crown, antlers, darkness inside the helmet, crystals on the shoulders and a torn cloak"],
+ ["Нові слова в розмові перед боєм із ним", "New words in the talk before the fight with him"]]},
 {"n":108,"t":"2026-12-28T09:45:57Z","l":[
  ["Напис у самому кінці гри намальовано заново: інші літери, інша анімація і свій звук", "The title at the very end of the game is drawn anew: other letters, another animation and its own sound"]]},
 {"n":107,"t":"2026-12-28T09:30:41Z","l":[

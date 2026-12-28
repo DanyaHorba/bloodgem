@@ -1,4 +1,4 @@
-// Весперіт у небесному вимірі: той самий велетень, що в кат-сценах. Малюнок boss/vesper.js робить tools/art/lord.
+// Весперіт у небесному вимірі: той самий бог, що в кат-сценах (корона, роги, темрява в шоломі). Малюнок boss/vesper.js робить tools/art/lord.
 // Спершу він спить згорблений, наче пагорб із рогами; розмова будить його, він підводиться, і лише тоді бій. Після смерті героя він уже стоїть.
 BFR.rise=FR.rise=10;let LPH=0,LRI=null;
 function lordSet(m,im,cr,face){let n=im.length+cr.length;const I=[],C=[],put=(L,i,u)=>{const q=new Image();q.onload=()=>{const c=cnr(q.width,q.height);c.getContext('2d').drawImage(q,0,0);L[i]=c;if(--n)return;
@@ -13,7 +13,7 @@ const spLd=sprite;sprite=function(k,an,i,dir,x,y,o){const im=spLd(k,an,i,dir,x,y
  if(an=='rise')dir=LDR(dir);const a_=BFR[an]?an:an=='shout'||an=='hurt'?'cast':'idle',q=BS.lord.m[a_+Math.max(0,Math.min(BFR[a_]-1,i|0))+'_'+bMir[dir]];if(!q)return im;
  const p=q[7],s=bFl[dir]?-1:1,[a,b]=iso(x,y),z=o&&o.z||0,al=(o&&o.a||1)*(an=='die'?Math.max(0,1-i/5):an=='rise'?[0,.35,.8][i]??1:1);if(al<=0)return im;
  g.save();g.globalCompositeOperation='lighter';const pu=.82+.18*Math.sin(T*5),G=(X,Y,r,c,v)=>{const l=glow(r,c);g.globalAlpha=Math.min(1,v*al);g.drawImage(l,Math.round(a+s*X-l.width/2),Math.round(b+Y-z-l.height/2))};
- for(const j of[0,3])if(p[j+2]){G(p[j],p[j+1],26,'#a8f020',.75*pu);if(GF.l<2){g.globalAlpha=.7*al*pu;g.fillStyle='#eaff9a';g.fillRect(Math.round(a+s*p[j])-6,Math.round(b+p[j+1]-z),12,1)}}
+ for(const j of[0,3])if(p[j+2]){G(p[j],p[j+1],17,'#a8f020',.62*pu)}
  if(p[8]&&an!='rise'){const v=.35+LPH*.28+Math.pow(Math.max(0,Math.sin(T*(2.6+LPH))),6)*.35;G(p[6],p[7],34+LPH*12,'#8ad018',v)}
  g.restore();return im};
 /* --- сон і пробудження --- */
@@ -23,7 +23,7 @@ function lordUp(){if(LRI)return;const e=es.find(z=>z.k=='lord');if(!e)return;LRI
 function lordTk(){const O=LRI,e=O&&O.e;if(!e||e.hp<=0)return;const t=T-O.t,on=(n,s,f)=>{if(t>=s&&O.a<n){O.a=n;f()}};
  on(1,.3,()=>SN.know&&SN.know());on(2,1.25,()=>{SN.boom();puff(e.x,e.y,'#5a6a2a',26,4,40);puff(e.x,e.y,'#4a4236',22,3.4,30)});on(3,1.9,()=>puff(e.x,e.y,'#6a5a40',24,4.5,70));if(t>3.4&&e.up_)e.up_=0;on(4,2.4,()=>{vox('lord',9);SN.boom();ring(e.x,e.y,4,'#a8e030',.7);ring(e.x,e.y,7,'#5a7a18',1);for(let i=0;i<(calm?6:26);i++){const a=rnd(0,TAU),v=rnd(1,5);fx.push({k:'p',x:e.x,y:e.y,z:rnd(60,190),vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:rnd(10,90),c:pick(['#5a7a22','#3a3226','#8a9a40','#c2ee3a']),t:rnd(.6,1.3),b:2})}})}
 /* --- розмова: дух теж говорить (четвертий знак 't'), кнопка пропуску одразу веде до вибору --- */
-DLG.lord=[['h','Тут порожньо. Лише пагорб із рогами.'],['b','Це не пагорб.',0,'t'],['b','П’ять тисяч років спав. І однаково хтось та й розбудить.'],['h','Вставай. А то проспиш власну смерть.'],['b','Ти розбив мої лати. Дякую. Вони тиснули.'],['h','У них ти був гарніший.'],['b','Люди різали людей на моїх вівтарях. Думали, я від того міцнішаю.'],['h','А хіба ні?'],['b','Ні. Я навіть не просив. Від тих ножів гнив лише ваш світ.'],['h','Поверни його, яким він був.'],['b','Я нічого не ламаю. Я просто порожній, і все падає в мене.'],['h','Тоді я тебе закрию.'],['b','Закрий. І подивися, що на мені трималося.'],['b','Спробуй. Разом зі своїм крилатим братом.']];
+DLG.lord=[['h','Тут порожньо. Лише пагорб із рогами.'],['b','Це не пагорб.',0,'t'],['b','П’ять тисяч років спав. І однаково хтось та й розбудить.'],['h','Вставай. А то проспиш власну смерть.'],['b','Ти розбив мої лати. Дякую. Вони тиснули.'],['h','А корона не тисне?'],['b','Вона приросла.'],['b','Люди різали людей на моїх вівтарях. Думали, я від того міцнішаю.'],['h','А хіба ні?'],['b','Ні. Я навіть не просив. Від тих ножів гнив лише ваш світ.'],['h','Поверни його, яким він був.'],['b','Я нічого не ламаю. Я просто порожній, і все падає в мене.'],['h','Тоді я тебе закрию.'],['b','Закрий. І подивися, що на мені трималося.'],['b','Спробуй. Разом зі своїм крилатим братом.']];
 const LDJ=[['h','Може, ще поспиш? Років із тисячу.'],['b','...'],['b','Ні. Я виспався.',1]];
 const lordBt=j=>[['Битися',()=>talkE(1)],...(j?[['Може, ще поспиш?',()=>{const e=TK.e;TK=null;tkOpen({e,sp:'lord',nm:e.d.n,vx:'lord',l:LDJ,lo:2,bt:lordBt(0),z:1})}]]:[]),['Ще мить',()=>talkE(0)]];
 const tlLd=talkL;talkL=function(){const k=TK,L=k&&k.e&&k.e.k=='lord';if(L){if(!k.lo){k.lo=1;if(gMe())k.l=k.l.map(l=>[l[0],l[1].replace('Ти розбив ','Ти розбила '),...l.slice(2)]);k.bt=lordBt(1);LRI=null}const s=k.l[k.i][3]=='t';k.sp=k.vx=s?'tin':'lord';k.nm=s?NPC.tin.n:k.e.d.n;if(k.i>1||k.lo>1)lordUp()}const r=tlLd();lordSk();return r};

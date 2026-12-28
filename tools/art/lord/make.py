@@ -2,7 +2,7 @@
 import pickle,subprocess,sys,io,json,base64,os,numpy as np
 from PIL import Image,ImageFilter
 from concurrent.futures import ThreadPoolExecutor
-D=os.path.dirname(os.path.abspath(__file__));R=os.path.join(D,'../../..');X='/tmp/lord_x';SC=52;SS=sys.argv[1] if len(sys.argv)>1 else '3'
+D=os.path.dirname(os.path.abspath(__file__));R=os.path.join(D,'../../..');X='/tmp/lord_x';SC=45;SS=sys.argv[1] if len(sys.argv)>1 else '3'
 subprocess.run(f'gcc -O3 -march=native -ffast-math -fopenmp -w -o {X} {D}/lord.c -lm',shell=True,check=True)
 BY=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],float)
 def finish(im):# темний контур і сходинки кольору, як у решти гри (rig.py)
@@ -24,10 +24,14 @@ FA=face();open('/tmp/lord_face.webp','wb').write(FA)
 if 'face' in sys.argv:sys.exit()
 from concurrent.futures import ThreadPoolExecutor as TP
 os.environ['OMP_NUM_THREADS']='1'
-if 'again' in sys.argv:O=pickle.load(open('/tmp/lord_o.pkl','rb'))# лише перескласти аркуші з готових кадрів
+if 'again' in sys.argv:# перескласти аркуші з готових кадрів, названі (die5_0) намалювати наново
+    O=pickle.load(open('/tmp/lord_o.pkl','rb'));w=[j for j in J if f'{j[0]}{j[1]}_{j[3]}' in sys.argv]
+    if w:
+        with TP(4) as p_:N={f'{f[0]}{f[1]}_{f[2]}':f for f in p_.map(job,w)}
+        O=[N.get(f'{f[0]}{f[1]}_{f[2]}',f) for f in O];pickle.dump(O,open('/tmp/lord_o.pkl','wb'))
 else:
     with TP(4) as p_:O=list(p_.map(job,J));pickle.dump(O,open('/tmp/lord_o.pkl','wb'))
-LUT=(255*(np.arange(256)/255)**.88+.5).astype(np.uint8)# трохи світліші тіні
+LUT=(255*(np.arange(256)/255)**.95+.5).astype(np.uint8)# трохи світліші тіні
 for f in O:f[3][...,:3]=LUT[f[3][...,:3]]
 O.sort(key=lambda f:-f[3].shape[0]);AW=2400;MX=4800
 S=[[]];x=y=h=0
