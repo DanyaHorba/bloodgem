@@ -1,0 +1,42 @@
+// Меню стрибків плейтесту: «Одразу туди» й «Біля входу», правильні відповіді на екрані. Лише для цієї сторінки, у гру не йде.
+(()=>{
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+let cls='bar',cur=load('jcur')??-1,busy=0;
+const fresh=(n,o)=>{const p=newHero(cls),old=S&&S.p&&S.p.vl;Object.assign(p,{pr:1,kd:1,rg:1,rn:3,wk:1,chr:1,eh:1,lv:48,acts:4,frn:1,wd:1,qr:Object.fromEntries(RWK.map(k=>[k,2])),gold:500,at:[40,30,60,30],fl:9,flm:9,ml:9,mlm:9,fr:{q:4,b:[1,1,1],ch:[0,1],on:1}},o||{});const i=mkItem(40,3,'wp',cls);if(i){i.so=i.so||[];p.eq.wp=i}S={v:2,p,a:null};newArea(n);Object.assign(S.a,{q:3,qx:1,sqd:1,sg:1,sh:[1,1,1],bd:0,pu:0,hi:1,tk:1,st:0,inn:1,kn:1});if(!p.vl)p.vl={k:[0,0,0]};return p};
+const V=(k,o)=>({vl:{k:[...k],...o}}),K0=[0,0,0],K3=[1,1,1];
+const at=(x,y,dx,dy)=>{P.x=x;P.y=y;P.dir=dirOf(dx||-1,dy||0);P.inv=3;flT=0;gfk=-1};
+const near_=(o,r=1.7)=>{for(const q of[r,r+.8,r+1.6])for(let i=0;i<16;i++){const a=PI/2+(i%2?-1:1)*(i+1>>1)*TAU/16,x=o.x+Math.cos(a)*q,y=o.y+Math.sin(a)*q;if([-1,0,1].every(v=>[-1,0,1].every(u=>!sol(x+u*.4,y+v*.4))))return at(x,y,o.x-x,o.y-y)}at(o.x,o.y+r,0,-1)};
+const obj=f=>M.obj.find(f),abyss=(n,p)=>{fresh(n,p);S.tw=3;if(n>2)S.a.abr=[0,0,0];enter()},frc=(p,f)=>{fresh(0,p);S.tw=1;enter();dzGoCamp(0);if(f)f()};
+const camp_=(n,p,f)=>{fresh(n,p);S.tw=0;enter();const c=[M.cx+.5,M.cy+2.4];if(!sol(...c))at(...c,0,1);f&&f()};
+const LD=n=>n<3?null:n<6?[a2Rd,a2Load,a2Pc]:n<9?[a3Rd,a3Load,a3Pc]:n<12?[a4Rd,a4Load,a4Pc]:[a5Rd,a5Load,a5Pc];
+const L=[
+ ['Акт I. Силует здалеку, біля духа',0,()=>{abyss(0,V(K0));at(52.6,61,-1,.5)},()=>{fresh(0,V(K0));S.tw=1;enter();near_(obj(o=>o.sp)||obj(o=>o.k=='cool'))},'Увійди в портал до духа'],
+ ['Акт II. Силует скраю табору',3,()=>camp_(3,V(K0),()=>vSl&&near_(vSl,5.4)),()=>camp_(3,V(K0)),'Обійди табір по краю'],
+ ['Акт III. Ближче',6,()=>{abyss(6,V(K0));at(57.4,60.4)},()=>camp_(6,V(K0),()=>near_(obj(o=>o.k=='abp'),2.4)),'Увійди в портал «Безодня духа»'],
+ ['Акт IV. Ще ближче',9,()=>{abyss(9,V(K0));at(57.6,60.2)},()=>camp_(9,V(K0),()=>near_(obj(o=>o.k=='abp'),2.4)),'Увійди в портал «Безодня духа»'],
+ ['Акт V. Стиснута рука',12,()=>{abyss(12,V(K0));at(56.7,58.6,1,-1)},()=>camp_(12,V(K0),()=>near_(obj(o=>o.k=='abp'),2.4)),'Увійди в портал і заговори з ним'],
+ ['Поламане місце з шифром',12,()=>{abyss(12,V(K0));vGo(9,[56.6,60])},()=>{abyss(12,V(K0));at(56.7,58.6,1,-1)},'Заговори з ним і скажи «Ні»'],
+ ['За краєм першого табору',0,()=>{edge();vGo(10,[44.6,57])},()=>{edge();at(49,57.6)},'Іди вліво, у порожнє місце між двома вогнями'],
+ ['Поле з п’ятьма загадками',0,()=>{edge();S.a.vr=[1,44.6,57,0];S.tw=11;enter()},()=>{edge();vGo(10,[44.6,57])},'Заговори з ним і йди за ним'],
+ ['Прогулянка з Сєвою',0,()=>frc(V([1,1,0]),()=>vGo(12)),()=>frc(V([1,1,0]),()=>{const o=dzSv();o.m='idle';o.t=99;near_(o)}),'Тричі спитай Сєву, куди він ходить уночі'],
+ ['Ворота',0,()=>frc(V(K3),()=>{at(DZC[0]+8.4,DZC[1]+3.4);vGo(13)}),()=>frc(V(K3),()=>at(DZC[0]+5.4,DZC[1]+2.6,1,0)),'Іди вправо, у порожнє місце за табором'],
+ ['Без маски',0,()=>frc(V(K3),()=>{at(DZC[0]+8.4,DZC[1]+3.4);vGo(14)}),()=>frc(V(K3),()=>{at(DZC[0]+8.4,DZC[1]+3.4);vGo(13);at(55,55.4,1,-1)}),'Підійди до воріт і відчини їх'],
+ ['Пляшка Сєви',0,()=>frc(V(K3,{m:1,b:1}),()=>{const o=obj(o=>o.k=='vq'&&o.x<DZC[0]-4&&o.x>DZC[0]-4.2);at(DZC[0]-5.6,DZC[1]-2.2,1,.3);if(o)later(.6,()=>o.f(o))}),()=>frc(V(K3,{m:1,b:1}),()=>at(DZC[0]-5.8,DZC[1]-2.2,1,.3)),'Підніми пляшку. Далі дивись, як росте здоров’я'],
+ ['Книга про Сєву',0,()=>frc(V(K0),()=>{at(DZC[0]-5,DZC[1]+4);later(.5,vBook)}),()=>frc(V(K0),()=>at(DZC[0]-4,DZC[1]+3)),'Книга лежить поруч'],
+ ['Нові розмови з Сєвою',0,()=>frc(V(K3,{m:1,b:2}),()=>{const o=dzSv();o.m='idle';o.t=99;near_(o);later(.6,()=>dzTalk('frsev'))}),()=>frc(V(K3,{m:1,b:2}),()=>{const o=dzSv();o.m='idle';o.t=99;near_(o,2.6)}),'Заговори з Сєвою'],
+ ['Руна з «Хто я?»',0,()=>{rune();panels(null,'inv')},()=>{rune();gain('#fff',`<i class="ry"></i><h3>Руна з «Хто я?»</h3><img class="ic" alt="" src="${dsIcon('nul',1)}"><h2>Чорна постать</h2>`,6)},'Відкрий сумку: руна стоїть серед інших']];
+const edge=()=>{fresh(0,V(K0));S.tw=1;enter()},rune=()=>{const p=fresh(0,V(K0));p.eq.ds=mkDs('nul',1);p.eq.d2=mkDs(DSK[0],1);p.eq.d3=mkDs(DSK[1],1);S.tw=1;enter()};
+const hint=t=>{H.textContent=t;H.hidden=!t};
+function go(i,en){if(busy)return;const q=L[i],d=LD(q[1]),run=()=>{busy=0;box.hidden=true;hint('');try{panels(null,null);TK=null;VG=null;lat.length=0;q[en?3:2]();store('jcur',cur=i);if(en)hint(q[4]);if(mode!='play'&&mode!='pan'&&mode!='talk')show('play')}catch(e){console.error(e);hint('Помилка: '+e.message)}lab()};if(!d||d[0]())return run();busy=1;box.hidden=true;const t=setInterval(()=>hint('Завантажую акт: '+(d[2]?d[2]():0)+'%'),200);d[1](()=>{clearInterval(t);run()})}
+/* --- вигляд --- */
+const bar=el('div'),box=el('div'),A=el('div'),H=el('div');bar.id='jb';box.id='jx';A.id='ja';H.id='jh';box.hidden=A.hidden=H.hidden=true;
+const b1=el('button','','Плейтест'),b2=el('button');bar.append(b1,b2);const lab=()=>{b2.textContent=cur+1<L.length?'Далі: '+(cur+2):'Спочатку'};lab();b1.onclick=()=>{box.hidden=!box.hidden};b2.onclick=()=>go(cur+1<L.length?cur+1:0,1);
+const hd=el('div','jhd','<b>Плейтест. Збереження тут окремі, твоя гра не зміниться.</b>'),X=el('button','','Закрити');X.onclick=()=>box.hidden=true;hd.append(X);box.append(hd);
+const cl=el('div','jcl');for(const k of CK){const b=el('button',k==cls?'on':'');b.textContent=CLS[k].n;b.onclick=()=>{cls=k;[...cl.children].forEach(c=>c.className=c==b?'on':'')};cl.append(b)}box.append(cl);
+L.forEach((q,i)=>{const r=el('div','jr');r.append(el('span','',(i+1)+'. '+q[0]));const a=el('button','','Одразу туди'),b=el('button','','Біля входу');a.onclick=()=>go(i,0);b.onclick=()=>go(i,1);r.append(a,b);box.append(r)});
+document.body.append(bar,box,A,H);for(const e of[bar,box])for(const t of['pointerdown','mousedown','touchstart','touchmove','click','wheel'])e.addEventListener(t,v=>v.stopPropagation(),{passive:true});
+// правильні відповіді видно одразу
+setInterval(()=>{let t='';if(S&&S.p&&S.p.vl&&vT==9){const D=v9T();t=S.p.vl.k[0]?'':(S.p.vl.c||[]).filter(Boolean).length==5?'Відповідь: слово '+D.k.toUpperCase():'Відповідь: числа '+V9.map(q=>q.r+' = '+q.n).join(', ')+'. Потім слово '+D.k.toUpperCase()}else if(S&&S.p&&S.p.vl&&vT==11&&!S.p.vl.k[1]){const r=S.p.vl.r||0;if(V11[r])t='Відповідь на загадку '+(r+1)+': '+V11[r].a}if(A.textContent!=t)A.textContent=t;A.hidden=!t;bar.classList.toggle('dn',mode=='play'||mode=='pan');if(vT&&!H.hidden)hint('')},250);
+self.JMP={go,L,set:c=>cls=c};
+// одразу відкрити список, без акаунтів і меню
+const t0=setInterval(()=>{if(typeof S=='undefined'||!document.body)return;if(['menu','msg'].includes(mode)&&!P){clearInterval(t0);if(mode=='msg')menu();box.hidden=false}},200)})();
