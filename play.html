@@ -12117,7 +12117,7 @@ if(self.gpStart){const g9=gpStart;gpStart=function(){if(mode=='talk'&&TK&&TK.lo=
 // Кожна картина складається з місця, переднього плану й окремих світел (вогонь, вікна, очі), які мерехтять незалежно. Тряски немає.
 const CIM={},cnAsk={},cnPic=(p,m)=>{const o={};let n=0;for(const k in m){if(k=='_'){o._=m._;continue}n++;const i=new Image();i.onload=i.onerror=()=>{if(!--n)CIM[p]=o};i.src=m[k];o[k]=i}};
 const cnLoad=p=>{if(CIM[p]||cnAsk[p])return;cnAsk[p]=1;const s=document.createElement('script');s.src='boss/c_'+p+'.js?r='+CNR;s.onerror=()=>{s.remove();setTimeout(()=>cnAsk[p]=0,3000)};document.head.append(s)};
-const CNR=4;// після перемальовування збільшити, щоб браузер не взяв старі картини
+const CNR=5;// після перемальовування збільшити, щоб браузер не взяв старі картини
 const CPK={intro:'intro'};// у якому файлі лежать картини показу
 const CNP=['intro','a1','a2','a3','a4','fz'];// які файли вже намальовано
 for(const[p,l]of Object.entries({a1:'a0 d0 a1 d1 a2 end',a2:'a3 a4 a5 a2end',a3:'a6 a6c a6t a6b a7 a8 a3f a3end',a4:'a9 a9b a10 a11 a4f a4end',fz:'fzk'}))if(CNP.includes(p))for(const i of l.split(' '))CPK[i]=p;
@@ -12280,9 +12280,9 @@ const cnF1=SCN.k1;
 const CNZ={
  k1(x,W,H,u,t,I,k){const c=cnCam(u,9,[300,164,1.14],[322,184,1.03]),o=cnLay(x,W,H,I.v1,c,1,1),b=o[2];
   // тріщини виповзають з-під тіла
-  const L=cnRot(I.v1g,'k1',150,84,1.15),q=uP(u,.5,5.2)*CNR_N,i=Math.min(L.length,q|0),A=(.62+.22*Math.sin(t*2.6)+.12*Math.sin(t*7.1));if(i>0)cnLay(x,W,H,L[i-1],c,1,A,1);if(i<L.length&&q<CNR_N)cnLay(x,W,H,L[i],c,1,A*(q-i),1);
+  const L=cnRot(I.v1g,'k1',140,84,1.15),q=uP(u,.5,5.2)*CNR_N,i=Math.min(L.length,q|0),A=(.62+.22*Math.sin(t*2.6)+.12*Math.sin(t*7.1));if(i>0)cnLay(x,W,H,L[i-1],c,1,A,1);if(i<L.length&&q<CNR_N)cnLay(x,W,H,L[i],c,1,A*(q-i),1);
   cnFog(x,W,H,I.fg,t,H*.02,H*.46,10,.22,'#200c10');
-  if(S){const z=Math.max(1,Math.round(b*1.6*4)/4);cnHero(x,k,'idle',(t*2.4|0)%4,3,o[0]+492*b,o[1]+268*b,z,'rgba(40,6,6,.30)')}
+  if(S){const z=Math.max(1,Math.round(b*1.6*4)/4);cnHero(x,k,'idle',(t*2.4|0)%4,3,o[0]+540*b,o[1]+262*b,z,'rgba(40,6,6,.30)')}
   cnFog(x,W,H,I.fg,t+30,H*.50,H*.42,22,.16,'#5a1c18');
   if(!calm&&GF.l<2)for(let j=0;j<46;j++){const s=1+hash(j,11)*4,p=((t*(.35+.3*hash(j,12))+hash(j,13))%1);if(u<s)continue;const a=hash(j,14)*TAU,r=30+hash(j,15)*230;x.globalAlpha=Math.sin(p*PI);x.fillStyle=j%3?'#ff7a3c':'#ffe0a0';x.fillRect(o[0]+(330+Math.cos(a)*r+Math.sin(p*6+j)*5)*b|0,o[1]+(224+Math.sin(a)*r*.42-p*60)*b|0,j%4?1:2,j%4?1:2)}x.globalAlpha=1},
  // плити табору розходяться, далекі провалюються першими; вогонь лишається до останку
@@ -12389,6 +12389,8 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":107,"t":"2026-12-28T09:30:41Z","l":[
+ ["Весперіт однаковий у всіх кат-сценах: корона, роги й темрява замість обличчя", "Vesperith looks the same in every cutscene: a crown, antlers and darkness instead of a face"]]},
 {"n":106,"t":"2026-12-28T00:26:09Z","l":[
  ["Чотири картини наприкінці гри намальовано наново, і вони рухаються", "The four pictures at the end of the game are redrawn and they move"],
  ["Вогонь у кат-сценах теплий і живий, вікна хат більше не білі", "Fire in the cutscenes is warm and alive, hut windows are no longer white"]]},

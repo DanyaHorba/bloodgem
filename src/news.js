@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":107,"t":"2026-12-28T09:30:41Z","l":[
+ ["Весперіт однаковий у всіх кат-сценах: корона, роги й темрява замість обличчя", "Vesperith looks the same in every cutscene: a crown, antlers and darkness instead of a face"]]},
 {"n":106,"t":"2026-12-28T00:26:09Z","l":[
  ["Чотири картини наприкінці гри намальовано наново, і вони рухаються", "The four pictures at the end of the game are redrawn and they move"],
  ["Вогонь у кат-сценах теплий і живий, вікна хат більше не білі", "Fire in the cutscenes is warm and alive, hut windows are no longer white"]]},

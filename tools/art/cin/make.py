@@ -4,7 +4,7 @@ from PIL import Image
 from dev import load,tone
 D=os.path.dirname(os.path.abspath(__file__));O='/tmp/cin';W,H=640,360
 def ren(s,spp,g=0xffff,t=0,fog=1,a=0,crop=None):
-    src=open(f'{D}/{s}.c').read();key=hashlib.md5((src+''.join(open(f'{D}/{x}.h').read()for x in('godhead','fig','wood','flora','sun4','lordfig')if x+'.h"'in src)+(open(f'{D}/../lord/lord.c').read()if'lordfig.h'in src else'')).encode()).hexdigest()[:8]
+    src=open(f'{D}/{s}.c').read();key=hashlib.md5((src+''.join(open(f'{D}/{x}.h').read()for x in('godhead','fig','wood','flora','sun4')if x+'.h"'in src)).encode()).hexdigest()[:8]
     f=f'{O}/{s}_{g}_{t}_{fog}_{spp}_{a}_{"-".join(map(str,crop or[]))}_{key}.bin'
     if not os.path.exists(f):
         e={**os.environ,'CIN_A':str(a)}
