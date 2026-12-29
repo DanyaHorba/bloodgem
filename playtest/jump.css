@@ -1,8 +1,0 @@
-#jb{position:fixed;z-index:95;top:6px;left:50%;transform:translateX(-50%);display:flex;gap:8px}#jb button,#jx button{font:400 18px "Gemcrown Pixel",monospace;color:#ffe9a0;background:#14100ce8;border:0;box-shadow:0 0 0 2px #7a6c4e;padding:7px 14px;min-height:36px;cursor:pointer}
-#jx{position:fixed;z-index:96;inset:0;overflow:auto;background:#08070af2;padding:12px max(16px,calc(50vw - 460px));display:grid;gap:7px;align-content:start;touch-action:pan-y;-webkit-overflow-scrolling:touch}#jx[hidden],#ja[hidden],#jh[hidden]{display:none}
-.jhd{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#ffd060;font:400 20px "Gemcrown Pixel",monospace}.jhd b{font-weight:400}.jcl{display:flex;flex-wrap:wrap;gap:6px}.jcl .on{background:#5a4418!important;color:#fff!important}
-.jr{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font:400 20px "Gemcrown Pixel",monospace;color:#e8dfc4;border-top:1px solid #3a3226;padding-top:7px}.tc #jx button{min-height:44px}
-#ja,#jh{position:fixed;z-index:94;left:50%;transform:translateX(-50%);max-width:94vw;width:max-content;font:400 18px/1.2 "Gemcrown Pixel",monospace;padding:4px 12px;pointer-events:none;background:#000c;text-align:center}#ja{top:46px;color:#a8f0a0}#jh{top:46px;color:#ffe9a0}
-.tc #jb.dn{top:auto;bottom:4px;left:31%}
-
-.tc.vty #jb{display:none}.tc.vty #ja{top:2px}
