@@ -21,8 +21,8 @@ body.vl #mm,body.vl #ob,body.vl #am{visibility:hidden}
 
 body.vnd #talk canvas,body.vnd #talk img{filter:brightness(.42) contrast(1.25) saturate(.25)}
 
-body.vcn #hudw,body.vcn #ltm{opacity:0;pointer-events:none}
-body.vcn #tcw,body.vcn #tcf{opacity:0;pointer-events:none}
+body.vlk #hudw,body.vlk #ltm,body.vcn #hudw,body.vcn #ltm{opacity:0;pointer-events:none}
+body.vlk #tcw,body.vlk #tcf,body.vcn #tcw,body.vcn #tcf{opacity:0;pointer-events:none}
 
 #msg:has(.vcf){background:#000000dc;justify-content:center;gap:0}#msg:has(.vcf) #mt{display:none}#msg:has(.vcf) #mp{width:min(1240px,97vw);max-width:none;background:none;box-shadow:none;border:0;padding:0;margin:0;outline:none}#msg:has(.vcf) #mb{display:flex;gap:12px;justify-content:center;width:auto;margin-top:18px}
 #msg #mp .vcf{display:flex;gap:34px;align-items:center;justify-content:center;transition:filter 2s}.vcd{display:grid;justify-items:center;gap:10px;flex:none}.vcd canvas{width:min(340px,46vh);height:auto;touch-action:none;cursor:grab}.vcd small{font-size:18px;line-height:1.15;color:#a89c84;text-align:center}
