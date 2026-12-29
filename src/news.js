@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":133,"t":"2026-12-29T15:50:44Z","l":[
+ ["Повернулося старе головне меню, таке, як було до версії 131.", "The old main menu is back, just as it was before version 131."],
+ ["Напис Vesperith у ньому новий і живий: розпечений камінь, жар ходить тріщинами, часом спалахує й сипле іскрами. Під ним FULL RELEASE.", "The Vesperith title in it is new and alive: glowing stone, heat running through the cracks, now and then a flare with sparks. FULL RELEASE stands under it."]]},
 {"n":132,"t":"2026-12-29T15:40:44Z","l":[
  ["У головному меню під назвою тепер стоїть FULL RELEASE.", "The main menu now says FULL RELEASE under the title."]]},
 {"n":131,"t":"2026-12-29T15:36:13Z","g":[["Нове головне меню: палаюче поле, замок у вогні й новий кований напис Vesperith", "New main menu: a burning field, a castle on fire and a new forged Vesperith title"]],"l":[

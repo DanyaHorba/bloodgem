@@ -4411,16 +4411,7 @@ Safari не вміє розгортати гру на весь екран, ал�
 3 амулети = перстень найнижчого з їхніх рівнів|3 amulets = a ring of the lowest of their levels
 3 незвичайні речі = нова незвичайна, зрідка рідкісна|3 uncommon items = a new uncommon one, seldom a rare one
 порожній|empty
-готовий|ready
-Інший герой|Another hero
-Обрати героя|Choose a hero
-Як усе почалось|How it began
-Гру зробив|Made by
-Звук гримить|Sound is loud
-Звук мовчить|Sound is off
-Музика грає|Music is on
-Музика тихо грає|Music is quiet
-Музика мовчить|Music is off`;
+готовий|ready`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}
