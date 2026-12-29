@@ -4520,6 +4520,12 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Каша Дмитра|Dmytro’s porridge
 Вудка на містку|Rod on the pier
 Силомір|Strength tester
+Дошка табору|Camp board
+Дзвін каплиці|Chapel bell
+Свічки за полеглих|Candles for the fallen
+Криниця|Well
+Млин|Mill
+Могила|Grave
 Лазня|Bathhouse
 Дошка оголошень|Notice board
 Креслення Данила|Danylo’s drafts
@@ -5734,7 +5740,7 @@ const gT=DEMO||mode!='play'&&mode!='pan'?null:goal_();if(gT){const w=1+Math.sin(
    else if(e.k=='wp'){const on=wpOn(e);if(on)ell(e.x,e.y,1.2+Math.sin(T*2)*.05,'#4aa8ff',1);put(ob('braz'));if(on){flame(a,b-20,16,T+e.i,14,'b');lit(a,b-26,150,'#4aa8ff')}else lit(a,b-20,40,'#5a6a80');if(Math.hypot(e.x-P.x,e.y-P.y)<7)labels.push({x:a,y:b-64,s:wpN(e),c:on?'#a8dcff':'#8a8a90'})}
    else if(e.k=='merch'){shd(e.x,e.y,.5);sprite('merch','idle',(T*3|0)%4,2,e.x,e.y,{h:hov&&hov.o==e});lit(a,b-20,60,'#ffd27a');labels.push({x:a,y:b-54,s:'Крамар',c:'#d8cfb4',o:e})}
    else if(e.k=='dog'){shd(e.x,e.y,.3);sprite('wolf','idle',(T*3|0)%4,e.i?5:1,e.x,e.y,{t:'#b08050'})}
-   else if(e.k=='guard'){shd(e.x,e.y,.45);sprite(e.sk||'mek','idle',(T*2.4+e.x|0)%4,e.dir==null?2:e.dir,e.x,e.y)}
+   else if(e.k=='guard'){shd(e.x,e.y,.45);e.spr?sprite(e.sk||'mek',...twGd(e),e.dir,e.x,e.y):sprite(e.sk||'mek','idle',(T*2.4+e.x|0)%4,e.dir==null?2:e.dir,e.x,e.y)}
    else if(e.k=='seal'){lit(a,b-6,210,'#c04a6a')}
    else if(e.k=='prop'){const im=ob(e.im),hd=(e.ht||/^(menhir|bonep|colm)$/.test(e.im))&&e.x+e.y>ps&&Math.abs(a-px)<im.width*.55&&b-py<im.height-6;if(hd)g.globalAlpha=.4;put(im);g.globalAlpha=1;if(PRL[e.im])PRL[e.im](a,b,lit);if(e.im=='pot'){flame(a,b-4,9,T,8);lit(a,b-10,86,'#ff9a4a');for(let i=0;i<5;i++){const p=(T*.4+i/5)%1;g.globalAlpha=.16*(1-p);g.fillStyle='#c8d0c0';const z=5+p*9;g.fillRect(a-z/2+Math.sin(T+i)*4|0,b-20-p*34|0,z|0,z*.7|0);g.globalAlpha=1}}if(e.im=='forge'){flame(a,b-14,11,T,9);lit(a,b-16,100,'#ff7a2a')}}
    else if(e.k=='braz'){put(ob('braz'));if(e.c){const u=e.c==2;flame(a,b-19,12,T+e.x,0,u?'b':'t');lit(a,b-26,120,u?'#4a9aff':'#3ad0a0')}else{flame(a,b-20,12,T+e.x,10);lit(a,b-26,125,n==2?'#ff6a3a':'#ff9a4a')}}
@@ -6270,7 +6276,8 @@ addEventListener('keydown',e=>{if(e.repeat||/INPUT/.test(e.target.tagName)&&e.co
 </script><script>// Табір: безпечне місце між вилазками. Тут немає ворогів, зате є всі, хто може допомогти.
 const NPC={smith:{n:'Коваль',t:'«Руни, камені, старе залізо. Клади в куб, а я підкажу, що з того вийде.»'},heal:{n:'Знахарка',t:'«Сядь. Кров змию, рани зашию. А якщо зійшов не на ту стежку, то й долю розплутаю.»'},capt:{n:'Капітан найманців',t:'«Самому там довго не живуть. Мої люди беруть дорого, зате спину не покажуть.»'},eld:{n:'Старійшина',t:''}};
 const ETX=['«Лісник забрав перші три осколки корони. Він стереже портал униз, до катакомб. Знайди осколки й пройди повз нього.»','«Під лісом вода піднялася, і мертві прокинулися разом з нею. Костоправ складає з них армію. Без осколків портал до цитаделі не відчиниться.»','«Лишилася цитадель. Коли збереш останні осколки, король прокинеться. Не йди до трону з порожнім поясом.»'];
-function genTown(){const r=rng(77),g=new Uint8Array(N*N),wl=new Uint8Array(N*N),vf=new Uint8Array(N*N),obj=[],dec=[],C=56;
+// Без пізніших змін: цей самий табір руйнує фінал (finale.js). У першому акті стоїть великий, genTownB у camp_big.js.
+function genTown(){if(!S.a.fin)return genTownB();const r=rng(77),g=new Uint8Array(N*N),wl=new Uint8Array(N*N),vf=new Uint8Array(N*N),obj=[],dec=[],C=56;
  const K=1.62;for(let y=-19;y<=19;y++)for(let x=-19;x<=19;x++)if(Math.max(Math.abs(x),Math.abs(y))<=16&&Math.abs(x)+Math.abs(y)<=26)g[(C+y)*N+C+x]=1;
  const A=(k,x,y,o)=>obj.push({k,x:C+x*K+.5,y:C+y*K+.5,...o}),block=(x,y,w,h)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++){g[(C+y+j)*N+C+x+i]=0;wl[(C+y+j)*N+C+x+i]=4}},pr1=(im,x,y,w,h)=>{A('prop',x,y,{im});if(w)block(Math.round(x*K)-(w>1?1:0),Math.round(y*K)-(h>1?1:0),w,h)};
  A('cool',0,0,{i:0});A('stash',-2,.6,{i:0});A('merch',5,-3,{i:0});for(const[n,x,y]of[['smith',5.4,3],['heal',-4,4.4],['capt',-5.4,-2.4],['eld',-.8,-4.4]])A('npc',x,y,{n});A('gate',2.2,-10.1);
@@ -9434,7 +9441,7 @@ const nbAt=(m,L,cx,cy,r0)=>{for(const k of L){let b=null,bd=1e9;for(let r=r0;r<=
 const N5M={heal:'n5h',smith:'n5s',capt:'n5c'};
 const gaNb=genArea;genArea=function(n,seed){const m=gaNb(n,seed);if(n>11&&n<15)for(const o of m.obj)if(o.k=='npc'&&N5M[o.n])o.n=N5M[o.n];if(n>2&&n<15&&m.cx>0)nbAt(m,['nb'+n],m.cx+.5,m.cy+.5,5.4);if(n==14)for(const o of m.obj)if(o.n=='nb14')o.k='npc';return m};
 const CHG=['nb0','nb2','nb3','nb4','nb5','nb6','nb7','nb8','nb9','nb10','nb11','nb12','nb13','smith','heal','capt','eld','ruta','gurt','olen','nb1'];
-const gtNb=genTown;genTown=function(){const m=gtNb(),n=S.a.n;if(S.tw==1&&n<3&&!self.BOT)return nbAt(m,['nb'+n],56.5,56.5,3.4);
+const gtNb=genTown;genTown=function(){const m=gtNb(),n=S.a.n;if(S.tw==1&&n<3&&!self.BOT)return m.obj.some(o=>o.n=='nb'+n)?m:nbAt(m,['nb'+n],56.5,56.5,3.4);
  if(S.tw==7&&S.a.fin){if(A4())arcSite(m);else if(n>8&&n<12&&m.cx>0){for(const o of m.obj)if(o.k=='npc'&&N5M[o.n])o.n=N5M[o.n];chFw().concat('nb14').forEach((k,i)=>{const a=i*TAU/22+.1,r=9+i%3*2.6;m.obj.push({k:'chr',n:k,x:m.cx+Math.cos(a)*r,y:m.cy+Math.sin(a)*r,pa:1})})}}return m};
 const tlNb=talk;talk=function(k){if(!NBT[k])return tlNb(k);SN.ui();const p=S.p,D=NPC[k],pay_=(c,f)=>()=>{if(p.gold<c){note('Замало золота');return}p.gold-=c;f();save();show('play');talk(k)};
  if(k=='n5h'){P.hp=sf.life;P.mp=sf.mana;p.fl=p.flm;p.ml=p.mlm;for(const i of p.bag)i.un=0;const c=fCost();return npcOpen(k,D.n,[...(p.pv.length?[['Скинути древо долі: '+c+' золота',pay_(c,()=>{p.pv=[];stats();dots()})]]:[]),['Відкрити древо долі',()=>{show('play');fate()}]])}
@@ -10808,6 +10815,7 @@ const mug=(x,y,z)=>[E([x,y,z],[x,y,z+.13],.062,.066,'#8a5e34'),E([x,y,z+.17],[x,
 // зруб: дві видимі стіни з колод, кінці колод стирчать на ріжку
 const logs=(P,a,b,h,r,n)=>{for(let i=0;i<n;i++){const z=r+i*(h-r)/(n-1)*.98,k=i&1?.1:0;P.push(E([a,-b-k,z],[a,b+.1,z],r,r,c_(W,i*3+1)));P.push(E([-a-k,b,z+r*.5],[a+.1,b,z+r*.5],r,r,c_(W,i*5)));P.push(E([a+.12,b,z+r*.5],[a+.13,b,z+r*.5],r*.8,r*.8,'#a88452'),E([a,b+.12,z],[a,b+.13,z],r*.8,r*.8,'#a88452'))}};
 const roof=(P,a,b,z0,z1,C,o=.22)=>{for(let j=0;j<9;j++){const t=j/8,y=b*1.24*(1-t),z=mix(z0-.12,z1,t);for(const s of[-1,1])for(let i=0;i<9;i++){const x=-a-o+(2*a+2*o)*(i+.5+(j&1?.25:-.1))/9;P.push(E([x-.13,s*y,z],[x+.13,s*y,z-.01],.085,.08,c_(C,(i*7+j*5+(s>0?2:0))%11)))}}};
+self.GLK={W,D,ST,TH,MS,E,c_,fit,lamp,mug,logs,roof};
 OBJ.gl_hut=()=>{const P=[],a=1.02,b=.84,h=1.3;logs(P,a,b,h,.085,9);
  for(let i=0;i<6;i++){const z=1.34+i*.14,w=b*(1-i/6.2);P.push(E([a,-w,z],[a,w,z],.075,.075,c_(W,i)))}
  roof(P,a,b,1.34,2.2,['#6e3428','#7e4030','#5a2c24','#6a3a2a','#4e4a2a','#74402e','#623024']);P.push(E([-a-.25,0,2.26],[a+.25,0,2.26],.08,.08,'#4a2a20'));for(const s of[-1,1])P.push(E([a+.24,s*1.08,1.16],[a+.24,-s*.06,2.3],.05,.05,'#8a6236'));
@@ -11003,8 +11011,8 @@ function gyTick(dt){if(gyB>0){gyB-=dt;P.goal=null;P.x=gyPos[0];P.y=gyPos[1];P.ro
  {const t=gyG&&gyG.k=='spy'?gyG.L[Math.max(0,gyG.i)]:[0,0];if(gyCam||gyG&&gyG.k=='spy'){const c=gyCam||[0,0],k=1-Math.exp(-dt*2.6);c[0]+=(t[0]-c[0])*k;c[1]+=(t[1]-c[1])*k;gyCam=!(gyG&&gyG.k=='spy')&&Math.hypot(...c)<.12?null:c}}
  gyHens(dt)}
 /* кури: клюють, тиняються, тікають від героя */
-function gyHens(dt){if(Math.abs(P.x-DZC[0]-17)+Math.abs(P.y-DZC[1]+5)>42)return;gyCd-=dt;for(const o of M.obj){if(o.t!='hen'||o.k!='svy')continue;const x=o.x-P.x,y=o.y-P.y,d=Math.hypot(x,y);o.w-=dt;if(d<2.1&&!P.hid&&o.m<2){o.m=2;o.w=rnd(.7,1.3);const a=Math.atan2(y,x)+rnd(-.7,.7);o.vx=Math.cos(a)*5;o.vy=Math.sin(a)*5;if(gyCd<=0){gyCd=.5;const c=520+rnd(0,160);beep('hen',c,c*1.5,.11,'square',.025);say(o,LANG=='en'?pick(['Cluck!','Cluck-cluck!','Bawk!']):gyT([pick(GYL.hen.cry)]),'#ffe9b0',.8);if(++gyHn%7==0)later(.9,()=>gyRe('hen',GYL.hen.re))}for(let i=0;i<(calm?1:4);i++)fx.push({k:'p',x:o.x,y:o.y,z:12,vx:rnd(-1,1),vy:rnd(-1,1),vz:rnd(20,50),c:['#e8e0cc','#b8703a','#7a2a1a'][o.v],t:rnd(.4,.8),b:2})}
-  else if(o.w<=0){const h=Math.hypot(o.x-DZC[0]-17.4,o.y-DZC[1]+4.4),q=Math.random();if(q<.45&&h<3.6){o.m=0;o.pk=Math.random()<.7;o.w=rnd(1,2.6)}else{const a=h>2.6?Math.atan2(DZC[1]-4.4-o.y,DZC[0]+17.4-o.x)+rnd(-.5,.5):rnd(0,TAU);o.m=1;o.vx=Math.cos(a)*1.3;o.vy=Math.sin(a)*1.3;o.w=rnd(.5,1.4)}}
+function gyHens(dt){const[hX,hY]=M.hen||[DZC[0]+17.4,DZC[1]-4.4];if(Math.abs(P.x-hX)+Math.abs(P.y-hY)>42)return;gyCd-=dt;for(const o of M.obj){if(o.t!='hen'||o.k!='svy')continue;const x=o.x-P.x,y=o.y-P.y,d=Math.hypot(x,y);o.w-=dt;if(d<2.1&&!P.hid&&o.m<2){o.m=2;o.w=rnd(.7,1.3);const a=Math.atan2(y,x)+rnd(-.7,.7);o.vx=Math.cos(a)*5;o.vy=Math.sin(a)*5;if(gyCd<=0){gyCd=.5;const c=520+rnd(0,160);beep('hen',c,c*1.5,.11,'square',.025);say(o,LANG=='en'?pick(['Cluck!','Cluck-cluck!','Bawk!']):gyT([pick(GYL.hen.cry)]),'#ffe9b0',.8);if(++gyHn%7==0&&!M.hen)later(.9,()=>gyRe('hen',GYL.hen.re))}for(let i=0;i<(calm?1:4);i++)fx.push({k:'p',x:o.x,y:o.y,z:12,vx:rnd(-1,1),vy:rnd(-1,1),vz:rnd(20,50),c:['#e8e0cc','#b8703a','#7a2a1a'][o.v],t:rnd(.4,.8),b:2})}
+  else if(o.w<=0){const h=Math.hypot(o.x-hX,o.y-hY),q=Math.random();if(q<.45&&h<3.6){o.m=0;o.pk=Math.random()<.7;o.w=rnd(1,2.6)}else{const a=h>2.6?Math.atan2(hY-o.y,hX-o.x)+rnd(-.5,.5):rnd(0,TAU);o.m=1;o.vx=Math.cos(a)*1.3;o.vy=Math.sin(a)*1.3;o.w=rnd(.5,1.4)}}
   if(o.m){const a=o.x,b=o.y;move(o,o.vx*dt,o.vy*dt,.2);if(o.m<2&&Math.hypot(o.x-a,o.y-b)<dt*.3)o.w=0;const s=o.vx-o.vy,z=o.vx+o.vy;o.d=z>0?s>0?0:1:s>0?3:2}}}
 /* --- під'єднання --- */
 QNR.svy=2;const nrGl=qNear;qNear=function(o){return o.k=='svy'?GYA[o.t]&&!gyB?1:0:nrGl(o)};
@@ -11028,6 +11036,172 @@ svD.svy=(e,a,b,put,lit)=>GYD[e.t](e,a,b,put,lit,(y,s,c)=>{if(Math.hypot(e.x-P.x,
 // ліхтарі, вікна, піч і дим із коминів
 Object.assign(PRL,{gl_lan(a,b,lit){lit(a,b-26,104,'#ffb050')},gl_tab(a,b,lit){lit(a,b-32,52,'#ffc060')},gl_arc(a,b,lit){lit(a-24,b-48,84,'#ffb050');lit(a+34,b-26,84,'#ffb050')},gl_tav(a,b,lit){lit(a+22,b-52,96,'#ffb050');lit(a-22,b-32,96,'#ffb050')},gl_stg(a,b,lit){lit(a+22,b-66,84,'#ffb050');lit(a-50,b-30,84,'#ffb050')},
  gl_hut(a,b,lit){lit(a+22,b-26,92,'#ffb040');lit(a-16,b-34,70,'#ffb050');gyStm(a+4,b-92,4,'#8a8c94',52)},gl_oven(a,b,lit){lit(a,b-10,98,'#ff8a3a');gyStm(a,b-46,4,'#9a9488',40)},gl_tow(a,b,lit){lit(a,b-126,90,'#ffb050')}});
+</script><script>// Малюнки великого табору вигнанців (camp_big.js). Кожен лежить в OBJ під ключем tw_…: новий вигляд ставиться заміною ключа, місце лишається.
+// Осі як у glade_art.js: перша ліворуч униз, друга праворуч униз, третя вгору. sw міняє осі місцями, тоді перед дивиться ліворуч униз.
+{const{W,D,ST,TH,MS,E,c_,fit,lamp,logs}=self.GLK,sw=P=>P.map(([a,b,...r])=>[[a[1],a[0],a[2]],[b[1],b[0],b[2]],...r]),rf=(P,a,b,z0,z1,C,o,n,r)=>{for(let j=0;j<n;j++){const t=j/(n-1),y=b*1.24*(1-t),z=mix(z0-.12,z1,t);for(const s of[-1,1])for(let i=0;i<10;i++){const x=-a-o+(2*a+2*o)*(i+.5+(j&1?.25:-.1))/10;P.push(E([x-.12,s*y,z],[x+.12,s*y,z-.01],r,r*.92,c_(C,(i*7+j*5+(s>0?2:0))%11)))}}},
+ // солома лягає пасмами згори вниз
+ tc=(P,a,b,z0,z1,C,o)=>{for(let j=0;j<8;j++){const t=j/7.6,u=Math.max(0,t-.06),v=Math.min(1,t+.2),n=23;for(const s of[-1,1])for(let i=0;i<n;i++){const x=-a-o+(2*a+2*o)*(i+.5)/n+(hash(i,j+3)-.5)*.05;P.push(E([x,s*b*1.28*(1-u),mix(z0-.16,z1,u)],[x+(hash(i,j)-.5)*.06,s*b*1.28*(1-v),mix(z0-.16,z1,v)+.02],.075,.06,c_(C,(hash(i*3,j*7+s)*9)|0)))}}},SW=['#b08a44','#9a7638','#c49c52','#866630'];
+// вітряк: зруб, що звужується, дощана шапка; крила малюються окремо й крутяться
+OBJ.tw_mill=()=>{const P=[],n=16;for(let k=0;k<15;k++){const z=.1+k*.215,r=1.12-k*.034;for(let i=0;i<n;i++){const t=i/n*TAU,u=(i+1)/n*TAU;P.push(E([Math.cos(t)*r,Math.sin(t)*r,z],[Math.cos(u)*r,Math.sin(u)*r,z],.125,.125,k<3?c_(ST,i*3+k*5):c_(W,i*5+k*3)))}}
+ for(let k=0;k<8;k++){const z=3.28+k*.13,r=.82*(1-k/8.6);for(let i=0;i<14;i++){const t=(i+(k&1)*.5)/14*TAU;P.push(E([Math.cos(t)*r,Math.sin(t)*r,z],[Math.cos(t)*r*1.12,Math.sin(t)*r*1.12,z-.12],.11,.1,c_(['#5a2c24','#6e3428','#4e4a2a','#7e4030'],i*3+k)))}}
+ P.push(E([0,0,4.3],[0,0,4.62],.05,.02,'#c9a040',1));
+ // двері й віконце праворуч унизу
+ for(let i=0;i<5;i++)P.push(E([-.26+i*.13,1.16,.1],[-.26+i*.13,1.13,1.02],.075,.075,i&1?'#3a2616':'#46301c'));for(const x of[-.38,.38])P.push(E([x,1.16,.05],[x,1.13,1.14],.06,.06,'#8a6236'));P.push(E([-.42,1.15,1.18],[.42,1.15,1.18],.06,.06,'#8a6236'),...lamp(.62,1.12,1.02,1.1));
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)P.push(E([1.0,-.12+i*.12,1.5+j*.12],[1.01,-.12+i*.12,1.5+j*.12],.07,.07,'#ffb44a',0,1));P.push(E([1.06,-.18,1.62],[1.06,.18,1.62],.03,.03,'#3a2616'),E([1.06,0,1.44],[1.06,0,1.8],.03,.03,'#3a2616'));
+ for(const[x,y]of[[-.75,1.5],[-1.02,1.28],[-.85,1.72]])P.push(E([x,y,.05],[x,y,.3],.17,.15,'#b8a06a'),E([x,y,.38],[x,y,.44],.06,.09,'#a08a56'));P.push(E([0,.6,3.12],[0,1.2,3.12],.1,.1,'#4a3422'));return fit(P,40)};
+// крила вітряка в одному з восьми положень
+OBJ.tw_sail=i=>{const P=[E([0,0,0],[0,.16,0],.15,.13,'#5a4028'),E([0,.18,0],[0,.2,0],.08,.06,'#c9a040',1)];for(let k=0;k<4;k++){const a=(i/8+k)*PI/2,c=Math.cos(a),s=Math.sin(a),at=(l,w)=>[c*l-s*w,.08+w*.1,s*l+c*w];P.push(E(at(0,0),at(1.95,0),.05,.04,'#6b4828'));for(let q=0;q<9;q++)P.push(E(at(.42+q*.18,.04),at(.42+q*.18,.46),.022,.022,'#7a5834'));P.push(E(at(.4,.46),at(1.88,.46),.024,.024,'#6b4828'));for(let q=0;q<8;q++)if((q*7+k*3)%11!=4)for(let j=0;j<2;j++)P.push(E(at(.5+q*.18,.13+j*.2),at(.56+q*.18,.13+j*.2),.105,.105,(q+k)%5==3?'#8a7a58':j?'#c8b88e':'#b4a47c'))}return pr(P,184,184,92,40)};
+// ятка з навісом: k 0 тканини, 1 горщики, 2 їжа, 3 залізо
+const stall=k=>()=>{const P=[],a=1.05,C=[['#6e2620','#a8946c'],['#2a4650','#a08e68'],['#46542c','#a8966c'],['#4e3a50','#9c8860']][k];for(const x of[-a,a])P.push(E([x,-.5,0],[x,-.5,2.05],.055,.05,'#4a3422'),E([x,.5,0],[x,.5,1.78],.055,.05,'#5a4028'));
+ for(let i=0;i<9;i++)P.push(E([-a+.06+i*.248,.42,.06],[-a+.06+i*.248,.42,.6],.115,.115,c_(D,i*3+k)));for(let j=0;j<4;j++)P.push(E([-a-.05,.02+j*.14,.68],[a+.05,.02+j*.14,.68],.075,.07,c_(W,j*3+k)));
+ for(let i=0;i<12;i++){const x=-a-.12+i*.212,c=C[(i>>1)&1];for(let j=0;j<5;j++){const t=j/4,y=mix(-.68,.56,t),z=mix(2.18,1.84,t)-Math.sin(t*PI)*.05;P.push(E([x,y,z],[x,y+.26,z-.08],.115,.115,c))}P.push(E([x,.8,1.74],[x,.82,1.58],.095,.045,c))}
+ if(k==0)for(let i=0;i<6;i++){const c=['#7a2430','#c49a3a','#2f5a6a','#6a7a3a','#8a5a7a','#b8a888'][i],x=-.85+i*.33;P.push(E([x,.1,.84],[x,.42,.84],.09,.09,c));if(i%2)P.push(E([x+.1,.12,1],[x+.1,.4,1],.085,.085,c_(['#5a3a4a','#a07a3a','#3a4a5a'],i)))}
+ if(k==1)for(let i=0;i<6;i++){const x=-.85+i*.34,y=.14+(i&1)*.2,h=.12+(i*7%3)*.06,c=c_(['#9a5a3a','#7a4a34','#b0744a','#5a5a60'],i);P.push(E([x,y,.8],[x,y,.8+h],.1,.12,c),E([x,y,.86+h],[x,y,.93+h],.07,.08,c),E([x,y,.96+h],[x,y,.965+h],.05,.05,'#1a120c'))}
+ if(k==2){for(let i=0;i<4;i++)P.push(E([-.85+i*.17,.16+(i&1)*.16,.82],[-.78+i*.17,.16+(i&1)*.16,.84],.085,.08,'#b87a38'));for(let i=0;i<7;i++)P.push(E([.02+(i%4)*.11,.14+(i>>2)*.14,.82],[.02+(i%4)*.11,.14+(i>>2)*.14,.82],.065,.065,i%3?'#a82a24':'#7a9a34'));for(let i=0;i<3;i++)P.push(E([.6+i*.15,.24,.8],[.6+i*.15,.24,.96],.05,.05,['#5a7a3a','#7a3a2a','#c8a040'][i],.6));for(let i=0;i<4;i++)P.push(E([-.6+i*.42,.56,1.62],[-.6+i*.42,.56,1.34],.03,.055,i&1?'#8a3a2a':'#d8ccb0'))}
+ if(k==3){for(let i=0;i<4;i++)P.push(E([-.8+i*.28,.06,.8],[-.7+i*.28,.46,.8],.03,.02,'#a8b0ba',1),E([-.82+i*.28,0,.8],[-.8+i*.28,.06,.8],.035,.035,'#6a4424'));P.push(E([.5,.24,.82],[.5,.26,.86],.2,.17,'#5b6470',1),E([.5,.27,.92],[.5,.28,.94],.06,.05,'#c9a040',1),E([.88,.26,.8],[.88,.26,1.02],.11,.12,'#76808c',1),E([.88,.26,1.08],[.88,.26,1.14],.1,.04,'#76808c',1))}
+ P.push(...lamp(-a+.14,.6,1.3,.95),...lamp(a-.14,.6,1.3,.95));for(const x of[-a-.32,a+.34])P.push(E([x,.2,.05],[x,.2,.3],.15,.16,k&1?'#6b4828':'#b8a06a'),E([x,.2,.36],[x,.2,.37],.12,.12,k==2?'#a82a24':'#4a3422'));return fit(sw(P),38)};for(let k=0;k<4;k++)OBJ['tw_st'+k]=stall(k);
+// каплиця: камінь, стрімкий дах, дзвіночок угорі, світле вікно
+OBJ.tw_chap=()=>{const P=[],a=1.3,b=.86,h=1.55;for(let k=0;k<9;k++){const z=.1+k*.175,o=k&1?.13:0;for(let i=0;i<8;i++)P.push(E([a,-b+.05+i*.24+o*.8-.06,z],[a,-b+.14+i*.24+o*.8-.06,z],.11,.11,c_(ST,i*5+k*3)));for(let i=0;i<11;i++)P.push(E([-a+.06+i*.25+o-.06,b,z],[-a+.16+i*.25+o-.06,b,z],.11,.11,c_(ST,i*3+k*7)))}
+ for(let i=0;i<8;i++){const z=1.62+i*.17,w=b*(1-i/8.4);P.push(E([a,-w,z],[a,w,z],.09,.09,c_(ST,i*3)))}rf(P,a,b,1.6,2.96,['#3a4048','#444a54','#30353c','#4c4a48','#3e4640'],.16,14,.095);
+ for(const[x,y]of[[a-.12,-.2],[a-.12,.2],[a-.52,-.2],[a-.52,.2]])P.push(E([x,y,2.7],[x,y,3.5],.045,.045,'#4a3422'));for(let k=0;k<6;k++)for(let i=0;i<6;i++){const t=i/6*TAU+k*.5,r=.36*(1-k/6.4);P.push(E([a-.32+Math.cos(t)*r,Math.sin(t)*r,3.52+k*.12],[a-.32+Math.cos(t)*r,Math.sin(t)*r,3.55+k*.12],.1,.09,c_(['#3a4048','#444a54','#30353c'],i+k)))}
+ P.push(E([a-.32,0,4.2],[a-.32,0,4.5],.03,.025,'#c9a040',1),E([a-.32,-.13,4.38],[a-.32,.13,4.38],.025,.025,'#c9a040',1),E([a-.32,0,3.42],[a-.32,0,3.24],.06,.14,'#c89a34',1),E([a-.32,0,3.22],[a-.32,0,3.21],.15,.15,'#e0b850',1));
+ for(let i=0;i<5;i++)P.push(E([a+.12,-.24+i*.12,.06],[a+.12,-.24+i*.12,1.02-Math.abs(i-2)*.07],.075,.075,i&1?'#3a2616':'#4a3220'));for(const s of[-1,1])P.push(E([a+.15,s*.37,.05],[a+.15,s*.35,.9],.06,.06,'#8a8a86'),E([a+.15,s*.35,.9],[a+.15,0,1.28],.06,.06,'#8a8a86'));P.push(E([a+.2,.1,.52],[a+.2,.1,.52],.035,.035,'#c9a040',1));
+ for(const x of[-.7,.1])for(let i=0;i<3;i++)for(let j=0;j<5-(i!=1?1:0);j++)P.push(E([x-.1+i*.1,b+.1,.6+j*.13],[x-.1+i*.1,b+.11,.6+j*.13],.065,.065,c_(['#ffb44a','#ff8a3a','#ffd070','#e06a40'],i*3+j*5),0,1));for(let i=0;i<3;i++)P.push(E([a+.3+i*.16,-.44,.05],[a+.3+i*.16,.44,.05],.08,.08,c_(ST,i)));
+ P.push(...lamp(a+.24,.56,1.02,1.1));return fit(P,42)};
+// хата під солом'яною стріхою
+OBJ.tw_cot=()=>{const P=[],a=1.1,b=.9,h=1.1;logs(P,a,b,h,.09,7);for(let i=0;i<7;i++)for(let k=0;k<5;k++)P.push(E([a+.02,-b+.1+k*.42,.16+i*.14],[a+.02,-b+.34+k*.42,.16+i*.14],.08,.08,c_(['#b8a888','#a89878','#c4b494'],i*3+k)));for(let i=0;i<10;i++)for(let k=0;k<6;k++)if(!(i>2&&i<6&&k>1&&k<5))P.push(E([-a+.1+i*.23,b+.03,.14+k*.17],[-a+.2+i*.23,b+.03,.14+k*.17],.09,.09,c_(['#b8a888','#a89878','#c4b494'],i+k*3)));
+ for(let i=0;i<7;i++){const z=1.14+i*.15,w=b*(1-i/7.2);P.push(E([a,-w,z],[a,w,z],.08,.08,c_(W,i)))}tc(P,a,b,1.12,2.24,['#94743a','#836430','#a68446','#72582c','#8c7038'],.28);for(let i=0;i<22;i++){const x=-a-.3+i*.128;for(const s of[1])P.push(E([x,s*1.18,1.06],[x+.02,s*1.3,.86+hash(i,51)*.1],.05,.02,c_(SW,i*3)))}P.push(E([-a-.3,0,2.32],[a+.3,0,2.32],.11,.11,'#8a6a34'));for(const x of[-.8,0,.8])P.push(E([x,-.2,2.2],[x,.2,2.4],.03,.03,'#5a4028'),E([x,.2,2.2],[x,-.2,2.4],.03,.03,'#5a4028'));
+ for(let i=0;i<4;i++)P.push(E([a+.1,-.3+i*.13,.08],[a+.1,-.3+i*.13,.9],.075,.075,i&1?'#4a3a5a':'#3e304c'));P.push(E([a+.12,-.4,.05],[a+.12,-.4,1.02],.055,.055,'#6b4828'),E([a+.12,.22,.05],[a+.12,.22,1.02],.055,.055,'#6b4828'),E([a+.12,-.44,1.04],[a+.12,.26,1.04],.055,.055,'#6b4828'));
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)P.push(E([-.34+i*.15,b+.1,.52+j*.13],[-.34+i*.15,b+.11,.52+j*.13],.075,.075,'#ffb44a',0,1));P.push(E([-.19,b+.16,.44],[-.19,b+.16,.9],.028,.028,'#3a2616'),E([-.44,b+.16,.66],[.06,b+.16,.66],.028,.028,'#3a2616'));for(const x of[-.52,.14])P.push(E([x,b+.12,.42],[x,b+.12,.92],.07,.07,'#5a6a7a'));
+ for(let i=0;i<9;i++)P.push(E([.35+i*.09,b+.3,.04],[.35+i*.09+(hash(i,3)-.5)*.1,b+.34,.26+hash(i,4)*.14],.03,.045,i%3?'#5a7a34':c_(['#c84a4a','#e0c050','#a070c0'],i)));for(let k=0;k<5;k++)for(let q=0;q<4;q++){const w=q*PI/2+k*.6;P.push(E([-.6+Math.cos(w)*.11,-.3+Math.sin(w)*.11,1.8+k*.14],[-.6+Math.cos(w)*.11,-.3+Math.sin(w)*.11,1.82+k*.14],.11,.1,c_(['#8a6a50','#7a5a44','#96765a'],k*3+q)))}
+ return fit(P,42)};
+// жито: три різні кущики
+for(let v=0;v<3;v++)OBJ['tw_wh'+v]=()=>fit(Array.from({length:54},(_,i)=>{const x=(hash(i,61+v)-.5)*1.05,y=(hash(i,71+v)-.5)*1.05,h=.52+hash(i,81+v)*.3,q=x+(hash(i,91+v)-.3)*.16,w=y+(hash(i,95+v)-.3)*.16;return[E([x,y,0],[q,w,h],.026,.02,c_(['#86703a','#6e5c30','#947c42'],i)),E([q,w,h],[q+.05,w+.04,h+.15],.045,.028,c_(['#b08c44','#a07c38','#c09c54'],i*3+v))]}).flat(),34);
+// мотузка з білизною
+OBJ.tw_lnd=()=>{const P=[];for(const s of[-1,1])P.push(E([0,s*1.2,0],[0,s*1.2,1.5],.05,.04,'#5a4028'),E([0,s*1.2,1.44],[0,s*1.02,1.44],.03,.03,'#5a4028'));P.push(E([0,-1.2,1.44],[0,0,1.36],.012,.012,'#c0a878'),E([0,0,1.36],[0,1.2,1.44],.012,.012,'#c0a878'));[['#c8c0ac',4,5],['#7a3a34',2,4],['#c8c0ac',3,3],['#4a5a72',2,5],['#a89a70',3,4]].reduce((y,[c,n,h],q)=>{for(let i=0;i<n;i++)for(let k=0;k<h;k++)P.push(E([.02+Math.sin(k*.8+i+q)*.03,y+i*.12,1.32-k*.13],[.02+Math.sin(k*.8+i+q+.4)*.03,y+.07+i*.12,1.32-k*.13],.068,.068,c));return y+n*.12+.12},-.98);return fit(P,36)};
+// могили: дерев'яний хрест, камінь, плита з квітами
+OBJ.tw_gr0=()=>fit([...Array.from({length:7},(_,i)=>E([-.5+i*.16,0,.02],[-.5+i*.16,.0,.05],.2,.19,c_(['#4a3826','#54402c','#40301f'],i))),E([-.62,0,0],[-.64,0,1.02],.055,.05,'#6b4828'),E([-.64,-.28,.7],[-.62,.28,.74],.045,.045,'#7a5834'),E([-.6,.05,.44],[-.56,.05,.4],.09,.07,'#6a7a3a'),E([-.55,-.04,.42],[-.52,-.02,.38],.04,.04,'#c8b0c0')],36);
+OBJ.tw_gr1=()=>{const P=Array.from({length:7},(_,i)=>E([-.5+i*.16,0,.02],[-.5+i*.16,.0,.04],.2,.19,c_(['#3e4a2a','#4a5630','#46402c'],i)));for(let k=0;k<6;k++){const w=k>3?.24-(k-3)*.07:.26;P.push(E([-.64,-w,.08+k*.15],[-.64,w,.08+k*.15],.095,.095,c_(ST,k*3+1)))}P.push(E([-.52,-.12,.62],[-.52,.12,.62],.02,.02,'#33342f'),E([-.52,-.08,.5],[-.52,.1,.5],.02,.02,'#33342f'),E([.1,.1,.08],[.1,.1,.18],.035,.03,'#e8dcb8'),E([.1,.1,.24],[.1,.1,.29],.03,.01,'#ffd060',0,1));for(let i=0;i<4;i++)P.push(E([-.7,-.24+i*.1,.02],[-.6,-.24+i*.1,.1+i%2*.05],.05,.04,'#5a6a34'));return fit(P,36)};
+// велика копиця
+OBJ.tw_hay=()=>{const P=[];for(let k=0;k<9;k++){const r=.78*Math.sqrt(1-(k/9.4)**1.7);for(let i=0;i<16;i++){const t=i/16*TAU+k*.3;P.push(E([Math.cos(t)*r*.8,Math.sin(t)*r*.8,.12+k*.17],[Math.cos(t)*r,Math.sin(t)*r,.02+k*.17],.12,.07,c_(SW,i*3+k*5)))}}P.push(E([0,0,1.4],[0,0,1.95],.035,.03,'#5a4028'),E([.7,.5,0],[.34,.3,1.3],.025,.025,'#8a6236'));return fit(P,36)};
+// барель із водою й лава біля хати; козли з дошками
+OBJ.tw_saw=()=>{const P=[];for(const x of[-.5,.5])for(const s of[-1,1])P.push(E([x,s*.32,0],[x,s*-.08,.62],.04,.04,'#5a4028'));P.push(E([-.95,0,.66],[.9,.06,.66],.13,.12,'#8a6236'),E([.91,.06,.66],[.92,.06,.66],.115,.115,'#c09a64'),E([.1,-.3,.95],[.16,.34,.84],.012,.05,'#a8b0ba',1));for(let i=0;i<5;i++)P.push(E([-.8,.62+i*.03,.06+i*.06],[.7,.66+i*.02,.06+i*.06],.06,.06,c_(['#a88452','#b89460','#987444'],i)));return fit(P,34)};
+// журавель-колодязь на площі ринку
+OBJ.tw_well=()=>{const P=[];for(let k=0;k<4;k++)for(let i=0;i<16;i++){const t=(i+(k&1)*.5)/16*TAU;P.push(E([Math.cos(t)*.56,Math.sin(t)*.56,.08+k*.15],[Math.cos(t+.25)*.56,Math.sin(t+.25)*.56,.08+k*.15],.11,.11,c_(ST,i*3+k*5)))}P.push(E([0,0,.5],[0,0,.51],.46,.46,'#0e1c26',1));for(const s of[-1,1])P.push(E([0,s*.62,.5],[0,s*.62,1.7],.06,.055,'#5a4028'));P.push(E([0,-.7,1.42],[0,.7,1.42],.05,.05,'#7a5834'),E([0,.1,1.42],[0,.1,.95],.012,.012,'#c0a878'),E([0,.1,.72],[0,.1,.92],.09,.11,'#6b4828'));for(let j=0;j<4;j++)for(const s of[-1,1])for(let i=0;i<7;i++)P.push(E([s*(.08+j*.16),-.78+i*.26,2.06-j*.13],[s*(.2+j*.16),-.78+i*.26,1.98-j*.13],.1,.09,c_(['#6e3428','#5a2c24','#7e4030'],i*3+j)));return fit(P,38)}}
+// постаті мешканців
+Object.assign(LOOK,{tv0:['human',26,{b:1.06,skin:'#b98a68',cl:'#6a5a3a',leg:'#4a3c2a',boot:'#33261a',skirt:'#5a4a30',gl:'#b98a68',he:'hood',hh:'#8a7444',beard:'#5a3a20'}],tv1:['human',25,{b:.86,skin:'#cfa286',cl:'#54607a',robe:'#4a5570',trim:'#c0b08a',leg:'#2a2622',boot:'#33261a',gl:'#cfa286',he:'hood',hh:'#b8a888'}],tv2:['human',25,{b:.9,skin:'#c49a7c',cl:'#6a3a2c',robe:'#7a4632',trim:'#c8a860',leg:'#2a2622',boot:'#33261a',gl:'#c49a7c',he:'hair',hc:'#5c3a1e',long:1}],tv3:['human',26,{b:.98,skin:'#c0987a',cl:'#4e5a3a',leg:'#5a4a34',boot:'#33261a',skirt:'#3e4a30',gl:'#c0987a',he:'hair',hc:'#c8c4b8',beard:'#d0ccc0'}]});
+</script><script>// Слова великого табору вигнанців: дошка, дзвін, свічки, криниця, млин, могили, перехожі. Пари ['українською', 'англійською'].
+const TWL={
+ brd:{n:'Дошка табору',t:['Дошка табору','Camp board'],l:[
+  ['«Хто взяв вила, поверніть вила. Хто взяв діда, залиште діда собі».','“Whoever took the pitchfork, bring it back. Whoever took grandpa, keep him.”'],
+  ['«Капітан набирає людей. Досвід не потрібен. Рідні теж краще не питати».','“The captain is hiring. No experience needed. Better not to ask the family either.”'],
+  ['«Після заходу сонця у ворота стукають тричі. Хто стукає двічі, тому не відчиняти».','“After sunset, knock three times at the gate. If someone knocks twice, do not open.”'],
+  ['«Міняю добру хату в мертвому селі на місце біля вогню».','“Will trade a good house in a dead village for a place by the fire.”'],
+  ['«Молоко є. Корови нема. Не питайте».','“We have milk. We have no cow. Do not ask.”'],
+  ['Список тих, хто пішов у ліс. Навпроти трьох імен стоїть «повернувся». Одне з них закреслено.','A list of those who went into the forest. Three names are marked “came back”. One of them is crossed out.'],
+  ['«Уроки меча щоранку. Уроки бігу одразу після них».','“Sword lessons every morning. Running lessons right after.”'],
+  ['«Загублено тінь. Довга, трохи крива. Нагорода за живу».','“Lost: one shadow. Long, slightly crooked. Reward if alive.”'],
+  ['«Мельник не божевільний. Млин справді відповідає».','“The miller is not mad. The mill really does answer.”'],
+  ['Дитячою рукою: «Мамо, ми за річкою, де були верби. Чекаємо».','In a child’s hand: “Mama, we are across the river, where the willows were. We are waiting.”']],nx:['Ще одне','Another one'],by:['Відійти','Step away']},
+ bell:{n:'Дзвін каплиці',l:[['Дзвін гуде довго. Хтось у хатах шепоче подяку.','The bell hums for a long time. Someone in the houses whispers thanks.'],['Раз. Це за тих, хто дійшов.','Once. For those who made it.'],['Далеко в лісі щось підвело голову.','Far away in the forest something raised its head.'],['Після дзвону стало чути вогонь.','After the bell, you can hear the fire.']],
+  re:[['Ще живі! Чуєте? Ще живі!','Still alive! Hear that? Still alive!'],['Тихіше ти, діти щойно поснули.','Quiet, the children have only just fallen asleep.'],['Бий, бий. Хай знає, що ми тут.','Ring it, ring it. Let him know we are here.']]},
+ cnd:{n:'Свічки за полеглих',l:[['Свічка зайнялася з першого разу. Добрий знак.','The candle caught on the first try. A good sign.'],['Ця за того, чийого імені ніхто не спитав.','This one is for the man whose name nobody asked.'],['Полум’я схилилося до лісу, хоч вітру нема.','The flame leaned towards the forest, though there is no wind.'],['Тепер їх стільки, скільки людей у таборі.','Now there are as many of them as people in the camp.']],all:['Усі свічки вже горять.','All the candles are burning.']},
+ well:{n:'Криниця',l:[['Крикнути вниз «Агов!». Криниця відповідає: «Уже йду».','You shout “Hello!” down the well. The well answers: “On my way.”'],['Вода холодна й пахне залізом.','The water is cold and smells of iron.'],['На дні видно зорі. Надворі хмарно.','There are stars at the bottom. The sky is cloudy.'],['Відро повертається повним. Мотузка мокра вище, ніж мала б.','The bucket comes back full. The rope is wet higher than it should be.']]},
+ mill:{n:'Млин',l:[['«Хто там? Борошна нема. Є зола, вона теж сіра».','“Who’s there? No flour. There is ash, that’s grey too.”'],['«Він крутиться навіть без вітру. Я вже не питаю».','“It turns even without wind. I’ve stopped asking.”'],['«Жито зійшло на попелі. Їж і не думай».','“The rye came up on ashes. Eat and don’t think about it.”'],['«Поки крила крутяться, гниль за огорожу не лізе. Так казав батько. Він лежить біля каплиці».','“While the sails turn, the rot stays outside the fence. So my father said. He lies by the chapel.”']]},
+ gra:{n:'Могила',l:[['«Тут лежить Остап. Він казав, що це просто подряпина».','“Here lies Ostap. He said it was just a scratch.”'],['«Мельник Гордій. Молов, поки молов».','“Hordii the miller. He ground until he was ground.”'],['«Невідомий. Прийшов сам, ліг сам».','“Unknown. Came alone, lay down alone.”'],['«Баба Настя. Пережила чуму, двох королів і зятя».','“Granny Nastia. Outlived the plague, two kings and a son-in-law.”'],['«Порожньо. Копали про запас».','“Empty. Dug as a spare.”'],['«Любов і Матвій. За річкою вже зустрілися».','“Liubov and Matvii. They have met beyond the river.”']]},
+ say:[['Ти з лісу? І цілий?','You came from the forest? In one piece?'],['Кажуть, у катакомбах знову співають.','They say there is singing in the catacombs again.'],['Хліба нема, зате є надія. Вона черствіша.','No bread, but there is hope. It’s staler.'],['Річка пішла. І рибалка за нею скоро піде.','The river left. The fisherman will follow it soon.'],['Не дивись на ліс довго. Він починає дивитися назад.','Don’t look at the forest for long. It starts looking back.'],['Моя хата була отам. Там тепер дерево. З вікнами.','My house was over there. Now there’s a tree. With windows.'],['Дай боже здоров’я. Комусь одному має вистачити.','God grant us health. There should be enough for one of us.'],['Крамар знову підняв ціни. Каже, кінець світу дорогий.','The merchant raised his prices again. Says the end of the world is expensive.'],['Собака вночі гавкала на криницю.','The dog was barking at the well last night.'],['Якщо побачиш мого чоловіка, не підходь до нього.','If you see my husband, don’t go near him.'],['Тримайся вогню.','Stay close to the fire.'],['Сьогодні ніхто не помер. Поки що добрий день.','Nobody died today. A good day so far.']],
+ spar:[['Вище щит!','Shield up!'],['Ще раз!','Again!'],['Ти вже мертвий. Двічі.','You’re dead already. Twice.'],['Дихай!','Breathe!']]};
+</script><script>// Великий табір вигнанців (перший акт): стара площа з вогнем угорі, а нижче ринок, плац, суха річка з мостами, хати, млин із житом і каплиця.
+// Відступи скрізь від вогню (56,56): x праворуч униз по екрану, y ліворуч униз. Стара площа, ворота й західний край стоять точно там, де були:
+// на них тримаються збереження, фінал і veil.js. Малюнки tw_… у camp_art.js, слова в camp_lines.js.
+const TWC=56,twOn=(x,y)=>x>=-16&&y>=-16&&x<=50&&y<=50&&x+y>=-26&&x-y<=48&&y-x<=48&&x+y<=82,
+ // сухе річище: від східної огорожі до південної
+ TWR=[[53,9.4],[44,11.2],[36,12.4],[29,14],[23.4,16.6],[19,21],[16.6,27],[15.6,33],[14.4,39],[12.6,45],[11,53]],
+ TWP=[[[2.4,0],[9,-1.4],[16,-3.2],[24,-3.6],[33,-3.2],[42,-1.4]],[[.4,3],[.6,10],[-.6,17],[1,26],[2.6,34],[2,43]],[[3.4,3.6],[9,9],[14.4,13.4],[20,19],[26,25],[31,31.4],[33,39]],[[33,-3.2],[34.4,5],[34,12.4],[33.4,20],[31,31.4]],[[1,26],[8,28.4],[16.4,28.2],[24,27.6],[31,31.4]],[[-.6,17],[-6,20.4]],[[2.6,34],[9,38.4],[14.6,38.6],[21,39],[25.4,40.6]]],
+ TWH=[8.6,33.4];// кури
+const twDry=(x,y)=>{let d=99;for(let i=1;i<TWR.length;i++){const[a,b]=TWR[i-1],[c,e]=TWR[i],u=c-a,v=e-b,t=clamp(((x-a)*u+(y-b)*v)/(u*u+v*v),0,1);d=Math.min(d,Math.hypot(x-a-u*t,y-b-v*t))}return d};
+// земля: потрісканий мул, піщаний берег, містки
+const twMud=i=>gyFl('tmud'+i,()=>gyPx(132,68,(u,v,X,y)=>{const d=Math.hypot(X-66,(y-34)*2)/66+(rnB(X*1.3+i*70,y*2.6)-.5)*.6;if(d>.96)return;const n=rnB(X*2+i*40,y*4),e=.6+n*.5;let c=[50*e,40*e,33*e],m=9,q=9;const U=u*2.1+(rnB(X+i*9,y*2)-.5)*.8,V=v*2.1+(rnB(X*1.1+90,y*2+i*9)-.5)*.8,A=Math.floor(U),B=Math.floor(V);for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const h=hash(A+a+i*17,B+b),w=hash(B+b+31,A+a+i*13),z=Math.hypot(A+a+h-U,B+b+w-V);if(z<m){q=m;m=z}else if(z<q)q=z}if(q-m<.13)c=[17,13,12];else if(q-m<.24)c=c.map(z=>z*1.28);return[...c,clamp((.96-d)*3.2,0,1)]}));
+const twBnk=i=>gyFl('tbnk'+i,()=>gyPx(170,88,(u,v,X,y)=>{const d=Math.hypot(X-85,(y-44)*2)/85+(rnB(X*1.2+i*60,y*2.4)-.5)*.62,n=rnB(X*3+i*30,y*5),e=.6+n*.62;if(d>.94)return;return[74*e,60*e,42*e,clamp((.94-d)*1.9,0,.72)]}));
+// місток уздовж x (k 0) або навскіс, уздовж y (k 1): дошки, поруччя окремо, щоб герой міг бути між ними
+const twBrg=k=>gyFl('tbrg'+k,()=>{const P=[];for(let i=0;i<19;i++){const u=-2+i*.222,w=hash(i,61+k)*.1,c=['#6b4828','#5a4028','#7a5834','#64452a','#50381f'][i*7%5];P.push(k?[[u,-.86-w,.12],[u,.86+hash(i,63)*.1,.12],.12,.12,c,0]:[[-.86-w,u,.12],[.86+hash(i,63)*.1,u,.12],.12,.12,c,0])}return pr(P,150,104,52,30)});
+function genTownB(){const r=rng(77),g=new Uint8Array(N*N),wl=new Uint8Array(N*N),vf=new Uint8Array(N*N),obj=[],dec=[],flt=[],C=TWC,K=1.62,R=(im,x,y,o)=>flt.push({im,x:C+x+.5,y:C+y+.5,o});
+ for(let y=-16;y<=50;y++)for(let x=-16;x<=50;x++)if(twOn(x,y))g[(C+y)*N+C+x]=1;
+ const at=(k,x,y,o)=>obj.push({k,x:C+x+.5,y:C+y+.5,...o}),A=(k,x,y,o)=>at(k,x*K,y*K,o),cl=(x,y)=>{const i=(C+Math.round(y))*N+C+Math.round(x);g[i]=0;wl[i]=4},block=(x,y,w,h)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)cl(x+i,y+j)},pr1=(im,x,y,w,h)=>{A('prop',x,y,{im});if(w)block(Math.round(x*K)-(w>1?1:0),Math.round(y*K)-(h>1?1:0),w,h)},
+  // нове: малюнок і клітинки від (a,b) до (c,d) відносно його місця
+  B=(im,x,y,a=0,b=0,c=0,d=0,o)=>{at('prop',x,y,{im,kp:1,...o});for(let j=b;j<=d;j++)for(let i=a;i<=c;i++)cl(x+i,y+j)};
+ /* стара площа, без змін */
+ A('cool',0,0,{i:0});A('stash',-2,.6,{i:0});A('merch',5,-3,{i:0});for(const[n,x,y]of[['smith',5.4,3],['heal',-4,4.4],['capt',-5.4,-2.4],['eld',-.8,-4.4]])A('npc',x,y,{n});A('gate',2.2,-10.1);
+ for(const[im,x,y]of[['tent0',7.8,-5],['tent1',-7.6,-5],['tent2',-6.6,6.8],['tent0',.6,8.6],['tent1',7,7],['tent2',9,-1.4],['tent1',-9,3.4],['tent0',-3.4,8.4],['tent2',3.6,-7.2],['tent0',-5.8,-7.6]])if(im!='tent0'||x!=.6)if(!(im=='tent2'&&x==9)&&!(im=='tent1'&&x==7))pr1(im,x,y,3,2);
+ for(const[im,x,y]of[['cart',7.6,-1.8],['forge',7.8,4],['anvil',6.8,1.6],['well',-3,-7],['crates',8.6,-3],['crates',-9.2,-1],['hay',-8.4,1.6],['pot',-5.6,3],['dummy',-8,-2.8],['dummy',-6.8,-.4],['rack',-3.2,-3.6],['crates',3.6,7.8],['hay',4.6,8.6],['cart',-8.6,6],['dummy',-9.2,-4.4],['rack',-7.4,-6.2],['well',6.2,-6.2],['pot',3.4,5.6],['anvil',8.8,5.4],['crates',-1.6,6.4],['hay',-4.4,9],['cart',1.8,-6.4],['crates',5.2,-8]])pr1(im,x,y,1,1);
+ for(const[x,y]of[[.4,-9.4],[4,-9.4]])A('prop',x,y,{im:'flag'});A('guard',.6,-8.6);A('guard',3.8,-8.6);for(const[x,y]of[[-9,-1.2],[-6.6,-5]])A('guard',x,y);A('dog',4.2,6.4,{i:0});A('dog',1.8,1.4,{i:0});A('dog',-7.4,.9,{i:1});
+ for(const[x,y]of[[1,-7.4],[3.6,-7.4],[-9.4,.4],[9.4,1.4],[-2.4,9.4],[5.4,5.6],[-2.6,-5.2],[3,3.4],[-8.8,4.4],[6.6,-6.8],[-9.4,-3],[9.4,-3.6],[-1.4,6],[-6,-8.6],[2.4,9.6],[-6.4,8]])A('torch',x,y);
+ /* стежки */
+ for(const L of TWP)for(let i=1;i<L.length;i++){const[a,b]=L[i-1],[c,d]=L[i],n=Math.hypot(c-a,d-b)/1.05|0;for(let k=0;k<=n;k++){const x=mix(a,c,k/n)+(r()-.5)*1.3,y=mix(b,d,k/n)+(r()-.5)*1.3;R(gyDirt(r()*3|0),x,y);if(r()<.34)R(gySlab(r()*4|0),x+(r()-.5)*1.8,y+(r()-.5)*1.8)}}
+ for(let i=0;i<46;i++){const x=17+r()*24,y=-6+r()*5;R(r()<.45?gyDirt(i%3):gySlab(i%4),x,y)}
+ /* суха річка */
+ for(const p of[0,1])for(let i=1;i<TWR.length;i++){const[a,b]=TWR[i-1],[c,d]=TWR[i],n=Math.ceil(Math.hypot(c-a,d-b)/(p?1.5:2));for(let k=0;k<n;k++){const x=mix(a,c,k/n),y=mix(b,d,k/n);p?R(twMud(r()*3|0),x+(r()-.5)*.9,y+(r()-.5)*.9):R(twBnk(r()*2|0),x+(r()-.5),y+(r()-.5))}}
+ R(twBrg(0),17.4,16.4);R(twBrg(0),16,28.2);R(twBrg(1),34.2,12.6);R(twBrg(0),14.5,38.7);
+ for(let i=0;i<26;i++){const t=r()*(TWR.length-1),k=t|0,[a,b]=TWR[k],[c,d]=TWR[k+1],l=Math.hypot(c-a,d-b),s=r()<.5?-1:1,q=s*(2.1+r()*.9),x=mix(a,c,t-k)-(d-b)/l*q,y=mix(b,d,t-k)+(c-a)/l*q;if(!twOn(Math.round(x),Math.round(y))||[[17.4,16.4],[16,28.2],[34.2,12.6],[14.5,38.7]].some(p=>Math.hypot(p[0]-x,p[1]-y)<3.4))continue;if(r()<.5)at('prop',x,y,{im:'gl_rd0',kp:1});else dec.push([C+x,C+y,'rub',r()*3|0])}
+ B('gl_boat',26.2,15);B('gl_boat',15.8,33.6,0,0,1,0);at('npc',19.4,15,{n:'nb0'});B('gl_fsh',21.6,13.2);B('gl_ben',17.4,13.4);
+ /* ринок */
+ [[17.6,-7.4,0],[23.4,-8.2,2],[29.4,-8.2,1],[35.4,-7.8,3]].forEach(([x,y,k])=>B('tw_st'+k,x,y,-2,-1,2,1,{ht:1}));B('tw_well',28.6,2.2,-1,-1,1,1);at('svy',28.8,3.6,{t:'twel',s:TWL.well.n});B('cart',40.4,-8);B('cart',22,3.2);B('crates',41.6,-5.6);B('crates',14.4,-9.2);B('hay',38.4,2.4);B('crates',24.4,4.4);B('gl_tab',34.8,1.8-1.4,0,-1,0,0);B('gl_tab',37.2,-.6-10.4,0,-1,0,0);B('tw_saw',44.6,2.8,0,-1,0,1);B('gl_wood',46.2,.2);
+ for(const[im,x,y]of[['tent1',20.4,-13],['tent0',27,-13.4],['tent2',33.6,-13.2]])B(im,x,y,-1,-1,1,0);for(const[x,y]of[[14.8,-1],[20.6,-5.8],[26.4,-6.4],[32.4,-6],[38.4,-5],[24.6,1],[32.2,2],[41,1.2]])B('gl_lan',x,y,0,0,0,0,{lt:1});
+ at('svy',12.8,3,{t:'tbrd',s:TWL.brd.n});cl(12.8,3);
+ /* плац */
+ for(const[k,x,y]of[['gl_fv',-12,20],['gl_fv',-10,20],['gl_fv',-8,20],['gl_fu',-13.4,21.6],['gl_fu',-13.4,23.6],['gl_fu',-13.4,25.6],['gl_fv',-12,27.4],['gl_fv',-10,27.4],['gl_fv',-8,27.4]])B(k,x,y,0,0,1,0);
+ at('guard',-10.6,23.4,{spr:1,dir:1});at('guard',-8.7,23.4,{spr:2,dir:3});B('dummy',-4,30.4);B('dummy',-6.4,31);B('dummy',-8.8,31.6);B('rack',-5.4,18.6);B('rack',-14.4,29);B('gl_tgt',-14.6,33);B('gl_tgt',-14.2,36);at('guard',-6.8,33.6,{spr:3,dir:3,sk:'mea'});B('hay',-4.6,27.6);B('flag',-14,18.4);B('flag',-6.2,17.4);B('gl_tow',-9.4,39.4,-1,-1,1,1,{ht:1});for(const[im,x,y]of[['tent0',-14,14.4],['tent2',-4.8,37.8]])B(im,x,y,-1,-1,1,0);for(const[x,y]of[[-5.8,24.6],[-11.4,30],[-1.8,30]])at('torch',x,y);
+ /* хати */
+ for(const[x,y]of[[7.6,20.6],[-2.6,43],[7.4,43.6]])B('tw_cot',x,y,-2,-2,1,2,{ht:1});B('gl_hut',9.6,14.4+.2,-1,-2,1,1,{ht:1});B('tw_lnd',5.4,31.4,0,-2,0,2);B('tw_lnd',2.4,47.6,0,-1,0,1);B('gl_wood',11.6,21.4);B('gl_axe',10.6,24);B('gl_oven',-1.4,38.4,0,0,1,0);B('tw_well',5.6,37.8,-1,-1,0,0);for(const[x,y]of[[4.2,24.4],[-1,34.4],[4.6,40],[10.4,30.4]])B('gl_lan',x,y,0,0,0,0,{lt:1});
+ R(gySoil(),10.6,34.4,1);for(let j=0;j<4;j++)for(let i=0;i<2;i++)B(j&1?'gl_cab':'gl_pum',9.8+i*1.4,32.6+j*1.25);B('gl_ben',4.8,17.4);B('gl_beu',4.6,45.6);B('hay',11,41);
+ for(let i=0;i<6;i++){const a=i*1.1;at('svy',TWH[0]-1+Math.cos(a)*1.8,TWH[1]-.5+Math.sin(a)*1.4,{t:'hen',v:i==5?2:i&1,d:i&3,m:0,w:rnd(0,3)})}
+ /* млин і жито */
+ B('tw_mill',41.6,21.6,-2,-2,2,2,{ht:1});at('svy',44.2,21.6,{t:'tmil',s:TWL.mill.n,mx:C+42.1,my:C+22.1});B('tw_hay',37,17.6,-1,-1,1,1);B('tw_hay',47.2,17,-1,-1,1,1);B('cart',38,25.6);B('tw_hay',24.6,20.4,-1,-1,1,1);
+ for(const[x0,y0,x1,y1]of[[37,28,46,32],[37.4,34.4,43,38]]){for(let y=y0+1.6;y<=y1;y+=2.7)for(let x=x0+1.6;x<=x1;x+=2.5)R(gySoil(),x,y,1);for(let y=y0;y<=y1;y+=1)for(let x=x0;x<=x1;x+=1){if(x==41&&y0<30||r()<.05)continue;at('prop',x+(r()-.5)*.3,y+(r()-.5)*.3,{im:'tw_wh'+(r()*3|0),kp:1,ht:1});cl(x,y)}}B('gl_scr',41,30);for(const[x,y]of[[36,24.2],[46.4,25.4],[35,33],[44.6,36.4]])B('gl_lan',x,y,0,0,0,0,{lt:1});for(const[x,y]of[[36,27],[38,27],[44,27],[46,27]])B('gl_fv',x,y,0,0,1,0);
+ /* каплиця й цвинтар */
+ B('tw_chap',26.4,36.6,-2,-2,2,2,{ht:1});at('svy',24,40.2,{t:'tbel',s:TWL.bell.n});at('svy',29.6,40.6,{t:'tcnd',s:TWL.cnd.n});cl(29.6,40.6);
+ let q=0;for(const[x,y]of[[20.2,42.6],[23,43.8],[26,44.6],[29,44.4],[32,43.4],[21.4,46.6],[24.6,47.8],[28,48],[31.4,46.8]]){B(q%3==1?'tw_gr1':'tw_gr0',x,y);if(q%2==0)at('svy',x+.8,y+.4,{t:'tgra',s:TWL.gra.n,i:q/2});q++}for(const[x,y]of[[22,40.6],[30.6,38.4],[34.6,44]])B('gl_lan',x,y,0,0,0,0,{lt:1});for(const[x,y]of[[18.6,44.6],[18.8,48],[34.6,46]])B('gl_fu',x,y,0,0,0,1);
+ /* кут біженців на сході й вежі */
+ for(const[im,x,y]of[['tent2',46.4,6.4],['tent0',47,-5.4],['tent1',44.4,-11.6+1],['tent0',22,24.6],['tent1',28,18.6],['tent2',22.4,31.4]])B(im,x,y,-1,-1,1,0);B('gl_tow',47.6,-1.6-9.6+1.6,-1,-1,1,1,{ht:1});B('gl_tow',36.4,43.4-2,-1,-1,1,1,{ht:1});B('pot',25,23.2);B('crates',30.6,21.4);B('hay',19.8,33);B('crates',28.4,29.4);for(const[x,y]of[[44,5.2],[24.4,29.8],[29.6,24],[27,21.2],[21.6,34.8]])at('torch',x,y);
+ // гаї: дерева всередині огорожі, щоб табір не був голим полем
+ for(const[x,y,R_]of[[43.4,43.6-4.4,2.2],[12.4,48.4,1.8],[40.6,6.8,1.9],[-13.6,43,2],[13.4,24.2,1.3],[36,-13.6,1.4],[19.4,9,1.8],[49,12.4+1.4,1.6],[33.8,26,1.2],[-10.6,46.6,1.6]])for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){const X=Math.round(x)+a,Y=Math.round(y)+b,i=(C+Y)*N+C+X;if(Math.hypot(a,b)>R_+(r()-.5)||!g[i]||obj.some(o=>Math.hypot(o.x-C-X-.5,o.y-C-Y-.5)<1.7))continue;g[i]=0;wl[i]=r()<.6?r()<.55?2:1:4}
+ /* мешканці: ходять своїми стежками */
+ for(const[lk,L]of[['tv1',[[15,-1.8],[31.6,-4.6],[36,-3]]],['tv0',[[39.4,-2.6],[33.6,4.4],[33.6,18]]],['tv2',[[2,14],[.6,24],[1.8,32.6]]],['tv3',[[7.6,39.4],[12,38.7],[19.4,39.6]]],['tv0',[[22,21.4],[28,27.4],[32.6,33.6]]],['tv2',[[26,-4.6],[26,-1.4],[22.6,-1]]]])at('svy',L[0][0],L[0][1],{t:'tvil',lk,L:L.map(([x,y])=>[C+x+.5,C+y+.5]),i:0,s:1,w:rnd(0,4),d:0,m:0});
+ for(const[lk,x,y,d]of[['tv3',29.6,-6.2+.4,0],['tv1',17.4,-5.6+.4,0],['tv1',24,-2.4,5],['tv0',36,-5.6+.4,0]])at('svy',x,y,{t:'tvil',lk,d,m:0,w:9});
+ // частокіл по межі, далі темний ліс
+ const G=(x,y)=>g[(C+y)*N+C+x],BL=(x,y)=>wl[(C+y)*N+C+x]==4&&twOn(x,y)||wl[(C+y)*N+C+x]>0&&twOn(x,y);
+ for(let y=-18;y<=52;y++)for(let x=-18;x<=52;x++){const i=(C+y)*N+C+x;vf[i]=r()*6|0;if(twOn(x,y))continue;const n=[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>twOn(x+a,y+b));if(n.length){wl[i]=5;if(!(y<=-17&&x>=2&&x<=5))A(n.some(d=>d[0])&&!n.some(d=>d[1])?'pal2_':'pal_',x/K,y/K,{})}}
+ for(const o of obj)if(o.k=='pal_'||o.k=='pal2_'){o.im=o.k=='pal_'?'pal':'pal2';o.k='prop'}
+ for(let y=-34;y<=66;y++)for(let x=-34;x<=66;x++){const i=(C+y)*N+C+x;if(g[i]||wl[i])continue;vf[i]=r()*6|0;wl[i]=4;if(x>=2&&x<=5&&y<-16)continue;if(r()<.3){let f=0;for(let k=1;k<9&&!f;k++)if(twOn(x-k,y-k)||twOn(x-k,y)||twOn(x,y-k))f=1;wl[i]=f?1:2}}for(let i=0;i<N*N;i++)if(wl[i]==5)wl[i]=4;
+ for(let k=0;k<820;k++){const x=C-16+r()*67,y=C-16+r()*67;if(g[(y|0)*N+(x|0)]&&Math.hypot(x-C-.5,y-C-.5)>1.6&&twDry(x-C-.5,y-C-.5)>2.3)dec.push([x,y,(q=>q<.45?'tuft':q<.62?'fern':q<.76?'flow':'rub')(r()),r()*3|0])}
+ if(S.a.ret)obj.push({k:'tp',x:C+2.6,y:C+3.2,back:1});return{n:0,town:1,twb:1,hen:[C+TWH[0]-.5,C+TWH[1]],g,rooms:[],obj,mobs:[],vf,wl,flt,lights:[],dec,start:{x:C,y:C},ex:{x:C+3,y:C-16},car:0}}
+/* --- що тут можна робити --- */
+let twB=0,twC=0,twS=0;const twT=q=>LANG=='en'?q[1]:q[0],twSay=(o,q)=>say(o,twT(q),'#e8d8b0',2.6),twNr=()=>{let b=null,d=14;for(const o of M.obj)if(o.t=='tvil'){const l=Math.hypot(o.x-P.x,o.y-P.y);if(l<d){d=l;b=o}}return b};
+for(const k of['bell','cnd','well','mill','gra'])TWL[k].k=k;
+Object.assign(GYA,{
+ tbrd(){const D=TWL.brd,go=()=>{const q=dzBag('twb',D.l);msg(twT(D.t),twT(q),[[twT(D.nx),go],[twT(D.by),()=>show('play')]])};P.goal=null;go()},
+ tbel(o){if(T<twB)return;twB=T+2.4;o.sw=T;bellSnd(0);ring(P.x,P.y,5,'#d8a83a',.9);note(twT(dzBag('twe',TWL.bell.l)),'#ffe0a0');later(1.6,()=>{const v=twNr();if(v&&M&&M.twb)twSay(v,dzBag('twr',TWL.bell.re))})},
+ tcnd(o){o.n=o.n||0;if(o.n>=9){note(twT(TWL.cnd.all),'#ffd890');return}o.n++;kdSnd(900,1500,.25,.05);note(twT(dzBag('twc',TWL.cnd.l)),'#ffd890')},
+ twel(o){kdSnd(300,90,.5,.12);later(.45,()=>{kdSnd(700,300,.25,.1);note(twT(dzBag('tww',TWL.well.l)),'#a8d8ff')})},
+ tmil(o){SN.ui();note(twT(dzBag('twm',TWL.mill.l)),'#e8d0a0')},
+ tgra(o){SN.ui();note(twT(TWL.gra.l[o.i%TWL.gra.l.length]),'#c8c8d8')}});
+// перехожі, що ходять між місцями й зрідка озиваються
+function twTick(dt){twS-=dt;for(const o of M.obj){if(o.k!='svy'||o.t!='tvil')continue;const X=o.x-P.x,Y=o.y-P.y,d=Math.hypot(X,Y);if(twS<=0&&d<3.4){twS=14+rnd(0,8);twSay(o,dzBag('tws',TWL.say))}if(!o.L)continue;o.w-=dt;if(o.w>0){o.m=0;continue}if(d<1.1){o.m=0;o.w=.6;o.d=dirOf(-X,-Y);continue}
+  const q=o.L[o.i],u=q[0]-o.x,v=q[1]-o.y,l=Math.hypot(u,v);if(l<.12){if(o.i==0&&o.s<0||o.i==o.L.length-1&&o.s>0){o.s=-o.s;o.w=rnd(3,8)}o.i+=o.s;o.m=0;continue}const k=Math.min(l,1.5*dt);o.x+=u/l*k;o.y+=v/l*k;o.d=dirOf(u,v);o.m=1}
+ if((twC-=dt)<=0){twC=.9;const e=M.obj.find(o=>o.k=='guard'&&o.spr==1);if(e&&Math.hypot(e.x-P.x,e.y-P.y)<8){kdSnd(1900+rnd(0,900),1200,.09,.035);if(Math.random()<.12)twSay(M.obj.find(o=>o.k=='guard'&&o.spr==2)||e,dzBag('twp',TWL.spar))}}}
+const stTw=step;step=function(dt){stTw(dt);if(P&&M&&M.twb&&!DEMO&&mode=='play'&&S.tw==1){twTick(dt);gyHens(dt)}};
+Object.assign(GYD,{
+ tvil(e,a,b){shd(e.x,e.y,.36);sprite(e.lk,e.m?'walk':'idle',e.m?(T*8|0)%8:(T*2.2+e.x|0)%4,e.d,e.x,e.y)},
+ tbrd(e,a,b,put,lit,lb){put(ob('gl_brd'));lit(a+6,b-40,86,'#ffc070');lb(76,e.s)},
+ tbel(e,a,b,put,lit,lb){lb(34,e.s)},tgra(e,a,b,put,lit,lb){lb(34,e.s)},
+ twel(e,a,b,put,lit,lb){lb(52,e.s)},
+ tcnd(e,a,b,put,lit,lb){const n=e.n||0;for(let i=0;i<9;i++){const x=a-16+(i%5)*8+(i>4?4:0),y=b-6+(i>4?6:0),h=5+hash(i,17)*6|0;g.fillStyle='#1a120c';g.fillRect(x-1|0,y-h-1|0,5,h+2);g.fillStyle=i<n+3?'#d8c89c':'#6e6650';g.fillRect(x|0,y-h|0,3,h);if(i<n+3)flame(x+1,y-h,3.4,T+i*1.7,i)}if(n+3>0)lit(a,b-10,60+n*7,'#ffb050');lb(34,e.s)},
+ tmil(e,a,b,put,lit,lb){const[p,q]=iso(e.mx,e.my),k=ob('tw_mill');const i=calm?0:(T*3.2|0)%8,s=gyFl('tsail'+i,()=>OBJ.tw_sail(i));g.drawImage(s,p+36-92|0,q-90-92|0);lit(a-6,b-26,80,'#ffb050');lb(30,e.s)}});
+Object.assign(PRL,{tw_cot(a,b,lit){lit(a+16,b-20,84,'#ffb040');gyStm(a+2,b-92,4,'#8a8c94',50)},tw_chap(a,b,lit){lit(a+34,b-36,96,'#ff9a50');lit(a-40,b-24,70,'#ffb050')},tw_mill(a,b,lit){lit(a-34,b-60,60,'#ffb050')}});for(let k=0;k<4;k++)PRL['tw_st'+k]=(a,b,lit)=>lit(a-10,b-34,92,'#ffb858');
+// вартові на плацу б'ються, лучник стріляє
+const twGd=e=>{const c=.9+(e.spr==3?1.3:0),t=(T+(e.spr==2?.45:0))%(c*2);return t<.62?['atk',Math.min(7,t/.62*8|0)]:['idle',(T*2.4+e.x|0)%4]};
+const TWK=()=>Object.keys(OBJ).filter(k=>k.startsWith('tw_')&&k!='tw_sail');
+const enTw=enter;enter=function(){const x=enTw.apply(this,arguments);if(M&&M.twb&&!self.BOT){const L=TWK().filter(k=>!OB[k]),go=()=>{const k=L.pop();if(k){ob(k);idle(go)}};idle(go)}return x};
 </script><script>// Фінал: бога вбито, і світ гине слідом за ним. Усе грається, без сцен-картинок.
 // S.a.fz: 0 дім, де майже нікого немає, портал в останню мить; 1 безодня, де дух давав завдання: печать згасла; 2 останній острів: бар'єр, розмова з духом і Сєвою.
 // Далі бар'єр ламається (FZC, fzFin): портал не встигає, острів розсипається, усі троє падають (fzDrop), потім картини й кінець.
@@ -12864,6 +13038,8 @@ const toRq=tossOut;tossOut=function(o){if(o.i&&!o.i.tk_)Object.defineProperty(o.
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":127,"t":"2026-12-29T14:09:16Z","g":[["Великий табір вигнанців", "The big Camp of the Exiled"]],"l":[
+ ["Табір вигнанців теж виріс учетверо: ринок із ятками, плац, суха річка з мостами, хати, вітряк серед жита, каплиця й люди, що ходять своїми справами", "The Camp of the Exiled is four times bigger too: a market with stalls, a training yard, a dry river with bridges, cottages, a windmill in the rye, a chapel and people going about their business"]]},
 {"n":126,"t":"2026-12-29T14:05:42Z","l":[
  ["Незвичайні речі тепер трапляються трохи рідше за звичайні: раніше завдання давали їх забагато.", "Uncommon items now turn up slightly less often than common ones: quests used to give too many of them."]]},
 {"n":125,"t":"2026-12-29T13:49:38Z","g":[["Чотири рівні речей і камені творення, що піднімають річ на рівень вище", "Four levels of items and stones of making that raise an item one level"]],"l":[

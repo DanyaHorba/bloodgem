@@ -8,6 +8,7 @@ const mug=(x,y,z)=>[E([x,y,z],[x,y,z+.13],.062,.066,'#8a5e34'),E([x,y,z+.17],[x,
 // зруб: дві видимі стіни з колод, кінці колод стирчать на ріжку
 const logs=(P,a,b,h,r,n)=>{for(let i=0;i<n;i++){const z=r+i*(h-r)/(n-1)*.98,k=i&1?.1:0;P.push(E([a,-b-k,z],[a,b+.1,z],r,r,c_(W,i*3+1)));P.push(E([-a-k,b,z+r*.5],[a+.1,b,z+r*.5],r,r,c_(W,i*5)));P.push(E([a+.12,b,z+r*.5],[a+.13,b,z+r*.5],r*.8,r*.8,'#a88452'),E([a,b+.12,z],[a,b+.13,z],r*.8,r*.8,'#a88452'))}};
 const roof=(P,a,b,z0,z1,C,o=.22)=>{for(let j=0;j<9;j++){const t=j/8,y=b*1.24*(1-t),z=mix(z0-.12,z1,t);for(const s of[-1,1])for(let i=0;i<9;i++){const x=-a-o+(2*a+2*o)*(i+.5+(j&1?.25:-.1))/9;P.push(E([x-.13,s*y,z],[x+.13,s*y,z-.01],.085,.08,c_(C,(i*7+j*5+(s>0?2:0))%11)))}}};
+self.GLK={W,D,ST,TH,MS,E,c_,fit,lamp,mug,logs,roof};
 OBJ.gl_hut=()=>{const P=[],a=1.02,b=.84,h=1.3;logs(P,a,b,h,.085,9);
  for(let i=0;i<6;i++){const z=1.34+i*.14,w=b*(1-i/6.2);P.push(E([a,-w,z],[a,w,z],.075,.075,c_(W,i)))}
  roof(P,a,b,1.34,2.2,['#6e3428','#7e4030','#5a2c24','#6a3a2a','#4e4a2a','#74402e','#623024']);P.push(E([-a-.25,0,2.26],[a+.25,0,2.26],.08,.08,'#4a2a20'));for(const s of[-1,1])P.push(E([a+.24,s*1.08,1.16],[a+.24,-s*.06,2.3],.05,.05,'#8a6236'));

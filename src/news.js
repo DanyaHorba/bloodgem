@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":127,"t":"2026-12-29T14:09:16Z","g":[["Великий табір вигнанців", "The big Camp of the Exiled"]],"l":[
+ ["Табір вигнанців теж виріс учетверо: ринок із ятками, плац, суха річка з мостами, хати, вітряк серед жита, каплиця й люди, що ходять своїми справами", "The Camp of the Exiled is four times bigger too: a market with stalls, a training yard, a dry river with bridges, cottages, a windmill in the rye, a chapel and people going about their business"]]},
 {"n":126,"t":"2026-12-29T14:05:42Z","l":[
  ["Незвичайні речі тепер трапляються трохи рідше за звичайні: раніше завдання давали їх забагато.", "Uncommon items now turn up slightly less often than common ones: quests used to give too many of them."]]},
 {"n":125,"t":"2026-12-29T13:49:38Z","g":[["Чотири рівні речей і камені творення, що піднімають річ на рівень вище", "Four levels of items and stones of making that raise an item one level"]],"l":[

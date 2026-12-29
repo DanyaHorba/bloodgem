@@ -3915,6 +3915,12 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Каша Дмитра|Dmytro’s porridge
 Вудка на містку|Rod on the pier
 Силомір|Strength tester
+Дошка табору|Camp board
+Дзвін каплиці|Chapel bell
+Свічки за полеглих|Candles for the fallen
+Криниця|Well
+Млин|Mill
+Могила|Grave
 Лазня|Bathhouse
 Дошка оголошень|Notice board
 Креслення Данила|Danylo’s drafts
