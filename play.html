@@ -300,7 +300,7 @@ body.gp,body.gp *{cursor:none!important}#gpf{position:fixed;z-index:90;pointer-e
 body.ltm #kn{top:17%}
 #fd{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:30}#hudw{transition:opacity .5s}body.pt #hudw{opacity:0;transition:none}body.kd #ltm,body.kt #ltm{opacity:0}
 #ice{position:fixed;left:50%;top:50%;transform:translate(-50%,-52%);z-index:12;pointer-events:none;image-rendering:pixelated}#cine.nt #cbox{visibility:hidden}#cine.nt{background:none}
-#afq{position:fixed;inset:0;z-index:12;pointer-events:none;display:grid;place-items:center;text-align:center}#afq>*{grid-area:1/1;opacity:0}#afq p{margin:0;font:min(6.1vh,3.5vw)/1.72 "Descendant Rune",serif;color:#d9cdb4}#afq img{width:max(25vh,120px);height:max(25vh,120px);image-rendering:pixelated;filter:brightness(1.2);background:#0c0a08;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #2a2218,0 0 0 9px #000}#cine.aq #cskip{opacity:0}body:has(#cine.aq) #lgb{opacity:0}
+#afq{position:fixed;inset:0;z-index:12;pointer-events:none;display:grid;place-items:center;text-align:center}#afq>*{grid-area:1/1;opacity:0}#afq p{margin:0;font:min(6.1vh,3.5vw)/1.72 "Descendant Rune",serif;color:#d9cdb4}#afq img{width:max(25vh,120px);height:max(25vh,120px);image-rendering:pixelated;filter:brightness(1.2);background:#0c0a08;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #2a2218,0 0 0 9px #000}#cine.aq #cskip{opacity:0}body.caq #lgb,body.caq #cskip{visibility:hidden}
 /* посилення самоцвіту: дві вкладки, збірка в кілька рядів, «було» і «стало» */
 .gtb{display:flex;justify-content:center;gap:10px;margin-bottom:12px}#feat.gsx .gtb button{display:block;padding:9px 26px!important;font:21px var(--rn);color:#b8a888;background:linear-gradient(#2a2622,#171412)!important;border:0;box-shadow:0 0 0 2px #000,0 0 0 4px #5a5040}#feat.gsx .gtb .on{color:#ffe9b0;background:linear-gradient(#4a3a20,#251b10)!important;box-shadow:0 0 0 2px #000,0 0 0 4px #c89a4a}
 #feat.gsx .gls.many{flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:4px 0;margin-top:12px;max-height:min(46vh,330px);overflow-y:auto;overflow-x:hidden;padding-top:10px}#feat.gsx .gls.many button{flex:0 0 118px}#feat.gsx .gls.many img{width:56px!important;height:56px!important;animation:none!important;filter:none!important}#feat.gsx .gls.many button::before,#feat.gsx .gls.many button::after{display:none}#feat.gsx .gls.many b{font-size:15px!important;margin-top:2px}#feat.gsx .gls.many .on{transform:none}#feat.gsx .gls.many .on img{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px #fff)!important}
@@ -12161,8 +12161,8 @@ const afN=()=>CN&&CN.id=='fzk'&&CN.i>4?CN.i-4:0,afQ=()=>!!CN&&CN.id=='fzk'&&CN.i
 // k0: між картинами й асасіном, у повній тиші. Темрява, два питання, темрява, і в рамці Сєва без лиця. AQ: коли що з'являється й гасне
 const AQ=[1.8,6.4,8.6,13,14];SCN.k0={draw(x,W,H){x.fillStyle='#000';x.fillRect(0,0,W,H)}};
 const afqF=()=>{if(!vEyI){vEyI=new Image();vEyI.src=face('frsev')}return vEyF()||''};
-function afqOff(){const e=$('afq');if(e)e.remove();$('cine').classList.remove('aq')}
-function afqTick(){let e=$('afq');if(!e){e=document.createElement('div');e.id='afq';e.innerHTML='<p></p><img alt="">';e.firstChild.append(vL('Чому Сєва завжди поряд?','Why is Sieva always near?'),document.createElement('br'),vL('Хто він такий насправді?','Who is he really?'));$('cine').append(e);$('cine').classList.add('aq')}
+function afqOff(){const e=$('afq');if(e)e.remove();$('cine').classList.remove('aq');document.body.classList.remove('caq')}
+function afqTick(){let e=$('afq');if(!e){e=document.createElement('div');e.id='afq';e.innerHTML='<p></p><img alt="">';e.firstChild.append(vL('Чому Сєва завжди поряд?','Why is Sieva always near?'),document.createElement('br'),vL('Хто він такий насправді?','Who is he really?'));$('cine').append(e);$('cine').classList.add('aq');document.body.classList.add('caq')}
  const s=CN.s,f=(a,b)=>clamp(Math.min((s-a)/.8,(b-s)/.6),0,1),i=e.lastChild;if(!i.src||!i.naturalWidth){const u=afqF();if(u&&i.src!=u)i.src=u}e.firstChild.style.opacity=f(AQ[0],AQ[1]);i.style.opacity=f(AQ[2],AQ[3])}
 const slAf=slide;slide=function(){const r=slAf.apply(this,arguments),n=afN();$('cine').classList.toggle('nt',!!n||afQ());if(afQ())afqTick();else afqOff();if(CN&&CN.id=='fzk'&&!CN.i)afqF();if(n!=2)iceOff();else iceMake();if(n==1)afRise();else if(n==2)afHit();else afHush();return r};
 const ceAf=cEnd;cEnd=function(){// «Пропустити» на картинах веде до питань про Сєву, а звідти до асасіна, а не повз них
@@ -12493,6 +12493,8 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":119,"t":"2026-12-29T13:05:42Z","l":[
+ ["Гра знову йде плавніше: попередня версія сильно лагала, найбільше на телефоні.", "The game runs smoother again: the previous version lagged badly, most of all on phones."]]},
 {"n":118,"t":"2026-12-29T12:38:40Z","l":[
  ["Дрібні зміни й виправлення в різних місцях гри", "Small changes and fixes in various places of the game"],
  ["Кінець гри став трохи іншим", "The ending of the game is a little different now"]]},

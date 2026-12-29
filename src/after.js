@@ -107,8 +107,8 @@ const afN=()=>CN&&CN.id=='fzk'&&CN.i>4?CN.i-4:0,afQ=()=>!!CN&&CN.id=='fzk'&&CN.i
 // k0: між картинами й асасіном, у повній тиші. Темрява, два питання, темрява, і в рамці Сєва без лиця. AQ: коли що з'являється й гасне
 const AQ=[1.8,6.4,8.6,13,14];SCN.k0={draw(x,W,H){x.fillStyle='#000';x.fillRect(0,0,W,H)}};
 const afqF=()=>{if(!vEyI){vEyI=new Image();vEyI.src=face('frsev')}return vEyF()||''};
-function afqOff(){const e=$('afq');if(e)e.remove();$('cine').classList.remove('aq')}
-function afqTick(){let e=$('afq');if(!e){e=document.createElement('div');e.id='afq';e.innerHTML='<p></p><img alt="">';e.firstChild.append(vL('Чому Сєва завжди поряд?','Why is Sieva always near?'),document.createElement('br'),vL('Хто він такий насправді?','Who is he really?'));$('cine').append(e);$('cine').classList.add('aq')}
+function afqOff(){const e=$('afq');if(e)e.remove();$('cine').classList.remove('aq');document.body.classList.remove('caq')}
+function afqTick(){let e=$('afq');if(!e){e=document.createElement('div');e.id='afq';e.innerHTML='<p></p><img alt="">';e.firstChild.append(vL('Чому Сєва завжди поряд?','Why is Sieva always near?'),document.createElement('br'),vL('Хто він такий насправді?','Who is he really?'));$('cine').append(e);$('cine').classList.add('aq');document.body.classList.add('caq')}
  const s=CN.s,f=(a,b)=>clamp(Math.min((s-a)/.8,(b-s)/.6),0,1),i=e.lastChild;if(!i.src||!i.naturalWidth){const u=afqF();if(u&&i.src!=u)i.src=u}e.firstChild.style.opacity=f(AQ[0],AQ[1]);i.style.opacity=f(AQ[2],AQ[3])}
 const slAf=slide;slide=function(){const r=slAf.apply(this,arguments),n=afN();$('cine').classList.toggle('nt',!!n||afQ());if(afQ())afqTick();else afqOff();if(CN&&CN.id=='fzk'&&!CN.i)afqF();if(n!=2)iceOff();else iceMake();if(n==1)afRise();else if(n==2)afHit();else afHush();return r};
 const ceAf=cEnd;cEnd=function(){// «Пропустити» на картинах веде до питань про Сєву, а звідти до асасіна, а не повз них

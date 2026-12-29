@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":119,"t":"2026-12-29T13:05:42Z","l":[
+ ["Гра знову йде плавніше: попередня версія сильно лагала, найбільше на телефоні.", "The game runs smoother again: the previous version lagged badly, most of all on phones."]]},
 {"n":118,"t":"2026-12-29T12:38:40Z","l":[
  ["Дрібні зміни й виправлення в різних місцях гри", "Small changes and fixes in various places of the game"],
  ["Кінець гри став трохи іншим", "The ending of the game is a little different now"]]},
