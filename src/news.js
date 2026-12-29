@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":138,"t":"2026-12-29T17:08:52Z","l":[
+ ["У меню вирівняно відстані між написами: FULL RELEASE стоїть одразу під назвою, а на телефоні весь нижній ряд кнопок видно.", "Spacing in the menu is evened out: FULL RELEASE sits right under the title, and on phones the whole bottom row of buttons is visible."]]},
 {"n":137,"t":"2026-12-29T16:59:34Z","l":[
  ["У меню знову той самий червоний напис Vesperith у вогні, що був раніше, лише трохи кращий: літери наче викувані, а полум'я живіше.", "The menu has its earlier red burning Vesperith title back, only a little better: the letters look forged and the flames are livelier."]]},
 {"n":136,"t":"2026-12-29T16:57:08Z","l":[
