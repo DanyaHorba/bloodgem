@@ -102,19 +102,33 @@ function afHit(){const o=afBus(2.8);if(!o)return;const c=AC,t=c.currentTime+.03,
  sN(c,o,B-.10,.05,.30,'highpass',2600,5200);mDrum(c,o,B,1);sO(c,o,B,2.6,.8,'sine',70,26);sN(c,o,B,1.2,.20,'bandpass',2400,500,.8);for(let i=0;i<30;i++)sN(c,o,B+.05+hash(i,151)*1.2,.03+.05*hash(i,152),.05+.09*hash(i,153),'highpass',3000+3800*hash(i,154),5200);
  mPad(c,o,B+.1,[26,38,45],4.9,.09);mChoir(c,o,B+.4,50,4.2,.09);mChoir(c,o,B+.6,53,4,.06);for(const[u,m]of[[1.2,81],[2,74],[3.1,69]])mBell(c,o,B+u,m,.04)}
 /* --- місце в кінцівці: після картин --- */
-const tkAf=TALE.fzk;TALE.fzk=()=>[...tkAf(),{s:'k0',x:''},{s:'k5',x:''},{s:'k6',x:''}];
-const afN=()=>CN&&CN.id=='fzk'&&CN.i>4?CN.i-4:0,afQ=()=>!!CN&&CN.id=='fzk'&&CN.i==4;
-// k0: між картинами й асасіном, у повній тиші. Темрява, два питання, темрява, і в рамці Сєва без лиця. AQ: коли що з'являється й гасне
-const AQ=[1.8,6.4,8.6,13,14];SCN.k0={draw(x,W,H){x.fillStyle='#000';x.fillRect(0,0,W,H)}};
+const tkAf=TALE.fzk;TALE.fzk=()=>[...tkAf(),{s:'k5',x:''},{s:'k6',x:''}];// k0 додає results.js: він останній, після підсумків
+const afS=()=>CN&&CN.id=='fzk'&&CN.l[CN.i]?CN.l[CN.i].s:'',afN=()=>({k5:1,k6:2})[afS()]||0,afQ=()=>afS()=='k0';
+// k0: остання сцена гри, у повній тиші. Темрява, питання про Сєву однією ниткою, темрява, і в рамці Сєва без лиця. AQ: коли що з'являється й гасне
+const AQ=[1.4,11,12.8,17.4,18.6];SCN.k0={draw(x,W,H){x.fillStyle='#000';x.fillRect(0,0,W,H)}};
+// Письмо, яким ніхто не пише: одна нитка звивається змійкою, літери висять на ній, тож кожен другий рядок догори ногами. Літера: ламані «x,y», 0 це нитка
+const AQG={'х':'0,0 5,10|5,0 0,11','т':'0,3 0,0 5,0 5,3|2.5,0 2.5,12','о':'2.5,0 5,5 2.5,10 0,5 2.5,0','с':'5,1.6 2.5,0 0,5 2.5,10 5,8.4','п':'0,10 0,0 5,0 5,11','р':'0,13 0,0 4,1 5,3.4 4,6 0,6.6','а':'0,10 2.5,0 5,10|1.1,6 3.9,6','в':'3.4,4.8 4.3,2.6 3.4,.4 0,0 0,10 4,9 5,7 3.4,4.8 0,4.5','д':'0,12.5 0,9.5 5.6,9.5 5.6,12.5|1,9.5 2.8,0 4.6,9.5','і':'1,0 1,1|1,3.4 1,10.4','к':'0,0 0,10|5,0 0,5 5,11.4','и':'0,0 0,10 5,0 5,10','й':'0,0 0,10 5,0 5,10|1,-3 2.5,-1.8 4,-3','є':'5,1.6 2.5,0 0,5 2.5,10 5,8.4|0,5 3.6,5','?':'0,2.4 1,0 4,.4 5,3 2.5,5.6 2.5,8|2.5,10 2.5,10.8','.':'1,9 1,9.4',
+ w:'0,0 1.5,10 3,3 4.5,10 6,0',h:'0,0 0,11|0,5 5,5|5,0 5,10',o:'2.5,0 5,5 2.5,10 0,5 2.5,0',i:'1,0 1,1|1,3.4 1,10.4',s:'5,1.6 3,0 .4,2.6 4.7,7 2.6,10 0,8.4',e:'5,0 0,0 0,10 5,10|0,5 3.6,5',v:'0,0 2.5,11 5,0',a:'0,10 2.5,0 5,10|1.1,6 3.9,6',r:'0,10 0,0 4,1 5,3 4,5 0,5.4 5,11.4',l:'0,0 0,10 4.6,10',y:'0,0 2.5,5 5,0|2.5,5 2.5,12.5'};
+const AQT=()=>vL('хто справді такий сєва?|справді сєва такий хто?|сєва хто? такий. справді.','who is sieva really?|is sieva really who?|sieva who? really is.');
+const AQW=392,AQH=166,AQY=[14,92,112];
+// усі пікселі нитки й літер у тому порядку, як їх пишуть
+function aqMake(){const P=[],K=2.15,X0=26,X1=AQW-26;let hh=0;const dot=(x,y,r,c)=>P.push([Math.round(x),Math.round(y),r,c]),
+ ln=(x0,y0,x1,y1,r)=>{const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)));hh++;for(let i=0;i<=n;i++){const k=i/n,b=Math.sin(k*PI)*(hash(hh,7)-.5)*2.2;dot(mix(x0,x1,k)+b,mix(y0,y1,k)+b*.4,r&&k<.62+.3*hash(hh,9)?2:1,hash(hh,i>>2)<.16?1:0)}},
+ wy=(l,x)=>AQY[l]+Math.sin(x*.021+l*2)*1.6;
+ AQT().split('|').forEach((t,l)=>{const d=l==1?-1:1,w=[...t].map(c=>c==' '?4.4:c=='і'||c=='i'||c=='.'?3.6:c=='w'?8.2:7.2),W=w.reduce((a,b)=>a+b,0)*K,g=(X1-X0-W)/t.length;let x=d>0?X0:X1;
+  [...t].forEach((c,i)=>{const s=w[i]*K+g,z=x;for(let q=0;q<s;q++)dot(z+d*q,wy(l,z+d*q),1,hash(z+q|0,l)<.3?1:0);if(AQG[c]){const h=1+(hash(i,l*9+3)-.4)*.16,a=(hash(i,l+40)-.5)*.10;for(const st of AQG[c].split('|')){const p=st.split(' ').map(v=>{const[u,o]=v.split(',').map(Number),X=(u+.8)*K+o*K*a,Y=o*K*h;return[z+d*X,wy(l,z+d*X)+d*Y]});for(let q=1;q<p.length;q++)ln(...p[q-1],...p[q],1)}}x+=d*s});
+  // нитка повертає на наступний рядок
+  if(l<2){const y0=wy(l,x),y1=wy(l+1,x),r=(y1-y0)/2,k=Math.min(18,r);for(let q=0,n=Math.ceil(r*3);q<=n;q++){const a=q/n*PI;dot(x+d*Math.sin(a)*k,y0+r-Math.cos(a)*r,1,q%7<2?1:0)}}
+  else for(let q=0;q<34;q++)dot(x+Math.sin(q*.12)*3+q*.1,wy(l,x)+q*1.1,1,q>22||q%6<2?1:0)});return P}
 const afqF=()=>{if(!vEyI){vEyI=new Image();vEyI.src=face('frsev')}return vEyF()||''};
 function afqOff(){const e=$('afq');if(e)e.remove();$('cine').classList.remove('aq');document.body.classList.remove('caq')}
-function afqTick(){let e=$('afq');if(!e){e=document.createElement('div');e.id='afq';e.innerHTML='<p></p><img alt="">';e.firstChild.append(vL('Чому Сєва завжди поряд?','Why is Sieva always near?'),document.createElement('br'),vL('Хто він такий насправді?','Who is he really?'));$('cine').append(e);$('cine').classList.add('aq');document.body.classList.add('caq')}
- const s=CN.s,f=(a,b)=>clamp(Math.min((s-a)/.8,(b-s)/.6),0,1),i=e.lastChild;if(!i.src||!i.naturalWidth){const u=afqF();if(u&&i.src!=u)i.src=u}e.firstChild.style.opacity=f(AQ[0],AQ[1]);i.style.opacity=f(AQ[2],AQ[3])}
+function afqTick(){let e=$('afq');if(!e){e=document.createElement('div');e.id='afq';e.innerHTML='<canvas role="img"></canvas><img alt="">';const c=e.firstChild;c.width=AQW;c.height=AQH;c.setAttribute('aria-label',AQT().replace(/\|/g,' '));e.P=aqMake();e.n=0;$('cine').append(e);$('cine').classList.add('aq');document.body.classList.add('caq')}
+ const s=CN.s,f=(a,b)=>clamp(Math.min((s-a)/.8,(b-s)/.6),0,1),i=e.lastChild;if(!i.src||!i.naturalWidth){const u=afqF();if(u&&i.src!=u)i.src=u}{const n=calm?e.P.length:Math.min(e.P.length,Math.max(0,(s-AQ[0])/6.2*e.P.length|0));if(n>e.n){const x=e.firstChild.getContext('2d');for(let q=e.n;q<n;q++){const[a,b,r,c]=e.P[q];x.fillStyle=c?'#8f8468':'#ddd2b6';x.fillRect(a,b,r,r)}e.n=n}}e.firstChild.style.opacity=f(AQ[0]-.8,AQ[1]);i.style.opacity=f(AQ[2],AQ[3])}
 const slAf=slide;slide=function(){const r=slAf.apply(this,arguments),n=afN();$('cine').classList.toggle('nt',!!n||afQ());if(afQ())afqTick();else afqOff();if(CN&&CN.id=='fzk'&&!CN.i)afqF();if(n!=2)iceOff();else iceMake();if(n==1)afRise();else if(n==2)afHit();else afHush();return r};
-const ceAf=cEnd;cEnd=function(){// «Пропустити» на картинах веде до питань про Сєву, а звідти до асасіна, а не повз них
- if(CN&&CN.id=='fzk'&&CN.i<5){CN.i=CN.i<4?4:5;slide();return}if(CN&&CN.id=='fzk'&&CN.i==5&&CN.s<AFT[0]){CN.i=6;slide();return}if(CN&&CN.id=='fzk'){afqOff();iceOff();afHush();$('cine').classList.remove('nt')}return ceAf.apply(this,arguments)};
-$('cine').onclick=()=>cNext();const cnAf=cNext;cNext=function(){if(afQ()){const s=CN.s,k=AQ.findIndex(t=>s<t);if(s>1.1&&k>=0&&k<4&&!(k==1&&s<AQ[0]+1)&&!(k==3&&s<AQ[2]+1))CN.s=Math.max(s,AQ[k]-(k%2?.6:0));return}const n=afN();if(n&&CN.s<1.1)return;return cnAf.apply(this,arguments)};
-const dcAf=drawCine;drawCine=function(dt){if(afQ()){if(CN.s>AQ[4]){CN.i=5;slide();return}afqTick()}if(afN()&&(CN.s>AFT[afN()-1]||(afN()==1&&!AFI||afN()==2&&!TLI)&&CN.s>.4)){CN.t=99;cnAf();if(!CN)return}return dcAf(dt)};
+const ceAf=cEnd;cEnd=function(){// «Пропустити» веде до наступної частини: картини, асасін, напис, підсумки, Сєва
+ if(CN&&CN.id=='fzk'&&CN.i<4){CN.i=4;slide();return}if(afN()==1){CN.i++;slide();return}if(afQ()&&CN.s<1.1)return;if(CN&&CN.id=='fzk'){afqOff();iceOff();afHush();$('cine').classList.remove('nt')}return ceAf.apply(this,arguments)};
+$('cine').onclick=()=>cNext();const cnAf=cNext;cNext=function(){if(afQ()){const s=CN.s,k=AQ.findIndex(t=>s<t);if(s>1.1&&k>=0&&k<4&&!(k==1&&s<AQ[0]+2)&&!(k==3&&s<AQ[2]+1))CN.s=Math.max(s,AQ[k]-(k%2?.6:0));return}const n=afN();if(n&&CN.s<1.1)return;return cnAf.apply(this,arguments)};
+const dcAf=drawCine;drawCine=function(dt){if(afQ()){if(CN.s>AQ[4]){cEnd();return}afqTick()}if(afN()&&(CN.s>AFT[afN()-1]||(afN()==1&&!AFI||afN()==2&&!TLI)&&CN.s>.4)){CN.t=99;cnAf();if(!CN)return}return dcAf(dt)};
 const mwAf=mWant;mWant=function(){return mode=='cine'&&(afN()||afQ())?'cold':mwAf()};
 /* --- адмін --- */
 const tsAf=testP;testP=function(){tsAf();const box=$('mb');if(adT!='Акт V'||!box.querySelector('.adt'))return;const b=document.createElement('button');b.textContent=tr('Фінал: асасін');b.style.color='#a8dcff';b.onclick=()=>{SN.ui();fzArt();fzCine(()=>show('play'));const h=setInterval(()=>{if(!CN||CN.id!='fzk')return;if(!AFI)return;clearInterval(h);CN.i=4;slide()},120);setTimeout(()=>clearInterval(h),15e3)};box.append(b)};
