@@ -1,10 +1,10 @@
 // Бій із Весперітом (`lord`): два життя по дві подоби, несправжня смерть і воскресіння, його власна музика (органний похід на 6/8, у другому житті 7/8) і голос.
 // Вантажиться останнім: `die` тут зовнішній, тож перша смерть не дає ані здобичі, ані відліку, ані фіналу. Напади першого життя в act5.js (BM5), другого тут.
 const LK2={h1:.5,h2:.65,nm:'Весперіт, Що Проковтнув Смерть',beat:[2.6,3.5,4.2,4.75,5.2,5.55],up:5.8,rt:2.3,end:8.7};
-let LDO=null,LKD=0,LKT=0,LSH=[];// LDO: він лежить і встає; LKD: темрява 0..1, LKT: куди вона йде; LSH: тіні
+let LDO=null,LKZ=0,LKD=0,LKT=0,LSH=[];// LDO: він лежить і встає; LKD: темрява 0..1, LKT: куди вона йде; LSH: тіні
 const lkOn=()=>S&&S.a&&S.a.n==15&&S.tw==2&&!DEMO,lkSec=e=>{e.l2=1;e.p5=2;e.ph=1;e.nm=LK2.nm;e.hp=e.mx=e.mx/LK2.h1*LK2.h2};
 const mkLk=mkMob;mkMob=function(m){const e=mkLk(m);if(e.k=='lord'&&!DEMO)e.hp=e.mx*=LK2.h1;return e};
-const LKS=BSAY.lord[3],enLk=enter;enter=function(){LDO=null;LKD=LKT=0;LSH=[];const r=enLk.apply(this,arguments),e=lkOn()&&!S.a.bd&&es.find(z=>z.k=='lord');
+const LKS=BSAY.lord[3],enLk=enter;enter=function(){LDO=null;if(LKZ){LKZ=0;gyCam=null}LKD=LKT=0;LSH=[];const r=enLk.apply(this,arguments),e=lkOn()&&!S.a.bd&&es.find(z=>z.k=='lord');
  // хто вже підняв його з мертвих, той після власної смерті починає з другого життя
  BSAY.lord[3]=S&&S.a&&S.a.l2?'Я вже помирав сьогодні. Твоя черга.':LKS;if(e&&S.a.l2)lkSec(e);return r};
 /* --- перша смерть несправжня --- */
@@ -65,7 +65,10 @@ const abLk=ambL;ambL=function(Th){const v=abLk(Th);if(LKD<.01)return v;const k=1
 let LKV=null;const gfLk=gfDark;gfDark=function(n,Th){gfLk(n,Th);if(LKD<.02)return;const id=LW+'_'+LH;if(!LKV||LKV.id!=id){LKV=cnv(LW,LH);LKV.id=id;const x=LKV.getContext('2d'),X=LW/2,Y=(LH-PAN*dp/sc*.8)/2+14,G=x.createRadialGradient(X,Y,LH*.14,X,Y,LW*.4);G.addColorStop(0,'rgba(4,4,8,.1)');G.addColorStop(.5,'rgba(4,4,8,.62)');G.addColorStop(1,'rgba(4,4,8,.92)');x.fillStyle=G;x.fillRect(0,0,LW,LH)}g.globalAlpha=Math.min(1,LKD*1.05);g.drawImage(LKV,0,0);g.globalAlpha=1};
 // очі видно й крізь темряву: місця очей лишає sprite у vesper.js
 const crLk=crush;crush=function(){if(LKD>.15&&LEY&&LEY.t===T){g.save();g.globalCompositeOperation='lighter';for(const[r,c,v]of[[26,'#7ab018',.55],[11,'#e8ffa0',1]]){const l=glow(r,c);g.globalAlpha=v*Math.min(1,LKD*1.2);for(let i=0;i<LEY.length;i+=2)g.drawImage(l,Math.round(LEY[i]-l.width/2),Math.round(LEY[i+1]-l.height/2))}g.restore()}return crLk.apply(this,arguments)};
-const stLk=step;step=function(dt){stLk(dt);if(!S||!P||!lkOn()){LKD=LKT=0;return}if(LDO)lkFall(dt);if(LSH.length)lkShades(dt);if(!boss)LKT=0;LKD+=clamp(LKT-LKD,-dt*1.6,dt*1.6);const e=boss;
+const stLk=step;step=function(dt){stLk(dt);if(!S||!P||!lkOn()){LKD=LKT=0;return}if(LDO)lkFall(dt);
+ // поки він лежить і встає, камера підходить до нього: здалеку воскресіння теж видно
+ if(LDO||LKZ){const e=LDO?LDO.e:boss,w=LDO&&LDO.t>.9&&LDO.t<LK2.end-.5?1:0;LKZ=e?clamp(LKZ+(w-LKZ>0?1:-1)*dt*1.1,0,1):0;if(LKZ>0&&e){const x=e.x-P.x,y=e.y-P.y,l=Math.hypot(x,y)||1,k=LKZ*LKZ*(3-2*LKZ)*Math.max(0,Math.min(l*.8,l-2.5,10))/l;gyCam=[x*k,y*k]}else gyCam=null}
+ if(LSH.length)lkShades(dt);if(!boss)LKT=0;LKD+=clamp(LKT-LKD,-dt*1.6,dt*1.6);const e=boss;
  // важкі кроки
  if(e&&e.k=='lord'&&e.mv&&!e.dh&&!(e.tr>0)){const f=(e.fr|0)%8;if(f!=e.sf5){if(f==1||f==5)SN.lkStep();e.sf5=f}}};
 /* --- його звуки --- */
