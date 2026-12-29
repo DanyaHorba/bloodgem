@@ -6,10 +6,12 @@ class Fire{constructor(n,m,src,cool=.05,wind=.3){this.n=n;this.m=m;this.src=src;
  paint(){const d=this.im.data,h=this.h,P=Fire.P;for(let p=0,q=0;p<h.length;p++,q+=4){const v=h[p];if(v<.1){d[q+3]=0;continue}const c=P[Math.min(6,v*6.6|0)];d[q]=c[0];d[q+1]=c[1];d[q+2]=c[2];d[q+3]=Math.min(255,v*520)}this.g.putImageData(this.im,0,0);return this.c}}
 Fire.P=[[40,4,4],[110,10,6],[190,30,8],[240,84,14],[255,150,36],[255,214,96],[255,246,200]];
 const MNL={C:null,on:null};
-{const h=document.querySelector('#menu h1'),C=MNL.C=document.createElement('canvas'),g=C.getContext('2d');C.setAttribute('aria-hidden','true');h.setAttribute('aria-label','Vesperith');h.textContent='';h.append(C);
+{const h=document.querySelector('#menu h1'),C=MNL.C=document.createElement('canvas'),g=C.getContext('2d');C.setAttribute('aria-hidden','true');h.setAttribute('aria-label','Vesperith, full release');h.textContent='';h.append(C);
  const pic=s=>{const i=new Image();i.src=s;return i},K=pic(NTL.k),G=pic(NTL.g);let W=0,H=0,L=null,F=null,fc=null,Z=4,u=1,emb=[],t=0;const mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c};
  const build=()=>{const w=h.clientWidth;if(!w||!K.width)return false;const k=Math.min(2,(devicePixelRatio||1)*(TCH&&typeof TCP=='object'&&TCP?Math.max(.7,TCP.tcS):1)),a=Math.min(NTL.w,Math.round(w*k)),b=Math.round(a*NTL.h/NTL.w);if(a==W&&F)return true;W=C.width=a;H=C.height=b;u=a/NTL.w;
-  L=mk(W,H);{const x=L.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(K,0,0,W,H)}
+  L=mk(W,H);{const x=L.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(K,0,0,W,H);
+   // «FULL RELEASE» між вістрям P і мечем, однаково обома мовами: розжарений метал у тому ж чорному контурі
+   const t='FULL RELEASE';x.font='100px Mire';const f=100*512*u/x.measureText(t).width,X=602*u,Y=491*u;x.font=f+'px Mire';x.lineJoin='round';x.strokeStyle='#050102';x.lineWidth=f*.2;x.strokeText(t,X,Y+f*.04);x.fillStyle='#050102';x.fillText(t,X,Y+f*.07);const q=x.createLinearGradient(0,Y-f*.74,0,Y+f*.06);[[0,'#fff3d2'],[.3,'#ffd47a'],[.62,'#e8902e'],[1,'#8a2c0c']].forEach(c=>q.addColorStop(...c));x.fillStyle=q;x.fillText(t,X,Y)}
   Z=Math.max(2,Math.round(a/300));const n=Math.ceil(W/Z),m=Math.ceil(H/Z),M=mk(n,m),y=M.getContext('2d',{willReadFrequently:true});y.drawImage(K,0,0,n,m);const d=y.getImageData(0,0,n,m).data,src=[],sw=[1050*u/Z,1245*u/Z],base=NTL.y1*u/Z;
   for(let i=0;i<n;i++){if(i>sw[0]&&i<sw[1])continue;for(let j=m-2;j>base*.72;j--)if(d[(j*n+i)*4+3]>225&&d[(j*n+i)*4]>40){src.push([i,j,j>base+6?.95:.80+.25*Math.sin(i*.9)*Math.sin(i*.31)]);break}}
   F=new Fire(n,m,src,.031,.25);fc=mk(n,m);F.step(60);return true};
@@ -18,4 +20,4 @@ const MNL={C:null,on:null};
   // язики поверх самого низу літер, щоб форма лишалась чистою
   const x=fc.getContext('2d'),y0=(NTL.y0+(NTL.y1-NTL.y0)*.42)*u/Z,y1=NTL.y1*u/Z;x.globalCompositeOperation='copy';x.drawImage(f,0,0);x.globalCompositeOperation='destination-in';const q=x.createLinearGradient(0,y0,0,y1);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=q;x.fillRect(0,0,F.n,F.m);g.imageSmoothingEnabled=false;g.drawImage(fc,0,0,F.n*Z,F.m*Z);
   if(!s){if(emb.length<26&&Math.random()<.5&&F.src.length){const[i,j]=F.src[Math.random()*F.src.length|0];emb.push([i*Z,j*Z,Math.random()*1.2+.7,Math.random()*7,1])}g.globalCompositeOperation='lighter';emb=emb.filter(e=>{e[1]-=e[2]*u*3;e[0]+=Math.sin(t*3+e[3])*u;e[4]-=.012;if(e[4]<=0||e[1]<0)return false;g.globalAlpha=e[4];g.fillStyle=e[4]>.6?'#ffd070':'#ff5a1c';const z=Math.max(2,Z*.7|0);g.fillRect(e[0]|0,e[1]|0,z,z);return true});g.globalAlpha=1;g.globalCompositeOperation='source-over'}};
- MNL.draw=draw;MNL.rdy=Promise.all([K,G].map(i=>i.decode().catch(()=>{})))}
+ MNL.draw=draw;MNL.rdy=Promise.all([...[K,G].map(i=>i.decode()),document.fonts.load('80px Mire','FULL')].map(p=>p.catch(()=>{})))}
