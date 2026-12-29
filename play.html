@@ -12493,6 +12493,8 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":120,"t":"2026-12-29T13:10:44Z","l":[
+ ["Кінець гри й табори теж ідуть плавніше.", "The ending and the camps run smoother too."]]},
 {"n":119,"t":"2026-12-29T13:05:42Z","l":[
  ["Гра знову йде плавніше: попередня версія сильно лагала, найбільше на телефоні.", "The game runs smoother again: the previous version lagged badly, most of all on phones."]]},
 {"n":118,"t":"2026-12-29T12:38:40Z","l":[
@@ -13055,7 +13057,7 @@ const VMP={
  13(){const m=vIsl([[56,56,6],[53,53,4],[60,53,4.4],[52,61,4],[47,64,4],[68,62,1.6]],[[56,55,52,61],[52,61,47,64]],{sd:31,start:{x:48.4,y:63.4}});vProp(m,'tent0',45.6,62.4);for(const[x,y]of[[51.4,54.6],[60.4,55.2]])m.obj.push({k:'torch',x,y});for(let i=0;i<11;i++){const x=52.6+i*.8,y=52.2;m.g[(y|0)*N+(x|0)]=0}
   m.obj.push({k:'vq',x:56.6,y:53.2,s:vL('Ворота','Gates'),lh:120,f:v13Gate,d(a,b,put,lit){if(VG&&VG.gd)return VG.gd(lit);const[u,v]=iso(56.6,52.2);g.drawImage(ob('vgt'),u-165|0,v-ob('vgt').oy|0);lit(u-40,v-40,130,'#7c8090');lit(u+40,v-20,130,'#7c8090')}});vExit(m,46,65.4);return m},
  14(){const m=vIsl([[55.6,55.6,6],[66,55.6,3]],[[56,55.6,66,55.6,5]],{sd:3,start:{x:67.4,y:55.8}});m.lights=[];vPut(...V14S,(a,b,put,lit,e)=>{lit(a,b-24,130,'#a8b0d0');shd(...V14S,.45);vHaze(a,b-26,54,'#6a7698',.6);if(VG&&VG.pv){const[u,v]=iso(P.x,P.y);lit(u,v-20,96,'#98a2c8')}else vFig(a,b,'idle',dirOf(1,.1))},{me:1},m);return m}};
-const gtV=genTown;genTown=function(){if(vT)return VMP[vT]();const m=gtV.apply(this,arguments);if(S.tw==1&&S.a.n<3)vEdA(m);else if(S.tw==7&&dzOn())vEdB(m);return m};
+const gtV=genTown;genTown=function(){if(vT)return VMP[vT]();const m=gtV.apply(this,arguments);if(S.tw==1&&S.a.n<3)vEdA(m);else if(S.tw==7&&dzOn()&&!(S.a.n==15&&S.a.fin))vEdB(m);return m};
 /* --- поле: чиста зелена трава, своя картинка землі лише тут --- */
 let vFl=0,vFs=null,vFo=null;
 function vSet(on){if(on==vFl)return;if(on&&vFl)vSet(0);vFl=on;if(on){vFo=[SETS[0],TH[0].amb,DTT[0]];if(vFs)SETS[0]=vFs;else delete SETS[0];TH[0].amb=[,[172,180,168],[74,78,96],[112,126,136]][on];DTT[0]=[[],0]}else{vFs=SETS[0];if(vFo[0])SETS[0]=vFo[0];else delete SETS[0];TH[0].amb=vFo[1];DTT[0]=vFo[2]}}
@@ -13069,8 +13071,9 @@ const vRef=()=>{FLC={m:null,c:new Map()};FGR.k=0;RFC.delete(M);RW.seen.delete(M)
 function vEdS(){const e=M.ved;if(!e||VG||S.tw!=1&&S.tw!=7)return;const d=Math.hypot(P.x-e.x,P.y-e.y);if(!e.o){if(d<2.9){e.o=T;kdSnd(2200,80,.7,.18);kdDrone(41,3,.2);later(.35,()=>{if(M.ved!=e)return;for(const i of e.c){M.g[i]=1;M.wl[i]=0;for(let v=0;v<4;v++)for(let u=0;u<4;u++){const q=i+v*N+u;if(!M.g[q]&&(M.wl[q]==1||M.wl[q]==2))M.wl[q]=4}}vRef();for(let k=0;k<e.c.length;k+=9)vLg(e.c[k]%N+.5,(e.c[k]/N|0)+.5,120,['#ff60c0','#60ffd8','#ffe880','#9a80ff'][(k/9|0)%4])})}}else if(e.go(P.x,P.y))vGo(e.to,e.back)}
 // кольорові крихти пливуть туди, куди можна пройти
 function vEdP(e,n,op){const L=S.tw==1,d=L?-1:1;n=n*1.3|0;for(let i=0;i<n;i++){const h=vR(i,71),u=(T*(.13+vR(i,72)*.1)+h)%1,x=e.x+d*(-3.4+u*(op?13:6.4)),y=e.y+(vR(i,73)-.5)*(op?4.6:4.2),[a,b]=iso(x,y),z=4+vR(i,74)*34+Math.sin(T*1.3+i)*3,al=Math.sin(u*PI),w=vR(i,75)>.7?4:vR(i,75)>.3?3:2;if(a<0||a>LW||b<0||b>LH)continue;g.globalAlpha=al*.9;g.fillStyle=['#40e0c8','#e04090','#e0d050','#9a80ff'][i&3];g.fillRect(a|0,b-z|0,w,vR(i,76)>.6?1:2);g.globalAlpha=al*.28;g.fillRect(a-d*5|0,b-z|0,5,1)}g.globalAlpha=1}
-function vEdO(){const e=M.ved;if(!e||S.tw!=1&&S.tw!=7)return;const[a,b]=iso(e.x,e.y);if(a<-200||a>LW+200||b<-150||b>LH+150)return;
- if(!e.o){const z=vS(1.3);for(let i=0;i<9;i++){const y=b-46+i*9|0,x=clamp(a-30|0,0,LW-64);if(y<0||y>LH-3||vR(i,z)<.3)continue;g.drawImage(cv,x,y,64,3,x+(i&1?6:-5),y,64,3)}g.globalAlpha=.75;[[-14,-22,'#40e0c8',9],[6,-9,'#e04090',7],[-4,4,'#40e0c8',5],[16,-30,'#e0d050',6],[-22,-2,'#e04090',4]].forEach(([u,v,c,w],i)=>{if(vR(i+9,z)<.35)return;g.fillStyle=c;g.fillRect(a+u|0,b+v|0,w,1)});g.globalAlpha=1;vEdP(e,18,0);return}vEdP(e,26,1);
+// смужки беруться з малої копії: читати ціле полотно в себе ж дев'ять разів за кадр коштувало пів кадру
+let vEc=null;function vEdO(){const e=M.ved;if(!e||S.tw!=1&&S.tw!=7)return;const[a,b]=iso(e.x,e.y);if(a<-200||a>LW+200||b<-150||b>LH+150)return;
+ if(!e.o){const z=vS(1.3),x=clamp(a-30|0,0,LW-64),y0=b-46|0;if(!vEc)vEc=cnv(64,76);const X=vEc.getContext('2d');X.globalCompositeOperation='copy';X.drawImage(cv,x,y0,64,76,0,0,64,76);for(let i=0;i<9;i++){const y=b-46+i*9|0;if(y<0||y>LH-3||vR(i,z)<.3)continue;g.drawImage(vEc,0,y-y0,64,3,x+(i&1?6:-5),y,64,3)}g.globalAlpha=.75;[[-14,-22,'#40e0c8',9],[6,-9,'#e04090',7],[-4,4,'#40e0c8',5],[16,-30,'#e0d050',6],[-22,-2,'#e04090',4]].forEach(([u,v,c,w],i)=>{if(vR(i+9,z)<.35)return;g.fillStyle=c;g.fillRect(a+u|0,b+v|0,w,1)});g.globalAlpha=1;vEdP(e,18,0);return}vEdP(e,26,1);
  const k=clamp((T-e.o)/.6,0,1),L=S.tw==1;vTil(L?24:DZC[0]+12,L?54:DZC[1]+1,17,6,['#ff00a8','#00ffd0','#5a00ff','#ffe000'],'difference',.85,.3);vTear(5,5*k,14*k,b-90,b+60,a-190,a+190);vBit(9*k,3,a-120,b-80,190,120,6,.8);vRgb(1,.25*k)}
 /* --- перехід і повернення --- */
 // застигла попередня картинка розсипається від героя до країв, а під нею вже нове місце: екран не гасне й не вмикається
