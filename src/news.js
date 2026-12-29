@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":130,"t":"2026-12-29T15:15:36Z","l":[
+ ["Удари босів по всій арені й купи спалахів більше не гальмують гру", "Boss attacks across the whole arena and piles of flashes no longer slow the game down"]]},
 {"n":129,"t":"2026-12-29T14:50:24Z","g":[["Уміння всіх восьми героїв зрівняно за силою", "Abilities of all eight heroes brought level in power"]],"l":[
  ["Уміння всіх героїв збалансовано: жодне більше не б’є в кілька разів дужче за решту. Метеор і Розряди чаклунки, Смерчі друїда, Вибух трупа некроманта й клинки асасинки стали слабшими.", "Abilities of all heroes are balanced: none hits several times harder than the rest any more. The Enchantress's Meteor and Sparks, the Druid's Twisters, the Necromancer's Corpse Blast and the Assassin's blades are weaker."],
  ["Слабкі вміння стали сильнішими: крики й стрибки варвара, спис блискавки та злива списів копійниці, злива стріл лучниці, небесна кара храмовника, холод чаклунки.", "Weak abilities are stronger: the Barbarian's shouts and leap, the Spearmaiden's Lightning Spear and Rain of Spears, the Huntress's Rain of Arrows, the Templar's Heavenly Judgement, the Enchantress's cold."],
