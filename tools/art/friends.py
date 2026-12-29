@@ -20,6 +20,11 @@ def guy(c,an='idle',u=0,tilt=0):
     b=c.get('b',1.);H=c.get('H',1.1);sp=c.get('sp',.205)*b**.5
     O=dict(H=H,sp=sp,le=c.get('le',.02),nh=.13,b=b,hr=A(*c['hr']),hl=A(*c['hl']),ax=nr(A(*c.get('ax',(.02,.3,1)))))
     pa=an if an in('idle','walk') else 'idle';d=pose(pa,u if an in('idle','walk') else .1,O);ph=u*TAU
+    if an=='fall':# падіння: ті самі махи, що й у src/art.js
+        q=ph*2;c=dict(c,it=None)
+        for n,g,o in(('hr',1,0),('hl',-1,2.1)):t=2.05+sin(q+o)*1.05;w=.75+.35*cos(q+o+1);d[n]=A(g*(.24+.42*sin(w)),sin(t)*cos(w)*.50,1.30/1.1-cos(t)*cos(w)*.50)
+        for n,g,o in(('fr',1,0),('fl',-1,2.5)):t=.42+sin(q+o)*.78;b_=.95+cos(q+o+.4)*.72;d[n]=A(g*.17,sin(t)*.44+sin(t-b_)*.43,max(-.1,.9-cos(t)*.44-cos(t-b_)*.43))
+        d['le']=.12;d['hp']=-.1+.25*sin(q)
     if an=='cast' and c.get('it')=='bottle':q=sm(min(1,u*2.4))*(1-sm((u-.80)/.2));d['hr']=lerp(d['hr'],A(.13,.30,1.50),q);d['ax']=nr(lerp(d['ax'],A(-.25,-.62,.70),q));d['hp']=.34*q;d['le']=lerp(d['le'],-.12,q)
     d['hp']+=tilt or .14
     j=J(d,O);pel,ch,cu,nk,hd=j.pel,j.ch,j.cu,j.nk,j.hd;s=S()
@@ -93,6 +98,7 @@ def guy(c,an='idle',u=0,tilt=0):
     dr=c.get('drunk',0)
     if dr and an=='idle':D(s,lambda p:lean(p,.13*sin(ph)*dr))
     if dr and an=='walk':D(s,lambda p:lean(p,.24*sin(ph)*dr)+A(0,.05*sin(ph*2)*sm(p[2]),0))
+    if an=='fall':D(s,lambda p:(lambda y,z:A(p[0],y*cos(-ph)+z*sin(-ph),1.05+z*cos(-ph)-y*sin(-ph)))(p[1],p[2]-1.05))
     if an=='die':# падає на бік і засинає
         q=sm(u);D(s,lambda p:A(p[0]*cos(q*1.45)+p[2]*sin(q*1.45)-.55*q,p[1],max(.02,p[2]*cos(q*1.45)-p[0]*sin(q*1.45)+.16*q)))
     return s
@@ -114,7 +120,24 @@ def jobs(k):
     L=[('idle',i,8,d) for i in range(8) for d in((1,2) if k!='frsev' else(0,1,2,6,7))]
     if k=='frsev':L+=[(an,i,m,d) for an,m in(('walk',8),('cast',8),('die',7)) for i in range(m) for d in(0,1,2,6,7)]
     return [(k,)+x for x in L]
+def fall():# python3 friends.py fall : Сєва падає, 24 кадри на оберт, boss/drop.js
+    Rr(3).p.kill()# спершу збирається трасувальник, тоді працюють усі
+    with Pool(4) as p:o=p.map(fj,range(24))
+    AW=560;x=y=h=0;m=[];pl=[]
+    for q,ox,oy in o:
+        a,b=q.shape[:2]
+        if x+b+1>AW:x=0;y+=h+1;h=0
+        m.append([x,y,b,a,ox,oy]);pl.append((q,x,y));x+=b+1;h=max(h,a)
+    at=np.zeros((y+h,AW,4),np.uint8)
+    for q,x,y in pl:at[y:y+q.shape[0],x:x+q.shape[1]]=q
+    b=io.BytesIO();Image.fromarray(at).save(b,'WEBP',quality=88,method=6);Image.fromarray(at).save('/tmp/drop.png');open(HERE+'/../../boss/drop.js','w').write('airSet(%s,"data:image/webp;base64,%s");\n'%(json.dumps(m,separators=(',',':')),base64.b64encode(b.getvalue()).decode()));print(at.shape)
+def fj(i):
+    global RR
+    try:RR
+    except NameError:RR=Rr(3)
+    sc=SC;W=int(sc*6.4);oy=int(W*.5+1.05*sc*.86);im=finish(RR.go(guy(F_['frsev'],'fall',i/24).text(W,W,W/2,oy,sc,pi/4),W,W));y,x=np.where(im[...,3]>0);x0,x1,y0,y1=x.min(),x.max()+1,y.min(),y.max()+1;return im[y0:y1,x0:x1].copy(),int(x0-W//2),int(y0-W//2)
 if __name__=='__main__':
+    if sys.argv[1:2]==['fall']:fall();sys.exit()
     if sys.argv[1:2]==['pv']:
         with Pool(4) as p:o=p.map(job,[(k,'idle',0,8,d) for k in F_ for d in(1,2)]+[('frsev',an,i,m,1) for an,i,m in(('walk',1,8),('walk',5,8),('cast',3,8),('die',3,7),('die',6,7))]);P=p.map(port,F_)
         C=np.zeros((110,820,3),np.uint8)+np.uint8([70,60,56]);x=6

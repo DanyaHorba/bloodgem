@@ -19,7 +19,13 @@ static float P[NPK];
 typedef struct{float t;float k[NPK];}KF;
 static void lerpk(const float*a,const float*b,float u){u=u*u*(3-2*u);for(int i=0;i<NPK;i++)P[i]=mix(a[i],b[i],u);}
 static void seq(const float(*k)[NPK],const float*t,int n,float u){if(u<=t[0]){memcpy(P,k[0],sizeof P);return;}for(int i=1;i<n;i++)if(u<=t[i]){lerpk(k[i-1],k[i],(u-t[i-1])/(t[i]-t[i-1]));return;}memcpy(P,k[n-1],sizeof P);}
+#ifdef THR
+static void sit(const char*an,float u);
+#endif
 static void pose(const char*an,float u){memcpy(P,IDLE,sizeof P);float a=u*TAU,s=sinf(a),c=cosf(a);
+#ifdef THR
+ sit(an,u);
+#endif
  if(!strcmp(an,"idle")){P[PY]+=.025f*s;P[LEAN]+=.025f*s;P[HP]+=.05f*sinf(a-.8f);P[HY]=.06f*c;P[RY]+=.05f*sinf(a-.5f);P[LY]+=.05f*sinf(a-1.1f);P[RX]+=.04f*s;P[LX]+=.04f*s;P[FLARE]+=.16f*sinf(a-.4f);P[CURL]+=.12f*sinf(a-1.5f);P[JAW]+=.05f*sinf(a-1);P[GLOW]+=.25f*s;}
  if(!strcmp(an,"walk")){P[FRZ]=-.62f*c;P[FLZ]=.62f*c;P[FRY]=.34f*mx(0,s);P[FLY]=.34f*mx(0,-s);P[PY]+=.05f*cosf(2*a)-.04f;P[LEAN]+=.10f;P[ROLL]=-.09f*s;P[TWIST]=.16f*c;P[RZ]+=.55f*c-.1f;P[LZ]-=.55f*c+.1f;P[RY]+=.10f*fabsf(s)-.05f;P[LY]+=.10f*fabsf(s)-.05f;P[HY]=-.08f*c;P[HP]=-.16f;}
  if(!strcmp(an,"atk")){static const float k[5][NPK]={
@@ -48,6 +54,9 @@ static void pose(const char*an,float u){memcpy(P,IDLE,sizeof P);float a=u*TAU,s=
   {1.58f,.24f,-.04f,0,0,-.32f,0,.75f,1.86f,1.50f,-.40f,1.82f,1.46f,-.34f,-.18f,0,.26f,0,1,.15f,1,1.3f,.60f,0},
   {1.50f,.12f,.24f,0,0,-.06f,0,.10f,1.56f,1.00f,-.62f,1.50f,.92f,-.48f,-.20f,0,.24f,0,.80f,.45f,1,.75f,.60f,0}};static const float t[6]={0,.12f,.30f,.55f,.80f,1};seq(k,t,6,u);}
 }
+#ifdef THR
+#include "sit.h"
+#endif
 static void post(void){float k=cl((P[PY]-.7f)/.7f,0,1);P[PY]+=.36f*k;P[LEAN]*=mix(1,.62f,k);P[HP]*=.8f;}
 /* --- скелет --- */
 static F Tr,Hd,Ha[2];static V Pv,Sh[2],El[2],Hn[2],Hp_[2],Kn[2],Ft[2],AF[2];
@@ -142,13 +151,27 @@ static void limbs(V p,K*k){for(int i=0;i<2;i++){float s=i?-1:1;
  {float B=len(sub(p,Pv))-1.35f;float B2=mn(len(sub(p,Hn[0])),len(sub(p,Hn[1])))-1.1f;if(mn(B,B2)<.2f)for(int j=0;j<nR;j++){if(bs(p,R0[j][0],R0[j][3],.12f)>k->d)continue;float d=mn(cap(p,R0[j][0],R0[j][1],.050f,.038f),mn(cap(p,R0[j][1],R0[j][2],.038f,.028f),cap(p,R0[j][2],R0[j][3],.028f,.008f)));UU(d*.9f,ROOT,sub(p,R0[j][0]));}else UU(mn(B,B2),ROOT,p);}}
 static void spikes(V p,K*k){float B=len(sub(p,tw(&Tr,v(0,.6f,.1f))))-3.3f;if(B>.3f){UU(B,SPIKE,p);return;}for(int i=0;i<nS;i++){if(bs(p,S0[i],S2[i],SR[i])>k->d)continue;float d=shard(p,S0[i],S2[i],SR[i],i*1.3f);V l=sub(p,S0[i]),a=sub(S2[i],S0[i]);float L=len(a);UU(d,SPIKE,v(dot(l,a)/L,(float)i,L));}}
 static float YAW;
-static K kmap(V p){K k={1e9f,0,{0,0,0}};torso(p,&k);head(p,&k);limbs(p,&k);spikes(p,&k);cloth(p,&k);return k;}
+#ifdef THR
+#include "throne.h"
+#endif
+static K kmap(V p){K k={1e9f,0,{0,0,0}};
+#ifdef THR
+ throne(p,&k);if(!KING)return k;
+#endif
+ torso(p,&k);head(p,&k);limbs(p,&k);spikes(p,&k);cloth(p,&k);return k;}
 static float dm(V p){return kmap(p).d;}
 /* --- матеріали --- */
 typedef struct{V a;float sp,gl;V e;float cr;}MT;
 static const V GR={.78f,1.0f,.22f};
+#ifdef THR
+#include "throne_m.h"
+#endif
 static float cracks(V q){V a=mul(q,2.3f);float n=fabsf(ns(add(a,mul(v(ns(mul(q,5)),ns(add(mul(q,5),v(9,3,1))),ns(add(mul(q,5),v(2,8,5)))),.35f))));float m=fabsf(ns(add(mul(q,4.1f),v(7,1,3))));return mx(ss(.050f,.008f,n),ss(.035f,.006f,m)*.6f);}
-static MT mtl(V p,V n,K k){MT m={{.2f,.2f,.18f},.10f,14,{0,0,0},0};V q=k.q;float g=fbm(mul(q,6),3),r=rid(v(q.x*2.1f,q.y*1.5f,q.z*2.1f),4);
+static MT mtl(V p,V n,K k){MT m={{.2f,.2f,.18f},.10f,14,{0,0,0},0};V q=k.q;
+#ifdef THR
+ if(k.id>=TST)return tmtl(p,n,k);
+#endif
+float g=fbm(mul(q,6),3),r=rid(v(q.x*2.1f,q.y*1.5f,q.z*2.1f),4);
  if(k.id==ROCK||k.id==BARK){m.a=mixv(v(.030f,.031f,.033f),v(.235f,.228f,.212f),cl((r-.36f)*2.5f+g*.8f,0,1));float ms=ss(.12f,.55f,n.y*.75f+fbm(mul(q,2.2f),2)*.9f);m.a=mixv(m.a,v(.060f,.082f,.028f),ms*.65f);float st=ss(.20f,.45f,ns(mul(q,1.7f)));m.a=mixv(m.a,v(.090f,.055f,.038f),st*.35f*(1-ms));m.sp=.34f*(1-ms);m.gl=22;m.cr=cracks(q)*(1-ms*.5f);}
  if(k.id==HELM){float r2=rid(v(q.x*2.6f,q.y*1.3f,q.z*2.6f),4),w=fbm(mul(q,4),3);m.a=mixv(v(.040f,.042f,.045f),v(.270f,.268f,.255f),ss(.35f,.85f,r2));float ms=ss(.05f,.4f,w+n.y*.35f-.05f);m.a=mixv(m.a,v(.060f,.085f,.030f),ms*.55f);m.sp=.60f*(1-ms*.8f);m.gl=26;m.cr=cracks(mul(q,.7f))*.6f;}
  if(k.id==VOID_){m.a=v(.004f,.005f,.004f);}
@@ -167,7 +190,11 @@ static V nm(V p){float e=.006f;V k1=v(1,-1,-1),k2=v(-1,-1,1),k3=v(-1,1,-1),k4=v(
 static float shw(V p,V d){float t=.05f,r=1;for(int i=0;i<44&&t<4.5f;i++){float h=dm(add(p,mul(d,t)));if(h<.004f)return 0;r=mn(r,9*h/t);t+=cl(h,.03f,.45f);}return cl(r,0,1);}
 static float occ(V p,V n){float s=0,w=1;for(int i=1;i<6;i++){float h=.05f*i*i*.55f+.02f;s+=(h-mn(dm(add(p,mul(n,h))),h))*w;w*=.62f;}return cl(1-1.55f*s,0,1);}
 #define HYA (getenv("HYA")?atof(getenv("HYA")):-.34f)
-int main(int c,char**av){const char*an=av[1];float u=atof(av[2]);int d=atoi(av[3]);float sc=atof(av[4]);const char*out=av[5];int SS=c>6?atoi(av[6]):2;int W=(int)(sc*11.f)&~1,Hh=(int)(sc*9.6f)&~1;float OX=W/2.f,OY=Hh*.777f;ninit();pose(an,u);if(P[EYEK]>.3f&&!getenv("YW"))P[HY]+=d==1?HYA:d==0?HYA*1.7f:0;/* шолом глибокий: голова трохи повернута до глядача */rig();
+int main(int c,char**av){const char*an=av[1];float u=atof(av[2]);int d=atoi(av[3]);float sc=atof(av[4]);const char*out=av[5];int SS=c>6?atoi(av[6]):2;int W=(int)(sc*11.f)&~1,Hh=(int)(sc*9.6f)&~1;float OX=W/2.f,OY=Hh*.777f;
+#ifdef THR
+ W=(int)(sc*11.6f)&~1;OX=W/2.f;Hh=(int)(sc*11.2f)&~1;OY=sc*8.4f;tinit();
+#endif
+ ninit();pose(an,u);if(P[EYEK]>.3f&&!getenv("YW"))P[HY]+=d==1?HYA:d==0?HYA*1.7f:0;/* шолом глибокий: голова трохи повернута до глядача */rig();
  float th=(getenv("YW")?atof(getenv("YW")):d)*PI/4,el=getenv("EL")?atof(getenv("EL"))*PI/180:PI/6,ce=cosf(el),se=sinf(el);// напрям -z моделі дивиться в (cos th, sin th), z до глядача
  float yw=atan2f(cosf(th),sinf(th));/* екранний -> модель */ float cy=cosf(yw),sy=sinf(yw);
  // модельна -z = світ (sin yw,0,cos yw); модельна x = світ (-cos yw,0,sin yw)
@@ -176,13 +203,28 @@ int main(int c,char**av){const char*an=av[1];float u=atof(av[2]);int d=atoi(av[3
  V rd=v(0,-se,-ce);V up=v(0,ce,-se);V RD=M2(rd);V L1=norm(v(-.62f,.80f,.42f)),L2=norm(v(.80f,.30f,-.62f)),L3=norm(v(.45f,.25f,.85f));V l1=M2(L1),l2=M2(L2),l3=M2(L3);V chest=tw(&Tr,v(0,0,-.86f)),eye=tw(&Hd,v(0,-.12f,-.60f));
  unsigned char*O=calloc(W*Hh,8);int w2=W*SS,h2=Hh*SS;float*B=calloc((size_t)w2*h2*6,4);
 #pragma omp parallel for schedule(dynamic,4)
- for(int y=0;y<h2;y++)for(int x=0;x<w2;x++){float sx=((x+.5f)/SS-OX)/sc,sy_=(OY-(y+.5f)/SS)/sc;V o=add(add(mul(v(1,0,0),sx),mul(up,sy_)),mul(rd,-6.f));V ro=M2(o);float t=1.0f;K k;int hit=0;for(int i=0;i<150&&t<12;i++){k=kmap(add(ro,mul(RD,t)));if(k.d<.0022f){hit=1;break;}t+=k.d*.92f;}if(!hit)continue;V p=add(ro,mul(RD,t));if(p.y<-.12f)continue;V n=nm(p);MT m=mtl(p,n,k);
+ for(int y=0;y<h2;y++)for(int x=0;x<w2;x++){float sx=((x+.5f)/SS-OX)/sc,sy_=(OY-(y+.5f)/SS)/sc;V o=add(add(mul(v(1,0,0),sx),mul(up,sy_)),mul(rd,-6.f));V ro=M2(o);float t=1.0f;K k;int hit=0;for(int i=0;i<150&&t<12;i++){k=kmap(add(ro,mul(RD,t)));if(k.d<.0022f){hit=1;break;}t+=k.d*.92f;}if(!hit)continue;V p=add(ro,mul(RD,t));
+#ifndef THR
+  if(p.y<-.12f)continue;
+#endif
+ V n=nm(p);MT m=mtl(p,n,k);
   float ao=occ(p,n);V q=add(p,mul(n,.02f));float a=mx(dot(n,l1),0),b=mx(dot(n,l2),0),f=mx(dot(n,l3)*.6f+.4f,0);if(a>0)a*=shw(q,l1);if(b>0)b*=shw(q,l2);
   V L=add(mul(v(1.60f,1.34f,1.02f),a*1.45f),add(mul(v(1.30f,.40f,.32f),b*2.3f),mul(v(.40f,.44f,.54f),f*ao*.26f)));L=add(L,mul(mixv(v(.30f,.17f,.14f),v(.42f,.46f,.56f),n.y*.5f+.5f),ao*.42f));
   {float in=k.id==HELM||k.id==TOOTH?1:.45f;V z=sub(chest,p);float dd=dot(z,z);L=add(L,mul(GR,P[GLOW]*mx(dot(n,norm(z))+.15f,0)*ao*.75f/(dd*3+.25f)));z=sub(eye,p);dd=dot(z,z);L=add(L,mul(GR,in*P[EYEK]*mx(dot(n,norm(z))+.15f,0)*ao*1.5f/(dd*7+.10f)));}
+#ifdef THR
+  L=tlight(p,n,ao,L);
+#endif
   V C_=had(m.a,L);if(m.sp>0){V hv=norm(sub(l1,RD));float s=m.sp*powf(mx(dot(n,hv),0),m.gl)*(m.gl+8)*.05f*a;C_=add(C_,mul(v(1.2f,1.1f,.95f),s));hv=norm(sub(l2,RD));s=m.sp*powf(mx(dot(n,hv),0),m.gl)*(m.gl+8)*.05f*b;C_=add(C_,mul(v(1.1f,.5f,.4f),s));}
-  C_=mul(C_,.35f+.65f*ao);C_=add(C_,m.e);float*w=B+((size_t)y*w2+x)*6;w[0]=C_.x;w[1]=C_.y;w[2]=C_.z;w[3]=1;w[4]=m.cr*ss(.15f,.5f,ao+.2f);w[5]=k.id==MAW?1:k.id==EYE?2:0;}
- for(int y=0;y<Hh;y++)for(int x=0;x<W;x++){float s[6]={0};for(int j=0;j<SS;j++)for(int i=0;i<SS;i++){float*w=B+((size_t)(y*SS+j)*w2+x*SS+i)*6;for(int z=0;z<6;z++)s[z]+=z<3?w[z]/(1+mx(w[0],mx(w[1],w[2])))*w[3]:w[z];}float n=s[3];unsigned char*o=O+(y*W+x)*8;if(n<SS*SS*.5f)continue;for(int z=0;z<3;z++){float q=s[z]/n;q=q/mx(1-mn(q,.97f),.03f);q=q*1.50f;q=q*(1+q*.10f)/(1+q*.62f);o[z]=(int)(255*powf(cl(q,0,1),1/1.72f));}o[3]=255;o[4]=(int)(255*cl(s[4]/n,0,1));o[5]=(int)(120*s[5]/n);}
+  C_=mul(C_,.35f+.65f*ao);C_=add(C_,m.e);float*w=B+((size_t)y*w2+x)*6;w[0]=C_.x;w[1]=C_.y;w[2]=C_.z;w[3]=1;w[4]=m.cr*ss(.15f,.5f,ao+.2f);w[5]=k.id==MAW?1:k.id==EYE?2:0;
+#ifdef THR
+  w[5]=k.id>=TST?1:0;
+#endif
+ }
+ for(int y=0;y<Hh;y++)for(int x=0;x<W;x++){float s[6]={0};for(int j=0;j<SS;j++)for(int i=0;i<SS;i++){float*w=B+((size_t)(y*SS+j)*w2+x*SS+i)*6;for(int z=0;z<6;z++)s[z]+=z<3?w[z]/(1+mx(w[0],mx(w[1],w[2])))*w[3]:w[z];}float n=s[3];unsigned char*o=O+(y*W+x)*8;if(n<SS*SS*.5f)continue;for(int z=0;z<3;z++){float q=s[z]/n;q=q/mx(1-mn(q,.97f),.03f);q=q*1.50f;q=q*(1+q*.10f)/(1+q*.62f);o[z]=(int)(255*powf(cl(q,0,1),1/1.72f));}o[3]=255;o[4]=(int)(255*cl(s[4]/n,0,1));o[5]=(int)(120*s[5]/n);
+#ifdef THR
+  o[6]=(int)(255*n/(SS*SS));
+#endif
+ }
  // де на кадрі очі, груди й кисті: туди гра кладе світіння
  V A_[6]={tw(&Hd,v(.150f,.040f,-.32f)),tw(&Hd,v(-.150f,.040f,-.32f)),tw(&Tr,v(0,.02f,-.64f)),Hn[0],Hn[1],Hd.o};
  for(int i=0;i<6;i++){V p=A_[i];V w=v(p.x*Xm.x+p.z*Zm.x,p.y,p.x*Xm.z+p.z*Zm.z);float X=w.x*sc,Y=-(w.y*ce-w.z*se)*sc;V td_=norm(sub(v(0,0,0),RD));float vis=1;if(i<3){V fr=i<2?mul(Hd.z,-1):mul(Tr.z,-1);vis=dot(fr,td_);if(vis>-.15f){float t=.16f;vis=1;for(int z=0;z<60&&t<4;z++){float h=dm(add(p,mul(td_,t)));if(h<.004f){vis=0;break;}t+=mx(h,.02f);}}else vis=0;}printf("%d %d %d ",(int)roundf(X),(int)roundf(Y),(int)vis);}
