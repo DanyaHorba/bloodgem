@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":137,"t":"2026-12-29T16:59:34Z","l":[
+ ["У меню знову той самий червоний напис Vesperith у вогні, що був раніше, лише трохи кращий: літери наче викувані, а полум'я живіше.", "The menu has its earlier red burning Vesperith title back, only a little better: the letters look forged and the flames are livelier."]]},
 {"n":136,"t":"2026-12-29T16:57:08Z","l":[
  ["У вікні посилення видно, де лежить кожен самоцвіт: у якому гнізді кільця чи в запасі", "The strengthening window shows where each gem is: in which socket of the ring or in reserve"]]},
 {"n":135,"t":"2026-12-29T16:29:50Z","g":[["Перший акт і обидва табори намальовано заново в дусі Diablo 2", "Act one and both camps are redrawn in the spirit of Diablo 2"]],"l":[
