@@ -18,3 +18,6 @@ let NVT=-1;const nvOk=()=>self.BOT||DEMO||T>=NVT||NVT-T>2;
 // поштовх, ривок чи прибуття інколи лишали героя краєм у стіні, і ходою звідти було не вийти, лише перекатом. Тепер його м'яко виставляє на найближче вільне місце
 {const ov=(x,y)=>sol(x-.27,y-.27)||sol(x+.27,y-.27)||sol(x-.27,y+.27)||sol(x+.27,y+.27);let t0=-9;const s0=step;step=function(dt){s0(dt);if(!P||!M||!S||DEMO||mode!='play'||P.hid||P.roll>0||P.leap||P.chg||P.fall!=null||P.hp<=0||JG||PK||KD||GS||WG||VG||!ov(P.x,P.y))return;if(Math.abs(T-t0)<.12)return;t0=T;
  const c=sol(P.x,P.y);for(let r=.06;r<1.5;r+=.08)for(let i=0;i<16;i++){const a=i*PI/8,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(!ov(x,y)&&(c||los(P.x,P.y,x,y))){P.x=x;P.y=y;return}}}}
+// стрілка в четвертому й п'ятому актах тримається однієї цілі (у другому й третьому це робить act3.js): інакше на півдорозі між двома рівно далекими вона стрибає й водить туди-назад
+{let k0=null,s0='';const g0=goal_,D=o=>Math.hypot(o.x-P.x,o.y-P.y);goal_=function(){const c=g0();if(!S||!P||!M||S.tw||!c||c.hp!=null||!['a4b','a4m','a4e','a4n','a5k','a5m','a5a','a5b'].includes(c.k))return c;const a=S.a,s=[a.n,a.seed,a.bn,a.ib,a.mr,a.st].join('/');
+ if(k0&&s0==s&&k0!=c&&k0.k==c.k&&M.obj.includes(k0)&&!(k0.k=='a4m'&&(a.m4||[])[k0.j]==k0.w)&&D(c)>9&&D(k0)<D(c)+45)return k0;k0=c;s0=s;return c}}

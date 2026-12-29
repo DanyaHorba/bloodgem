@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":155,"t":"2026-12-29T22:55:57Z","l":[
+ ["Четвертий і п'ятий акти: стрілка завдання більше не перескакує між двома цілями й не водить туди-назад", "Acts four and five: the quest arrow no longer jumps between two goals and leads you back and forth"],
+ ["Древо вмінь на малих екранах: назви внизу більше не обрізаються", "Skill tree on small screens: the names at the bottom are no longer cut off"]]},
 {"n":154,"t":"2026-12-29T22:52:18Z","l":[
  ["Вікно «Доля» знову таке, як спочатку: старі картинки у вузлах і стара табличка «Твоя доля»", "The Fate window looks as it did at first: the old pictures in the nodes and the old Your fate panel"]]},
 {"n":153,"t":"2026-12-29T22:44:30Z","l":[
