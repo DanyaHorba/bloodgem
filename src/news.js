@@ -3,6 +3,10 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":160,"t":"2026-12-29T23:20:40Z","l":[
+ ["Тронна зала п’ятого акту: сцену із сувоєм зроблено заново, з новим троном, старим пергаментом і знаками", "Act five throne hall: the scroll scene is remade, with a new throne, an old parchment and its signs"],
+ ["Земля в кінці гри тріскається по-справжньому: плити ламаються, падають, летить каміння й пил, і все це чути", "The ground at the end of the game breaks for real: slabs crack and fall, stones and dust fly, and you can hear it"],
+ ["У фіналі всі падають по-справжньому", "In the ending everyone truly falls"]]},
 {"n":159,"t":"2026-12-29T23:11:01Z","l":[]},
 {"n":158,"t":"2026-12-29T23:08:30Z","l":[
  ["Фінальний бій: каміння й кістки більше не висять у повітрі біля краю арени", "The final fight: stones and bones no longer hang in the air at the edge of the arena"]]},
