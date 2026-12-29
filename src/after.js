@@ -102,14 +102,20 @@ function afHit(){const o=afBus(2.8);if(!o)return;const c=AC,t=c.currentTime+.03,
  sN(c,o,B-.10,.05,.30,'highpass',2600,5200);mDrum(c,o,B,1);sO(c,o,B,2.6,.8,'sine',70,26);sN(c,o,B,1.2,.20,'bandpass',2400,500,.8);for(let i=0;i<30;i++)sN(c,o,B+.05+hash(i,151)*1.2,.03+.05*hash(i,152),.05+.09*hash(i,153),'highpass',3000+3800*hash(i,154),5200);
  mPad(c,o,B+.1,[26,38,45],4.9,.09);mChoir(c,o,B+.4,50,4.2,.09);mChoir(c,o,B+.6,53,4,.06);for(const[u,m]of[[1.2,81],[2,74],[3.1,69]])mBell(c,o,B+u,m,.04)}
 /* --- місце в кінцівці: після картин --- */
-const tkAf=TALE.fzk;TALE.fzk=()=>[...tkAf(),{s:'k5',x:''},{s:'k6',x:''}];
-const afN=()=>CN&&CN.id=='fzk'&&CN.i>3?CN.i-3:0;
-const slAf=slide;slide=function(){const r=slAf.apply(this,arguments),n=afN();$('cine').classList.toggle('nt',!!n);if(n!=2)iceOff();else iceMake();if(n==1)afRise();else if(n==2)afHit();else afHush();return r};
-const ceAf=cEnd;cEnd=function(){// «Пропустити» на картинах веде до асасіна, а не повз нього
- if(CN&&CN.id=='fzk'&&CN.i<4&&AFI){CN.i=4;slide();return}if(CN&&CN.id=='fzk'&&CN.i==4&&CN.s<AFT[0]){CN.i=5;slide();return}if(CN&&CN.id=='fzk'){iceOff();afHush();$('cine').classList.remove('nt')}return ceAf.apply(this,arguments)};
-$('cine').onclick=()=>cNext();const cnAf=cNext;cNext=function(){const n=afN();if(n&&CN.s<1.1)return;return cnAf.apply(this,arguments)};
-const dcAf=drawCine;drawCine=function(dt){if(afN()&&(CN.s>AFT[afN()-1]||(afN()==1&&!AFI||afN()==2&&!TLI)&&CN.s>.4)){CN.t=99;cnAf();if(!CN)return}return dcAf(dt)};
-const mwAf=mWant;mWant=function(){return mode=='cine'&&afN()?'cold':mwAf()};
+const tkAf=TALE.fzk;TALE.fzk=()=>[...tkAf(),{s:'k0',x:''},{s:'k5',x:''},{s:'k6',x:''}];
+const afN=()=>CN&&CN.id=='fzk'&&CN.i>4?CN.i-4:0,afQ=()=>!!CN&&CN.id=='fzk'&&CN.i==4;
+// k0: між картинами й асасіном, у повній тиші. Темрява, два питання, темрява, і в рамці Сєва без лиця. AQ: коли що з'являється й гасне
+const AQ=[1.8,6.4,8.6,13,14];SCN.k0={draw(x,W,H){x.fillStyle='#000';x.fillRect(0,0,W,H)}};
+const afqF=()=>{if(!vEyI){vEyI=new Image();vEyI.src=face('frsev')}return vEyF()||''};
+function afqOff(){const e=$('afq');if(e)e.remove();$('cine').classList.remove('aq')}
+function afqTick(){let e=$('afq');if(!e){e=document.createElement('div');e.id='afq';e.innerHTML='<p></p><img alt="">';e.firstChild.append(vL('Чому Сєва завжди поряд?','Why is Sieva always near?'),document.createElement('br'),vL('Хто він такий насправді?','Who is he really?'));$('cine').append(e);$('cine').classList.add('aq')}
+ const s=CN.s,f=(a,b)=>clamp(Math.min((s-a)/.8,(b-s)/.6),0,1),i=e.lastChild;if(!i.src||!i.naturalWidth){const u=afqF();if(u&&i.src!=u)i.src=u}e.firstChild.style.opacity=f(AQ[0],AQ[1]);i.style.opacity=f(AQ[2],AQ[3])}
+const slAf=slide;slide=function(){const r=slAf.apply(this,arguments),n=afN();$('cine').classList.toggle('nt',!!n||afQ());if(afQ())afqTick();else afqOff();if(CN&&CN.id=='fzk'&&!CN.i)afqF();if(n!=2)iceOff();else iceMake();if(n==1)afRise();else if(n==2)afHit();else afHush();return r};
+const ceAf=cEnd;cEnd=function(){// «Пропустити» на картинах веде до питань про Сєву, а звідти до асасіна, а не повз них
+ if(CN&&CN.id=='fzk'&&CN.i<5){CN.i=CN.i<4?4:5;slide();return}if(CN&&CN.id=='fzk'&&CN.i==5&&CN.s<AFT[0]){CN.i=6;slide();return}if(CN&&CN.id=='fzk'){afqOff();iceOff();afHush();$('cine').classList.remove('nt')}return ceAf.apply(this,arguments)};
+$('cine').onclick=()=>cNext();const cnAf=cNext;cNext=function(){if(afQ()){const s=CN.s,k=AQ.findIndex(t=>s<t);if(s>1.1&&k>=0&&k<4&&!(k==1&&s<AQ[0]+1)&&!(k==3&&s<AQ[2]+1))CN.s=Math.max(s,AQ[k]-(k%2?.6:0));return}const n=afN();if(n&&CN.s<1.1)return;return cnAf.apply(this,arguments)};
+const dcAf=drawCine;drawCine=function(dt){if(afQ()){if(CN.s>AQ[4]){CN.i=5;slide();return}afqTick()}if(afN()&&(CN.s>AFT[afN()-1]||(afN()==1&&!AFI||afN()==2&&!TLI)&&CN.s>.4)){CN.t=99;cnAf();if(!CN)return}return dcAf(dt)};
+const mwAf=mWant;mWant=function(){return mode=='cine'&&(afN()||afQ())?'cold':mwAf()};
 /* --- адмін --- */
 const tsAf=testP;testP=function(){tsAf();const box=$('mb');if(adT!='Акт V'||!box.querySelector('.adt'))return;const b=document.createElement('button');b.textContent=tr('Фінал: асасін');b.style.color='#a8dcff';b.onclick=()=>{SN.ui();fzArt();fzCine(()=>show('play'));const h=setInterval(()=>{if(!CN||CN.id!='fzk')return;if(!AFI)return;clearInterval(h);CN.i=4;slide()},120);setTimeout(()=>clearInterval(h),15e3)};box.append(b)};
 if(mode=='menu'&&afDone())afLoad();

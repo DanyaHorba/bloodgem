@@ -60,7 +60,7 @@ const tkRs=TALE.fzk;TALE.fzk=()=>{rsLoad();return[...tkRs(),{s:'k7',x:''}]};TALE
 const rsOn=()=>!!CN&&CN.l[CN.i]&&CN.l[CN.i].s=='k7';
 const slRs=slide;slide=function(){const r=slRs.apply(this,arguments);if(rsOn()){$('cine').classList.add('nt');rsOpen()}else rsClose();return r};
 const cnRs=cNext;cNext=function(){if(!rsOn())return cnRs.apply(this,arguments);if(CN.s<.5)return;if(CN.s<rsEnd()){CN.s=rsEnd();RSA.n=9;return}cEnd()};
-const ceRs=cEnd;cEnd=function(){if(CN&&CN.id=='fzk'&&CN.i==5){CN.i=6;slide();return}if(rsOn()){rsClose();$('cine').classList.remove('nt')}return ceRs.apply(this,arguments)};
+const ceRs=cEnd;cEnd=function(){if(CN&&CN.id=='fzk'&&CN.i==6){CN.i=7;slide();return}if(rsOn()){rsClose();$('cine').classList.remove('nt')}return ceRs.apply(this,arguments)};
 const mwRs=mWant;mWant=function(){return mode=='cine'&&rsOn()?'fin':mwRs()};
 const rsShow=cb=>{rsLoad();let n=0;const h=setInterval(()=>{if(RSIM||++n>40){clearInterval(h);cine('fzr',cb)}},50)};
 Object.values(RSN).forEach(r=>DZR.add(r[1]));

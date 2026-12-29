@@ -1,6 +1,6 @@
 # Удар Сєви за воротами: замах, випад і підйом. Та сама постать, що в friends.py, лише інші руки й нахил.
 # python3 stab.py pv    перегляд у /tmp/stab.png
-# python3 stab.py       пише playtest/stab.js
+# python3 stab.py       пише src/veil_art.js
 import sys,json,io,base64
 from friends import *
 # ключі: u, права рука (вбік, вперед, вгору), ліва рука, нахил, голова
@@ -44,4 +44,4 @@ if __name__=='__main__':
     at=np.zeros((y+h+1,AW,4),np.uint8)
     for f,x,y in pl:a,b=f[2].shape[:2];at[y:y+a,x:x+b]=f[2];m[f'{f[0]}{f[1]}']=[x,y,b,a,f[3],f[4]]+([round(v) for v in f[5]] if f[5] else [0,-28])
     b=io.BytesIO();Image.fromarray(at).save(b,'PNG',optimize=True);out="// Удар Сєви, намальований наперед: tools/art/stab.py. w замах, t випад, l підйом, d удар об підлогу; останні два числа це кисть руки\nconst VSB={m:%s,im:new Image()};VSB.im.src='data:image/png;base64,%s';\n"%(json.dumps(m,separators=(',',':')),base64.b64encode(b.getvalue()).decode())
-    open(HERE+'/../../playtest/stab.js','w').write(out);print(len(out)//1024,'КБ')
+    F=HERE+'/../../src/veil_art.js';head=open(F).read().split('// Удар Сєви')[0];open(F,'w').write(head+out);print(len(out)//1024,'КБ')
