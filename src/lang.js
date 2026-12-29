@@ -1848,6 +1848,9 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Натисни на самоцвіт, щоб побачити, яким він стане.|Click a gem to see what it will become.
 Самоцвіт став сильнішим|The gem has grown stronger
 Сила самоцвіту|Gem power
+У запасі, не в кільці|In reserve, not in the ring
+Чорна постать не має ступенів.|Black Figure has no grades.
+Це твій камінь, але зараз він у запасі. Поставити його можна у вікні кільця.|This stone is yours, but it is in reserve now. You can place it in the ring window.
 Портал у ліс відкрито. Він за спиною духа.|The portal to the forest is open. It is behind the spirit.
 Під час бою кільце не міняють|You cannot change the ring during a fight
 Вихід у ліс|Exit to the forest

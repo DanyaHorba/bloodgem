@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":136,"t":"2026-12-29T16:57:08Z","l":[
+ ["У вікні посилення видно, де лежить кожен самоцвіт: у якому гнізді кільця чи в запасі", "The strengthening window shows where each gem is: in which socket of the ring or in reserve"]]},
 {"n":135,"t":"2026-12-29T16:29:50Z","g":[["Перший акт і обидва табори намальовано заново в дусі Diablo 2", "Act one and both camps are redrawn in the spirit of Diablo 2"]],"l":[
  ["Мертвий ліс, катакомби, цитадель і табори мають нову землю, стіни, дерева й будинки: справжній камінь, дошки, солома й тканина", "The dead forest, catacombs, citadel and camps have new ground, walls, trees and houses: real stone, planks, thatch and cloth"],
  ["У таборах утоптані стежки замість латок ґрунту, а темрява довкола вогнів глибша", "The camps have trodden paths instead of patches of dirt, and the dark around the fires is deeper"]]},
