@@ -60,7 +60,7 @@ const enFr=enter;enter=function(){const x=enFr.apply(this,arguments);if(self.BOT
  // камінь шляхів стоїть біля вогню кожного табору
  const f=M.obj.find(o=>o.k=='cool'&&!o.i);if(dzUp()&&f&&!dzStone()&&!S.a.esc&&n<14&&(S.vs?S.tw<2:S.tw==1||!S.tw&&n>2)){const b=dzFree(f.x,f.y,5.2,2.8)||dzFree(f.x,f.y,3.6,2.1);if(b)M.obj.push({k:'frw',x:b[0],y:b[1],s:'Камінь шляхів'})}
  // стежка до друзів починається в таборах першого акту
- if(S.tw==1&&n<3&&S.p.rg&&f){const b=dzFree(f.x,f.y,5.4,2.3);if(b)M.obj.push({k:'frg',x:b[0],y:b[1],s:'Стежка до друзів'});if(!S.p.frn&&!dzP().on){S.p.frn=1;later(7,()=>S.tw==1&&!S.vs&&note('З табору на північ веде стежка. Там теж горить вогонь.','#ffd95e'))}}
+ if(S.tw==1&&n<3&&S.p.rg&&f){const b=dzFree(f.x,f.y,5.4,2.3);if(b)M.obj.push({k:'frg',x:b[0],y:b[1],s:'Стежка до друзів'});}
  return x};
 /* --- камінь шляхів: вибір на карті світу --- */
 const DZW=[74,78];let DZT=0;

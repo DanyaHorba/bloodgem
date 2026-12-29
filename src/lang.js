@@ -3935,7 +3935,6 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Сєву|Sieva
 Стежка до друзів|Path to friends
 Стежка до табору вигнанців|Path to the outcasts’ camp
-З табору на північ веде стежка. Там теж горить вогонь.|A path leads north from the camp. A fire burns there too.
 Хтось палить вогонь на півночі|Someone keeps a fire in the north
 Тут тобі раді|You are welcome here
 Поговори з Данилом|Talk to Danylo
