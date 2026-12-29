@@ -5539,7 +5539,7 @@ const all=(l,f)=>l.every(f),gm=i=>i.gem&&!isR(i),CUBE=[['Два однакові
  ['3 талісмани = новий, більший',l=>l.length==3&&all(l,i=>i.sl=='ch'&&!i.st),l=>mkCharm(top_(l),Math.min(3,Math.max(...l.map(i=>i.h))+1))],
  ['3 незвичайні речі = нова незвичайна, зрідка рідкісна',l=>l.length==3&&all(l,i=>i.r==1&&i.sl!='ch'),l=>mkItem(top_(l),rqR('cube'),null,S.p.cls)],
  ['звичайна зброя чи обладунок + самоцвіт = гнізда',l=>l.length==2&&l.some(gm)&&l.some(i=>i.r==0&&!i.so&&['wp','of','ar'].includes(i.sl)),l=>{const i=l.find(x=>!x.gem);i.so=Array(i.sl=='of'?2:2+(Math.random()<.5)).fill(null);return i}],
- ['рідкісна річ + 2 руни = та сама річ з іншими чарами',l=>l.length==3&&l.filter(isR).length==2&&l.some(i=>i.r==2),l=>{const i=l.find(x=>x.r==2);return mkItem(Math.max(i.il,Math.round(elv())-1),2,i.sl,S.p.cls)}],
+ ['рідкісна річ + 2 руни = та сама річ з іншими чарами',l=>l.length==3&&l.filter(isR).length==2&&l.some(i=>i.r==2&&i.sl!='ch'),l=>{const i=l.find(x=>x.r==2);return mkItem(Math.max(i.il,Math.round(elv())-1),2,i.sl,S.p.cls)}],
  ['річ із камінням + руна Аз = порожні гнізда',l=>l.length==2&&l.some(i=>i.k=='r0')&&l.some(i=>i.so&&i.so.some(Boolean)),l=>{const i=l.find(x=>x.so);i.so=i.so.map(()=>null);if(i.rw!=null){i.rw=null;i.n=(i.sl=='ar'?BASE.ar:BASE[i.sl][i.c])[i.b]}return i}]];
 const low_=l=>Math.min(3,...l.map(i=>i.r)),top_=l=>Math.max(...l.map(i=>i.il||1));
 // руна: камінь з вирізаною літерою
@@ -13123,6 +13123,9 @@ const toRq=tossOut;tossOut=function(o){if(o.i&&!o.i.tk_)Object.defineProperty(o.
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":139,"t":"2026-12-29T17:13:21Z","l":[
+ ["Куб: рідкісна річ із двома рунами більше не плутається із золотим каменем творення", "Cube: a rare item with two runes is no longer mixed up with the golden stone of making"],
+ ["Ще одне місце, де після перезапуску гри герой міг застрягти, виправлено", "One more spot where the hero could get stuck after restarting the game is fixed"]]},
 {"n":138,"t":"2026-12-29T17:08:52Z","l":[
  ["У меню вирівняно відстані між написами: FULL RELEASE стоїть одразу під назвою, а на телефоні весь нижній ряд кнопок видно.", "Spacing in the menu is evened out: FULL RELEASE sits right under the title, and on phones the whole bottom row of buttons is visible."]]},
 {"n":137,"t":"2026-12-29T16:59:34Z","l":[
@@ -13680,10 +13683,11 @@ function v9Pan(){const X=V9X[v9L()],A=X.a,N_=A.length,n=X.k.length;v9O();let i=0
  for(const e of P_.querySelectorAll('.vcr i'))e.onclick=()=>v9Sel(+e.dataset.c);
  // диск крутиться пальцем або мишею
  let g0=null;const ang=e=>{const r=cv_.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};cv_.onpointerdown=e=>{g0=[ang(e),0];try{cv_.setPointerCapture(e.pointerId)}catch(_){}};cv_.onpointermove=e=>{if(!g0)return;const a=ang(e);let d=a-g0[0];if(d>PI)d-=TAU;if(d<-PI)d+=TAU;g0[0]=a;g0[1]+=d/TAU*N_;while(Math.abs(g0[1])>=.6){const s=Math.sign(g0[1]);g0[1]-=s;v9Trn(s)}};cv_.onpointerup=cv_.onpointercancel=()=>g0=null;cv_.onwheel=e=>{e.preventDefault();v9Trn(e.deltaY>0?1:-1)};
- v9Up();const tick=()=>{if(!cv_.isConnected||mode!='msg'){clearInterval(v9Rep);return}const t=v9O()[v9C],d=v9Mod(t-v9R+N_/2,N_)-N_/2;v9R=Math.abs(d)<.02?t:v9R+d*.28;v9Dsk(cv_);requestAnimationFrame(tick)};tick()}
+ v9Up();v9Ok();const tick=()=>{if(!cv_.isConnected||mode!='msg'){clearInterval(v9Rep);return}const t=v9O()[v9C],d=v9Mod(t-v9R+N_/2,N_)-N_/2;v9R=Math.abs(d)<.02?t:v9R+d*.28;v9Dsk(cv_);requestAnimationFrame(tick)};tick()}
 const v9Busy=()=>VG||$('mp').querySelector('.vcf.vok');
 function v9Sel(c){if(v9Busy()||c==v9C)return;v9C=c;SN.ui();v9Up()}
-function v9Trn(d){if(v9Busy())return;const o=v9O(),n=V9X[v9L()].a.length;o[v9C]=v9Mod(o[v9C]+d,n);kdSnd(1500,900,.05,.05);v9Up();const X=V9X[v9L()];if(o.every((z,i)=>X.a[z]==X.k[i])){save();clearInterval(v9Rep);$('mp').querySelector('.vcf').classList.add('vok');kdSnd(180,420,2,.22);$('mb').style.visibility='hidden';setTimeout(()=>{$('mb').style.visibility='';if(mode=='msg'&&vT==9)v9Six()},3600)}}
+function v9Trn(d){if(v9Busy())return;const o=v9O(),n=V9X[v9L()].a.length;o[v9C]=v9Mod(o[v9C]+d,n);kdSnd(1500,900,.05,.05);v9Up();v9Ok()}
+function v9Ok(){const o=v9O(),X=V9X[v9L()];if(o.every((z,i)=>X.a[z]==X.k[i])){save();clearInterval(v9Rep);$('mp').querySelector('.vcf').classList.add('vok');kdSnd(180,420,2,.22);$('mb').style.visibility='hidden';setTimeout(()=>{$('mb').style.visibility='';if(mode=='msg'&&vT==9)v9Six()},3600)}}
 function v9Up(){const o=v9O(),X=V9X[v9L()],N_=X.a.length,Q=$('mp').querySelector('.vcf');if(!Q)return;for(const e of Q.querySelectorAll('.vcr i')){const c=+e.dataset.c;e.querySelector('b').textContent=X.a[v9Mod(e.dataset.z-o[c],N_)];e.classList.toggle('on',c==v9C)}for(const e of Q.querySelectorAll('.vck>span')){const c=+e.dataset.c;e.querySelector('b').textContent=X.a[o[c]];e.classList.toggle('on',c==v9C)}}
 function v9Dsk(c){const X=V9X[v9L()],A=X.a,n=A.length,x=c.getContext('2d'),R=140,W=c.width;if(!c.bg){const b=c.bg=cnv(W,W),y=b.getContext('2d'),ring=(r,q)=>{y.fillStyle=q;y.beginPath();y.arc(R,R,r,0,TAU);y.fill()};ring(139,'#0a0706');ring(136,'#6a5a40');ring(133,'#2c241a');ring(105,'#0a0706');ring(102,'#54442c');ring(99,'#1c1610');ring(66,'#0a0706');ring(63,'#6a5a40');ring(60,'#120c0a');for(let i=0;i<900;i++){const a=vR(i,1)*TAU,r=62+vR(i,2)*74;y.fillStyle=vR(i,3)>.5?'rgba(0,0,0,.22)':'rgba(255,220,160,.06)';y.fillRect(R+Math.cos(a)*r|0,R+Math.sin(a)*r|0,2+vR(i,4)*3|0,1)}}
  x.clearRect(0,0,W,W);x.drawImage(c.bg,0,0);x.textAlign='center';x.textBaseline='middle';const L_=(l,a,r,s,q)=>{x.save();x.translate(R+Math.cos(a)*r,R+Math.sin(a)*r);x.rotate(a+PI/2);x.font=s+'px Mire,serif';x.fillStyle=q;x.fillText(l,0,1);x.restore()},st=TAU/n,o0=-PI/2,col=V9C[v9C];
@@ -13892,7 +13896,7 @@ function v11Talk(){const v=vPr(),i=v.r||0;if(v.h11)return v11Pan(i);v.h11=1;save
 // відповідь приймається цифрами й словами, українською та англійською
 const VNM={};('нуль ноль zero|один одна одно one|два дві две two|три three|чотири четыре four|п’ять пять five|шість шесть six|сім семь seven|вісім восемь eight|дев’ять девять nine|десять ten|одинадцять одиннадцать eleven|дванадцять двенадцать twelve|тринадцять тринадцать thirteen|чотирнадцять четырнадцать fourteen|п’ятнадцять пятнадцать fifteen|шістнадцять шестнадцать sixteen|сімнадцять семнадцать seventeen|вісімнадцять восемнадцать eighteen|дев’ятнадцять девятнадцать nineteen|двадцять двадцать twenty').split('|').forEach((q,i)=>q.split(' ').forEach(w=>VNM[w]=i));VNM.тридцять=VNM.тридцать=VNM.thirty=30;VNM.сорок=VNM.forty=40;
 const vNum=(s,n)=>{s=s.toLowerCase().replace(/['ʼ`´‘"]/g,'’').replace(/п’?ят/g,'п’ят').replace(/дев’?ят/g,'дев’ят');const d=s.replace(/\D/g,'');if(d)return d.replace(/^0+(?=.)/,'');const w=s.split(/[^a-zа-яіїєґё’]+/).map(q=>VNM[q]!=null?VNM[q]:VNM[q.replace('п’ят','пят').replace('дев’ят','девят')]).filter(q=>q!=null);if(!w.length)return'';return n==5?w.join(''):''+w.reduce((a,b)=>a+b,0)};
-function v11Pan(i,t){const q=V11[i],A=q.a.replace(/^0+/,'');TK=null;const lv=()=>{vOff();VG={t:0,f(t){vFd=clamp(t/.6,0,1);if(t>.8)vBack()}}},nx=()=>{const v=vPr();v.r=i+1;save();kdSnd(220,330,.7,.2);if(i<4)v11Pan(i+1);else v11Win()};
+function v11Pan(i,t){if(i>4)return v11Win();/* вийшов із гри після п'ятої відповіді, не взявши уламка */const q=V11[i],A=q.a.replace(/^0+/,'');TK=null;const lv=()=>{vOff();VG={t:0,f(t){vFd=clamp(t/.6,0,1);if(t>.8)vBack()}}},nx=()=>{const v=vPr();v.r=i+1;save();kdSnd(220,330,.7,.2);if(i<4)v11Pan(i+1);else v11Win()};
  // геймпадом друкувати нічим, тож там коліщата з цифрами
  if(GMP.on){const n=A.length;vWh({t:(i+1)+' / 5',h:'<span class="vwq"></span>',w:Array.from({length:Math.max(2,n)},()=>({o:[0,1,2,3,4,5,6,7,8,9],v:0})),k(z){if(z.join('').replace(/^0+/,'')!=A)return 0;nx();return 1}});$('mp').querySelector('.vwq').textContent=vL(q.u,q.e);VW.l=lv;$('mb').children[1].onclick=()=>{VW=null;lv()};return}
  msg((i+1)+' / 5','',[[vL('Відповісти','Answer'),()=>go()],[vL('Піти. Повернуся пізніше','Leave. I will come back'),lv]]);
