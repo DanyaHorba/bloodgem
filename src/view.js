@@ -3,6 +3,8 @@ let amV=null;const ambL=Th=>{const t=A4()&&a4Ph()?[206,186,178]:M.lz&&S.a.n>5&&M
 // Екран: ізометрія, сортування, кольорове світло, темрява.
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Графіка, яку вибрав гравець: 0 повна, 1 легка, 2 найлегша. Решта лежить у gfx.js.
+// скільки світла лягає серпанком поверх картинки (d2.js зменшує там, де новий вигляд)
+let hzA=()=>.16,glA=()=>1;
 let gfSkip=()=>false; // справжня в gfx.js
 const GF={l:0,cap:0,fps:0};try{const v=JSON.parse(localStorage.getItem('gc_gfx')||'0');if(v===1||v===2)GF.l=v;GF.cap=localStorage.getItem('gc_cap')=='1'?1:0;GF.fps=localStorage.getItem('gc_fps')=='1'?1:0;
 // телефон без власного вибору: слабкому найлегша, решті легка

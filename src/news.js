@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":134,"t":"2026-12-29T15:57:05Z","g":[["Новий вигляд у дусі Diablo 2: сумка, речі, вікна", "New look in the spirit of Diablo 2: bag, items, windows"]],"l":[
+ ["Усі речі, зброя, обладунки, камені й руни намальовано заново: важкий метал, різьблене срібло, справжні самоцвіти", "Every item, weapon, armour, gem and rune is redrawn: heavy metal, carved silver, real gems"],
+ ["Нові рами вікон із тесаного каменю, кулі здоров’я й мани, фляги та всі іконки вмінь", "New window frames of hewn stone, health and mana orbs, flasks and every skill icon"]]},
 {"n":133,"t":"2026-12-29T15:50:44Z","l":[
  ["Повернулося старе головне меню, таке, як було до версії 131.", "The old main menu is back, just as it was before version 131."],
  ["Напис Vesperith у ньому новий і живий: розпечений камінь, жар ходить тріщинами, часом спалахує й сипле іскрами. Під ним FULL RELEASE.", "The Vesperith title in it is new and alive: glowing stone, heat running through the cracks, now and then a flare with sparks. FULL RELEASE stands under it."]]},

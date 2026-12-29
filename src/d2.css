@@ -1,0 +1,27 @@
+/* Вигляд вікон у дусі Diablo 2: сланець, різьблене срібло, потьмяніле золото (текстури з boss/d2u.js) */
+.d2 .pan,.d2 button:where(:not(#menu *,#bL,#lgb)),.d2 #base,.d2 #pick,.d2 #gpk{background-size:256px 256px}
+.d2 .pan{border-width:30px;border-image:var(--d2-frame) 30 round;background-color:#2a2826;background-clip:padding-box;padding:10px 9px 8px;box-shadow:0 0 34px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #6c675e,inset 0 0 0 4px #000,inset 0 0 40px #000000a0}
+.d2 #inv{overflow:visible!important}
+.d2 #inv::before,.d2 #inv::after{content:"";position:absolute;top:50%;width:36px;height:58px;margin-top:-29px;background:var(--d2-boss) 0 0/36px 58px no-repeat;filter:drop-shadow(0 0 3px #000);pointer-events:none;z-index:1}.d2 #inv::before{left:-34px}.d2 #inv::after{right:-34px}
+.d2 .it img,.d2 .slot img,.d2 .ware img,.d2 .sock img,.d2 .pic img,.d2 #ghost img{image-rendering:auto}
+/* клітинки: чорне тло, тонка металева сітка з фаскою */
+.d2 .grid{background-color:#050506!important;background-image:linear-gradient(90deg,#6b6b70 1px,#26262a 1px 2px,#0000 2px),linear-gradient(#6b6b70 1px,#26262a 1px 2px,#0000 2px)!important;box-shadow:0 0 0 1px #000,0 0 0 3px #8b877d,0 0 0 4px #2c2a27,0 0 0 5px #000!important}
+.d2 .it,.d2 .it.q1,.d2 .it.q2,.d2 .it.q3,.d2 .it.q4{background:linear-gradient(#0c1138d0,#080b26d0);box-shadow:inset 0 0 0 1px #2b3056}.d2 .it.q1{box-shadow:inset 0 0 0 1px #4a5cb0}.d2 .it.q2{box-shadow:inset 0 0 0 1px #a89a38}.d2 .it.q3{box-shadow:inset 0 0 0 1px #b8742c}.d2 .it.q4{box-shadow:inset 0 0 0 1px #3a9048}.d2 .it img{padding:1px}
+/* гнізда спорядження: заглибини в камені з кованим краєм */
+.d2 .slot{background:radial-gradient(#0d0c0c,#040404)!important;box-shadow:inset 0 0 0 1px #000,inset 3px 4px 8px #000,0 0 0 1px #100f0e,-1px -1px 0 2px #3a3733,1px 1px 0 2px #a49e92,0 0 0 4px #000000b0!important}
+.d2 .slot.q1,.d2 .slot.q2,.d2 .slot.q3,.d2 .slot.q4{background:radial-gradient(#0e1440,#060818)!important}.d2 .slot.ok,.d2 .sock.ok{box-shadow:inset 0 0 0 3px #60e060!important}.d2 .slot span{font-size:0}
+.d2 .slot img{padding:2px}
+.d2 #doll{grid-template-columns:86px 42px minmax(0,1fr) 42px 86px!important;grid-template-rows:62px 50px 44px 34px!important;grid-template-areas:"wp hd hd hd of" "wp sa ar am of" "gl r1 ar r2 bo" "gl be be be bo"!important;gap:9px!important;margin:3px 3px 12px!important}
+.d2 .s-am,.d2 .s-r1,.d2 .s-r2,.d2 .s-be{align-self:stretch;height:auto}.d2 .s-am{align-self:center;height:42px}.d2 .s-r1,.d2 .s-r2{height:42px}
+.d2 .s-ds{background:radial-gradient(#121115,#040404)!important;box-shadow:inset 0 0 0 1px #000,inset 3px 4px 8px #000,0 0 0 1px #100f0e,-1px -1px 0 2px #4a3a1c,1px 1px 0 2px #b8965a,0 0 0 4px #000000b0!important}.d2 .s-ds>img{filter:grayscale(.6) brightness(.8)!important;opacity:.4}
+.d2 .it u s,.d2 .slot u s,.d2 .ware u s,.d2 #ghost u s{background:radial-gradient(circle at 60% 65%,#26262a,#000 70%);box-shadow:0 0 0 1px #000,inset 0 0 0 2px #8f8b82,inset 2px 2px 2px 1px #000}
+.d2 #gl{background:#050505;box-shadow:inset 2px 2px 4px #000,0 0 0 1px #000,-1px -1px 0 2px #3a3733,1px 1px 0 2px #a49e92;margin:10px 3px 0!important}
+.d2 button:where(:not(#menu *,#bL,#lgb)){background-color:#34312d;box-shadow:inset 1px 1px #a49e92,inset 2px 2px #6c675e,inset -2px -2px #161412,0 0 0 1px #000}
+.d2 .pan .act button{text-shadow:0 1px #000,0 0 3px #000}
+.d2 #base{background-color:#34312d;box-shadow:inset 0 1px #000,inset 0 3px #a49e92,inset 0 4px #4a463f,inset 0 7px #100f0e,0 -3px 12px #000}
+.d2 .tc[data-p=" inv"] #inv #doll,.tc.d2[data-p=" inv"] #inv #doll,.d2 .tc #doll{grid-template-rows:84px 80px 58px 46px!important}
+.d2{--dim:#b3a789}
+.d2 #base .pot canvas,.d2 .orb canvas,.d2 .sk img,.d2 #bfs img,.d2 .nd img,.d2 .tip img{image-rendering:auto!important}
+.d2 #stashp .grid{margin-top:10px}
+/* головне меню має власний вигляд, його Даня міняти не просив */
+#menu,#bL,#lgb{--stone:var(--stone0)}
