@@ -1270,7 +1270,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Лежить і слухає. Хай чує, що ти йдеш.|He lies there and listens. Let him hear that you are coming.
 Щоб згнило все. Тоді він уже не буде сам.|For everything to rot. Then he will no longer be alone.
 Сотня світів до нашого вже згнила. Його треба вбити, а не поховати вдруге.|A hundred worlds before ours have already rotted. He must be killed, not buried a second time.
-Гниль тебе не бере. Ритуал тебе не вбив, і другого такого немає.|The rot cannot take you. The ritual did not kill you, and there is no other like you.
+Гниль тебе не бере, і другого такого немає.|The rot cannot take you, and there is no other like you.
 Розломи згаснуть. А з осколків коваль викує зброю, якої бог не чекає.|The rifts will die. And from the shards the blacksmith will forge a weapon the god does not expect.
 Бог, кажуть. Я з богами не торгую, вони не платять.|A god, they say. I do not trade with gods, they never pay.
 А гниль?|And the rot?
@@ -1281,7 +1281,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Той, хто спав під землею. Цей камінь то шматок його серця.|The one who slept beneath the earth. That stone is a piece of his heart.
 Закрий брами. Погаси три камені в нашому краї. А далі йди за духом і доверши те, що він колись почав.|Close the gates. Put out the three stones in our land. Then follow the spirit and finish what he once began.
 Чому саме я?|Why me?
-Бо гниль тебе не бере. Навіть ритуал тебе не вбив.|Because the rot cannot take you. Even the ritual did not kill you.
+Бо гниль тебе не бере.|Because the rot cannot take you.
 А якщо я не впораюся?|And if I fail?
 Тоді згниє все. Іди вже, не лякай старого.|Then everything rots. Off you go, do not scare an old man.
 Бог під землею прокинувся, і світ гниє. Але гниль тебе не взяла. Ти нащадок того, хто його поховав.|The god beneath the earth has woken, and the world is rotting. But the rot did not take you. You are the descendant of the one who buried him.
@@ -1318,7 +1318,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 То ти знаєш, як його звати?|So you know what he is called?
 Знаю. І він знає, що я знаю. Тому й клітка.|I do. And he knows that I know. Hence the cage.
 Що ти пишеш про мене?|What do you write about me?
-Поки що мало. Ритуал тебе не вбив, і це вже цікаво.|Not much yet. The ritual did not kill you, and that is already interesting.
+Поки що мало. Гниль тебе не бере, і це вже цікаво.|Not much yet. The rot cannot take you, and that is already interesting.
 І ще: зброю тримаєш трохи криво. Але сторінок у мене багато.|Also: you hold your weapon a little crooked. But I have plenty of pages.
 Як убити бога?|How do you kill a god?
 Так само, як і всіх: спершу забери серце. Свої він роздав сторожам. Три з них у цьому краї, одне в королівських грудях.|The same way as anyone: first take the heart. He gave his away to his guards. Three of them are in this land, one in the king’s chest.
@@ -1355,7 +1355,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Нарешті. Я вже почав писати на стіні пальцем.|At last. I had started writing on the wall with my finger.
 Ти Літописець?|Are you the Chronicler?
 Був. Тепер я ще й людина, яка дуже хоче супу.|I was. Now I am also a man who really wants soup.
-Ритуал тебе не вбив. Я піду з тобою. Хтось мусить це записати.|The ritual did not kill you. I will come with you. Someone has to write this down.
+Гниль тебе не бере. Я піду з тобою. Хтось мусить це записати.|The rot cannot take you. I will come with you. Someone has to write this down.
 Ходімо в табір|Let us go to the camp
 Літописець чекатиме в таборі. Він задарма впізнає всі твої речі.|The Chronicler will wait in the camp. He identifies all your items for free.
 Тюремник ще живий. Молот не зрушити.|The Jailer still lives. The hammer will not budge.
@@ -1480,7 +1480,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Візьми кільце. У ньому три гнізда.|Take the ring. It has three sockets.
 Перший камінь стріляє, коли ти накажеш. Другий діє завжди. Третій спрацьовує сам, коли настає його мить.|The first stone fires at your command. The second always works. The third triggers by itself when its moment comes.
 Зараз обери один. Другий і третій вирвеш у босів.|Choose one now. You will tear the second and the third out of the bosses.
-Бо ритуал тебе не вбив. Усіх інших убив.|Because the ritual did not kill you. It killed everyone else.
+Бо гниль тебе не бере. Усіх інших забрала.|Because the rot cannot take you. It took everyone else.
 Тоді сиди тут зі мною. Наступні п’ять тисяч років.|Then sit here with me. For the next five thousand years.
 Обрати здібність|Choose an ability
 Обери здібність|Choose an ability
@@ -1546,7 +1546,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Портал до мене завжди стоїть у таборі.|The portal to me always stands in the camp.
 Серце вже в сувої. Зараз відправлю тебе далі.|The heart is already in the scroll. I will send you on in a moment.
 Тримайся.|Hold on.
-Тебе мав убити ритуал. А ти дихаєш. Тому я тебе й забрав.|The ritual was meant to kill you. Yet you breathe. That is why I took you.
+Тебе мала вбити гниль. А ти дихаєш. Тому я тебе й забрав.|The rot was meant to kill you. Yet you breathe. That is why I took you.
 Той, хто приспав бога. Це мій сувій тримав його п’ять тисяч років.|The one who put the god to sleep. It was my scroll that held him for five thousand years.
 Тепер сувій ослаб. Але якщо його посилити, він забере в бога силу. І тоді бога можна буде вбити.|Now the scroll has weakened. But if we strengthen it, it will take the god's power away. Then he can be killed.
 Що для цього треба?|What does it take?
@@ -4081,7 +4081,6 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Він виходить лише на світло. На кризі є три сигнальні вогні. Запали їх, і він сам нас знайде.|He only comes out to the light. There are three signal fires on the ice. Light them, and he will find us himself.
 Кільце саме давало мені камені.|The ring gave me the stones by itself.
 Я сховав їх у ньому наперед. На випадок, якщо загублю тебе.|I hid them in it beforehand. In case I lost you.
-Його слуги хапають перших, хто трапиться на дорозі, і віддають їх гнилі. Тобою вона вдавилася.|His servants grab the first people they meet on the road and give them to the rot. It choked on you.
 На півночі тане. Гниль ще не дійшла, але поспішай!|The north is melting. The rot is not there yet, but hurry!
 Я все це записую!|I am writing all of this down!
 Останній розділ. Не зіпсуй!|The last chapter. Do not spoil it!
