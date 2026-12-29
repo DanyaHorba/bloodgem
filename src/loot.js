@@ -26,7 +26,7 @@ const all=(l,f)=>l.every(f),gm=i=>i.gem&&!isR(i),CUBE=[['Два однакові
  ['3 талісмани = новий, більший',l=>l.length==3&&all(l,i=>i.sl=='ch'&&!i.st),l=>mkCharm(top_(l),Math.min(3,Math.max(...l.map(i=>i.h))+1))],
  ['3 незвичайні речі = нова незвичайна, зрідка рідкісна',l=>l.length==3&&all(l,i=>i.r==1&&i.sl!='ch'),l=>mkItem(top_(l),rqR('cube'),null,S.p.cls)],
  ['звичайна зброя чи обладунок + самоцвіт = гнізда',l=>l.length==2&&l.some(gm)&&l.some(i=>i.r==0&&!i.so&&['wp','of','ar'].includes(i.sl)),l=>{const i=l.find(x=>!x.gem);i.so=Array(i.sl=='of'?2:2+(Math.random()<.5)).fill(null);return i}],
- ['рідкісна річ + 2 руни = та сама річ з іншими чарами',l=>l.length==3&&l.filter(isR).length==2&&l.some(i=>i.r==2),l=>{const i=l.find(x=>x.r==2);return mkItem(Math.max(i.il,Math.round(elv())-1),2,i.sl,S.p.cls)}],
+ ['рідкісна річ + 2 руни = та сама річ з іншими чарами',l=>l.length==3&&l.filter(isR).length==2&&l.some(i=>i.r==2&&i.sl!='ch'),l=>{const i=l.find(x=>x.r==2);return mkItem(Math.max(i.il,Math.round(elv())-1),2,i.sl,S.p.cls)}],
  ['річ із камінням + руна Аз = порожні гнізда',l=>l.length==2&&l.some(i=>i.k=='r0')&&l.some(i=>i.so&&i.so.some(Boolean)),l=>{const i=l.find(x=>x.so);i.so=i.so.map(()=>null);if(i.rw!=null){i.rw=null;i.n=(i.sl=='ar'?BASE.ar:BASE[i.sl][i.c])[i.b]}return i}]];
 const low_=l=>Math.min(3,...l.map(i=>i.r)),top_=l=>Math.max(...l.map(i=>i.il||1));
 // руна: камінь з вирізаною літерою
