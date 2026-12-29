@@ -13434,6 +13434,7 @@ const toRq=tossOut;tossOut=function(o){if(o.i&&!o.i.tk_)Object.defineProperty(o.
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":159,"t":"2026-12-29T23:11:01Z","l":[]},
 {"n":158,"t":"2026-12-29T23:08:30Z","l":[
  ["Фінальний бій: каміння й кістки більше не висять у повітрі біля краю арени", "The final fight: stones and bones no longer hang in the air at the edge of the arena"]]},
 {"n":157,"t":"2026-12-29T23:03:57Z","l":[
@@ -14664,7 +14665,7 @@ function lkFall(dt){const O=LDO,e=O.e,L=LK2;O.t+=dt;const t=O.t,on=(n,s,f)=>{if(
  while((O.b|0)<L.beat.length&&t>=L.beat[O.b|0]){const n=O.b|0;O.b=n+1;SN.lkBeat(.55+n*.09);fx.push({k:'lkc',x:e.x,y:e.y,r:7+n*1.4,t:.62,m:.62});fx.push({k:'lkg',x:e.x,y:e.y,t:.5,m:.5,r:120+n*26})}
  on(3,L.up,()=>{SN.lkRise();fx.push({k:'u',x:e.x,y:e.y,c:'#a8e030',t:2.2,m:2.2,s:3});e.nm=L.nm});
  if(t>=L.up){const k=clamp((t-L.up)/L.rt,0,1),mx=O.mx||(O.mx=e.mx/L.h1*L.h2);e.mx=mx;e.hp=Math.max(1,mx*k*k*(3-2*k));if(Math.random()<dt*26){const a=rnd(0,TAU),r=rnd(3,7);fx.push({k:'p',x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r,z:4,vx:-Math.cos(a)*r*1.3,vy:-Math.sin(a)*r*1.3,vz:rnd(130,190),c:pick(['#c2ee3a','#5a7a22','#e8f8b0']),t:.8,b:3})}}
- on(4,L.up+L.rt-.1,()=>{flash=.8;SN.lkRoar(1);say(e,'Смерть теж упала в мене.','#d8ff80',3.4);banner={t:3.2,a:'Він проковтнув власну смерть',b:'Краї осипаються. Тримайся середини',c:1};for(let i=0;i<4;i++)later(i*.16,()=>ring(e.x,e.y,4+i*3.2,'#c2ee3a',.8));for(let i=0;i<(calm?10:34);i++){const a=rnd(0,TAU),v=rnd(3,9);fx.push({k:'p',x:e.x,y:e.y,z:rnd(30,160),vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:rnd(20,130),c:pick(['#c2ee3a','#3a3226','#8a9a40','#1a1420']),t:rnd(.6,1.2),b:3})}
+ on(4,L.up+L.rt-.1,()=>{flash=.8;SN.lkRoar(1);say(e,'Смерть теж упала в мене.','#d8ff80',3.4);banner={t:3.2,a:'Він проковтнув власну смерть',b:'',c:1};note('Краї осипаються. Тримайся середини','#d0f070');for(let i=0;i<4;i++)later(i*.16,()=>ring(e.x,e.y,4+i*3.2,'#c2ee3a',.8));for(let i=0;i<(calm?10:34);i++){const a=rnd(0,TAU),v=rnd(3,9);fx.push({k:'p',x:e.x,y:e.y,z:rnd(30,160),vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:rnd(20,130),c:pick(['#c2ee3a','#3a3226','#8a9a40','#1a1420']),t:rnd(.6,1.2),b:3})}
   // подих відкидає героя, але не ранить; перед другим життям дух наливає фляги
   const x=P.x-e.x,y=P.y-e.y,l=Math.hypot(x,y)||1;if(l<9)for(let q=0;q<12;q++)later(q*.02,()=>move(P,x/l*.3,y/l*.3,.27));const p=S.p;p.fl=Math.min(p.flm,p.fl+3);p.ml=Math.min(p.mlm,p.ml+2);A5E=1.6});
  if(t>L.end){e.hp=e.mx;e.tr=.05;e.cd=.5;e.mq=-1;LDO=null;LKT=0;save()}}
