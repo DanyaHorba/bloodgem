@@ -15,3 +15,6 @@ let NVT=-1;const nvOk=()=>self.BOT||DEMO||T>=NVT||NVT-T>2;
  const a0=act;act=function(){if(nvOk())return a0.apply(this,arguments)};const p0=portal;portal=function(){if(nvOk())return p0.apply(this,arguments)}}
 // вихід у меню скасовує все відкладене: удари й сцени старого походу не наздоганяють іншого героя
 {const m0=menu;menu=function(){lat.length=0;return m0.apply(this,arguments)}}
+// поштовх, ривок чи прибуття інколи лишали героя краєм у стіні, і ходою звідти було не вийти, лише перекатом. Тепер його м'яко виставляє на найближче вільне місце
+{const ov=(x,y)=>sol(x-.27,y-.27)||sol(x+.27,y-.27)||sol(x-.27,y+.27)||sol(x+.27,y+.27);let t0=-9;const s0=step;step=function(dt){s0(dt);if(!P||!M||!S||DEMO||mode!='play'||P.hid||P.roll>0||P.leap||P.chg||P.fall!=null||P.hp<=0||JG||PK||KD||GS||WG||VG||!ov(P.x,P.y))return;if(Math.abs(T-t0)<.12)return;t0=T;
+ const c=sol(P.x,P.y);for(let r=.06;r<1.5;r+=.08)for(let i=0;i<16;i++){const a=i*PI/8,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(!ov(x,y)&&(c||los(P.x,P.y,x,y))){P.x=x;P.y=y;return}}}}
