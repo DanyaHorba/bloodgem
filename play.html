@@ -608,7 +608,7 @@ body.vlk #tcw,body.vlk #tcf,body.vcn #tcw,body.vcn #tcf{opacity:0;pointer-events
 .d2 #base{background-color:#34312d;box-shadow:inset 0 1px #000,inset 0 3px #a49e92,inset 0 4px #4a463f,inset 0 7px #100f0e,0 -3px 12px #000}
 .d2 .tc[data-p=" inv"] #inv #doll,.tc.d2[data-p=" inv"] #inv #doll,.d2 .tc #doll{grid-template-rows:84px 80px 58px 46px!important}
 .d2{--dim:#b3a789}
-.d2 #base .pot canvas,.d2 .orb canvas,.d2 .sk img,.d2 #bfs img,.d2 .nd img,.d2 .tip img{image-rendering:auto!important}
+.d2 #base .pot canvas,.d2 .orb canvas{image-rendering:auto!important}
 .d2 #stashp .grid{margin-top:10px}
 /* головне меню має власний вигляд, його Даня міняти не просив */
 #menu,#bL,#lgb{--stone:var(--stone0)}
@@ -7453,18 +7453,18 @@ const nCol=a=>a.z?ZS[a.z].c:FCL[Object.keys(a.s)[0]]||'#e0c060',nTxt=a=>(tr(a.n|
 drawFate=function(t){const FN=fTree(fcl()),c=fScr(),x=c.getContext('2d'),W=c.width,H=c.height,z=fv.z,X=v=>W/2+(v-fv.x)*z,Y=v=>H/2+(v-fv.y)*z;x.imageSmoothingEnabled=false;x.globalAlpha=1;
  if(!fBG){fBG=cnv(256,256);const im=new ImageData(256,256);for(let y=0;y<256;y++)for(let u=0;u<256;u++){const n=fb(u/32,y/32,8,41)*.7+fb(u/8,y/8,32,44)*.3,i=(y*256+u)*4;im.data[i]=Q(8+n*20,u,y);im.data[i+1]=Q(7+n*17,u,y);im.data[i+2]=Q(14+n*34,u,y);im.data[i+3]=255}fBG.getContext('2d').putImageData(im,0,0)}
  const ox=((-fv.x*z*.6)%256+256)%256-256|0,oy=((-fv.y*z*.6)%256+256)%256-256|0;for(let a=ox;a<W;a+=256)for(let b=oy;b<H;b+=256)x.drawImage(fBG,a,b);
- x.globalCompositeOperation='lighter';FS[fcl()].forEach((k,i)=>{const A=i*TAU/3-PI/2+Math.sin(t*.2+i)*.05,q=FCL[k.split(',')[0]];for(const[r,R,o]of[[430,470,'1e'],[900,430,'14']]){const p=X(Math.cos(A)*r),y=Y(Math.sin(A)*r),G=x.createRadialGradient(p,y,0,p,y,R*z);G.addColorStop(0,q+o);G.addColorStop(1,q+'00');x.fillStyle=G;x.fillRect(p-R*z,y-R*z,R*z*2,R*z*2)}});
+ x.globalCompositeOperation='lighter';FS[fcl()].forEach((k,i)=>{const A=i*TAU/3-PI/2+Math.sin(t*.2+i)*.05,q=FCL[k.split(',')[0]];for(const[r,R,o]of[[430,470,'40'],[900,430,'2c']]){const p=X(Math.cos(A)*r),y=Y(Math.sin(A)*r),G=x.createRadialGradient(p,y,0,p,y,R*z);G.addColorStop(0,q+o);G.addColorStop(1,q+'00');x.fillStyle=G;x.fillRect(p-R*z,y-R*z,R*z*2,R*z*2)}});
  for(const[a,b,r,s]of FST){const p=X(a*1.1+fv.x*.35),y=Y(b*1.1+fv.y*.35);if(p<0||y<0||p>W||y>H)continue;x.globalAlpha=.25+.55*Math.abs(Math.sin(t*(.5+s)+r*9));x.fillStyle=s>.7?'#ffe0a0':'#a8c0ff';const w=r>.85?2:1;x.fillRect(p|0,y|0,w,w)}x.globalAlpha=1;x.globalCompositeOperation='source-over';
  // обертові кола з рунами-засічками
  for(const[r,w,n,sp]of[[50,3,12,.12],[118,1,0,0],[372,2,48,-.02],[620,1,0,0],[800,3,72,.012],[1010,1,0,0],[1110,4,96,-.008]]){const q=r*z;x.strokeStyle='rgba(190,160,90,.26)';x.lineWidth=Math.max(1,w*z);x.beginPath();x.arc(X(0),Y(0),q,0,TAU);x.stroke();for(let i=0;i<n;i++){const a=i/n*TAU+t*sp,l=i%4?6:14;x.beginPath();x.moveTo(X(Math.cos(a)*(r+5)),Y(Math.sin(a)*(r+5)));x.lineTo(X(Math.cos(a)*(r+5+l)),Y(Math.sin(a)*(r+5+l)));x.stroke()}}
  const inP=new Set(fp),free=fPts(),ok=fp.length<=free,own=new Set([0,...S.p.pv]);let ln=0;
  for(const a of FN)for(const b of a.e)if(b>a.id){const B=FN[b],x0=X(a.x),y0=Y(a.y),x1=X(B.x),y1=Y(B.y);if(Math.max(x0,x1)<-9||Math.min(x0,x1)>W+9||Math.max(y0,y1)<-9||Math.min(y0,y1)>H+9)continue;const A=own.has(a.id),Z=own.has(b),on=A&&Z,pv=!on&&(inP.has(a.id)||A)&&(inP.has(b)||Z);const L=(w,s)=>{x.lineWidth=Math.max(1,w*Math.max(.5,z));x.strokeStyle=s;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()};
-  if(on){L(8,'#0a0605');L(5,'#5a0c0e');L(3,'#b0241c');const u=(t*.35+ln++*.37)%1;x.fillStyle='#ff9a60';const s=Math.max(2,4*z);x.fillRect(mix(x0,x1,u)-s/2|0,mix(y0,y1,u)-s/2|0,s,s)}else if(pv){L(7,'#0a0807');x.setLineDash([6*z+2,4*z+1]);x.lineDashOffset=-t*30;L(3,ok?'#d8c8a0':'#e05a40');x.setLineDash([])}else{L(6,'#080706');L(2,A||Z?'#a08c5c':'#56524a')}}
+  if(on){L(13,'rgba(255,150,30,.18)');L(7,'#1a0c02');L(4,'#ffb030');L(1.6,'#fff2c0');const u=(t*.9+ln++*.37)%1;x.fillStyle='#fff';const s=Math.max(2,4*z);x.fillRect(mix(x0,x1,u)-s/2|0,mix(y0,y1,u)-s/2|0,s,s)}else if(pv){L(8,ok?'rgba(120,170,255,.28)':'rgba(255,80,50,.25)');x.setLineDash([6*z+2,4*z+1]);x.lineDashOffset=-t*30;L(3,ok?'#c8dcff':'#e05a40');x.setLineDash([])}else{L(5,'#050507');L(2,A||Z?'#a08c5c':'#4c4a58')}}
  const qs=fQ.trim().toLowerCase();
  for(const a of FN){const px=X(a.x),py=Y(a.y),pu=Math.sin(t*2.2+a.id)*.5+.5,r=[9,18,27,32,25][a.k]*z;if(px<-60||px>W+60||py<-60||py>H+60)continue;const on=own.has(a.id),pv=inP.has(a.id),can=!on&&free>0&&a.e.some(n=>own.has(n)),c0=nCol(a),big=a.k==2||a.k==4,fnd=qs&&nTxt(a).includes(qs);
-  if(on||big||fnd||a.k==3){const R=r*(on?2.3:1.9)+pu*4*z,G=x.createRadialGradient(px,py,r*.5,px,py,R);G.addColorStop(0,(fnd?'#ffffff':c0)+(fnd?'b0':on?'40':'1c'));G.addColorStop(1,c0+'00');x.globalCompositeOperation='lighter';x.fillStyle=G;x.fillRect(px-R,py-R,R*2,R*2);x.globalCompositeOperation='source-over'}
+  if(on||big||fnd||a.k==3){const R=r*(on?2.3:1.9)+pu*4*z,G=x.createRadialGradient(px,py,r*.5,px,py,R);G.addColorStop(0,(fnd?'#ffffff':c0)+(on||fnd?'b0':'48'));G.addColorStop(1,c0+'00');x.globalCompositeOperation='lighter';x.fillStyle=G;x.fillRect(px-R,py-R,R*2,R*2);x.globalCompositeOperation='source-over'}
   if(can){x.globalAlpha=.35+.6*pu;x.strokeStyle='#ffe9a0';x.lineWidth=Math.max(1,2*z);x.beginPath();x.arc(px,py,r+(4+pu*3)*z,0,TAU);x.stroke();x.globalAlpha=1}
-  const rc=on?'#e0a848':pv?ok?'#e6d8b0':'#e06050':can?'#d8c488':a.k==4?c0:a.k?'#948c78':'#625e56',poly=(n,q,o,f)=>{x.fillStyle=f;x.beginPath();for(let i=0;i<n;i++){const v=o+i*TAU/n,s=n>8&&i&1?q*.86:q;x.lineTo(px+Math.cos(v)*s,py+Math.sin(v)*s)}x.fill()};
+  const rc=on?'#ffd060':pv?ok?'#d8e4ff':'#e06050':can?'#d8c488':a.k==4?c0:a.k?'#948c78':'#5e5b68',poly=(n,q,o,f)=>{x.fillStyle=f;x.beginPath();for(let i=0;i<n;i++){const v=o+i*TAU/n,s=n>8&&i&1?q*.86:q;x.lineTo(px+Math.cos(v)*s,py+Math.sin(v)*s)}x.fill()};
   if(a.k==4){poly(6,r+9*z,t*.35,'#060408');poly(6,r+7*z,t*.35,rc);poly(6,r+5*z,-t*.35,'#0a0810');poly(6,r+3.5*z,-t*.35,rc);x.fillStyle='#070509';x.beginPath();x.arc(px,py,r+1,0,TAU);x.fill();for(let i=0;i<3;i++){const v=t*1.1+i*TAU/3;x.fillStyle=on?'#fff':c0;x.fillRect(px+Math.cos(v)*(r+13*z)-1|0,py+Math.sin(v)*(r+13*z)-1|0,2,2)}}
   else if(a.k==2){poly(16,r+10*z,t*.12,'#060408');poly(16,r+7.5*z,t*.12,rc);x.fillStyle='#070509';x.beginPath();x.arc(px,py,r+1.5,0,TAU);x.fill()}
   else{x.fillStyle='#050505';x.beginPath();x.arc(px,py,r+2.5,0,TAU);x.fill();x.fillStyle=rc;x.beginPath();x.arc(px,py,r+1.2,0,TAU);x.fill();if(a.k==1){x.fillStyle='#0a080c';x.beginPath();x.arc(px,py,r-.6,0,TAU);x.fill();for(let i=0;i<4;i++){const v=i*PI/2+PI/4;x.fillStyle=rc;x.fillRect(px+Math.cos(v)*(r+4*z)-z*2,py+Math.sin(v)*(r+4*z)-z*2,Math.max(1,z*4),Math.max(1,z*4))}}}
@@ -11804,8 +11804,6 @@ treeFx=function(t){const c=$('trc');if(!c||!S)return;const x=c.getContext('2d'),
  const ln=(a,b,w,s,o)=>{x.fillStyle=s;const n=Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])));for(let i=0;i<=n;i++){const X=mix(a[0],b[0],i/n)+(o||0),Y=mix(a[1],b[1],i/n)+(o||0);x.fillRect(X-w/2|0,Y-w/2|0,w,w)}};
  Z.xy.forEach((l,k)=>{const C=LVB3[k];for(let i=0;i<4;i++){const A=l[i],B=l[i+1],on=p.sk[p.cls+k+(i+1)]>0,nx=p.sk[p.cls+k+i]>0,a=[tX(A[0]),tY(A[1])],b=[tX(B[0]),tY(B[1])];ln(a,b,6,'#8a8070',1);ln(a,b,6,'#0a0807');if(on){ln(a,b,4,C[0]);ln(a,b,3,C[1]);if(!calm)for(let j=0;j<2;j++){const u=(t*.22+j/2+i*.3)%1;x.fillStyle=C[2];x.fillRect(mix(a[0],b[0],u)-1|0,mix(a[1],b[1],u)-1|0,2,2)}}else if(nx)ln(a,b,2,C[0])}
   l.forEach((A,i)=>{const n=Math.min(8,p.sk[p.cls+k+i]||0),a=tX(A[0]),b=tY(A[1]);if(n)for(let j=0;j<8;j++){const w=j*TAU/8-PI/2,X=a+Math.cos(w)*19|0,Y=b+Math.sin(w)*18|0;x.fillStyle='#0a0807';x.fillRect(X-2,Y-2,5,5);x.fillStyle=j<n?C[1]:'#4a4640';x.fillRect(X-1,Y-1,3,3);x.fillStyle=j<n?C[2]:'#7a7468';x.fillRect(X-1,Y-1,1,1)}})})};
-// ---------- древо долі: замість зоряного неба темна кам'яна долівка склепу ----------
-FST.length=0;fBG=lvPx(256,256,(x,y)=>{const n=fb(x/32,y/32,8,41)*.55+fb(x/8,y/8,32,44)*.4+(hash(x,y)-.5)*.1,j=(a,b)=>vn(a/32,b/32,8,77),h=128,r=y/h|0,X=(x+(r?64:0))%128,Y=y%h,w=(j(x,y)-.5)*5,e=Math.min(X+w,128-X-w,Y+w,h-Y-w),ck=Math.abs(vn(x/21.333,y/21.333,12,51)-.5)<.011&&vn(x/32,y/32,8,5)>.62;let k=.2+n*.34;if(e<1.6)k*=.25;else if(e<3)k*=X<64&&Y<64?1.5:.7;if(ck)k*=.5;return[Q(110*k,x,y),Q(100*k,x,y),Q(90*k,x,y)]});
 setTimeout(()=>{lvSlab();lvGnd()},900);
 </script><script>// Перекат: герой котиться крізь ворогів. Три заряди поспіль, потім вони повертаються по одному.
 // P.rc_ дробове: ціла частина це готові заряди, решта це наскільки повернувся наступний. У збереження не пишеться.
@@ -13111,6 +13109,10 @@ const toRq=tossOut;tossOut=function(o){if(o.i&&!o.i.tk_)Object.defineProperty(o.
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":148,"t":"2026-12-29T20:09:27Z","l":[
+ ["У древа долі знову космос позаду: зорі, туманності й сяйво, як було спочатку", "The fate tree has space behind it again: stars, nebulae and glow, as it was at first"],
+ ["Іконки й кнопки вмінь знову такі, як були раніше", "Ability icons and buttons look the way they used to again"],
+ ["Виправлено: особливі вузли долі мали однакові картинки, тепер кожен має свою", "Fixed: special fate nodes shared one picture, now each has its own"]]},
 {"n":147,"t":"2026-12-29T19:59:01Z","l":[
  ["Одна зі сцен гри стала виразнішою", "One of the scenes in the game is more vivid now"]]},
 {"n":146,"t":"2026-12-29T19:57:24Z","l":[
@@ -14212,7 +14214,7 @@ root.style.setProperty('--stone0',root.style.getPropertyValue('--stone'));
 const D2={i:null,u:null},D2C={};
 const d2Img=s=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=s});
 async function d2Load(k,o){try{
- if(k=='u'){for(const n of['stone','frame','boss'])root.style.setProperty('--d2-'+n,`url(${o[n]})`);root.style.setProperty('--stone','var(--d2-stone)');root.classList.add('d2');if(TCH)for(const[a,b]of[['--tcr','btn'],['--tcs','stick'],['--tck','knob']])root.style.setProperty(a,`url(${o[b]})`);
+ if(k=='u'){for(const n of['stone','frame','boss'])root.style.setProperty('--d2-'+n,`url(${o[n]})`);root.style.setProperty('--stone','var(--d2-stone)');root.classList.add('d2');
   const[r,g,l]=await Promise.all(['orb','glass','liq'].map(n=>d2Img(o[n])));d2Orbs(r,g,l);D2.u=1;return}
  const a=await d2Img(o.s);
  if(k=='i'){const m=await d2Img(o.m);D2.i={a,m,r:o.r};D2.f=[0,1,2].map(n=>{const[x,y,w,h]=o.r['flask'+n],c=cnv(w,h);c.getContext('2d').drawImage(a,x,y,w,h,0,0,w,h);return c});for(const q in ICG)delete ICG[q];if(S&&P&&(PL||PR))redraw()}
@@ -14243,20 +14245,6 @@ function d2Orbs(ring,glass,liq){const n=132,Li=cnr(n,n*2),lx=Li.getContext('2d')
 /* --- фляги: повна видна знизу до рівня, над нею порожнє скло --- */
 {const a=pots;pots=function(p){if(!D2.f)return a(p);for(const[i,v,m,on]of[['p1',p.fl,p.flm,P.heal>0],['p2',p.ml,p.mlm,P.hm>0]]){const e=$(i),c=e.firstChild,k=on?0:v+'/'+m;if(!k||e.d2k!==k){e.d2k=k;if(c.width!=56){c.width=56;c.height=80}const x=c.getContext('2d'),f=clamp(v/m,0,1),y=Math.round(20+(1-f)*56+(on?Math.sin(T*14)*2:0));x.clearRect(0,0,56,80);x.drawImage(D2.f[0],0,0);if(f>0){x.save();x.beginPath();x.rect(0,y,56,80-y);x.clip();x.drawImage(D2.f[i=='p1'?1:2],0,0);x.restore()}}
   setT(i+'n',Math.floor(v+.001));e.classList.toggle('off',v<1);e.classList.toggle('on',!!on)}}}
-/* --- вміння й доля: знак вирізьблено з каменю чи металу, світло те саме, що в речей ---
-   Форму дає GL (ті самі капсули), тож нове вміння одразу матиме такий вигляд. */
-function d2Glyph(gl,c,n,rd){const o=cnr(n,n),x=o.getContext('2d'),im=new ImageData(n,n),d=im.data,k=48/n,C_=GL[gl](c).map(a=>[...a.slice(0,6),hx(a[6]),a[7]||0,a[8]?1:0]),H=new Float32Array(n*n).fill(-1),K=[],tint=hx(c),N=n*n;
- for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=(i+.5)*k,Y=48-(j+.5)*k,p=j*n+i;let h=-1,w=null;for(const a of C_){const ex=a[2]-a[0],ey=a[3]-a[1],t=clamp(((X-a[0])*ex+(Y-a[1])*ey)/(ex*ex+ey*ey+1e-6),0,1),r=(a[4]+(a[5]-a[4])*t)*1.06+.5,q=Math.hypot(X-a[0]-ex*t,Y-a[1]-ey*t);if(q<r){const z=Math.sqrt(r*r-q*q)*.86;if(z>h){h=z;w=a}}}H[p]=h;K[p]=w}
- const B=(i,j)=>{const u=hash(i*3+gl.length,j)*.5+vn(i*.16,j*.16,99,5)*1.6+vn(i*.42,j*.42,99,8)*.9;return u*.55},Z=(i,j)=>{i=clamp(i,0,n-1);j=clamp(j,0,n-1);const h=H[j*n+i];return h<0?B(i,j)*.5-1.2:h+B(i,j)*.42};
- for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=j*n+i,q=p*4,rx=(i+.5)/n*2-1,ry=(j+.5)/n*2-1,R=Math.hypot(rx,ry);if(rd&&R>1)continue;const w=K[p],gx=(Z(i+1,j)-Z(i-1,j))/(2*k),gy=(Z(i,j+1)-Z(i,j-1))/(2*k),L=1/Math.hypot(gx,gy,1),nx=-gx*L,ny=-gy*L,nz=L;let l=Math.max(0,-.52*nx-.62*ny+.58*nz),s=1;const h0=Z(i,j);for(let t=1;t<7;t++)if(Z(Math.round(i-t*.84),j-t)-h0-t*.9*k>0){s=.45;break}
-  let c3,v;if(w){const M_=w[7],e=w[8],g=w[6],m=LUM(...g)*255;c3=g.map(z=>e?z*.92:(m+(z-m)*.62)*.8);const sp=Math.pow(Math.max(0,-.30*nx-.36*ny+.88*nz),M_?22:12);v=e?.72+l*.55:.16+l*1.12*s;const y=sp*(M_?150:58)*s;for(let z=0;z<3;z++)d[q+z]=c3[z]*v+y*(.6+.4*c3[z]/255)}
-  else{v=(.20+l*.75*s)*(1.12-.55*R);for(let z=0;z<3;z++)d[q+z]=([66,60,56][z]*.86+tint[z]*.14)*v;let g=0;for(const a of C_)if(a[8])g+=Math.max(0,1-Math.hypot((i+.5)*k-(a[0]+a[2])/2,48-(j+.5)*k-(a[1]+a[3])/2)/15);if(g)for(let z=0;z<3;z++)d[q+z]+=tint[z]*Math.min(.30,g*.14)}
-  // край плитки: тонка фаска
-  if(!rd){const e=Math.min(i,j,n-1-i,n-1-j),a=(i<j)==(i<n-j)?i:0;if(e<1)for(let z=0;z<3;z++)d[q+z]=8;else if(e<3){const t=(i<3||j<3)&&i<n-3&&j<n-3?[150,140,122]:[58,52,46];for(let z=0;z<3;z++)d[q+z]=t[z]*(.8+hash(i,j)*.3)*(e<2?1:.62)}}
-  d[q+3]=rd?255*clamp((1-R)*n/2,0,1):255}
- x.putImageData(im,0,0);return o}
-{const S_={};sIcon=function(gl,c){const k=gl+c;return S_[k]||(S_[k]=d2Glyph(gl,c,56).toDataURL())}}
-fIcon=function(id,sz){const N_=fTree(fcl())[id],k='d'+N_.c+id+'_'+sz;if(fImg[k])return fImg[k];const s=Object.keys(N_.s)[0],[gl,c]=N_.k==3?CEM[N_.c]:[FG_[s]||'fist',FCL[s]||'#c9a856'];return fImg[k]=d2Glyph(gl,c,sz,1)};
 /* --- декорації, земля й стіни --- 
    D2O: малюнки замість OBJ; D2F: плитки землі за номером місцевості (g1 стежка); D2W: стіни. Головне меню малюється старими (d2M), його вигляд не чіпати. */
 const D2O={},D2Ac=[],D2F={},D2T={},D2W={},D2S={};let d2M=0;/* D2Ac: декорації актів II-V, у кожного акту свої, бо імена повторюються */

@@ -23,7 +23,7 @@
 .d2 #base{background-color:#34312d;box-shadow:inset 0 1px #000,inset 0 3px #a49e92,inset 0 4px #4a463f,inset 0 7px #100f0e,0 -3px 12px #000}
 .d2 .tc[data-p=" inv"] #inv #doll,.tc.d2[data-p=" inv"] #inv #doll,.d2 .tc #doll{grid-template-rows:84px 80px 58px 46px!important}
 .d2{--dim:#b3a789}
-.d2 #base .pot canvas,.d2 .orb canvas,.d2 .sk img,.d2 #bfs img,.d2 .nd img,.d2 .tip img{image-rendering:auto!important}
+.d2 #base .pot canvas,.d2 .orb canvas{image-rendering:auto!important}
 .d2 #stashp .grid{margin-top:10px}
 /* головне меню має власний вигляд, його Даня міняти не просив */
 #menu,#bL,#lgb{--stone:var(--stone0)}

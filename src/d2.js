@@ -4,7 +4,7 @@ root.style.setProperty('--stone0',root.style.getPropertyValue('--stone'));
 const D2={i:null,u:null},D2C={};
 const d2Img=s=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=s});
 async function d2Load(k,o){try{
- if(k=='u'){for(const n of['stone','frame','boss'])root.style.setProperty('--d2-'+n,`url(${o[n]})`);root.style.setProperty('--stone','var(--d2-stone)');root.classList.add('d2');if(TCH)for(const[a,b]of[['--tcr','btn'],['--tcs','stick'],['--tck','knob']])root.style.setProperty(a,`url(${o[b]})`);
+ if(k=='u'){for(const n of['stone','frame','boss'])root.style.setProperty('--d2-'+n,`url(${o[n]})`);root.style.setProperty('--stone','var(--d2-stone)');root.classList.add('d2');
   const[r,g,l]=await Promise.all(['orb','glass','liq'].map(n=>d2Img(o[n])));d2Orbs(r,g,l);D2.u=1;return}
  const a=await d2Img(o.s);
  if(k=='i'){const m=await d2Img(o.m);D2.i={a,m,r:o.r};D2.f=[0,1,2].map(n=>{const[x,y,w,h]=o.r['flask'+n],c=cnv(w,h);c.getContext('2d').drawImage(a,x,y,w,h,0,0,w,h);return c});for(const q in ICG)delete ICG[q];if(S&&P&&(PL||PR))redraw()}
@@ -35,20 +35,6 @@ function d2Orbs(ring,glass,liq){const n=132,Li=cnr(n,n*2),lx=Li.getContext('2d')
 /* --- фляги: повна видна знизу до рівня, над нею порожнє скло --- */
 {const a=pots;pots=function(p){if(!D2.f)return a(p);for(const[i,v,m,on]of[['p1',p.fl,p.flm,P.heal>0],['p2',p.ml,p.mlm,P.hm>0]]){const e=$(i),c=e.firstChild,k=on?0:v+'/'+m;if(!k||e.d2k!==k){e.d2k=k;if(c.width!=56){c.width=56;c.height=80}const x=c.getContext('2d'),f=clamp(v/m,0,1),y=Math.round(20+(1-f)*56+(on?Math.sin(T*14)*2:0));x.clearRect(0,0,56,80);x.drawImage(D2.f[0],0,0);if(f>0){x.save();x.beginPath();x.rect(0,y,56,80-y);x.clip();x.drawImage(D2.f[i=='p1'?1:2],0,0);x.restore()}}
   setT(i+'n',Math.floor(v+.001));e.classList.toggle('off',v<1);e.classList.toggle('on',!!on)}}}
-/* --- вміння й доля: знак вирізьблено з каменю чи металу, світло те саме, що в речей ---
-   Форму дає GL (ті самі капсули), тож нове вміння одразу матиме такий вигляд. */
-function d2Glyph(gl,c,n,rd){const o=cnr(n,n),x=o.getContext('2d'),im=new ImageData(n,n),d=im.data,k=48/n,C_=GL[gl](c).map(a=>[...a.slice(0,6),hx(a[6]),a[7]||0,a[8]?1:0]),H=new Float32Array(n*n).fill(-1),K=[],tint=hx(c),N=n*n;
- for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=(i+.5)*k,Y=48-(j+.5)*k,p=j*n+i;let h=-1,w=null;for(const a of C_){const ex=a[2]-a[0],ey=a[3]-a[1],t=clamp(((X-a[0])*ex+(Y-a[1])*ey)/(ex*ex+ey*ey+1e-6),0,1),r=(a[4]+(a[5]-a[4])*t)*1.06+.5,q=Math.hypot(X-a[0]-ex*t,Y-a[1]-ey*t);if(q<r){const z=Math.sqrt(r*r-q*q)*.86;if(z>h){h=z;w=a}}}H[p]=h;K[p]=w}
- const B=(i,j)=>{const u=hash(i*3+gl.length,j)*.5+vn(i*.16,j*.16,99,5)*1.6+vn(i*.42,j*.42,99,8)*.9;return u*.55},Z=(i,j)=>{i=clamp(i,0,n-1);j=clamp(j,0,n-1);const h=H[j*n+i];return h<0?B(i,j)*.5-1.2:h+B(i,j)*.42};
- for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=j*n+i,q=p*4,rx=(i+.5)/n*2-1,ry=(j+.5)/n*2-1,R=Math.hypot(rx,ry);if(rd&&R>1)continue;const w=K[p],gx=(Z(i+1,j)-Z(i-1,j))/(2*k),gy=(Z(i,j+1)-Z(i,j-1))/(2*k),L=1/Math.hypot(gx,gy,1),nx=-gx*L,ny=-gy*L,nz=L;let l=Math.max(0,-.52*nx-.62*ny+.58*nz),s=1;const h0=Z(i,j);for(let t=1;t<7;t++)if(Z(Math.round(i-t*.84),j-t)-h0-t*.9*k>0){s=.45;break}
-  let c3,v;if(w){const M_=w[7],e=w[8],g=w[6],m=LUM(...g)*255;c3=g.map(z=>e?z*.92:(m+(z-m)*.62)*.8);const sp=Math.pow(Math.max(0,-.30*nx-.36*ny+.88*nz),M_?22:12);v=e?.72+l*.55:.16+l*1.12*s;const y=sp*(M_?150:58)*s;for(let z=0;z<3;z++)d[q+z]=c3[z]*v+y*(.6+.4*c3[z]/255)}
-  else{v=(.20+l*.75*s)*(1.12-.55*R);for(let z=0;z<3;z++)d[q+z]=([66,60,56][z]*.86+tint[z]*.14)*v;let g=0;for(const a of C_)if(a[8])g+=Math.max(0,1-Math.hypot((i+.5)*k-(a[0]+a[2])/2,48-(j+.5)*k-(a[1]+a[3])/2)/15);if(g)for(let z=0;z<3;z++)d[q+z]+=tint[z]*Math.min(.30,g*.14)}
-  // край плитки: тонка фаска
-  if(!rd){const e=Math.min(i,j,n-1-i,n-1-j),a=(i<j)==(i<n-j)?i:0;if(e<1)for(let z=0;z<3;z++)d[q+z]=8;else if(e<3){const t=(i<3||j<3)&&i<n-3&&j<n-3?[150,140,122]:[58,52,46];for(let z=0;z<3;z++)d[q+z]=t[z]*(.8+hash(i,j)*.3)*(e<2?1:.62)}}
-  d[q+3]=rd?255*clamp((1-R)*n/2,0,1):255}
- x.putImageData(im,0,0);return o}
-{const S_={};sIcon=function(gl,c){const k=gl+c;return S_[k]||(S_[k]=d2Glyph(gl,c,56).toDataURL())}}
-fIcon=function(id,sz){const N_=fTree(fcl())[id],k='d'+N_.c+id+'_'+sz;if(fImg[k])return fImg[k];const s=Object.keys(N_.s)[0],[gl,c]=N_.k==3?CEM[N_.c]:[FG_[s]||'fist',FCL[s]||'#c9a856'];return fImg[k]=d2Glyph(gl,c,sz,1)};
 /* --- декорації, земля й стіни --- 
    D2O: малюнки замість OBJ; D2F: плитки землі за номером місцевості (g1 стежка); D2W: стіни. Головне меню малюється старими (d2M), його вигляд не чіпати. */
 const D2O={},D2Ac=[],D2F={},D2T={},D2W={},D2S={};let d2M=0;/* D2Ac: декорації актів II-V, у кожного акту свої, бо імена повторюються */

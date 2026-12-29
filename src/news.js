@@ -3,6 +3,10 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":148,"t":"2026-12-29T20:09:27Z","l":[
+ ["У древа долі знову космос позаду: зорі, туманності й сяйво, як було спочатку", "The fate tree has space behind it again: stars, nebulae and glow, as it was at first"],
+ ["Іконки й кнопки вмінь знову такі, як були раніше", "Ability icons and buttons look the way they used to again"],
+ ["Виправлено: особливі вузли долі мали однакові картинки, тепер кожен має свою", "Fixed: special fate nodes shared one picture, now each has its own"]]},
 {"n":147,"t":"2026-12-29T19:59:01Z","l":[
  ["Одна зі сцен гри стала виразнішою", "One of the scenes in the game is more vivid now"]]},
 {"n":146,"t":"2026-12-29T19:57:24Z","l":[
