@@ -15,6 +15,8 @@
 .d2 .s-am,.d2 .s-r1,.d2 .s-r2,.d2 .s-be{align-self:stretch;height:auto}.d2 .s-am{align-self:center;height:42px}.d2 .s-r1,.d2 .s-r2{height:42px}
 .d2 .s-ds{background:radial-gradient(#121115,#040404)!important;box-shadow:inset 0 0 0 1px #000,inset 3px 4px 8px #000,0 0 0 1px #100f0e,-1px -1px 0 2px #4a3a1c,1px 1px 0 2px #b8965a,0 0 0 4px #000000b0!important}.d2 .s-ds>img{filter:grayscale(.6) brightness(.8)!important;opacity:.4}
 .d2 .it u s,.d2 .slot u s,.d2 .ware u s,.d2 #ghost u s{background:radial-gradient(circle at 60% 65%,#26262a,#000 70%);box-shadow:0 0 0 1px #000,inset 0 0 0 2px #8f8b82,inset 2px 2px 2px 1px #000}
+/* гнізда скраю знизу, щоб не затуляли саму річ */
+.d2 .it u,.d2 .slot u,.d2 .ware u,.d2 #ghost u{align-items:flex-start;justify-content:flex-end;gap:2px;padding:0 0 3px 3px}.d2 .it u s,.d2 .slot u s,.d2 .ware u s,.d2 #ghost u s{width:9px;height:9px}.d2 .it u img,.d2 .slot u img,.d2 .ware u img,.d2 #ghost u img{width:14px;height:14px}
 .d2 #gl{background:#050505;box-shadow:inset 2px 2px 4px #000,0 0 0 1px #000,-1px -1px 0 2px #3a3733,1px 1px 0 2px #a49e92;margin:10px 3px 0!important}
 .d2 button:where(:not(#menu *,#bL,#lgb)){background-color:#34312d;box-shadow:inset 1px 1px #a49e92,inset 2px 2px #6c675e,inset -2px -2px #161412,0 0 0 1px #000}
 .d2 .pan .act button{text-shadow:0 1px #000,0 0 3px #000}

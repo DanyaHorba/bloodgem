@@ -157,4 +157,4 @@ function crush(){if(GX){const h=GF.l>0;if(GX.c.hidden!=h)GX.c.hidden=h}if(GF.l)r
 gpInit();
 
 const FNT='"Gemcrown Pixel",monospace',OPT={num:false};
-const ITI=i=>{const im=new Image();im.w=i.w*9;im.h=i.h*9;im.src=icon(i);i.im=im;Object.defineProperty(i,'im',{value:im,enumerable:false,configurable:true});return im};
+let ITI=i=>{const im=new Image();im.w=i.w*9;im.h=i.h*9;im.src=icon(i);i.im=im;Object.defineProperty(i,'im',{value:im,enumerable:false,configurable:true});return im};

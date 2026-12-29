@@ -600,6 +600,8 @@ body.vlk #tcw,body.vlk #tcf,body.vcn #tcw,body.vcn #tcf{opacity:0;pointer-events
 .d2 .s-am,.d2 .s-r1,.d2 .s-r2,.d2 .s-be{align-self:stretch;height:auto}.d2 .s-am{align-self:center;height:42px}.d2 .s-r1,.d2 .s-r2{height:42px}
 .d2 .s-ds{background:radial-gradient(#121115,#040404)!important;box-shadow:inset 0 0 0 1px #000,inset 3px 4px 8px #000,0 0 0 1px #100f0e,-1px -1px 0 2px #4a3a1c,1px 1px 0 2px #b8965a,0 0 0 4px #000000b0!important}.d2 .s-ds>img{filter:grayscale(.6) brightness(.8)!important;opacity:.4}
 .d2 .it u s,.d2 .slot u s,.d2 .ware u s,.d2 #ghost u s{background:radial-gradient(circle at 60% 65%,#26262a,#000 70%);box-shadow:0 0 0 1px #000,inset 0 0 0 2px #8f8b82,inset 2px 2px 2px 1px #000}
+/* гнізда скраю знизу, щоб не затуляли саму річ */
+.d2 .it u,.d2 .slot u,.d2 .ware u,.d2 #ghost u{align-items:flex-start;justify-content:flex-end;gap:2px;padding:0 0 3px 3px}.d2 .it u s,.d2 .slot u s,.d2 .ware u s,.d2 #ghost u s{width:9px;height:9px}.d2 .it u img,.d2 .slot u img,.d2 .ware u img,.d2 #ghost u img{width:14px;height:14px}
 .d2 #gl{background:#050505;box-shadow:inset 2px 2px 4px #000,0 0 0 1px #000,-1px -1px 0 2px #3a3733,1px 1px 0 2px #a49e92;margin:10px 3px 0!important}
 .d2 button:where(:not(#menu *,#bL,#lgb)){background-color:#34312d;box-shadow:inset 1px 1px #a49e92,inset 2px 2px #6c675e,inset -2px -2px #161412,0 0 0 1px #000}
 .d2 .pan .act button{text-shadow:0 1px #000,0 0 3px #000}
@@ -5866,7 +5868,7 @@ function crush(){if(GX){const h=GF.l>0;if(GX.c.hidden!=h)GX.c.hidden=h}if(GF.l)r
 gpInit();
 
 const FNT='"Gemcrown Pixel",monospace',OPT={num:false};
-const ITI=i=>{const im=new Image();im.w=i.w*9;im.h=i.h*9;im.src=icon(i);i.im=im;Object.defineProperty(i,'im',{value:im,enumerable:false,configurable:true});return im};
+let ITI=i=>{const im=new Image();im.w=i.w*9;im.h=i.h*9;im.src=icon(i);i.im=im;Object.defineProperty(i,'im',{value:im,enumerable:false,configurable:true});return im};
 </script><script>// полегшення кадру: картинка та сама, а малюється менше.
 // 1) стіни й дерева, які повністю чи частково закриті ближчими стінами, малюються лише видимим шматком
 const TRM=new WeakMap(),TRI=new WeakMap();let trN=0,trT=0;
@@ -7130,7 +7132,7 @@ function dropDraw(e,lit){const u=clamp(e.t/FLT,0,1),x=mix(e.x0==null?e.x:e.x0,e.
  if(e.k=='gem'){const c=GEM[e.g.k].c;put(gCan(e.g.k),12,12,13);lit(a,b-6-h,dn?26:44,c);if(dn){glint(a,b-9,e,'#fff');labels.push({x:a,y:b-16,s:GEM[e.g.k].n,c,d:e})}return}
  if(e.k=='dsg'){gemBig(e,a,b,h,lit);return}
  if(e.k=='item'){const im=e.i.im||(e.i.im=null,ITI(e.i)),c=RAR[e.i.r]&&RAR[e.i.r][1];if(e.i.r>1){if(fl)for(let i=0;i<3&&!calm;i++){g.fillStyle=c;g.globalAlpha=.6-i*.18;g.fillRect(a+rnd(-7,7)|0,b-h-8+rnd(-7,7)|0,3,3)}else{const G=Math.min(1,(e.t-FLT)*2.4),H=(e.i.r>2?120:74)*G;for(let z=0;z<H;z+=3){g.globalAlpha=(1-z/H)*(.34+Math.sin(T*4+z*.1)*.07);g.fillStyle=c;g.fillRect(a-3|0,b-z|0,6,3);g.fillStyle='#fff';g.fillRect(a-1|0,b-z|0,2,3)}lit(a,b-20,70*G,c);for(let i=0;i<4;i++){const p=(T*.6+i/4)%1;g.globalAlpha=1-p;g.fillStyle=c;g.fillRect(a+Math.sin(i*2.6+T*2)*9|0,b-p*46|0,2,2)}}g.globalAlpha=1}
-  if(im)put(im,im.w,im.h,im.h*.75);if(e.i.r>1)lit(a,b-6-h,34,c);if(dn){if(e.i.r>0)glint(a,b-im.h*.4,e,'#fff');labels.push({x:a,y:b-18,s:nm(e.i),c:rcl(e.i),d:e})}return}
+  if(im)put(im,im.w,im.h,im.h*.75);if(e.i.r>1)lit(a,b-6-h,34,c);if(dn){if(e.i.r>0)glint(a,b-im.h*.4,e,'#fff');labels.push({x:a,y:b-Math.max(18,im.h*.75+5),s:nm(e.i),c:rcl(e.i),d:e})}return}
  if(e.k=='gold'&&e.t<.75){for(let i=0;i<6;i++){const w=i*TAU/6+(e.r0||1),z=clamp(e.t/(.42+i*.05),0,1),q=clamp((e.t-(.42+i*.05))/.14,0,1),X=mix(iso(e.x0,e.y0)[0],a,z)+Math.cos(w)*9*z,Y=mix(iso(e.x0,e.y0)[1],b,z)+Math.sin(w)*4*z-Math.sin(z*PI)*(26+i*4)-(q<1?Math.sin(q*PI)*4:0),s=Math.abs(Math.sin(e.t*16+i));g.fillStyle='#4a3208';g.fillRect(X-2|0,Y-2|0,5,4);g.fillStyle=s>.5?'#ffe680':'#c89020';g.fillRect(X-s*2|0,Y-2|0,1+s*3|0,3)}lit(a,b-10,34,'#ffd060');return}
  const im=ob(e.k);g.drawImage(im,a-im.width/2|0,b-im.oy-h|0);if(e.k=='gold')glint(a,b-5,e,'#fff8d0')}
 // блимання на речі, раз на кілька секунд у кожної свій час
@@ -13132,6 +13134,9 @@ const toRq=tossOut;tossOut=function(o){if(o.i&&!o.i.tk_)Object.defineProperty(o.
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":144,"t":"2026-12-29T19:30:09Z","l":[
+ ["Близько 40 речей намальовано заново, щоб кожна картинка збігалася з назвою: плащі, шкірянки, мантії, рукавиці, чоботи, пояси, щити", "About 40 items are redrawn so that every picture matches its name: cloaks, jerkins, robes, gloves, boots, belts, shields"],
+ ["Речі на землі видно чіткіше, а гнізда в сумці більше не затуляють саму річ", "Items on the ground are clearer, and sockets in the bag no longer cover the item"]]},
 {"n":143,"t":"2026-12-29T19:23:58Z","g":[["Акти з другого по п'ятий намальовано заново в дусі Diablo 2", "Acts two to five are redrawn in the spirit of Diablo 2"]],"l":[
  ["Крига, болото, пустеля й багряний замок мають нову землю, стіни, дерева й дрібниці: темніші, спокійніші, з камінням і травою, що схожі на справжні", "The ice, the swamp, the desert and the crimson castle have new ground, walls, trees and details: darker and calmer, with stone and grass that look real"],
  ["На аренах босів земля більше не рябить, тож удари й ворогів видно краще", "The ground of the boss arenas is no longer noisy, so blows and enemies are easier to see"]]},
@@ -14210,18 +14215,24 @@ async function d2Load(k,o){try{
  const a=await d2Img(o.s);
  if(k=='i'){const m=await d2Img(o.m);D2.i={a,m,r:o.r};D2.f=[0,1,2].map(n=>{const[x,y,w,h]=o.r['flask'+n],c=cnv(w,h);c.getContext('2d').drawImage(a,x,y,w,h,0,0,w,h);return c});for(const q in ICG)delete ICG[q];if(S&&P&&(PL||PR))redraw()}
  if(k=='w'){const F=await Promise.all(Object.keys(o.f).map(async n=>[n=='g0'?0:n,await d2Img(o.f[n])]));for(const n in o.w)D2W[n]=await d2Img(o.w[n]);d2Prop(a,o.r);for(const[n,m]of F)d2Gr(n,m)}if(k=='c')d2Prop(a,o.r);if(k[0]=='a'){const F=await Promise.all(Object.keys(o.f).map(async n=>[n,await d2Img(o.f[n])]));for(const n in o.w||{})D2W[n]=await d2Img(o.w[n]);d2Act(k[1]-1,a,o.q);for(const[n,m]of F)d2Gr(n,m)}if(k=='w'||k[0]=='a'){if(S&&S.a&&M)d2Way(M);d2New()}}catch(e){console.warn('d2',k,e&&e.message)}}
-for(const f of['u','i','w','c']){const s=document.createElement('script');s.src='boss/d2'+f+'.js?r='+(f=='u'||f=='i'?1:2);document.head.append(s)}
+for(const f of['u','i','w','c']){const s=document.createElement('script');s.src='boss/d2'+f+'.js?r='+(f=='u'?1:2);document.head.append(s)}
 /* --- речі --- */
 const D2G={ruby:0,saph:1,emer:2,topa:3,amet:4,diam:5},D2A=[['#1c1510','#6a5640','#c8b490'],['#0c1440','#3a62c8','#c8dcff'],['#3a2606','#c89a28','#fff0b0'],['#2c0504','#b0281c','#ffb8a0'],['#062008','#2f9040','#c0f8c0']];
-// яка комірка аркуша відповідає речі
-const d2Key=i=>i.qr?'rew'+RWK.indexOf(i.qr):i.st&&i.sl=='ch'?'cre'+(i.st-1):i.w4?'w4'+CK.indexOf(i.c||S.p.cls):i.gem?GEM[i.k].ru!=null?'rune'+GEM[i.k].ru:i.k in D2G?'gem'+D2G[i.k]+(clamp(i.t||1,1,5)-1):null:i.sl=='ch'?'charm'+(i.h-1):i.sl=='ds'?null:(i.sl=='wp'||i.sl=='of'?KIT[i.c]&&KIT[i.c][i.sl]:i.sl)+(i.b||0);
+// камінь у звичайній зброї й прикрасі: димчастий кришталь, а не бурштин
+const D2N=['#12181c','#4e6672','#ccdce2'];
+// яка комірка аркуша відповідає речі: одяг має свою форму для кожного роду (f: 0 броня, 1 ухилення, 2 щит), щоб картинка збігалась із назвою
+const d2B=i=>{const b=i.b||0;return!['ar','gl','bo','be'].includes(i.sl)?b:i.f?i.sl=='ar'&&i.f==1&&b==1?0:i.f*3+b:i.sl=='ar'&&i.f===0&&!b?9:b};
+const d2Key=i=>i.qr?'rew'+RWK.indexOf(i.qr):i.st&&i.sl=='ch'?'cre'+(i.st-1):i.w4?'w4'+CK.indexOf(i.c||S.p.cls):i.gem?GEM[i.k].ru!=null?'rune'+GEM[i.k].ru:i.k in D2G?'gem'+D2G[i.k]+(clamp(i.t||1,1,5)-1):null:i.sl=='ch'?'charm'+(i.h-1):i.sl=='ds'?null:(i.sl=='wp'||i.sl=='of'?KIT[i.c]&&KIT[i.c][i.sl]:i.sl)+d2B(i);
 // метал, позолота й камінь лежать у масці окремо: чарівна річ міняє відтінок металу, а не світиться
 function d2Icon(i){if(!D2.i||!i)return null;const k=d2Key(i),R=k&&D2.i.r[k];if(!R)return null;const id=k+(i.gem||i.w4?'':(i.th||'')+(i.f||'')+(i.r||0));if(D2C[id])return D2C[id];
- const[x,y,w,h]=R,c=cnr(w,h),g_=c.getContext('2d');g_.drawImage(D2.i.a,x,y,w,h,0,0,w,h);if(!i.gem&&i.sl!='ch'&&!i.w4){const o=cnr(w,h),q=o.getContext('2d');q.drawImage(D2.i.m,x,y,w,h,0,0,w,h);const M_=q.getImageData(0,0,w,h).data,I=g_.getImageData(0,0,w,h),d=I.data,Z=i.th&&THM[i.th]?THM[i.th].c:null,F_=i.f?FAM[i.f].c:null,A=Z||D2A[i.r||0];
+ const[x,y,w,h]=R,c=cnr(w,h),g_=c.getContext('2d');g_.drawImage(D2.i.a,x,y,w,h,0,0,w,h);if(!i.gem&&i.sl!='ch'&&!i.w4){const o=cnr(w,h),q=o.getContext('2d');q.drawImage(D2.i.m,x,y,w,h,0,0,w,h);const M_=q.getImageData(0,0,w,h).data,I=g_.getImageData(0,0,w,h),d=I.data,Z=i.th&&THM[i.th]?THM[i.th].c:null,A=Z||(i.r||!['wp','of','ri','am'].includes(i.sl)?D2A[i.r||0]:D2N);
   for(let p=0;p<d.length;p+=4){if(!d[p+3])continue;const l=LUM(d[p],d[p+1],d[p+2]),m=M_[p]/224,au=M_[p+1]/224,ac=Math.min(1,M_[p+2]/224),mixTo=(C,L,k)=>{const t=RAMP(C,Math.min(1,L));for(let z=0;z<3;z++)d[p+z]+=(t[z]-d[p+z])*k};
-   if(F_&&ac<.5)mixTo(F_,l*1.1,.34*(1-m*.3));if(Z){if(m>.1)mixTo(Z,l*1.05,.34*m);if(au>.1)mixTo(Z,l*1.1,.12*au);}if(ac>.1){const L=l*(Z?1.55:1.7);mixTo(A,L,.92*ac)}}g_.putImageData(I,0,0)}
+   if(Z){if(m>.1)mixTo(Z,l*1.05,.34*m);if(au>.1)mixTo(Z,l*1.1,.12*au);}if(ac>.1){const L=l*(Z?1.55:1.7);mixTo(A,L,.92*ac)}}g_.putImageData(I,0,0)}
  return D2C[id]=c.toDataURL()}
 {const a=icon,b=bigIc;icon=function(i){return d2Icon(i)||a.apply(this,arguments)};bigIc=function(i){return d2Icon(i)||b.apply(this,arguments)}}
+// річ на землі: зменшена з усереднення, з темним обрисом, щоб її форму було видно й у траві
+{const a=ITI;ITI=function(i){if(!D2.i||!d2Key(i))return a(i);const w=i.w*10+2,h=i.h*10+2,c=cnr(w,h),m=new Image();c.w=w;c.h=h;m.onload=()=>{const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';const b=cnr(w*2,h*2),y=b.getContext('2d');y.imageSmoothingEnabled=true;y.imageSmoothingQuality='high';y.drawImage(m,2,2,w*2-4,h*2-4);x.drawImage(b,0,0,w,h);const I=x.getImageData(0,0,w,h),d=I.data,A=new Uint8Array(w*h);for(let p=0;p<w*h;p++)A[p]=d[p*4+3]>96;
+  for(let p=0;p<w*h;p++){const q=p*4,X=p%w;if(A[p]){for(let z=0;z<3;z++)d[q+z]=Math.min(255,d[q+z]*1.22+6);d[q+3]=255}else if(X&&A[p-1]||X<w-1&&A[p+1]||p>=w&&A[p-w]||p<w*h-w&&A[p+w]){d[q]=8;d[q+1]=6;d[q+2]=6;d[q+3]=235}else d[q+3]=0}x.putImageData(I,0,0)};m.src=icon(i);Object.defineProperty(i,'im',{value:c,enumerable:false,configurable:true});return c}}
 /* --- кулі здоров'я й мани: оправа, важка рідина, скло --- */
 function d2Orbs(ring,glass,liq){const n=132,Li=cnr(n,n*2),lx=Li.getContext('2d');lx.drawImage(liq,0,0);const L=lx.getImageData(0,0,n,n*2).data,Q_={},mk=c=>{const o=cnv(n,n*2),im=new ImageData(n,n*2),q=hx(c);for(let i=0;i<L.length;i+=4){const l=L[i]/255,h=Math.max(0,l-.7)*200;for(let z=0;z<3;z++)im.data[i+z]=q[z]*(.22+l*1.25)+h;im.data[i+3]=255}o.getContext('2d').putImageData(im,0,0);return o},t=cnv(n,n),l=t.getContext('2d'),m=cnv(n,n),u=m.getContext('2d');u.arc(66,66,54,0,TAU);u.fill();
  globe=function(el,f,c,tm){if(el.width!=n)el.width=el.height=n;const x=el.getContext('2d'),G=Q_[c]||(Q_[c]=mk(c)),top=Math.round(12+(1-clamp(f,0,1))*108),s=tm*9%n|0;x.clearRect(0,0,n,n);x.fillStyle='#070505';x.beginPath();x.arc(66,66,55,0,TAU);x.fill();

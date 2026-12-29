@@ -16,6 +16,8 @@ def run(ex,a):return rd(subprocess.run(['/tmp/'+ex,*a],capture_output=True,check
 def items():
     cc('items');N=['ar','shield','gl','bo','be','ri','am','axe','mace','bow','staff','wand','sickle','spear','dagger','star','totem','quiver','orb','skull']
     A=[(f'{n}{b}',f'{n}:{b}:2:0') for n in N for b in range(3)]
+    # одяг за родом: 3-5 ухилення, 6-8 щит, ar9 кіраса; шкірянка береться зі шкіряної куртки
+    A+=[(f'{n}{b}',f'{n}:{b}:2:0') for n in('ar','gl','bo','be') for b in range(3,9) if (n,b)!=('ar',4)]+[('ar9','ar:9:2:0')]
     A+=[(f'charm{b}',f'charm:{b}:0') for b in range(3)]+[(f'rune{t}',f'rune:0:{t}') for t in range(12)]+[(f'gem{g}{b}',f'gem:{b}:0:{g}') for g in range(7) for b in range(5)]
     A+=[(f'rew{b}',f'rew:{b}:0:{g}') for b,g in enumerate([11,10,0,9,12])]+[(f'cre{b}',f'cre:{b}:0:{8+b}') for b in range(3)]+[(f'w4{b}',f'w4:{b}:0:10') for b in range(8)]+[('flask0','flask:0:0:13'),('flask1','flask:1:0:11'),('flask2','flask:1:0:8')]
     T=dict(zip([a for a,_ in A],run('items',['56',*[a for _,a in A]])));R,H=shelf({k:(t.shape[1],t.shape[0]) for k,t in T.items()},900)
