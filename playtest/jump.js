@@ -2,8 +2,8 @@
 (()=>{
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 let cls='bar',cur=load('jcur')??-1,busy=0;
-const fresh=(n,o)=>{const p=newHero(cls),old=S&&S.p&&S.p.vl;Object.assign(p,{pr:1,kd:1,rg:1,rn:3,wk:1,chr:1,eh:1,lv:48,acts:4,frn:1,wd:1,qr:Object.fromEntries(RWK.map(k=>[k,2])),gold:500,at:[40,30,60,30],fl:9,flm:9,ml:9,mlm:9,fr:{q:4,b:[1,1,1],ch:[0,1],on:1}},o||{});const i=mkItem(40,3,'wp',cls);if(i){i.so=i.so||[];p.eq.wp=i}S={v:2,p,a:null};newArea(n);Object.assign(S.a,{q:3,qx:1,sqd:1,sg:1,sh:[1,1,1],bd:0,pu:0,hi:1,tk:1,st:0,inn:1,kn:1});if(!p.vl)p.vl={k:[0,0,0]};return p};
-const V=(k,o)=>({vl:{k:[...k],...o}}),K0=[0,0,0],K3=[1,1,1];
+const fresh=(n,o)=>{const p=newHero(cls),old=S&&S.p&&S.p.vl;Object.assign(p,{pr:1,kd:1,rg:1,rn:3,wk:1,chr:1,eh:1,lv:48,acts:4,frn:1,wd:1,qr:Object.fromEntries(RWK.map(k=>[k,2])),gold:500,at:[40,30,60,30],fl:9,flm:9,ml:9,mlm:9,fr:{q:4,b:[1,1,1],ch:[0,1],on:1}},o||{});const i=mkItem(40,3,'wp',cls);if(i){i.so=i.so||[];p.eq.wp=i}S={v:2,p,a:null};newArea(n);Object.assign(S.a,{q:3,qx:1,sqd:1,sg:1,sh:[1,1,1],bd:0,pu:0,hi:1,tk:1,st:0,inn:1,kn:1});if(!p.vl)p.vl={k:[0,0,0],bk:1};return p};
+const V=(k,o)=>({vl:{k:[...k],bk:1,...o}}),K0=[0,0,0],K3=[1,1,1];
 const at=(x,y,dx,dy)=>{P.x=x;P.y=y;P.dir=dirOf(dx||-1,dy||0);P.inv=3;flT=0;gfk=-1};
 const near_=(o,r=1.7)=>{for(const q of[r,r+.8,r+1.6])for(let i=0;i<16;i++){const a=PI/2+(i%2?-1:1)*(i+1>>1)*TAU/16,x=o.x+Math.cos(a)*q,y=o.y+Math.sin(a)*q;if([-1,0,1].every(v=>[-1,0,1].every(u=>!sol(x+u*.4,y+v*.4))))return at(x,y,o.x-x,o.y-y)}at(o.x,o.y+r,0,-1)};
 const obj=f=>M.obj.find(f),abyss=(n,p)=>{fresh(n,p);S.tw=3;if(n>2)S.a.abr=[0,0,0];enter()},frc=(p,f)=>{fresh(0,p);S.tw=1;enter();dzGoCamp(0);if(f)f()};
@@ -11,9 +11,9 @@ const camp_=(n,p,f)=>{fresh(n,p);S.tw=0;enter();const c=[M.cx+.5,M.cy+2.4];if(!s
 const LD=n=>n<3?null:n<6?[a2Rd,a2Load,a2Pc]:n<9?[a3Rd,a3Load,a3Pc]:n<12?[a4Rd,a4Load,a4Pc]:[a5Rd,a5Load,a5Pc];
 const L=[
  ['Прохід біля духа',0,()=>{abyss(0,V(K0));at(60.6,58.8,1,0)},()=>{fresh(0,V(K0));S.tw=1;enter();near_(obj(o=>o.sp)||obj(o=>o.k=='cool'))},'Увійди в портал до духа. Прохід праворуч'],
- ['Статуя в кінці проходу',0,()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},()=>{abyss(0,V(K0));at(60.6,58.8,1,0)},'Статуя в кінці проходу ламається з п’ятого удару'],
- ['Чорний із статуї: «Вибачайся»',0,()=>{abyss(0,V(K0));at(80.4,58.8,1,0);vBrk()},()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},'Удар статую п’ять разів'],
- ['Поламане місце: шифр із ключем і шестеро',0,()=>{abyss(0,V(K0));vGo(9,[79.5,58.6])},()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},'Удар статую п’ять разів і говори з чорним'],
+ ['Статуя в кінці проходу',0,()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},()=>{abyss(0,V(K0));at(60.6,58.8,1,0)},'Статуя в кінці проходу ламається з десятого удару'],
+ ['Чорний із статуї: «Вибачайся»',0,()=>{abyss(0,V(K0));at(80.4,58.8,1,0);vBrk()},()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},'Удар статую десять разів'],
+ ['Поламане місце: шифр із ключем і шестеро',0,()=>{abyss(0,V(K0));vGo(9,[79.5,58.6])},()=>{abyss(0,V(K0));at(79.6,58.6,1,0)},'Удар статую десять разів і говори з чорним'],
  ['За краєм першого табору',0,()=>{edge();vGo(10,[45.8,57])},()=>{edge();at(49,57.6)},'Іди вліво, у порожнє місце між двома вогнями'],
  ['Поле: герой висить, п’ять загадок',0,()=>{edge();S.a.vr=[1,45.8,57,0];S.tw=11;enter()},()=>{edge();vGo(10,[45.8,57])},'Підійди до чорного, що сидить'],
  ['Сєва: «Хто такий чорний силует?»',0,()=>frc(V([1,1,0],{w:2}),()=>sev(1)),()=>frc(V([1,1,0]),()=>sev(0)),'Заговори з Сєвою й тричі постав червоне питання'],
