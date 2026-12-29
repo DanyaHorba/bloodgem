@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":161,"t":"2026-12-29T23:21:29Z","g":[["Намальовані портрети всіх, з ким говориш", "Painted portraits of everyone you talk to"]],"l":[
+ ["Усі портрети в розмовах намальовано заново: люди в кожному таборі, друзі й герої. У кожного своє лице, вік і вдача, і всі тепер одного масштабу", "Every portrait in the talks is painted anew: the people of every camp, the friends and the heroes. Each has a face, an age and a temper of their own, and all are now drawn to the same scale"],
+ ["Стара Мотря, лісник Тур і мала Квітка мають власні портрети", "Old Motrya, Tur the forester and little Kvitka have portraits of their own"]]},
 {"n":160,"t":"2026-12-29T23:20:40Z","l":[
  ["Тронна зала п’ятого акту: сцену із сувоєм зроблено заново, з новим троном, старим пергаментом і знаками", "Act five throne hall: the scroll scene is remade, with a new throne, an old parchment and its signs"],
  ["Земля в кінці гри тріскається по-справжньому: плити ламаються, падають, летить каміння й пил, і все це чути", "The ground at the end of the game breaks for real: slabs crack and fall, stones and dust fly, and you can hear it"],
