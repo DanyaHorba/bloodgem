@@ -44,7 +44,7 @@ body>footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#9c8f7
 </style></head><body>
 <header id="top"><canvas id="c0" aria-hidden="true"></canvas><nav id="nv"><a href="index.html" aria-current="page">Гра</a><a href="history.html">Історія</a><a class="v2" href="vesperith2.html">Vesperith II</a></nav><button id="lg" type="button">English</button>
 <h1>Vesperith</h1>
-<p id="story">П’ять тисяч років тому бога приспали. Тепер він прокинувся, і світ почав гнити. Гниль забирає всіх, крім тебе.</p>
+<p id="story">П’ять тисяч років тому бога приспали. Тепер він прокинувся, і світ почав гнити. Усі, кого його слуги привели на ритуал, мали загинути. Вижив лише ти.</p>
 <a class="btn" href="play.html">Грати</a>
 <p id="how">Повна версія. На комп’ютері й на телефоні, просто в браузері.</p></header>
 <main>
@@ -61,7 +61,7 @@ body>footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#9c8f7
 <section id="rel"><canvas id="rd" aria-hidden="true"></canvas><div class="wrap"><h2>Від першого вогнища до останньої брами</h2><p>Усі п’ять актів відкрито. Грай мишею й клавіатурою, геймпадом або пальцями на телефоні, безкоштовно й без завантаження.</p><a class="btn" href="play.html">Почати дорогу</a></div></section>
 <section id="dev" class="wrap" aria-label="Розробник"><div id="me"><figure class="fr"><img class="px" src="img/w/danya.webp" width="180" height="180" alt="Намальований портрет: усміхнений кучерявий хлопець у темному худі, з бірюзовими котячими вушками й широкими жовто-зеленими окулярами з написом «ЗСУ - котики»" loading="lazy"><figcaption>Даня</figcaption></figure><div><h2>Хто це зробив</h2><p>Даня хотів пограти в Diablo 2. Гра коштувала 1500 гривень.</p><p class="big">Тож він зробив свою.</p><p>Він вигадав цей світ, його героїв і босів, а кожну сцену затверджує особисто. Код і малюнки за його задумом робить Claude.</p></div></div>
 <figure id="say" class="fr"><blockquote>«Ти все фіксиш швидко, б***ь, 50 ботів, б***ь, і проганяєш… я ще ні разу ще не доходив до боса жодного… і перехід зробив між другим і третім нормально… там ходив, шукав щось, б**, ходив, б**, шукав, ну, б**, зроби це, пожалуйста, тупий чи що, не розумію… дуже часто якийсь ап має бути так само, така має бути частота, як і в Diablo 2, поняв?»</blockquote><footer>Даня пояснює Claude, що треба виправити. Справжнє повідомлення.</footer></figure>
-<h3>Як змінювалася назва</h3><ol id="nm"><li><b>Gemcrown</b><span>Темний ліс, замок і корона з самоцвітами.</span></li><li><b>Bloodgem</b><span>За криваво-червоним самоцвітом над троном.</span></li><li><b>Descendant</b><span>Головною стала історія того, кого не бере гниль.</span></li><li><b>Hollowmire</b><span>Світ виріс до п’яти актів, а літери загорілися.</span></li><li><b>Vesperith</b><span>З цією назвою Даня хоче додати гру в Steam. Чому саме так, дізнаєшся в грі.</span></li></ol><p id="hl"><a href="history.html">Подивитися, як гра виглядала раніше</a></p></section>
+<h3>Як змінювалася назва</h3><ol id="nm"><li><b>Gemcrown</b><span>Темний ліс, замок і корона з самоцвітами.</span></li><li><b>Bloodgem</b><span>За криваво-червоним самоцвітом над троном.</span></li><li><b>Descendant</b><span>Головною стала історія того, хто вижив після ритуалу.</span></li><li><b>Hollowmire</b><span>Світ виріс до п’яти актів, а літери загорілися.</span></li><li><b>Vesperith</b><span>З цією назвою Даня хоче додати гру в Steam. Чому саме так, дізнаєшся в грі.</span></li></ol><p id="hl"><a href="history.html">Подивитися, як гра виглядала раніше</a></p></section>
 </main><footer>Vesperith</footer>
 <dialog id="zm" aria-label="Кадр із гри"><img class="px" alt="Кадр із гри" width="512" height="288"></dialog>
 <script src="logo.js"></script>
@@ -72,7 +72,7 @@ const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:
 const SH=[['fight1','Чаклунка б’є ланцюгом блискавок у нічному лісі','A sorceress strikes with chain lightning in the night forest'],['fight3','Бій із крижаними потворами в засніженому лісі','A fight with ice beasts in a snowy forest'],['fight4','Ходячі гриби в червоному саду','Walking mushrooms in the red garden'],['fight2','Молот світла в цитаделі','A hammer of light in the citadel'],['fight5','Битва в мертвій пустелі','A battle in the dead desert'],['fight6','Бій серед прапорів на кривавому острові','A fight among banners on the island of blood']],ZM=$('zm'),ZI=ZM.querySelector('img');
 for(const[f,a]of SH){const b=document.createElement('button'),i=document.createElement('i'),m=new Image(512,288);b.type='button';b.className='fr';m.className='px';m.loading='lazy';m.src='img/w/'+f+'.webp';m.alt=a;i.append(m);b.append(i);b.onclick=()=>{ZI.src=m.src;ZI.alt=m.alt;ZM.showModal()};$('shots').append(b)}ZM.onclick=()=>ZM.close();
 // мова
-const E=new Map(`П’ять тисяч років тому бога приспали. Тепер він прокинувся, і світ почав гнити. Гниль забирає всіх, крім тебе.|Five thousand years ago a god was put to sleep. Now he has awakened, and the world has begun to rot. The rot takes everyone but you.
+const E=new Map(`П’ять тисяч років тому бога приспали. Тепер він прокинувся, і світ почав гнити. Усі, кого його слуги привели на ритуал, мали загинути. Вижив лише ти.|Five thousand years ago a god was put to sleep. Now he has awakened, and the world has begun to rot. Everyone his servants brought to the ritual was meant to die. Only you survived.
 Грати|Play
 Гра|Game
 Історія|History
@@ -105,7 +105,7 @@ const E=new Map(`П’ять тисяч років тому бога присп�
 Як змінювалася назва|How the name changed
 Темний ліс, замок і корона з самоцвітами.|A dark forest, a castle and a crown with gems.
 За криваво-червоним самоцвітом над троном.|After the blood-red gem above the throne.
-Головною стала історія того, кого не бере гниль.|The story of the one the rot cannot take came first.
+Головною стала історія того, хто вижив після ритуалу.|The story of the one who survived the ritual came first.
 Світ виріс до п’яти актів, а літери загорілися.|The world grew to five acts, and the letters caught fire.
 З цією назвою Даня хоче додати гру в Steam. Чому саме так, дізнаєшся в грі.|This is the name Danya wants to add the game to Steam with. You will learn why it is called that in the game.
 Подивитися, як гра виглядала раніше|See how the game used to look`.split('\n').map(l=>l.split('|'))),B=$('lg'),N=[],w=document.createTreeWalker(document.body,4);let n,en=false;while(n=w.nextNode()){const t=n.data.trim();if(E.has(t))N.push([n,t,E.get(t)])}

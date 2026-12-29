@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":150,"t":"2026-12-29T21:34:50Z","l":[
+ ["Ритуал повернувся в початкове сказання й розмови, і тепер ясно, хто його проводить і чому ти вижив", "The ritual is back in the opening tale and the talks, and it is now clear who performs it and why you survived"]]},
 {"n":149,"t":"2026-12-29T20:49:48Z","l":[
  ["25 ворогів намальовано заново в дусі Diablo 2, серед них Мохлак, Твань, Гаргуйля, Льодовик, Плюйка, Спорник, Піщаний черв, Плакальниця, Багряний ангел і троє босів четвертого акту", "25 enemies are redrawn in the spirit of Diablo 2, among them the mossy dead, the drowned, the gargoyle, the ice golem, the spitter, the spore man, the sand worm, the mourner, the crimson angel and the three bosses of act four"],
  ["Сила, здоров'я й удари ворогів не змінилися", "Enemy strength, health and attacks are unchanged"]]},
