@@ -6,16 +6,6 @@ let afAsk=0;const afLoad=()=>{if(AFI||afAsk)return;afAsk=1;const s=document.crea
 // хоч один герой цього акаунта дійшов до кінця, старі збереження теж
 const afDone=()=>Object.values(HR.h).some(h=>h&&h.p&&((h.p.acts||0)>4||h.a&&h.a.ft&&h.a.fin&&h.a.n==15));
 const arFn=fzArt;fzArt=function(){arFn();afLoad()};
-/* --- меню: уламки острова в порожнечі, біля згаслого вогню нікого --- */
-const AFE=[['e6',262,152,.34,1.6],['e5',560,60,.27,2.2],['e4',30,140,.31,2.6],['e3',120,226,.23,3.4],['e2',500,106,.37,3.6],['e1',318,150,.21,3]];
-function afMenu(t){const W=LW,H=LH,s=Math.max(W/640,H/360),l=GF.l,u=calm?0:t;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.save();g.translate(Math.round((W-640*s)/2),Math.round((H-360*s)/2));g.scale(s,s);g.drawImage(AFI.e0,0,0);
- for(const[k,x,y,w,d]of AFE){const i=AFI[k];g.drawImage(i,Math.round((x+Math.sin(u*w*.6+x)*d*.5)*s)/s,Math.round((y+Math.sin(u*w+y)*d)*s)/s)}
- // остання жарина ще дихає
- {const b=Math.sin(u*.21+150)*3,z=.35+.3*Math.sin(u*1.7)+.12*Math.sin(u*5.3);g.globalCompositeOperation='lighter';g.globalAlpha=clamp(z,.1,.8);g.drawImage(glow(24,'#ff7a30'),477-22,238+b-22,44,44);g.globalCompositeOperation='source-over';g.globalAlpha=clamp(z*1.3,.2,1);g.fillStyle='#ffb060';g.fillRect(476,238+b,2,1);g.fillRect(480,239+b,1,1)}
- // попіл світу повільно йде вгору
- for(let i=0;i<(l>1?14:l?28:54);i++){const a=hash(i,71),z=.4+a,x=((hash(i,72)*660+u*z*3.2+Math.sin(u*.5+i)*7)%660+660)%660-10,y=370-(hash(i,73)*380+u*z*5)%380;g.globalAlpha=.16+.42*a*(.6+.4*Math.sin(u*1.3+i));g.fillStyle=i%4?'#8fa6d0':'#d8e6ff';g.fillRect(x|0,y|0,a>.8?2:1,1)}
- g.restore();g.globalAlpha=1;cam=[0,0];crush();q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,tx.width,tx.height);cv.style.cursor='default'}
-const dtAf=drawTitle;drawTitle=function(t){if(afDone()){afLoad();if(AFI){afMenu(t);return}}return dtAf(t)};
 const AFP=[49,121,-35,-39,-12,52];// стопа в кадрі; руків'я й довжина леза від стопи
 /* --- асасін: краєвид, камера відходить, на горі стоїть постать --- */
 const AFT=[11.4,9.9];// скільки тривають сцена й напис
@@ -118,4 +108,3 @@ const dcAf=drawCine;drawCine=function(dt){if(afQ()){if(CN.s>AQ[4]){CN.i=5;slide(
 const mwAf=mWant;mWant=function(){return mode=='cine'&&(afN()||afQ())?'cold':mwAf()};
 /* --- адмін --- */
 const tsAf=testP;testP=function(){tsAf();const box=$('mb');if(adT!='Акт V'||!box.querySelector('.adt'))return;const b=document.createElement('button');b.textContent=tr('Фінал: асасін');b.style.color='#a8dcff';b.onclick=()=>{SN.ui();fzArt();fzCine(()=>show('play'));const h=setInterval(()=>{if(!CN||CN.id!='fzk')return;if(!AFI)return;clearInterval(h);CN.i=4;slide()},120);setTimeout(()=>clearInterval(h),15e3)};box.append(b)};
-if(mode=='menu'&&afDone())afLoad();

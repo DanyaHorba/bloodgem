@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":131,"t":"2026-12-29T15:36:13Z","g":[["Нове головне меню: палаюче поле, замок у вогні й новий кований напис Vesperith", "New main menu: a burning field, a castle on fire and a new forged Vesperith title"]],"l":[
+ ["Головне меню намальовано заново: поле в лаві, замок у вогні, меч у черепах, а слова горять без кнопок-плит. Напис Vesperith новий, викуваний із заліза, і літера T у ньому меч.", "The main menu is drawn anew: a field of lava, a castle on fire, a sword among skulls, and the words burn without stone buttons. The Vesperith title is new, forged of iron, and its letter T is a sword."],
+ ["У того, хто пройшов гру, краєвид у меню інший, теж новий.", "Those who finished the game get a different view in the menu, also new."]]},
 {"n":130,"t":"2026-12-29T15:15:36Z","l":[
  ["Удари босів по всій арені й купи спалахів більше не гальмують гру", "Boss attacks across the whole arena and piles of flashes no longer slow the game down"]]},
 {"n":129,"t":"2026-12-29T14:50:24Z","g":[["Уміння всіх восьми героїв зрівняно за силою", "Abilities of all eight heroes brought level in power"]],"l":[
