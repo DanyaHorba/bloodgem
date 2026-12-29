@@ -11,12 +11,12 @@ const hx=c=>HX[c]||(HX[c]=c.length==4?[1,2,3].map(i=>parseInt(c[i]+c[i],16)):[pa
 const hash=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
 const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],Q=(v,x,y)=>clamp(Math.round((v+(BY[(y&3)*4+(x&3)]-7.5)*.9)/10)*10,0,255);
 /* рендер капсул. pr: [точка a, точка b, радіус a, радіус b, колір, блиск 0..1, світіння] */
-function render(pr,yaw,W,H,ox,oy,k,o){o=o||{};const z=new Float32Array(W*H).fill(-1e9),im=new ImageData(W,H),d=im.data,c=Math.cos(yaw),s=Math.sin(yaw);
+function render(pr,yaw,W,H,ox,oy,k,o){o=o||{};const od=o.old,RM=od?[.55,.75,1.15]:[.7,.95,1.4],z=new Float32Array(W*H).fill(-1e9),im=new ImageData(W,H),d=im.data,c=Math.cos(yaw),s=Math.sin(yaw);
  const pj=o.flat?p=>[ox+p[0]*k,oy-p[2]*k,p[1]*k]:p=>{const x=-p[0]*s+p[1]*c,y=p[0]*c+p[1]*s;return[ox+x*k,oy+(y*.5-p[2]*.87)*k,(y*.87+p[2]*.5)*k]};
  for(const[A,B,r0,r1,col,me,em]of pr){const a=pj(A),b=pj(B),R0=r0*k,R1=r1*k,m=Math.max(R0,R1)+1,dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1e-6,q=hx(col);
   const x0=Math.max(0,Math.floor(Math.min(a[0],b[0])-m)),x1=Math.min(W-1,Math.ceil(Math.max(a[0],b[0])+m)),y0=Math.max(0,Math.floor(Math.min(a[1],b[1])-m)),y1=Math.min(H-1,Math.ceil(Math.max(a[1],b[1])+m));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/L,0,1),cx=x-a[0]-dx*t,cy=y-a[1]-dy*t,r=Math.max(.55,R0+(R1-R0)*t),e=cx*cx+cy*cy;if(e>r*r)continue;const nz=Math.sqrt(r*r-e),dp=a[2]+(b[2]-a[2])*t+nz,i=y*W+x;if(dp<=z[i])continue;z[i]=dp;
-   const nx=cx/r,ny=cy/r,n=nz/r,df=Math.max(0,-nx*.5-ny*.62+n*.6);let l=em?1.05+n*.3:.17+df*1.1;if(!em&&m>3.2&&L>4){const ln=Math.sqrt(L),sd=(cx*-dy+cy*dx)/ln;if(me>=.7){const w=(t*ln/4.6+.35)%1;l*=w<.2?.62:w<.42?1.2:1}else l*=1+Math.sin(sd*1.9+t*ln*.16+(q[1]&7))*.13}const sp=me?Math.pow(Math.max(0,-nx*.42-ny*.55+n*.72),18)*150*me:0;l*=.88+hash(x*7+(q[0]&15),y*5)*.24;const rm=em?0:Math.max(0,nx*.75-ny*.25-n*.42)*34,j=i*4;for(let h=0;h<3;h++){let v=q[h]*l+sp+(em?0:h==2?9*(1-df):h==0?df*7:0)+rm*[.7,.95,1.4][h];if(o.t)v*=o.t[h];if(o.w)v=v*.9+62;d[j+h]=v}d[j+3]=255}}
+   const nx=cx/r,ny=cy/r,n=nz/r,df=Math.max(0,-nx*.5-ny*.62+n*.6);let l=em?1.05+n*.3:od?.2+df*1.02:.17+df*1.1;if(!em&&!od&&m>3.2&&L>4){const ln=Math.sqrt(L),sd=(cx*-dy+cy*dx)/ln;if(me>=.7){const w=(t*ln/4.6+.35)%1;l*=w<.2?.62:w<.42?1.2:1}else l*=1+Math.sin(sd*1.9+t*ln*.16+(q[1]&7))*.13}const sp=me?Math.pow(Math.max(0,-nx*.42-ny*.55+n*.72),18)*150*me:0;l*=.88+hash(x*7+(q[0]&15),y*5)*.24;const rm=em?0:Math.max(0,nx*.75-ny*.25-n*.42)*34,j=i*4;for(let h=0;h<3;h++){let v=q[h]*l+sp+(em?0:od?h==2?6*(1-df):0:h==2?9*(1-df):h==0?df*7:0)+rm*RM[h];if(o.t)v*=o.t[h];if(o.w)v=v*.9+62;d[j+h]=v}d[j+3]=255}}
  const al=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=(y*W+x)*4;if(!d[j+3])continue;let e=!al(x+1,y)||!al(x,y+1)?.46:!al(x-1,y)||!al(x,y-1)?.74:1;const I=y*W+x,Z=z[I],T1=k*.05;let oc=0;for(const n of[I-1,I+1,I-W,I+W])if(z[n]-Z>T1)oc=1;if(oc)e*=.55;else{for(const n of[I-2,I-2*W,I-W-1])if(z[n]-Z>T1)oc=1;if(oc)e*=.76;else if(Z-z[I+1]>T1&&al(x+1,y))e*=1.14}e*=.8+hash(x>>1,y>>2)*.2+hash(x,(y>>1)+9)*.2;for(let h=0;h<3;h++)d[j+h]=Q(d[j+h]*e,x,y)}
  const cv=cnv(W,H);cv.getContext('2d').putImageData(im,0,0);cv.al=alMask(d,W,H);return cv}
@@ -260,7 +260,8 @@ const OB={};let obE=(()=>{const c=document.createElement("canvas");c.width=c.hei
 const SETS={};function scene(t){if(SETS[t])return SETS[t];const s={f:floorSet(t),c:t==2?carSet():null,cd:t==2?carDiag():null};if(t)Object.assign(s,wallSet(t));else{s.tr=[deadTree(3),pine(1),oak(7,['#7a2a1a','#96401c','#5a2418','#a8602a']),pine(5),deadTree(24),pine(8),oak(19,['#4a5426','#6a6a2c','#38441e','#8a6a2a']),pine(13),deadTree(31)];s.lo=[lump(2,['#2c3a22','#37452a','#24301c'],26,.42,.26),lump(4,['#55544f','#66645d','#4a4946'],7,.3,.05),lump(7,['#33402a','#2c3a22','#4a4426'],24,.4,.2),lump(9,['#55544f','#5d5b55','#3f4a30'],6,.32,.04)]}return SETS[t]=s}
 
 /* --- самоцвіти, речі, значки вмінь --- */
-const F=(P,W,H,k)=>render(P.map(([a,b,c,d,r,R,col,m,e])=>[[a,0,b],[c,0,d],r,R,col,m||0,e]),0,W,H,0,H,k,{flat:1});
+// od: гладке світло найпершої версії, без смуг на металі (картинки древа долі)
+const F=(P,W,H,k,od)=>render(P.map(([a,b,c,d,r,R,col,m,e])=>[[a,0,b],[c,0,d],r,R,col,m||0,e]),0,W,H,0,H,k,{flat:1,old:od});
 const gemArt=c=>{const w=22,im=cnv(w,w),g=im.getContext('2d'),q=hx(c),f=(k,p)=>{g.fillStyle=`rgb(${q.map(v=>clamp(v*k+(k>1?(k-1)*90:0),0,255)|0)})`;g.beginPath();p.forEach((a,i)=>i?g.lineTo(...a):g.moveTo(...a));g.fill()};f(.35,[[11,0],[21,7],[17,20],[5,20],[1,7]]);f(1.5,[[11,2],[14,8],[8,8]]);f(1.1,[[8,8],[11,2],[3,8]]);f(.85,[[14,8],[11,2],[19,8]]);f(1,[[8,8],[14,8],[11,18]]);f(.75,[[14,8],[19,8],[16,18],[11,18]]);f(1.25,[[3,8],[8,8],[11,18],[6,18]]);return im};
 const IC={};
 // значок уміння: рельєф на темному камені

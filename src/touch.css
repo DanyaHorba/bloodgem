@@ -59,7 +59,7 @@ html{-webkit-text-size-adjust:none;text-size-adjust:none}
 /* герой */
 .tc[data-p="char "] #char{left:50%;translate:-50% 0;width:min(900px,calc(100vw - 12px - var(--l) - var(--r)));column-count:2;column-gap:24px}.tc .at{grid-template-columns:1fr 62px 56px;font-size:19px}.tc .at button{height:44px;font-size:24px}.tc #chs{break-inside:avoid}
 /* доля, мапи, книга */
-.tc #fsm{top:62px;left:calc(8px + var(--l));width:210px;max-height:calc(var(--ih) - 110px);font-size:16px;padding:0 6px 4px;border-width:16px}.tc #ffd{left:calc(8px + var(--l));top:8px}.tc #ffd button{display:block;height:42px}.tc #ffd #fse{width:150px;height:42px}.tc .slot{font-size:16px}.tc #ftop{top:52px;padding:0;background:none}.tc #ftop h2{display:none}.tc #fpt{font-size:19px}.tc #fbt{right:calc(8px + var(--r));top:8px}.tc #fbt button{height:42px;font-size:17px;padding:0 10px}.tc #fhp{font-size:16px}
+.tc #fsm{top:62px;left:calc(8px + var(--l));width:210px;max-height:calc(var(--ih) - 110px);font-size:16px;padding:9px 12px}.tc #ffd{left:calc(8px + var(--l));top:8px}.tc #ffd button{display:block;height:42px}.tc #ffd #fse{width:150px;height:42px}.tc .slot{font-size:16px}.tc #ftop{top:52px;padding:0;background:none}.tc #ftop h2{display:none}.tc #fpt{font-size:19px}.tc #fbt{right:calc(8px + var(--r));top:8px}.tc #fbt button{height:42px;font-size:17px;padding:0 10px}.tc #fhp{font-size:16px}
 .tc #mpc,.tc #wcl{right:calc(14px + var(--r));height:48px}.tc #mwd{left:calc(14px + var(--l));height:48px}.tc #mhi{bottom:12px;font-size:18px}
 .tc #bk{height:calc(var(--ih) - 96px)}.tc #bkb button{height:46px}
 /* меню й повідомлення */
