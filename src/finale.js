@@ -134,10 +134,13 @@ const enFz=enter;enter=function(){
 function fzSv(dt){const o=fzS();if(!o)return;if(!(TK&&TK.sp=='frsev'))o.a=(o.a||0)+dt;const set=m=>{o.m=m;o.a=0};if(o.m=='walk'){const[X,Y]=o.go,x=X-o.x,y=Y-o.y;dzStep(o,Math.atan2(y,x),3.2,dt);if(Math.hypot(x,y)<.7||o.a>4)set('sway');return}
  if(o.m=='drink'&&o.a>1.9||o.m=='sway'&&o.a>2.4||o.m=='up'&&o.a>.8)set('idle');else if(o.m=='fall'&&o.a>.6)set('lie');else if(o.m=='lie'&&o.a>3)set('up');else if(o.m=='idle'&&o.a>3){o.dir=dirOf(P.x-o.x,P.y-o.y);set(Math.random()<.45?'drink':'sway')}}
 function fzHits(dt){if(!FZD||T-FZD<2.4||(FZBT-=dt)>0)return;FZBT=rnd(.5,1.7);if(FZB.length<4)FZB.push({t:T,f:rnd(0,TAU),q:rnd(.25,1.25),s:rnd(4,9)});{const w=rnd(0,TAU),r=rnd(11,22);plRock(FZI[0]+Math.cos(w)*r,FZI[1]+Math.sin(w)*r,330,{vz:-40,vx:0,vy:0,b:Math.random()<.3})}}
+// в арені ніщо не лишається висіти: ні саме тіло, ні стовпи й кристали довкола
+let FZLT=0;function fzLoose(dt){for(const c of corp)if(c.boss){if(!c.fl){if(!plNear(c.x,c.y,2.6).some(plHas)){c.fl=T;stSnd('fall',.7);kdSnd(120,24,1.8,.2)}}else if(T-c.fl>2.6)c.gone=1}corp=corp.filter(c=>!c.gone);
+ if((FZLT-=dt)>0)return;FZLT=.22;const o=M.obj.find(o=>(o.k=='prop'||o.k=='torch')&&!M.g[(o.y|0)*N+(o.x|0)]&&!plNear(o.x,o.y,1.8).some(plHas));if(o)fzDn(o,ob(o.k=='prop'?o.im:o.k),rnd(-1,1))}
 const spFz=step;step=function(dt){spFz(dt);if(!P||DEMO||!M||mode!='play')return;if(A5()&&S.a.n==15&&!boss&&!dzOn()&&!es.some(e=>e.hp>0&&e.st!='idle')&&FZ()<3&&(!FZ()||T>FZWT)){fzWarm(3);FZWT=T+.12}// коли все вже сиплеться, земля наступних місць готується зрідка, а на острові зовсім ні
  const f=FZ(),J=JG&&JG.st>1;if(!f&&S.tw==2&&A5()&&S.a.n==15&&S.a.bd&&!boss&&!dzOn()){if(!M.bd0){M.bd0=T;const c=corp.find(c=>c.boss)||M.ar||P;M.bdp=[c.x,c.y]}const u=T-M.bd0;
   if(u>4&&!M.ck){M.ck=1;SN.boom();kdSnd(240,40,1.6,.2);plWave(...M.bdp,{v:8,R:24,k:.72,h:1,w:4.8,tr:1});plWave(...M.bdp,{v:9,R:30,k:.98,h:1,w:2.8,d:1.3});stSnd('roar',.5)}
-  if(!J&&u>6.4){const w=FZW;fzFall(dt);if(FZW>w)FZW*=clamp(3.4-(u-6.4)*.5,1,3.4)}fzPal(dt,0);return}if(!f||dzOn())return;
+  if(!J&&u>6.4){const w=FZW;fzFall(dt);if(FZW>w)FZW*=clamp(3.4-(u-6.4)*.5,1,3.4)}if(u>7)fzLoose(dt);fzPal(dt,0);return}if(!f||dzOn())return;
  if(FZC);else if(!J)fzFall(dt);else if(f<3&&JG.t>JT[1]+.12&&!FZX){// відштовхнулися, і земля падає вся одразу
   FZX=1;fzCut(JG.o.x,JG.o.y,7,()=>0,{hv:.1});SN.boom();kdSnd(180,40,1.4,.2)}
  if(!FZC)fzPal(dt,f);

@@ -67,6 +67,8 @@ const PLKP=new Set(['jgt','fzt','jsky','fzo','frs','fzf','plf','fzd','fzr','a5s'
 function plTake(D){const p=D.p,L=PLA,at=(x,y)=>plAt(x,y)==p.k,put=(im,x,y,a)=>{if(im)M.obj.push({k:'plf',im,x,y,D,t:T,a:a||rnd(-1,1)})};
  for(const f of FLC.c.values())if(f.wall&&f.wall.length){const W=f.wall;for(let i=0;i<W.length;i+=3)if(at(W[i]+.5,W[i+1]+.5)){const z=L.wi&&L.wi.get(W[i+1]*N+W[i]);if(z)put(z[0],W[i]+.5,W[i+1]+.5);W.splice(i,3);i-=3}}
  for(const i of p.ce){M.g[i]=0;M.wl[i]=0}M.rv=(M.rv|0)+1;
+ // хто лишився на краю, того відкидає до середини
+ if(M.ar&&!P.hid)for(const z of[P,...es])if((z==P||z.hp>0)&&sol(z.x,z.y)){const A=M.ar,l=Math.hypot(A.x-z.x,A.y-z.y)||1,u=(A.x-z.x)/l*.2,v=(A.y-z.y)/l*.2;for(let q=0;q<90&&sol(z.x,z.y);q++){z.x+=u;z.y+=v}if(z==P)P.goal=null}
  const end=typeof fzOn=='function'&&(FZ()||M.bd0);
  for(const e of[...M.obj]){if(!at(e.x,e.y))continue;if(!['prop','torch','braz'].includes(e.k)){if(end&&!PLKP.has(e.k)&&e.n!='tin'){if(/^(npc|guard|merch)$/.test(e.k))fzGo(e);else{M.obj.splice(M.obj.indexOf(e),1);if(OBJ[e.k])put(ob(e.k),e.x,e.y)}}continue}const im=e.k=='prop'?ob(e.im):ob(e.k);M.obj.splice(M.obj.indexOf(e),1);put(im,e.x,e.y)}
  M.dec=M.dec.filter(d=>{if(!at(d[0],d[1]))return 1;if(GF.l<2&&d[2]!='stain'&&OBJ[d[2]])put(ob(d[2]),d[0],d[1]);return 0})}
