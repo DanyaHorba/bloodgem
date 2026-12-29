@@ -31,7 +31,7 @@ const nbAt=(m,L,cx,cy,r0)=>{for(const k of L){let b=null,bd=1e9;for(let r=r0;r<=
 const N5M={heal:'n5h',smith:'n5s',capt:'n5c'};
 const gaNb=genArea;genArea=function(n,seed){const m=gaNb(n,seed);if(n>11&&n<15)for(const o of m.obj)if(o.k=='npc'&&N5M[o.n])o.n=N5M[o.n];if(n>2&&n<15&&m.cx>0)nbAt(m,['nb'+n],m.cx+.5,m.cy+.5,5.4);if(n==14)for(const o of m.obj)if(o.n=='nb14')o.k='npc';return m};
 const CHG=['nb0','nb2','nb3','nb4','nb5','nb6','nb7','nb8','nb9','nb10','nb11','nb12','nb13','smith','heal','capt','eld','ruta','gurt','olen','nb1'];
-const gtNb=genTown;genTown=function(){const m=gtNb(),n=S.a.n;if(S.tw==1&&n<3&&!self.BOT)return nbAt(m,['nb'+n],56.5,56.5,3.4);
+const gtNb=genTown;genTown=function(){const m=gtNb(),n=S.a.n;if(S.tw==1&&n<3&&!self.BOT)return m.obj.some(o=>o.n=='nb'+n)?m:nbAt(m,['nb'+n],56.5,56.5,3.4);
  if(S.tw==7&&S.a.fin){if(A4())arcSite(m);else if(n>8&&n<12&&m.cx>0){for(const o of m.obj)if(o.k=='npc'&&N5M[o.n])o.n=N5M[o.n];chFw().concat('nb14').forEach((k,i)=>{const a=i*TAU/22+.1,r=9+i%3*2.6;m.obj.push({k:'chr',n:k,x:m.cx+Math.cos(a)*r,y:m.cy+Math.sin(a)*r,pa:1})})}}return m};
 const tlNb=talk;talk=function(k){if(!NBT[k])return tlNb(k);SN.ui();const p=S.p,D=NPC[k],pay_=(c,f)=>()=>{if(p.gold<c){note('Замало золота');return}p.gold-=c;f();save();show('play');talk(k)};
  if(k=='n5h'){P.hp=sf.life;P.mp=sf.mana;p.fl=p.flm;p.ml=p.mlm;for(const i of p.bag)i.un=0;const c=fCost();return npcOpen(k,D.n,[...(p.pv.length?[['Скинути древо долі: '+c+' золота',pay_(c,()=>{p.pv=[];stats();dots()})]]:[]),['Відкрити древо долі',()=>{show('play');fate()}]])}
