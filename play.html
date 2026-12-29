@@ -12775,7 +12775,7 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // i.r: 0 звичайна, 1 незвичайна, 2 рідкісна, 3 легендарна, 4 легендарна з набору (для гравця той самий рівень).
 // Усі шанси тут: RQT рівень речі за джерелом [звичайна, незвичайна, рідкісна, легендарна] у відсотках, RQN як часто річ падає взагалі,
 // RQS камені творення. З боса завжди рівно одна річ або камінь. Старі речі в сумках не перераховуються.
-const RQT={mob:[54,44.2,1.7,.1],elite:[52,45.4,2.4,.2],ep:[47,47.3,5.2,.5],chest:[51,45.6,3.1,.3],boss:[0,32,60,8],quest:[0,91,8.4,.6],gift:[0,72,27,1],cat:[0,92.5,7,.5],cube:[0,90,9.6,.4]},
+const RQT={mob:[56,42.2,1.7,.1],elite:[54,43.4,2.4,.2],ep:[50,44.3,5.2,.5],chest:[53,43.6,3.1,.3],boss:[0,32,60,8],quest:[53,38,8.4,.6],gift:[0,72,27,1],cat:[0,92.5,7,.5],cube:[0,90,9.6,.4]},
  RQN={mob:.012,elite:.16,ep:.55,bar:.02,chest:.42},RQS={elite:[.03,.002,0],ep:[.09,.014,.001],chest:[.03,.003,0],boss:[0,.12,.03],quest:[.12,.02,.002]};
 const rqR=(k,min)=>{const t=RQT[k];let q=Math.random()*(t[0]+t[1]+t[2]+t[3]);for(let r=0;r<4;r++)if((q-=t[r])<0)return Math.max(r,min||0);return Math.max(1,min||0)},
  rqSt=k=>{const s=RQS[k];if(!s)return 0;let q=Math.random();for(let t=3;t>0;t--)if((q-=s[t-1])<0)return t;return 0};
@@ -12864,6 +12864,8 @@ const toRq=tossOut;tossOut=function(o){if(o.i&&!o.i.tk_)Object.defineProperty(o.
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":126,"t":"2026-12-29T14:05:42Z","l":[
+ ["Незвичайні речі тепер трапляються трохи рідше за звичайні: раніше завдання давали їх забагато.", "Uncommon items now turn up slightly less often than common ones: quests used to give too many of them."]]},
 {"n":125,"t":"2026-12-29T13:49:38Z","g":[["Чотири рівні речей і камені творення, що піднімають річ на рівень вище", "Four levels of items and stones of making that raise an item one level"]],"l":[
  ["Речі тепер чотирьох рівнів: звичайні, незвичайні, рідкісні й легендарні. Рідкісна випадає з босів або зовсім зрідка з ворогів, легендарна дуже рідко, зате кожна справді сильна.", "Items now come in four levels: common, uncommon, rare and legendary. Rare ones drop from bosses or very seldom from enemies, legendary ones hardly ever, and each is truly strong."],
  ["Камені творення: синій, золотий і вогняний піднімають річ на один рівень, і все, що в ній було, залишається.", "Stones of making: the blue, golden and fiery ones raise an item one level, and it keeps everything it had."],

@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":126,"t":"2026-12-29T14:05:42Z","l":[
+ ["Незвичайні речі тепер трапляються трохи рідше за звичайні: раніше завдання давали їх забагато.", "Uncommon items now turn up slightly less often than common ones: quests used to give too many of them."]]},
 {"n":125,"t":"2026-12-29T13:49:38Z","g":[["Чотири рівні речей і камені творення, що піднімають річ на рівень вище", "Four levels of items and stones of making that raise an item one level"]],"l":[
  ["Речі тепер чотирьох рівнів: звичайні, незвичайні, рідкісні й легендарні. Рідкісна випадає з босів або зовсім зрідка з ворогів, легендарна дуже рідко, зате кожна справді сильна.", "Items now come in four levels: common, uncommon, rare and legendary. Rare ones drop from bosses or very seldom from enemies, legendary ones hardly ever, and each is truly strong."],
  ["Камені творення: синій, золотий і вогняний піднімають річ на один рівень, і все, що в ній було, залишається.", "Stones of making: the blue, golden and fiery ones raise an item one level, and it keeps everything it had."],
