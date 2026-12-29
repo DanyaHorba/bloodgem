@@ -4414,7 +4414,88 @@ Safari не вміє розгортати гру на весь екран, ал�
 3 амулети = перстень найнижчого з їхніх рівнів|3 amulets = a ring of the lowest of their levels
 3 незвичайні речі = нова незвичайна, зрідка рідкісна|3 uncommon items = a new uncommon one, seldom a rare one
 порожній|empty
-готовий|ready`;
+готовий|ready
+Особливі|Special
+Особливе вміння|Special skill
+Гак на ланцюзі|Chain Hook
+Живий снаряд|Living Missile
+Відскок|Spring Back
+Порохові стріли|Powder Arrows
+Призма|Prism
+Ловчі чари|Snaring Spell
+Крок у мерця|Corpse Step
+Служи мені|Serve Me
+Відсіч|Riposte
+Дзвін віри|Bell of Faith
+Чотири пори|Four Seasons
+Хижа квітка|Devouring Bloom
+Обмін місцями|Trading Places
+Крадіжка|Theft
+Стіна щита|Shield Wall
+Двобій|Duel
+Перезарядка|Cooldown
+Твоя прибавка|Your gain
+Шкода в двобої|Damage in the duel
+На 5 рівні|At level 5
+На 10 рівні|At level 10
+Кожні два очки в будь-яких інших уміннях додають 3% шкоди.|Every two points in any other skills add 3% damage.
+Гак нікого не дістає|The hook reaches no one
+Підійди до ворога впритул|Get close to an enemy first
+Нема з ким помінятися|No one to trade places with
+Тут немає місця|There is no room here
+Нема кого викликати|No one to challenge
+Нові вміння у древі! Тобі дано 2 очки вмінь.|New skills in the tree! You are given 2 skill points.
+Літо|Summer
+Осінь|Autumn
+Зима|Winter
+Ланцюг із гаком витягує до тебе найдальшого ворога на лінії й глушить його. До боса підтягує тебе самого.|A hook on a chain drags the farthest enemy on the line to you and stuns it. Against a boss it pulls you in instead.
+Гак чіпляє двох ворогів.|The hook catches two enemies.
+Витягнутий ворог чотири секунди отримує на 20% більше шкоди.|The dragged enemy takes 20% more damage for four seconds.
+Хапаєш ворога поруч і кидаєш ним в інших. Ватажка чи боса б’єш лобом.|You grab a nearby enemy and throw it at the others. A champion or a boss gets a headbutt.
+Кинутий ворог відскакує ще в одного.|The thrown enemy bounces into one more.
+Якщо кинутий гине, він вибухає.|If the thrown enemy dies, it explodes.
+Відстрибуєш назад, а на землі лишаються шипи: ранять і сповільнюють тих, хто женеться.|You leap back and leave spikes on the ground that wound and slow anyone who gives chase.
+У стрибку випускаєш три стріли.|You loose three arrows as you leap.
+Шипи лишаються у двох місцях.|The spikes are left in two places.
+Сім секунд твої стріли застрягають у ворогах, до п’яти в кожному. Натисни ще раз, і всі вибухнуть.|For seven seconds your arrows stick in enemies, up to five in each. Press again and they all explode.
+У кожному ворогу до семи стріл.|Up to seven arrows in each enemy.
+Хто загинув від вибуху, той перекидає його на сусідів.|Whoever dies in the blast passes it on to those nearby.
+Ставиш кристал. Кожне твоє бойове закляття він повторює двома променями тієї ж стихії.|You set down a crystal. It repeats every combat spell you cast with two rays of the same element.
+Променів стає три.|There are three rays.
+Наприкінці кристал розлітається скалками.|In the end the crystal bursts into shards.
+Дві секунди чужі снаряди довкола тебе застигають, а тоді летять назад у ворогів разом із трьома твоїми.|For two seconds enemy projectiles around you freeze, then fly back at the enemies together with three of your own.
+Чари тримаються на секунду довше.|The spell holds a second longer.
+Кожен спійманий снаряд дає трохи щита.|Every caught projectile gives a little shield.
+Перетікаєш у тіло вбитого ворога, а твій прах на старому місці вибухає отрутою.|You flow into the body of a slain enemy, and the husk you leave behind bursts with poison.
+Нове тіло додає 6% здоров’я.|The new body restores 6% of life.
+Трупи довкола тебе теж вибухають.|Corpses around you explode too.
+Найсильніший убитий ворог поруч встає у своїй подобі й б’ється за тебе. Босів не підняти.|The strongest slain enemy nearby rises in its own shape and fights for you. Bosses cannot be raised.
+Слуга лишається на десять секунд довше.|The servant stays ten seconds longer.
+Служать двоє.|Two serve you.
+На пів секунди піднімаєш щит. Удар, що припав на цю мить, не ранить і повертається ворогу.|You raise your shield for half a second. A blow that lands in that moment does not wound you and returns to the enemy.
+Відбитий удар дістає й сусідів.|The returned blow also reaches those nearby.
+Вдала відсіч дає щит на три секунди.|A successful riposte gives a shield for three seconds.
+Ставиш на землю дзвін. Кожен твій удар поруч пускає від нього хвилю світла, а кожна четверта валить ворогів.|You set a bell on the ground. Every strike of yours nearby sends a wave of light from it, and every fourth knocks enemies down.
+Дзвін стоїть на три секунди довше.|The bell stands three seconds longer.
+Кожна хвиля трохи лікує тебе.|Every wave heals you a little.
+По черзі: весна лікує, літо палить, осінь відкидає, зима морозить. Значок показує, що буде далі.|In turn: spring heals, summer burns, autumn hurls away, winter freezes. The icon shows what comes next.
+Кожна пора діє довкола ще дві секунди.|Every season lasts around you for two more seconds.
+Після зими наступне коло на третину сильніше.|After winter the next round is a third stronger.
+Садиш квітку, що кусає ворогів. Кожна смерть поруч її живить, і вона росте до трьох разів.|You plant a flower that bites enemies. Every death nearby feeds it, and it grows up to three times.
+Ковтає цілком звичайного ворога, у якого лишилося мало здоров’я.|It swallows whole a common enemy that has little life left.
+Коли в’яне, лишає плід, що лікує.|When it withers, it leaves a fruit that heals.
+Міняєшся місцями з ворогом і глушиш його, а твій наступний удар критичний. Босу стаєш за спину.|You trade places with an enemy and stun it, and your next strike is critical. With a boss you appear behind its back.
+На старому місці спрацьовують приховані леза.|Hidden blades spring up where you stood.
+Дві секунди можна помінятися ще раз задарма.|For two seconds you can trade places once more for free.
+Крадеш силу ворога поруч: він б’є слабше, а ти від стрільця береш швидкість, від бійця шкоду, від ватажка й боса обидві.|You steal the strength of a nearby enemy: it hits weaker, and you take speed from a shooter, damage from a fighter, and both from a champion or a boss.
+Разом із силою забираєш ману.|You take mana along with the strength.
+Крадеш одразу у двох.|You steal from two at once.
+Ідеш за щитом і зсуваєш ворогів перед собою. Спереду тебе майже не ранять, а притиснутим до стіни боляче.|You walk behind your shield and push enemies before you. From the front you are barely hurt, and those pinned to a wall suffer.
+Наприкінці щит відкидає всіх перед тобою.|In the end the shield hurls away everyone in front of you.
+Снаряди відлітають від щита назад.|Projectiles fly back from the shield.
+Викликаєш найсильнішого ворога: ви б’єте одне одного дужче, а решта ранить тебе слабше. Перемога лікує.|You challenge the strongest enemy: you both hit each other harder, and the rest wound you less. Victory heals.
+Після перемоги можна одразу викликати наступного.|After a victory you can challenge the next one at once.
+У двобої твої удари частіше критичні.|In the duel your strikes are critical more often.`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}

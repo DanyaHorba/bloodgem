@@ -63,7 +63,7 @@ const skOf=id=>id=='sl'?S.p.b.l:id=='sr'?S.p.b.r:id[0]=='q'?S.p.b.q[+id[1]]:null
 // Просто натиснув, то удар по найближчому ворогу, а квадратик лишається, де був. Його місце відносно героя (TC.av) міняє лише потяг, хода ні.
 // Повернув палець на середину кнопки вміння, то передумав. Чутливість OPT.sn: 1..9, 5 як було від початку.
 // Квадратик (gpR, той самий, що в джойстика) видно завжди, коли є куди бити. Стрілок та інших прикрас Даня не хоче.
-OPT.aim=load('gc_aim2')===1?1:0;const AW=['nova','buff','aura','whirl'],RNG_=Object.keys(SKL).find(k=>SKL[k].k=='bolt'),idA=id=>!id?'atk':id=='ds'?RNG_:skOf(id)||'atk',kndA=id=>{const i=idA(id);return i=='atk'?isMel(null)?'melee':'bolt':SKL[i].k};
+OPT.aim=load('gc_aim2')===1?1:0;const AW=['nova','buff','aura','whirl'],RNG_=Object.keys(SKL).find(k=>SKL[k].k=='bolt'),idA=id=>!id?'atk':id=='ds'?RNG_:skOf(id)||'atk',kndA=id=>{const i=idA(id);return i=='atk'?isMel(null)?'melee':'bolt':SKL[i].na?'buff':SKL[i].k};
 OPT.sn=clamp(load('gc_sens')|0||5,1,9);const snK=()=>2**((OPT.sn-5)/2.5);
 // [напрям, відстань]: палець на 90 пікселів убік веде квадратик на 155, це і є середня чутливість
 const pull=b=>{const l=Math.hypot(b.dx,b.dy);return l>24?[b.dx/l,b.dy/l,l*snK()*155/90]:null},faceA=()=>{const f=gpFace();return[f[2],f[3],90]};

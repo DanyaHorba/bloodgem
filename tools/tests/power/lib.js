@@ -20,7 +20,8 @@ var sim=(id,n,cnt,sec,o)=>{o=o||{};const A=M.ar,K=id=='atk'?null:SKL[id];seed(5)
  for(let t=0;t<sec;t+=dt){for(const e of es){e.fz=9;e.x=e.x0;e.y=e.y0;e.kx=e.ky=0}P.hp=Math.min(P.hp,sf.life);P.inv=9;In.wv=null;In.l=In.r=0;P.goal=null;if(!P.leap&&!P.chg&&!(P.spin>0)){P.x=A.x;P.y=A.y}
   if(P.mp<sf.mana*.2&&!(P.hm>0)&&fl<Math.ceil(sec/12)){fl++;P.hm=2.6}
   const tx=es.reduce((a,e)=>a+e.x,0)/cnt,ty=es.reduce((a,e)=>a+e.y,0)/cnt;
-  if(P.cd<=0){let did=0;for(const b of pre){const B=SKL[b];if(B.k=='buff'&&!(P.bf[b]>.5)||B.k=='aura'&&S.p.au!=b||B.k=='curse'&&!es[0].cu){did=cast(b,tx,ty);if(did)break}}
+  if(P.cd<=0){let did=0;if(o.nu&&!(P.sk[o.nu]>0)&&P.mp>=costOf(SKL[o.nu])){const B=SKL[o.nu];if(B.corpse&&corp.length<2)corp.push({k:AREA[n].m[0][0],x:P.x+2,y:P.y+.5,age:0});/* ближні вміння: крок до зграї на мить удару */if(['throw','steal','season','corpse','parry','wall'].includes(B.x)){P.x=es[0].x-es[0].r-.9;P.y=es[0].y}did=cast(o.nu,tx,ty);if(did)casts++}
+for(const b of pre){const B=SKL[b];if(B.k=='buff'&&!(P.bf[b]>.5)||B.k=='aura'&&S.p.au!=b||B.k=='curse'&&!es[0].cu){did=cast(b,tx,ty);if(did)break}}
    if(!did)for(const b of sums){const B=SKL[b],m=al.filter(a=>a.id==b&&!(a.ttl<1)),c=Math.floor((B.n||1)+(B.nl||0)*(slv(b)-1));if(m.length<c){if(B.corpse&&!corp.length)corp.push({k:'wolf',x:P.x+1,y:P.y,age:0});did=cast(b,tx,ty);if(did)break}}
    if(!did){if(!K)cast('atk',tx,ty);else if(K.k=='sum'){const m=al.filter(a=>a.id==id&&!(a.ttl<1)),c=Math.floor((K.n||1)+(K.nl||0)*(slv(id)-1));if(K.corpse&&!corp.length)corp.push({k:'wolf',x:P.x+1,y:P.y,age:0});if(m.length<c)cast(id,tx,ty);else cast('atk',tx,ty)}
     else if(K.k=='aura'||K.k=='buff'){if(K.k=='aura'?S.p.au!=id:!(P.bf[id]>.5))cast(id,tx,ty);else cast('atk',tx,ty)}
@@ -32,6 +33,6 @@ var sim=(id,n,cnt,sec,o)=>{o=o||{};const A=M.ar,K=id=='atk'?null:SKL[id];seed(5)
 r(`
 // силует бою з готовою розкладкою очок: main тримає удар, решта вивченого (посилення, аура, прокляття, прислужники) підтримується
 var pres=()=>{const p=S.p,o=[];let au=null,fm=null;for(const id in p.sk){const K=SKL[id];if(!p.sk[id])continue;if(K.k=='buff'){if(K.form){if(!fm||p.sk[id]>p.sk[fm])fm=id}else o.push(id)}else if(K.k=='curse')o.push(id);else if(K.k=='aura'){if(!au||p.sk[id]>p.sk[au])au=id}}if(fm)o.unshift(fm);if(au)o.push(au);return o};
-var fight=(main,n,sec)=>{const sums=Object.keys(S.p.sk).filter(i=>S.p.sk[i]>0&&SKL[i].k=='sum'&&i!=main);const o={pre:pres().filter(i=>i!=main),sums},L=lvA(n);const bh=mkMob({k:AREA[n].mb,lv:L+2,el:0,pk:1,x:0,y:0,id:null}).mx,mh=mkMob({k:AREA[n].m[0][0],lv:L,el:0,pk:1,x:0,y:0,id:null}).mx;const a=sim(main,n,1,sec,o),b=sim(main,n,6,sec,o);return{s:a.d/bh*100,p:b.d/6/mh,mp:a.mp}};
+var fight=(main,n,sec,nu)=>{const sums=Object.keys(S.p.sk).filter(i=>S.p.sk[i]>0&&SKL[i].k=='sum'&&i!=main);const o={pre:pres().filter(i=>i!=main),sums,nu},L=lvA(n);const bh=mkMob({k:AREA[n].mb,lv:L+2,el:0,pk:1,x:0,y:0,id:null}).mx,mh=mkMob({k:AREA[n].m[0][0],lv:L,el:0,pk:1,x:0,y:0,id:null}).mx;const a=sim(main,n,1,sec,o),b=sim(main,n,6,sec,o);return{s:a.d/bh*100,p:b.d/6/mh,mp:a.mp}};
 `);
 return{g,r}};
