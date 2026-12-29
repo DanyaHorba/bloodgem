@@ -21,14 +21,14 @@ function setSock(it,g){const n=it.so.indexOf(null);if(n<0)return false;it.so[n]=
 const all=(l,f)=>l.every(f),gm=i=>i.gem&&!isR(i),CUBE=[['Два однакові самоцвіти Відчаю: один вищого ступеня',l=>l.length==2&&l.every(i=>i.sl=='ds')&&l[0].ds==l[1].ds&&l[0].t==l[1].t&&l[0].t<5,l=>mkDs(l[0].ds,l[0].t+1)],
  ['2 однакові руни = наступна руна',l=>l.length==2&&all(l,isR)&&l[0].k==l[1].k&&GEM[l[0].k].ru<11,l=>gemItem({k:'r'+(GEM[l[0].k].ru+1),t:1})],
  ['3 самоцвіти = випадковий, на ступінь вищий',l=>l.length==3&&all(l,gm),l=>gemItem({k:pick(GK),t:Math.min(5,Math.min(...l.map(i=>i.t))+1)})],
- ['3 персні = амулет',l=>l.length==3&&all(l,i=>i.sl=='ri'),l=>mkItem(top_(l),2,'am',S.p.cls)],
- ['3 амулети = перстень',l=>l.length==3&&all(l,i=>i.sl=='am'),l=>mkItem(top_(l),2,'ri',S.p.cls)],
- ['3 талісмани = новий, більший',l=>l.length==3&&all(l,i=>i.sl=='ch'),l=>mkCharm(top_(l),Math.min(3,Math.max(...l.map(i=>i.h))+1))],
- ['3 чарівні речі = одна рідкісна',l=>l.length==3&&all(l,i=>i.r==1&&i.sl!='ch'),l=>mkItem(top_(l),2,null,S.p.cls)],
+ ['3 персні = амулет найнижчого з їхніх рівнів',l=>l.length==3&&all(l,i=>i.sl=='ri'),l=>mkItem(top_(l),low_(l),'am',S.p.cls)],
+ ['3 амулети = перстень найнижчого з їхніх рівнів',l=>l.length==3&&all(l,i=>i.sl=='am'),l=>mkItem(top_(l),low_(l),'ri',S.p.cls)],
+ ['3 талісмани = новий, більший',l=>l.length==3&&all(l,i=>i.sl=='ch'&&!i.st),l=>mkCharm(top_(l),Math.min(3,Math.max(...l.map(i=>i.h))+1))],
+ ['3 незвичайні речі = нова незвичайна, зрідка рідкісна',l=>l.length==3&&all(l,i=>i.r==1&&i.sl!='ch'),l=>mkItem(top_(l),rqR('cube'),null,S.p.cls)],
  ['звичайна зброя чи обладунок + самоцвіт = гнізда',l=>l.length==2&&l.some(gm)&&l.some(i=>i.r==0&&!i.so&&['wp','of','ar'].includes(i.sl)),l=>{const i=l.find(x=>!x.gem);i.so=Array(i.sl=='of'?2:2+(Math.random()<.5)).fill(null);return i}],
  ['рідкісна річ + 2 руни = та сама річ з іншими чарами',l=>l.length==3&&l.filter(isR).length==2&&l.some(i=>i.r==2),l=>{const i=l.find(x=>x.r==2);return mkItem(Math.max(i.il,Math.round(elv())-1),2,i.sl,S.p.cls)}],
  ['річ із камінням + руна Аз = порожні гнізда',l=>l.length==2&&l.some(i=>i.k=='r0')&&l.some(i=>i.so&&i.so.some(Boolean)),l=>{const i=l.find(x=>x.so);i.so=i.so.map(()=>null);if(i.rw!=null){i.rw=null;i.n=(i.sl=='ar'?BASE.ar:BASE[i.sl][i.c])[i.b]}return i}]];
-const top_=l=>Math.max(...l.map(i=>i.il||1));
+const low_=l=>Math.min(3,...l.map(i=>i.r)),top_=l=>Math.max(...l.map(i=>i.il||1));
 // руна: камінь з вирізаною літерою
 const runeArt=ch=>{const w=22,c=cnv(w,w),x=c.getContext('2d'),im=new ImageData(w,w);for(let y=0;y<w;y++)for(let X=0;X<w;X++){const a=(X-10.5)/10,b=(y-10.5)/9.6,r=Math.pow(Math.abs(a),3)+Math.pow(Math.abs(b),3)+(hash(X>>2,y>>2)-.5)*.16;if(r>1)continue;const e=r>.72?(a+b>0?.5:1.25):1,n=(.72+hash(X,y)*.2+vn(X*.3,y*.3,40,8)*.35-(a+b)*.12)*e;im.data.set([150,128,98].map(v=>Q(v*n,X,y)).concat(255),(y*w+X)*4)}x.putImageData(im,0,0);const t=cnv(w,w),z=t.getContext('2d');z.font='bold 15px Georgia,serif';z.textAlign='center';z.textBaseline='middle';z.fillStyle='#fff';z.fillText(ch,11,12);const d=z.getImageData(0,0,w,w).data;for(let y=0;y<w;y++)for(let X=0;X<w;X++)if(d[(y*w+X)*4+3]>110){x.fillStyle='#e8c890';x.fillRect(X+1,y+1,1,1)}for(let y=0;y<w;y++)for(let X=0;X<w;X++)if(d[(y*w+X)*4+3]>110){x.fillStyle='#7a1a10';x.fillRect(X,y,1,1)}return c};
 const gCan=k=>IC['cv'+k]||(IC['cv'+k]=GEM[k].ru!=null?runeArt(GEM[k].ch):gemArt(GEM[k].c));

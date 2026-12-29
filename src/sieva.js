@@ -49,7 +49,7 @@ const tlSv=talkL;talkL=function(){tlSv();const l=TK&&TK.l[TK.i];if(l&&l[3]&&svC&
 // перше знайомство вставляється в розмову: at рядків сцени, потім знайомство, потім решта
 const svIn=(l,at)=>{if(svG('m'))return l;svSet('m',1);const q=dzQ();return[...l.slice(0,at),...SVL.meet[q==0?0:q<3?1:q==3?2:3],...l.slice(at)]};
 const svMore=(l,b)=>svSay(l||dzBag('svm'+svC.r,SVL[svC.r].more),b);
-function svGift(t){const p=S.p,G=120+p.lv*20,o=svC;TK=null;show('play');p.gold+=G;item(mk2(lvA(S.a.n)+2,2,p.cls),o.x+.6,o.y+.8);SN.lvl();ring(o.x,o.y,2.4,'#ffd860',.7);puff(o.x,o.y,'#ffe8a0',14,2.4,40);svSet(o.r,9);dots();note((t||'Подарунок від Сєви')+'. Золото: +'+G,'#ffd95e')}
+function svGift(t){const p=S.p,G=120+p.lv*20,o=svC;TK=null;show('play');p.gold+=G;item(mk2(lvA(S.a.n)+2,rqR('gift'),p.cls),o.x+.6,o.y+.8);SN.lvl();ring(o.x,o.y,2.4,'#ffd860',.7);puff(o.x,o.y,'#ffe8a0',14,2.4,40);svSet(o.r,9);dots();note((t||'Подарунок від Сєви')+'. Золото: +'+G,'#ffd95e')}
 const svEnd=(l,t)=>svSay(l,[['Дякую',()=>svGift(t)]]);
 function svHi(){SN.ui();const o=svC,r=o.r,D=SVL[r],st=svG(r),go=f=>()=>{TK=null;show('play');f()};if(!['lie','fall'].includes(o.m)){o.m='idle';o.t=1;o.a=0}o.dir=dirOf(P.x-o.x,P.y-o.y);o.c=rnd(6,9);
  if(st==9)return svMore();

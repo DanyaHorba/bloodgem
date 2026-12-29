@@ -475,10 +475,7 @@ const ENT=`Здоров’я|Life
 Великий талісман|Grand charm
 2 однакові руни = наступна руна|2 identical runes = the next rune
 3 самоцвіти = випадковий, на ступінь вищий|3 gems = a random gem, one grade higher
-3 персні = амулет|3 rings = amulet
-3 амулети = перстень|3 amulets = ring
 3 талісмани = новий, більший|3 charms = a new, larger charm
-3 чарівні речі = одна рідкісна|3 magic items = one rare item
 звичайна зброя чи обладунок + самоцвіт = гнізда|common weapon or armour + gem = sockets
 рідкісна річ + 2 руни = та сама річ з іншими чарами|rare item + 2 runes = same item with new magic
 річ із камінням + руна Аз = порожні гнізда|filled item + rune Az = empty sockets
@@ -4343,6 +4340,70 @@ Safari не вміє розгортати гру на весь екран, ал�
 сила персня: бий ворогів, доки не засвітиться, і тисни|the power of the ring: strike enemies until it glows, then press
 Сила персня|Power of the ring
 Торкнись самоцвіту, коли він світиться. Силу дають удари по ворогах.|Tap the gem when it glows. Striking enemies charges it.
+незвичайна|uncommon
+легендарна|legendary
+легендарна, з набору|legendary, from a set
+Нова легендарна зброя|New legendary weapon
+Останнє слово|The Last Word
+Нічна варта|Night Watch
+Голос із колодязя|Voice from the Well
+Десять свідків|Ten Witnesses
+Утікач із шибениці|Runaway from the Gallows
+Тугий зашморг|Tight Noose
+Шкура останнього вовка|Hide of the Last Wolf
+Спрага|Thirst
+Жало|Sting
+Клятва|Oath
+Слід|Trace
+Шепіт|Whisper
+Гнів|Wrath
+Спокута|Penance
+Вирок|Verdict
+Тягар|Burden
+сивого ворона|of the Grey Raven
+гіркого полину|of Bitter Wormwood
+порожнього трону|of the Empty Throne
+вовчої зими|of the Wolf Winter
+глухої води|of Still Water
+старого боргу|of an Old Debt
+сорока ночей|of Forty Nights
+забутих імен|of Forgotten Names
+чорного хліба|of Black Bread
+останнього дзвону|of the Last Bell
+німої дзвіниці|of the Silent Belfry
+сліпого поводиря|of the Blind Guide
+Синій камінь творення|Blue Stone of Making
+Золотий камінь творення|Golden Stone of Making
+Вогняний камінь творення|Fiery Stone of Making
+Цей камінь лише для зброї, обладунків і прикрас|This stone works only on weapons, armour and jewellery
+Рунне слово вже тримає цю річ|A rune word already holds this item
+Ця річ уже легендарна|This item is already legendary
+Цей камінь піднімає лише звичайну річ|This stone raises only a common item
+Цей камінь піднімає лише незвичайну річ|This stone raises only an uncommon item
+Цей камінь піднімає лише рідкісну річ|This stone raises only a rare item
+Немає речі, яку підняв би цей камінь|You have no item this stone could raise
+Яку річ підняти? Усе, що в ній є, залишиться.|Which item to raise? It keeps everything it has.
+одягнено|worn
+Річ стала незвичайною|The item became uncommon
+Річ стала рідкісною|The item became rare
+Річ стала легендарною|The item became legendary
+Робить звичайну річ|Turns a common item
+Робить незвичайну річ|Turns an uncommon item
+Робить рідкісну річ|Turns a rare item
+незвичайною|uncommon
+рідкісною|rare
+легендарною|legendary
+Усе, що в речі є, залишиться|The item keeps everything it has
+Права кнопка: підняти річ|Right-click: raise an item
+Підняти річ|Raise an item
+Рідкісна знахідка|A rare find
+Легендарна річ|A legendary item
+Робить рідкісну річ легендарною|Turns a rare item legendary
+3 сині камені творення = золотий|3 blue stones of making = a golden one
+4 золоті камені творення = вогняний|4 golden stones of making = a fiery one
+3 персні = амулет найнижчого з їхніх рівнів|3 rings = an amulet of the lowest of their levels
+3 амулети = перстень найнижчого з їхніх рівнів|3 amulets = a ring of the lowest of their levels
+3 незвичайні речі = нова незвичайна, зрідка рідкісна|3 uncommon items = a new uncommon one, seldom a rare one
 порожній|empty
 готовий|ready`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));

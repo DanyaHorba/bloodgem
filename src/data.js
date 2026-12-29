@@ -47,7 +47,7 @@ const UNI=[
  ['ar','Панцир їжака',{life:40,arm:25,thorn:200}],['ar','Мантія зорепаду',{mana:40,cdr:25,aoe:25}],
  ['bo','Тисяча верст',{spd:20,dcd:40,trail:1}],['ri','Око бурі',{chain:30,as:15,crit:8}],
  ['ri','Петля долі',{crit:15,cm:60,life:-10}],['am','Серце вулкана',{burn:60,expl:30,dmg:15}],['am','Око короля',{sk:2,ene:15,vit:15}],['be','Кістяний пояс',{min:35,life:30,mreg:2}],['am','Сестри-леза',{blade:2,as:10}]];
-const RAR=[['звичайна','#d9cfc0'],['чарівна','#7fb4ff'],['рідкісна','#ffe14a'],['унікальна','#ff8a3a'],['з набору','#4fd05a']];
+const RAR=[['звичайна','#d9cfc0'],['незвичайна','#7fb4ff'],['рідкісна','#ffe14a'],['легендарна','#ff8a3a'],['легендарна, з набору','#ff8a3a']];
 function mkItem(il,r,slot,cls,R){R=R||Math.random;const sl=slot||['wp','wp','of','ar','gl','be','bo','ri','ri','am'][R()*10|0],i={sl,r,il,s:{},id:Math.random().toString(36).slice(2,9)};
  const b=sl=='wp'||sl=='of'?BASE[sl][cls]:BASE[sl],dm=sl=='wp'?DIM.wp[cls]:DIM[sl];i.w=dm[0];i.h=dm[1];i.c=cls;i.b=Math.min(2,il/6|0);i.n=b[Math.min(2,il/6|0)];
  if(sl=='wp')i.s.flat=+((2+il*1.15)*1.06**il*(.86+R()*.2+r*.035)).toFixed(1);if(sl=='ar'){i.s.arm=Math.round(4+il*2.1);i.s.life=Math.round(5+il*2)}if(sl=='of'){if(cls=='bar'||cls=='pal'||cls=='spe'){i.s.arm=Math.round(5+il*1.8);i.s.life=Math.round(4+il)}else if(cls=='ama'||cls=='asa'){i.s.as=Math.round(4+il*.5);i.s.crit=+(1+il*.2).toFixed(1)}else{i.s.mana=Math.round(8+il*2);i.s.dmg=Math.round(4+il*.8)}}if(sl=='gl'){i.s.as=Math.round(2+il*.35);i.s.arm=Math.round(2+il*.7)}if(sl=='be'){i.s.life=Math.round(6+il*1.6)}if(sl=='bo'){i.s.spd=Math.round(3+il*.4);i.s.arm=Math.round(2+il)}
@@ -55,4 +55,4 @@ function mkItem(il,r,slot,cls,R){R=R||Math.random;const sl=slot||['wp','wp','of'
  const pool=[...AFF],n=[0,1+(R()<.5),3+(R()<.5)][r];let nm='';for(let k=0;k<n+(sl=='ri'||sl=='am'?1:0);k++){const a=pool.splice(R()*pool.length|0,1)[0];nm=nm||a[2];const v=a[1]*(1+il*.09)*(.75+R()*.5);i.s[a[0]]=+((i.s[a[0]]||0)+(a[0]=='sk'?1:a[1]<2?+v.toFixed(1):Math.round(v))).toFixed(1)}
  if(nm)i.n+=' '+nm;return i}
 const score=i=>{if(!i)return 0;const w={flat:9,dmg:1,as:1.5,crit:2.2,cm:.45,life:.9,mana:.35,arm:.8,es:.85,reg:7,ls:14,spd:1.8,gold:.1,aoe:.7,burn:.7,chain:1,slow:.5,proj:25,expl:.7,thorn:.12,cdr:1,dcd:.5,blade:18,trail:10,sk:30,dod:2,mreg:6,min:.8,str:1,dex:1,vit:2,ene:1.2};let s=0;const v=ist(i);for(const k in v)s+=v[k]*(w[k]||0);if(i.kb)for(const k in i.kb)s+=i.kb[k]*(typeof S!='undefined'&&S&&S.p&&S.p.sk[k]?16:k[0]=='T'?16:5);return s};
-const price=i=>Math.round((8+i.il*4)*[1,1.8,3.5,8,9,16][i.r]);
+const price=i=>Math.round((8+i.il*4)*[1,1.8,4.5,12,12,16][i.r]);

@@ -3,6 +3,11 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":125,"t":"2026-12-29T13:49:38Z","g":[["Чотири рівні речей і камені творення, що піднімають річ на рівень вище", "Four levels of items and stones of making that raise an item one level"]],"l":[
+ ["Речі тепер чотирьох рівнів: звичайні, незвичайні, рідкісні й легендарні. Рідкісна випадає з босів або зовсім зрідка з ворогів, легендарна дуже рідко, зате кожна справді сильна.", "Items now come in four levels: common, uncommon, rare and legendary. Rare ones drop from bosses or very seldom from enemies, legendary ones hardly ever, and each is truly strong."],
+ ["Камені творення: синій, золотий і вогняний піднімають річ на один рівень, і все, що в ній було, залишається.", "Stones of making: the blue, golden and fiery ones raise an item one level, and it keeps everything it had."],
+ ["Рідкісну й легендарну річ видно одразу, щойно вона впала: стовп світла, звук і значок на мапі.", "You notice a rare or legendary item the moment it drops: a pillar of light, a sound and a mark on the map."],
+ ["Усе, що вже є у твоїх героїв, лишилося таким самим.", "Everything your heroes already have stays exactly as it was."]]},
 {"n":124,"t":"2026-12-29T13:43:17Z","g":[["Великий табір друзів", "The big friends’ camp"]],"l":[
  ["Табір друзів виріс учетверо: ставок із риболовлею, шинок зі сценою, майстерня Данила, вежа з підзорною трубою, лазня, силомір, город і кури", "The friends’ camp is four times bigger: a pond to fish in, a tavern with a stage, Danylo’s workshop, a tower with a spyglass, a bathhouse, a strength tester, a garden and hens"]]},
 {"n":123,"t":"2026-12-29T13:20:52Z","l":[]},
