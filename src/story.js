@@ -1,5 +1,5 @@
 // Сюжет: сцени складені з ігрових фігур, текст друкується знизу.
-const FEM=['ama','sor','asa','spe'],WHO=Object.fromEntries(['bar','ama','sor','nec','dru','asa','pal','spe'].map(k=>[k,FEM.includes(k)?'З тих, кого привели на ритуал, вижила лише ти. І прокинулася сама, посеред лісу.':'З тих, кого привели на ритуал, вижив лише ти. І прокинувся сам, посеред лісу.']));
+const FEM=['ama','sor','asa','spe'],WHO=Object.fromEntries(['bar','ama','sor','nec','dru','asa','pal','spe'].map(k=>[k,FEM.includes(k)?'Ти прокинулася сама, посеред лісу.':'Ти прокинувся сам, посеред лісу.']));
 const TALE={
  intro:()=>[
   {s:'g1',x:'П’ять тисяч років тому люди здолали бога. Але вбити його не змогли.',w:8},
@@ -7,8 +7,6 @@ const TALE={
   {s:'g2',x:'Він спав під землею, і всі забули, що він там.',w:6.4},
   {s:'g3',x:'П’ять тисяч років минуло. Він прокинувся.',w:6.6},
   {s:'g4',x:'Гниль розповзається від нього. Частина світу вже мертва, решта ще тримається.',w:8.6},
-  {s:'g5',x:'Його слуги правлять ритуали. Після кожного світ гниє ще дужче.',w:8},
-  {s:'g6',x:'Один ритуал провели над тобою. Він мав тебе вбити.',w:9},
   {s:'g7',x:WHO[S&&S.p?S.p.cls:sel],w:9},
   {s:'v9',x:'Цього разу ніякого сну. Убий його до кінця, щоб він більше ніколи не прокинувся.',w:8.4},
   {s:'v8',x:'Vesperith',w:3.6,c:1}],
@@ -49,7 +47,7 @@ function backdrop(t,W,H){const id=t+'_'+W+'_'+H;if(SBG[id])return SBG[id];const 
   for(let k=0;k<=n;k++)for(const[a,b]of k?[[-1,k],[k,-1]]:[[-1,-1]]){const X=cx+(a-b)*16-16,Y=oy+(a+b)*8,im=s.w[(k*3+(a<0?1:0))&3];x.drawImage(im,X,Y-im.height+16)}}
  else{for(let a=-50;a<70;a++)for(let b=-50;b<70;b++){const X=(a-b)*16+cx-16,Y=(a+b)*8+cy-8;if(X>-32&&X<W&&Y>cy-44&&Y<H)x.drawImage(s.f[(b&15)*16+(a&15)],X,Y)}const tr=[];for(let i=0;i<W/8;i++)tr.push([r()*W,cy-40+r()*26,r()*s.tr.length|0]);tr.sort((a,b)=>a[1]-b[1]);for(const[a,b,k]of tr)x.drawImage(s.tr[k],a-s.tr[k].width/2|0,b-s.tr[k].oy|0)}
  return SBG[id]=c}
-function stage(id,t,z,u){const D0=SCN[id];if(D0.draw){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;const D=D0.draw(g,LW,LH,u||0,t);g.globalAlpha=1;return D}const D=D0.fn?{...D0,...D0.fn(u||0)}:D0,W=LW,H=LH,cx=W/2|0,cy=(H*.5|0)+(z||0);if(calm)t=1;cam=[0,0];g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(backdrop(D.t,W,H),0,z||0);if(D.rt)ritDraw(cx,cy+16,D.rt,t);
+function stage(id,t,z,u){const D0=SCN[id];if(D0.draw){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;const D=D0.draw(g,LW,LH,u||0,t);g.globalAlpha=1;return D}const D=D0.fn?{...D0,...D0.fn(u||0)}:D0,W=LW,H=LH,cx=W/2|0,cy=(H*.5|0)+(z||0);if(calm)t=1;cam=[0,0];g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(backdrop(D.t,W,H),0,z||0);
  const L=[];if(D.th)L.push([-24,()=>{const im=ob('throne');g.drawImage(im,cx-im.width/2|0,cy-2-im.oy|0)}]);for(const[k,x,y]of D.o||[])L.push([y,()=>{const im=ob(k);g.drawImage(im,cx+x-im.width/2|0,cy+y-im.oy|0)}]);for(const[x,y]of D.sh||[])L.push([y,()=>{const im=ob('shard');g.drawImage(im,cx+x-im.width/2|0,cy+y-im.oy+Math.sin(t*2+x)*2|0)}]);
  for(const[k,an,i,x,y,d,O]of D.a)L.push([y,()=>{const k2=k=='HERO'?(S?S.p.cls:sel):k,f=frame(k2,an,O?i:an=='idle'?(t*2.4+i|0)%4:an=='walk'?(t*7+i|0)%8:i,d);g.fillStyle='rgba(0,0,0,.45)';if(an!='die'){g.beginPath();g.ellipse(cx+x+3,cy+y,f.width*.17,f.width*.07,0,0,TAU);g.fill()}g.drawImage(f,cx+x-f.width/2|0,cy+y-f.oy|0)}]);L.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());
  for(const[x,y]of D.f||[]){g.fillStyle='#2a2622';g.fillRect(cx+x-2,cy+y,5,30);g.fillStyle='#4a4038';g.fillRect(cx+x-8,cy+y-3,17,5);flame(cx+x,cy+y-4,14,t+x,10)}

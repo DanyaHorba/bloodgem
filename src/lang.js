@@ -1457,8 +1457,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Тоді дух приспав його особливим сувоєм. Рівно на п’ять тисяч років.|Then a spirit put him to sleep with a special scroll. For exactly five thousand years.
 Він спав під землею, і всі забули, що він там.|He slept beneath the earth, and everyone forgot he was there.
 П’ять тисяч років минуло. Він прокинувся.|Five thousand years have passed. He has awakened.
-Його слуги правлять ритуали. Після кожного світ гниє ще дужче.|His servants perform rituals. After each one the world rots even more.
-Один ритуал правили над тобою. Гниль мала забрати тебе, але не змогла.|One ritual was performed on you. The rot was meant to take you, but it could not.
 Цього разу ніякого сну. Убий його до кінця, щоб він більше ніколи не прокинувся.|No more sleep this time. Kill him for good, so that he never wakes again.
 Ти чаклунка, вигнана з королівської вежі. Сувій, що приспав бога, написала жінка з твого роду.|You are a sorceress banished from the royal tower. The scroll that put the god to sleep was written by a woman of your bloodline.
 Ти некромант. Твій предок єдиний чув, що бог шепотів, засинаючи, і записав кожне слово.|You are a necromancer. Your ancestor alone heard what the god whispered as he fell asleep, and wrote down every word.
@@ -1520,7 +1518,6 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Ходи клавішами WASD, бий лівою кнопкою|Walk with WASD, attack with the left button
 Усі, хто був поруч, загинули. Вижила лише ти. І прокинулася сама, посеред лісу.|Everyone around you died. Only you survived. You woke up alone, in the middle of a forest.
 Усі, хто був поруч, загинули. Вижив лише ти. І прокинувся сам, посеред лісу.|Everyone around you died. Only you survived. You woke up alone, in the middle of a forest.
-Один ритуал провели над тобою. Він мав тебе вбити.|One ritual was performed on you. It was meant to kill you.
 Десь тут мають бути люди|There must be people somewhere here
 Я жива... Треба когось знайти.|I am alive... I must find someone.
 Я живий... Треба когось знайти.|I am alive... I must find someone.
@@ -1598,8 +1595,8 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Король повалений|The king has fallen
 Акт перший пройдено|Act one completed
 Гниль розповзається від нього. Частина світу вже мертва, решта ще тримається.|The rot spreads from him. Part of the world is already dead, the rest still holds.
-З тих, кого привели на ритуал, вижила лише ти. І прокинулася сама, посеред лісу.|Of all those brought to the ritual, only you survived. You woke up alone, in the middle of a forest.
-З тих, кого привели на ритуал, вижив лише ти. І прокинувся сам, посеред лісу.|Of all those brought to the ritual, only you survived. You woke up alone, in the middle of a forest.
+Ти прокинулася сама, посеред лісу.|You woke up alone, in the middle of a forest.
+Ти прокинувся сам, посеред лісу.|You woke up alone, in the middle of a forest.
 То була омана гнилі. Справжній табір далі, і до нього вона ще не дійшла.|That was a trick of the rot. The real camp is further on, and the rot has not reached it yet.
 Нам тут пощастило. Гниль до нас ще не дійшла. Але вона вже за лісом.|We are lucky here. The rot has not reached us yet. But it is already beyond the forest.
 Щоб її спинити, доведеться йти просто крізь заражені землі.|To stop it, you will have to walk straight through the infected lands.
