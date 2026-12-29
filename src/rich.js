@@ -207,14 +207,16 @@ const FQ={l:0,p:0,s:0,n:0,b:0};function fqTick(){const t=performance.now(),d=t-F
 /* --- земля наперед і без затримок --- */
 // RW.k: 1 рахують окремі потоки, 2 потоків нема, тож по кілька рядків за кадр тут само, 0 усе одразу (без браузера)
 const RW={k:typeof Worker=='undefined'||self.BOT?0:1,w:null,j:new Map(),id:0,dn:[],sl:[],seen:new WeakSet(),fd:0,t0:0,t1:0,u:0};
+// потокам іде сама функція, а не обгортка з veil.js: обгортка безіменна, і потік із нею не запускався
+const RPX=richPix.toString();
 function rwInit(){if(RW.w||RW.k!=1)return;RW.w=[];try{const f=a=>a.map(([k,v])=>`${k}=${typeof v=='function'?v:JSON.stringify(v)}`).join(',');
- const u=URL.createObjectURL(new Blob([`let M={},RN=null;const ${f([['N',N],['clamp',clamp],['mix',mix],['hash',hash],['RM',RM],['RCL',RCL],['rWal',rWal],['rZone',rZone],['OPN',OPN],['vdk',vdk],['rnB',rnB],['rnN',rnN]])},rnT=()=>RN;${richPix}
-onmessage=e=>{const q=e.data;if(q.rn)RN=q.rn;else if(q.g)M=q;else{richPix(new Uint8ClampedArray(q.b),q.cx,q.cy,q.n);postMessage({id:q.id,b:q.b},[q.b])}}`],{type:'text/javascript'}));
+ const u=URL.createObjectURL(new Blob([`let M={},RN=null;const ${f([['N',N],['clamp',clamp],['mix',mix],['hash',hash],['RM',RM],['RCL',RCL],['rWal',rWal],['rZone',rZone],['OPN',OPN],['vdk',vdk],['rnB',rnB],['rnN',rnN]])},rnT=()=>RN;${RPX}
+onmessage=e=>{const q=e.data;if(q.rn)RN=q.rn;else if(q.g)M=q;else{if(!M.vfd)richPix(new Uint8ClampedArray(q.b),q.cx,q.cy,q.n);postMessage({id:q.id,b:q.b},[q.b])}}`],{type:'text/javascript'}));
  const c=clamp((navigator.hardwareConcurrency||4)-2,1,3);for(let i=0;i<c;i++){const w=new Worker(u);w.onerror=rwOff;w.onmessage=e=>{w.q--;const j=RW.j.get(e.data.id);if(!j)return;RW.j.delete(j.id);j.I=new ImageData(new Uint8ClampedArray(e.data.b),256,130);RW.dn.push(j)};w.q=0;w.postMessage({rn:rnT()});RW.w.push(w)}}catch(e){rwOff()}}
 function rwOff(){if(RW.k!=1)return;RW.k=2;for(const w of RW.w||[])w.terminate();RW.w=[];for(const j of RW.j.values()){j.I=j.r.o.getContext('2d').getImageData(0,0,256,130);j.y=0;RW.sl.push(j)}RW.j.clear()}
 // попросити шматок: r основа, яку видно одразу; swap, коли стара земля лишається на екрані, поки нова не готова
 function flAsk(cx,cy,n,t,swap){const r=flBase(cx,cy,n,t),k=cy*32+cx;if(!r.raw){if(swap){FLC.c.set(k,r);fgSwap(FLC,k)}return r}const j={id:++RW.id,F:FLC,M,k,cx,cy,n,t,r,swap};(FLC.j||(FLC.j=new Map())).set(k,j.id);const I=r.o.getContext('2d').getImageData(0,0,256,130);
- if(RW.k==1){let w=RW.w[0];for(const q of RW.w)if(q.q<w.q)w=q;if(w.m!==M||w.v!==(M.rv|0)){w.m=M;w.v=M.rv|0;w.postMessage({g:M.g,wl:M.wl,lz:M.lz,vd:M.vd})}w.q++;RW.j.set(j.id,j);w.postMessage({id:j.id,cx,cy,n,b:I.data.buffer},[I.data.buffer])}else{j.I=I;j.y=0;RW.sl.push(j)}return r}
+ if(RW.k==1){let w=RW.w[0];for(const q of RW.w)if(q.q<w.q)w=q;if(w.m!==M||w.v!==(M.rv|0)){w.m=M;w.v=M.rv|0;w.postMessage({g:M.g,wl:M.wl,lz:M.lz,vd:M.vd,vfd:M.vfd})}w.q++;RW.j.set(j.id,j);w.postMessage({id:j.id,cx,cy,n,b:I.data.buffer},[I.data.buffer])}else{j.I=I;j.y=0;RW.sl.push(j)}return r}
 function rwPut(j){const F=j.F,c=F.c.get(j.k);if(F.j.get(j.k)!==j.id)return 0;F.j.delete(j.k);if(!c||!j.swap&&c!==j.r)return 0;if(j.M!==M){if(!j.swap)F.c.delete(j.k);return 0}flDone(j.r,j.I,j.cx,j.cy,j.n,j.t);j.r.u=RW.u;if(j.swap){F.c.set(j.k,j.r);fgSwap(F,j.k)}else fgAdd(F,j.k,j.r);return 1}
 // показ уміння в підказці й сама гра тримають кожен свою землю
 const RFC=new WeakMap(),flcStale=(x,y,r)=>{M.rv=(M.rv|0)+1;if(FLC.m!==M)return;const st=FLC.st||(FLC.st=new Set());for(const k of FLC.c.keys()){const cx=(k&31)*8+4,cy=(k>>5)*8+4;if(x==null||Math.abs(cx-x)<r+8&&Math.abs(cy-y)<r+8)st.add(k)}};

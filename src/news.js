@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":140,"t":"2026-12-29T17:26:15Z","l":[
+ ["Нова земля під час бігу знову малюється окремо від бою: менше пригальмовувань, коли заходиш у нові місця", "New ground is drawn apart from the fight again while you run: fewer hitches when you enter new places"]]},
 {"n":139,"t":"2026-12-29T17:13:21Z","l":[
  ["Куб: рідкісна річ із двома рунами більше не плутається із золотим каменем творення", "Cube: a rare item with two runes is no longer mixed up with the golden stone of making"],
  ["Ще одне місце, де після перезапуску гри герой міг застрягти, виправлено", "One more spot where the hero could get stuck after restarting the game is fixed"]]},
