@@ -7818,17 +7818,31 @@ const goW=goal_;goal_=function(){return S.tw==7?M.obj.find(o=>o.k=='went'):goW()
 const acW=act;act=function(){if(near&&near.k=='tp'&&S.tw==3&&S.a.n==0&&!S.p.wk&&S.p.kd&&!S.a.sh.some(Boolean)&&!self.BOT){S.p.wk=1;PK=null;S.tw=7;S.a.ret=null;SN.zap();enter();banner={t:3.4,a:WLT[0][0],b:'Дух викинув тебе посеред лісу'};P.fall=0;P.jz=300;flash=1.1;xAn('roll',.62);save();later(3.3,()=>note(FEM.includes(S.p.cls)?'Далі сама. Табір десь попереду.':'Далі сам. Табір десь попереду.','#c0a0ff'));return}return acW()};
 </script><script>// Нові постаті босів: намальовані наперед, лежать окремими файлами. Поки не завантажились, грає старий малюнок.
 const BS={},BSC={mb1:67,mb2:68,king:74,god:90},BFR={idle:8,walk:8,atk:8,cast:8,die:7};
-function bossSet(k,m,src,fc){const im=new Image();im.onload=()=>{const c=cnr(im.width,im.height);c.getContext('2d').drawImage(im,0,0);BS[k]={m,im:c};FB.l={};for(const f in FC)if((f.startsWith(k)||f.startsWith('B'+k)))delete FC[f]};im.src=src;if(fc)FCE[k]=fc}
+// Аркуш одного боса розпакованим важить до 50 МБ, а потрібен він лише там, де складають нові пози. Тому великі аркуші лежать стисненими (SHT),
+// розпаковуються перед входом у місце (shWarm) або при першій потребі, а коли ворога поруч нема, забуваються (shTick). Інакше з третього акту
+// вкладка на телефоні тримає понад гігабайт, і Safari починає гальмувати всю гру. Полотно аркуша не зберігати, щоразу брати BS[k].im.
+const SHT=[],shSrc=u=>{if(!/^data:/.test(u))return()=>u;const[h,b]=u.split(','),t=atob(b),a=new Uint8Array(t.length);for(let i=0;i<a.length;i++)a[i]=t.charCodeAt(i);const B=new Blob([a],{type:h.slice(5).split(';')[0]});return()=>URL.createObjectURL(B)};
+const shImg=(s,f)=>{const e=new Image();e.onload=()=>{URL.revokeObjectURL(e.src);f&&f(e)};e.src=s.u();return e},shPut=(s,e)=>{const c=cnr(s.w,s.h),x=c.getContext('2d');if(s.fx)x.filter=s.fx;x.drawImage(e,0,0);s.c=c;s.t=performance.now()};
+// k: чий аркуш; e: готова, але ще не розпакована картинка на випадок, коли поза потрібна просто зараз
+function shNew(k,u,cb,fx){const s={k,u:shSrc(u),fx,c:null,t:0};s.e=shImg(s,e=>{s.w=e.width;s.h=e.height;if(s.w*s.h<4e5){shPut(s,e);s.e=null;s.on=1}else SHT.push(s);cb(s)});return s}
+const shGet=s=>{if(!s.c){shPut(s,s.e);s.e=shImg(s)}else s.t=performance.now();return s.c};
+function shPre(s){if(s.c||s.q||s.on)return;s.q=1;shImg(s,e=>{const go=()=>{s.q=0;if(!s.c)shPut(s,e)};e.decode?e.decode().then(go,go):go()})}
+const shKs=()=>{const n=new Set(es.map(e=>e.k));if(S&&S.a&&S.tw==0&&AREA[S.a.n])for(const[k]of AREA[S.a.n].m)n.add(k);if(n.has('sgol'))n.add('igol');return n};
+const shWarm=()=>{if(!S||!S.a)return;const n=shKs();for(const s of SHT)if(n.has(s.k))shPre(s)};
+function shTick(){const t=performance.now(),n=S&&S.a&&P?shKs():new Set;for(const s of SHT)if(s.c&&t-s.t>12e3&&!n.has(s.k)&&s.e.complete&&s.e.naturalWidth){s.c.width=s.c.height=0;s.c=null}}
+setInterval(shTick,3e3);
+function bossSet(k,m,src,fc){shNew(k,src,s=>{BS[k]={m,s,get im(){return shGet(s)}};FB.l={};for(const f in FC)if((f.startsWith(k)||f.startsWith('B'+k)))delete FC[f]});if(fc)FCE[k]=fc}
 // чернетка: постать складається в пам'яті процесора й іде на відеокарту вже готовою
 const BSD=cnr(64,64),bsCtx=(w,h)=>{if(BSD.width<w)BSD.width=w;if(BSD.height<h)BSD.height=h;const x=BSD.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,BSD.width,BSD.height);x.imageSmoothingEnabled=false;return x};
 const bMir=[0,1,2,1,0,7,6,7],bFl=[0,0,0,1,1,1,0,0],frB=frame;
-FR.mound=1;const MND={};frame=function(k,an,i,dir,tint,hit){if(k=='sgol'&&BS.igol){const id='sg'+an+i+'|'+dir+(tint||'')+(hit?'h':'');if(FC[id])return FC[id];const f=frame('igol',an,i,dir,tint,hit),c=cnv(Math.ceil(f.width*.6),Math.ceil(f.height*.6)),x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(f,0,0,c.width,c.height);c.oy=Math.round(f.oy*.6);c.top=Math.round(f.top*.6);return FC[id]=c}if(an=='mound'){const o=ob('bm1');if(!o.top)o.top=o.oy-16;return o}const B=BS[k];if(!B)return frB(k,an,i,dir,tint,hit);let a=BFR[an]?an:an=='die2'||an=='wake'?'die':an=='atk2'||an=='slam'||an=='thr'?'atk':an=='shout'?'cast':an=='hurt'?'cast':'idle';if(an=='wake')i=6-i;if(an=='hurt')i=1;i=Math.max(0,Math.min(BFR[a]-1,i|0));const id='B'+k+a+i+'|'+dir+(tint||'')+(hit?'h':'');if(FC[id])return FC[id];
- const[x,y,w,h,ox,oy,ns]=B.m[a+i+'_'+bMir[dir]],R=Math.max(-ox,ox+w)+1,up=Math.max(-oy,10),dn=Math.max(oy+h,2),c=cnv(R*2,up+dn),q=bsCtx(c.width,c.height);if(bFl[dir]){q.translate(R*2,0);q.scale(-1,1)}q.drawImage(B.cr?B.im[ns]:B.im,x,y,w,h,R+ox,up+oy,w,h);if(B.ph){q.globalCompositeOperation='lighter';q.globalAlpha=B.ph>1?1:.6;q.imageSmoothingEnabled=true;q.drawImage(B.cr[ns],x/2,y/2,w/2,h/2,R+ox,up+oy,w,h)}q.setTransform(1,0,0,1,0,0);if(tint){q.globalCompositeOperation='source-atop';q.globalAlpha=.38;q.fillStyle=tint;q.fillRect(0,0,c.width,c.height)}if(hit){q.globalCompositeOperation='source-atop';q.globalAlpha=h>90?.13:.24;q.fillStyle='#ffecd6';q.fillRect(0,0,c.width,c.height)}{q.globalAlpha=1;q.globalCompositeOperation='source-over';const I=q.getImageData(0,0,c.width,c.height);if(typeof rSpr=='function'&&!B.cr)rSpr(I);c.getContext('2d').putImageData(I,0,0);c.al=alMask(I.data,c.width,c.height)}c.oy=up;c.top=BSC[k]>60&&k!='bear'?Math.round(up-BSC[k]*1.95):Math.max(0,up+B.m['idle0_1'][5]);return FC[id]=c};
+FR.mound=1;const MND={};frame=function(k,an,i,dir,tint,hit){if(k=='sgol'&&BS.igol){const id='sg'+an+i+'|'+dir+(tint||'')+(hit?'h':'');if(FC[id])return FC[id];const f=frame('igol',an,i,dir,tint,hit),c=cnv(Math.ceil(f.width*.6),Math.ceil(f.height*.6)),x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(f,0,0,c.width,c.height);c.oy=Math.round(f.oy*.6);c.top=Math.round(f.top*.6);return FC[id]=c}if(an=='mound'){const o=ob('bm1');if(!o.top)o.top=o.oy-16;return o}const B=BS[k];if(!B)return frB(k,an,i,dir,tint,hit);let a=BFR[an]?an:an=='die2'||an=='wake'?'die':an=='atk2'||an=='slam'||an=='thr'?'atk':an=='shout'?'cast':an=='hurt'?'cast':'idle';if(an=='wake')i=6-i;if(an=='hurt')i=1;i=Math.max(0,Math.min(BFR[a]-1,i|0));const id='B'+k+a+i+'|'+dir+(tint||'')+(hit?'h':'');if(FC[id])return FC[id];const lk='B'+k+a+dir+(tint||'')+(hit?'h':'');if(FB.t>FB.m&&FB.l[lk]){FB.s++;return FB.l[lk]}const t0=performance.now();
+ const[x,y,w,h,ox,oy,ns]=B.m[a+i+'_'+bMir[dir]],R=Math.max(-ox,ox+w)+1,up=Math.max(-oy,10),dn=Math.max(oy+h,2),c=cnv(R*2,up+dn),q=bsCtx(c.width,c.height);if(bFl[dir]){q.translate(R*2,0);q.scale(-1,1)}q.drawImage(B.cr?B.im[ns]:B.im,x,y,w,h,R+ox,up+oy,w,h);if(B.ph){q.globalCompositeOperation='lighter';q.globalAlpha=B.ph>1?1:.6;q.imageSmoothingEnabled=true;q.drawImage(B.cr[ns],x/2,y/2,w/2,h/2,R+ox,up+oy,w,h)}q.setTransform(1,0,0,1,0,0);if(tint){q.globalCompositeOperation='source-atop';q.globalAlpha=.38;q.fillStyle=tint;q.fillRect(0,0,c.width,c.height)}if(hit){q.globalCompositeOperation='source-atop';q.globalAlpha=h>90?.13:.24;q.fillStyle='#ffecd6';q.fillRect(0,0,c.width,c.height)}{q.globalAlpha=1;q.globalCompositeOperation='source-over';const I=q.getImageData(0,0,c.width,c.height);if(typeof rSpr=='function'&&!B.cr)rSpr(I);c.getContext('2d').putImageData(I,0,0);c.al=alMask(I.data,c.width,c.height)}c.oy=up;c.top=BSC[k]>60&&k!='bear'?Math.round(up-BSC[k]*1.95):Math.max(0,up+B.m['idle0_1'][5]);FB.t+=performance.now()-t0;FB.l[lk]=c;return FC[id]=c};
 const anB=anim;anim=function(e){if(e.k=='sghl'&&e.st=='idle')return['mound',0];if(!e.d||!e.d.boss||!BS[e.k])return anB(e);const st=e.st;if(e.act)e.la=e.act;if(e.tr>0)return['cast',3+(T*7|0)%4];if(e.lp)return['atk',3];if(e.dash>0)return['atk',4];if(e.bm||e.sv>0)return['cast',3+(T*7|0)%3];const ph=['swing','dash','hunt','leap'].includes(e.la);if(e.act||st=='wind'){const u=clamp(1-e.t/(e.wm||.42),0,1);return ph?['atk',u*3.6|0]:['cast',u*4.6|0]}if(st=='hit'){const u=clamp(1-e.t/.25,0,1);return ph?['atk',4+u*3.6|0]:['cast',5+u*2.6|0]}if(e.mv&&!(e.fz>0))return['walk',(e.fr*.8|0)%8];return['idle',(T*7+(e.sd||0)*3|0)%8]};
 // у новому місці постаті, яких тут нема, забуваються, коли їх назбиралося багато: пам'ять не росте від акту до акту
 const warmB=warm;warm=function(ks){if(ks.length>1&&Object.keys(FC).length>2600){const l=[...new Set(ks)];for(const f in FC)if(!l.some(k=>f.startsWith(k)||f.startsWith('B'+k)))delete FC[f]}warmB(ks.filter(k=>!BS[k]))};
 // файли підвантажуються тихо, коли гра вже працює
 if(!self.BOT){const L=['mb1','mb2','king','god'];const nx=()=>{const k=L.shift();if(!k)return;const s=document.createElement('script');s.src='boss/'+k+'.js';s.onload=s.onerror=()=>setTimeout(nx,60);document.head.append(s)};addEventListener('load',()=>setTimeout(nx,500))}
+const enSh=enter;enter=function(){const r=enSh.apply(this,arguments);shWarm();return r};
 </script><script>// Другий акт: замерзле море, ліс із дзвоном і палац хуртовини. Усе своє: карти, люди, завдання, вороги й бої.
 const A2=()=>!!(S&&S.a&&S.a.n>2),A2I=()=>S.a.n-3;
 /* --- малюнки --- */
@@ -8854,12 +8868,13 @@ const tsA4=testP;testP=function(){const w=adT=='Акт IV';if(w)adT='Сила';t
 </script><script>// П'ятий акт: кривавий острів, утеча з розколотого світу й небесний вимір. Усе грається, картинок нема.
 const A5=()=>!!(S&&S.a&&S.a.n>11),A5I=()=>S.a.n-12,CR5=24;
 /* --- малюнки --- */
-let A5R=0,a5Q=null,a5St=0;
+let A5R=0,a5Q=null,a5St=0,PUSQ=0;
 const A5F=['knight','hound','star','mourn','mirr','bellk','anb','ang','seraf','klu','mirk','lord','pus'],a5Rd=()=>A5R==1&&A5F.every(k=>BS[k]),a5Pc=()=>(A5R+A5F.filter(k=>BS[k]).length)/(A5F.length+1)*100|0,a5Ok=()=>{if(a5Q&&a5Rd()){const f=a5Q;a5Q=null;setTimeout(f,60)}};setInterval(()=>{
  // король у цьому акті червоний: той самий велетень, інше світло
- if(a5St&&BS.god&&!BS.pus){const s=BS.god,c=cnv(s.im.width,s.im.height),x=c.getContext('2d');x.filter='hue-rotate(148deg) saturate(1.5) brightness(1.05)';x.drawImage(s.im,0,0);BS.pus={m:s.m,im:c}}a5Ok()},220);
+ if(a5St&&BS.god&&!BS.pus&&!PUSQ){PUSQ=1;const g_=BS.god.s,s={k:'pus',u:g_.u,w:g_.w,h:g_.h,fx:'hue-rotate(148deg) saturate(1.5) brightness(1.05)',c:null,t:0};s.e=shImg(s,()=>{SHT.push(s);BS.pus={m:BS.god.m,s,get im(){return shGet(s)}};a5Ok()})}a5Ok()},220);
 function a5Props(m,src){const im=new Image();im.onload=()=>{for(const k in m){const[x,y,w,h,ox,oy]=m[k],R=Math.ceil(Math.max(-ox,ox+w))+1,up=-oy+1,c=cnr(R*2,up+Math.max(oy+h,2)+1);c.getContext('2d').drawImage(im,x,y,w,h,R+ox,up+oy,w,h);c.oy=up;OBJ[k]=()=>c}A5R=1;a5Ok()};im.src=src}
-function a5Load(cb){if(a5Rd()){cb&&cb();return}a5Q=cb||a5Q;if(a5St)return;a5St=1;for(const k of['a5','a5m','klu','mirk','vesper',...(BS.god?[]:['god'])])a5Get(k,0)}
+// файли акту кличуть lordSet із vesper.js, а меню просить їх ще до того, як сторінка дочиталась
+function a5Load(cb){if(a5Rd()){cb&&cb();return}a5Q=cb||a5Q;if(a5St)return;if(document.readyState=='loading'){addEventListener('DOMContentLoaded',()=>a5Load(),{once:true});return}a5St=1;for(const k of['a5','a5m','klu','mirk','vesper',...(BS.god?[]:['god'])])a5Get(k,0)}
 function a5Get(k,n){const s=document.createElement('script');s.src='boss/'+k+'.js';s.onerror=()=>{if(n<3){setTimeout(()=>a5Get(k,n+1),1500);return}a5St=0;if(a5Q){a5Q=null;msg('Не вдалося завантажити п’ятий акт','Перевір інтернет і спробуй ще раз.',[['У меню',menu]])}};document.head.append(s)}
 /* --- хто тут живе --- */
 Object.assign(LOOK,{knight:LOOK.knig,hound:LOOK.wolf,star:LOOK.spid,mourn:LOOK.cult,mirr:LOOK.knig,bellk:LOOK.garg,anb:LOOK.garg,ang:LOOK.garg,seraf:LOOK.heal,klu:LOOK.mb2,mirk:LOOK.mb2,lord:LOOK.mb2,pus:LOOK.god,dbl:LOOK.bar});
@@ -9602,7 +9617,8 @@ function richSee(){if(DEMO||P.hp<=0||P.hid)return;const see=(x,y,R)=>{let c=0;fo
  if(boss&&boss.hp>0&&boss.d&&(!boss.al||boss.al>.5)){const b=see(boss.x,boss.y,boss.r+.6)*.8;if(b>.1){const[an,i]=fix(...anim(boss)),im=frame(boss.k,an,i,boss.dir||0),[x,y]=iso(boss.x,boss.y);g.globalAlpha=b;g.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.oy-(boss.jz||0)));g.globalAlpha=1}}}
 
 /* --- готові спрайти ворогів і босів: чіткіша фактура, світло зліва згори, холодна тінь справа --- */
-function rSpr(I){const w=I.width,h=I.height;if(w<4||h<4)return;const s=I.data,o=new Uint8ClampedArray(s),W4=w*4;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;if(s[i+3]<40)continue;const L=i-4,Rr=i+4,U=i-W4,D=i+W4,eL=s[L+3]<40||s[U+3]<40,eR=s[Rr+3]<40||s[D+3]<40,k=eL&&!eR?1.24:eR&&!eL?.8:1;for(let q=0;q<3;q++){let n=0,m=0;for(const j of[L,Rr,U,D])if(s[j+3]>40){n+=s[j+q];m++}const v=s[i+q],b=m?n/m:v;o[i+q]=(v+(v-b)*(.95-v*.0026)+(v-112)*.10)*k+(eL&&!eR?[12,9,6][q]:eR&&!eL?[-2,0,9][q]:0)}}I.data.set(o)}
+function rSpr(I){const w=I.width,h=I.height;if(w<4||h<4)return;const s=I.data,o=new Uint8ClampedArray(s),W4=w*4;for(let y=1;y<h-1;y++)for(let x=1,i=(y*w+1)*4;x<w-1;x++,i+=4){if(s[i+3]<40)continue;const L=i-4,Q=i+4,U=i-W4,D=i+W4,a=s[L+3],b=s[Q+3],c=s[U+3],d=s[D+3],eL=a<40||c<40,eR=b<40||d<40,A=eL&&!eR,B=eR&&!eL,k=A?1.24:B?.8:1,m=(a>40)+(b>40)+(c>40)+(d>40);
+ for(let q=0;q<3;q++){const v=s[i+q],n=(a>40?s[L+q]:0)+(b>40?s[Q+q]:0)+(c>40?s[U+q]:0)+(d>40?s[D+q]:0);o[i+q]=(v+(v-(m?n/m:v))*(.95-v*.0026)+(v-112)*.10)*k+(A?q?q>1?6:9:12:B?q?q>1?9:0:-2:0)}}I.data.set(o)}
 
 /* --- сліди бою: підпалини після вибухів, дим, кров під полеглими --- */
 let RMK=[],RMM=null;const RMS={};function rMark(k){if(RMS[k])return RMS[k];rnT();const W=k=='smk'?48:84,H=k=='smk'?40:42,c=cnv(W,H),x=c.getContext('2d'),I=x.createImageData(W,H),d=I.data,sd=k.charCodeAt(1)*13;for(let y=0;y<H;y++)for(let X=0;X<W;X++){const a=(X-W/2+.5)/(W/2),b=(y-H/2+.5)/(H/2),r=Math.hypot(a,b),w=Math.atan2(b,a),n=rnN(X*5+sd,y*9),q=rnB(Math.cos(w)*18+sd,Math.sin(w)*18+40),i=(y*W+X)*4;
@@ -12115,9 +12131,9 @@ if(mode=='menu'&&afDone())afLoad();
 </script><script>// Весперіт у небесному вимірі: той самий бог, що в кат-сценах (корона, роги, темрява в шоломі). Малюнок boss/vesper.js робить tools/art/lord.
 // Спершу він спить згорблений, наче пагорб із рогами; розмова будить його, він підводиться, і лише тоді бій. Після смерті героя він уже стоїть.
 BFR.rise=FR.rise=10;let LPH=0,LRI=null;
-function lordSet(m,im,cr,face){let n=im.length+cr.length;const I=[],C=[],put=(L,i,u)=>{const q=new Image();q.onload=()=>{const c=cnr(q.width,q.height);c.getContext('2d').drawImage(q,0,0);L[i]=c;if(--n)return;
+function lordSet(m,im,cr,face){let n=im.length+cr.length;const I=[],C=[],put=(L,i,u)=>shNew('lord',u,s=>{Object.defineProperty(L,i,{get:()=>shGet(s),enumerable:true});if(--n)return;
  // ph: наскільки світяться розломи в шкірі (подоби бою)
- for(let p=2;p>=0;p--)BS['lord'+(p||'')]={m,im:I,cr:C,ph:p};FB.l={};for(const f in FC)if(/^B?lord/.test(f))delete FC[f]};q.src=u};
+ for(let p=2;p>=0;p--)BS['lord'+(p||'')]={m,im:I,cr:C,ph:p};FB.l={};for(const f in FC)if(/^B?lord/.test(f))delete FC[f]});
  im.forEach((u,i)=>put(I,i,u));cr.forEach((u,i)=>put(C,i,u));if(face)FCE.lord=face}
 // коли він падає, світло в розломах гасне
 const lkL=(an,i)=>{const p=an=='die'?Math.min(LPH,i>4?0:i>2?1:2):LPH;return p?'lord'+p:'lord'},LDR=d=>bMir[d]==1?d:3;
@@ -12432,6 +12448,9 @@ const tsRs=testP;testP=function(){tsRs();const box=$('mb');if(adT!='Акт V'||!
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":117,"t":"2026-12-29T11:35:31Z","l":[
+ ["Телефон: третій, четвертий і п'ятий акти більше не мають так лагати, гра займає набагато менше пам'яті.", "Phone: acts three, four and five should no longer lag so badly, the game takes far less memory."],
+ ["Останній бос більше не лишається без малюнка, якщо гра завантажилась дуже швидко.", "The last boss no longer loses its look when the game loads very fast."]]},
 {"n":116,"t":"2026-12-28T14:46:51Z","l":[
  ["Нагороди, що діють назавжди, показує маленька плашка збоку, а не вікно посеред екрана", "Permanent rewards now show on a small plate at the side instead of a window in the middle of the screen"]]},
 {"n":115,"t":"2026-12-28T12:15:57Z","l":[

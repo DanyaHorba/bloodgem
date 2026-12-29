@@ -1,9 +1,9 @@
 // Весперіт у небесному вимірі: той самий бог, що в кат-сценах (корона, роги, темрява в шоломі). Малюнок boss/vesper.js робить tools/art/lord.
 // Спершу він спить згорблений, наче пагорб із рогами; розмова будить його, він підводиться, і лише тоді бій. Після смерті героя він уже стоїть.
 BFR.rise=FR.rise=10;let LPH=0,LRI=null;
-function lordSet(m,im,cr,face){let n=im.length+cr.length;const I=[],C=[],put=(L,i,u)=>{const q=new Image();q.onload=()=>{const c=cnr(q.width,q.height);c.getContext('2d').drawImage(q,0,0);L[i]=c;if(--n)return;
+function lordSet(m,im,cr,face){let n=im.length+cr.length;const I=[],C=[],put=(L,i,u)=>shNew('lord',u,s=>{Object.defineProperty(L,i,{get:()=>shGet(s),enumerable:true});if(--n)return;
  // ph: наскільки світяться розломи в шкірі (подоби бою)
- for(let p=2;p>=0;p--)BS['lord'+(p||'')]={m,im:I,cr:C,ph:p};FB.l={};for(const f in FC)if(/^B?lord/.test(f))delete FC[f]};q.src=u};
+ for(let p=2;p>=0;p--)BS['lord'+(p||'')]={m,im:I,cr:C,ph:p};FB.l={};for(const f in FC)if(/^B?lord/.test(f))delete FC[f]});
  im.forEach((u,i)=>put(I,i,u));cr.forEach((u,i)=>put(C,i,u));if(face)FCE.lord=face}
 // коли він падає, світло в розломах гасне
 const lkL=(an,i)=>{const p=an=='die'?Math.min(LPH,i>4?0:i>2?1:2):LPH;return p?'lord'+p:'lord'},LDR=d=>bMir[d]==1?d:3;

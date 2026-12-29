@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":117,"t":"2026-12-29T11:35:31Z","l":[
+ ["Телефон: третій, четвертий і п'ятий акти більше не мають так лагати, гра займає набагато менше пам'яті.", "Phone: acts three, four and five should no longer lag so badly, the game takes far less memory."],
+ ["Останній бос більше не лишається без малюнка, якщо гра завантажилась дуже швидко.", "The last boss no longer loses its look when the game loads very fast."]]},
 {"n":116,"t":"2026-12-28T14:46:51Z","l":[
  ["Нагороди, що діють назавжди, показує маленька плашка збоку, а не вікно посеред екрана", "Permanent rewards now show on a small plate at the side instead of a window in the middle of the screen"]]},
 {"n":115,"t":"2026-12-28T12:15:57Z","l":[
