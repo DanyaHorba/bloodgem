@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":152,"t":"2026-12-29T22:07:52Z","l":[
+ ["Підписи нових умінь у древі більше не ріжуться на малому екрані", "The names of the new skills in the tree are no longer cut off on a small screen"]]},
 {"n":151,"t":"2026-12-29T22:02:55Z","g":[["16 нових умінь: по два кожному герою", "16 new skills: two for every hero"]],"l":[
  ["16 зовсім нових умінь, по два кожному герою: гак на ланцюзі, порохові стріли, призма, хижа квітка, двобій та інші. Вони стоять у древі осторонь, відкриваються на 6 і 12 рівнях", "16 entirely new skills, two for every hero: a chain hook, powder arrows, a prism, a devouring bloom, a duel and more. They stand apart in the tree and open at levels 6 and 12"],
  ["На 5 і 10 рівнях кожне нове вміння отримує ще одну властивість. У нових умінь є перезарядка, її видно на кнопці", "At levels 5 and 10 every new skill gains one more property. The new skills have a cooldown, shown on the button"],
