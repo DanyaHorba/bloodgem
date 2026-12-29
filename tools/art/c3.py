@@ -1,7 +1,7 @@
 # Третій акт, Green Fever: усе не гниє, а росте. Моделі для показу.
 from c2 import *
 class R3(R):
-    def __init__(s,ss=2):s.p=subprocess.Popen(['/home/claude/boss/rm3',str(ss)],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+    def __init__(s,ss=2):s.p=subprocess.Popen([RMD('rm3'),str(ss)],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
 def gm(s):
     mats(s)
     s.mat('skin3','#66743c','#343f20',.45,0,0,5,.022,11);s.mat('belly','#c8c48a','#8a8a52',.4,0,0,5,.012,12);s.mat('moss','#5e8a2c','#33521a',.95,0,0,6,.034,14);s.mat('gl','#b8ff3a','#5ad018',.25,0,.9,5,.01,12);s.mat('gl2','#e8ff8a',None,.3,0,.95);s.mat('eye','#ffb020','#ff7a10',.2,0,.9);s.mat('dark','#0a0c06',None,.9)

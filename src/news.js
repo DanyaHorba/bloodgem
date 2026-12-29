@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":143,"t":"2026-12-29T19:23:58Z","g":[["Акти з другого по п'ятий намальовано заново в дусі Diablo 2", "Acts two to five are redrawn in the spirit of Diablo 2"]],"l":[
+ ["Крига, болото, пустеля й багряний замок мають нову землю, стіни, дерева й дрібниці: темніші, спокійніші, з камінням і травою, що схожі на справжні", "The ice, the swamp, the desert and the crimson castle have new ground, walls, trees and details: darker and calmer, with stone and grass that look real"],
+ ["На аренах босів земля більше не рябить, тож удари й ворогів видно краще", "The ground of the boss arenas is no longer noisy, so blows and enemies are easier to see"]]},
 {"n":142,"t":"2026-12-29T18:06:17Z","l":[
  ["На невисоких екранах сумка й уміння знову вміщуються в рамку, а на телефоні видно вільні очки вмінь", "On low screens the bag and the skills fit their frame again, and on phones the free skill points are visible"],
  ["Карта світу: назви більше не лягають одна на одну", "World map: names no longer overlap"]]},

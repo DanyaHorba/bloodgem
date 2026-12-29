@@ -40,7 +40,23 @@ def atlas(T,W=1000):# лише видима частина кожного мал
     for k,b in B.items():x,y,w,h=R[k];im[y:y+h,x:x+w]=b[0]
     return Image.fromarray(im,'RGBA'),{k:[*R[k],*map(int,b[1:])] for k,b in B.items()}
 def floors(K):
-    cc('floor');cc('ground');return {str(k):b64(Image.fromarray(lit(run('ground',[k[1:]])[0][:,:,:3],1.12)) if str(k)[0]=='g' else Image.fromarray(lit(run('floor',[str(k)])[0][:,:,:3],1.22 if k<3 else 1.)),quality=86) for k in K}
+    cc('floor');cc('ground');return {str(k):b64(Image.fromarray(lit(run('ground',[k[1:]])[0][:,:,:3],1.12)) if str(k)[0]=='g' else Image.fromarray(lit(run('floor',[str(k)])[0][:,:,:3],1.22 if k<3 else 1.2 if k in(6,8) else 1.12 if k in(9,10,11,30,31,32) else 1.)),quality=86) for k in K}
+def grass(m):g=lit(run('ground',['0'])[0][:,:,:3],1.15).astype(float)*m;return b64(Image.fromarray(np.clip(g,0,255).astype(np.uint8)),quality=86)
+# акти II-V: декорації малює tools/art/props.py, p3.py, p4.py, p5.py зі змінною D2=1 (rmd.c), тут лише складаємо: 'a2'..'a5'
+AF={2:[3,4,5],3:[6,7,8,17,4],4:[9,10,11,18],5:[30,31,32,33]}
+def act(a):
+    if a==2:m=json.load(open('/tmp/a2/a_props.json'));im='data:image/webp;base64,'+base64.b64encode(open('/tmp/a2/a_props.webp','rb').read()).decode()
+    else:m,im=json.load(open(f'/tmp/p{a}.json'))
+    f=floors(AF[a])
+    if a==3:f['16']=grass([.74,1.04,.70])
+    if a==5:f['34']=grass([.92,1.06,.78])
+    o={'s':im,'q':m,'f':f}
+    if a==2:o['w']={'5':walls(5)}
+    out(f'a{a}',o)
+def a2():act(2)
+def a3():act(3)
+def a4():act(4)
+def a5():act(5)
 def walls(k):# чотири високі, з факелом, чотири низькі: один рядок 288 на 66
     import wallv;cc('wall');o=Image.new('RGBA',(288,66))
     for i,a in enumerate([(50,0),(50,1),(50,2),(50,3),(50,0,1),(11,0),(11,1),(11,2),(11,3)]):o.paste(Image.fromarray(lit(np.array(wallv.R(k,*a)),1.08 if k<3 else 1.),'RGBA'),(i*32,0))
@@ -53,4 +69,4 @@ def world():
     T.update(caps([k for k in D if k not in T and not k.startswith(CAMP)]));a,R=atlas(T);a.save('/tmp/d2w.png');out('w',{'s':b64(a,quality=86,alpha_quality=100),'r':R,'f':floors(['g0','g1',1,2]),'w':{'1':walls(1),'2':walls(2)}})
 def camp():D=json.loads((D_/'caps.json').read_text());a,R=atlas(caps([k for k in D if k.startswith(CAMP)]));a.save('/tmp/d2c.png');out('c',{'s':b64(a,quality=86,alpha_quality=100),'r':R})
 if __name__=='__main__':
-    for n in sys.argv[1:]:globals()[n]();print(n,(OUT/('d2'+{'items':'i','ui':'u','world':'w','camp':'c'}[n]+'.js')).stat().st_size//1024,'КБ')
+    for n in sys.argv[1:]:globals()[n]();print(n,(OUT/('d2'+({'items':'i','ui':'u','world':'w','camp':'c'}|{f'a{i}':f'a{i}' for i in(2,3,4,5)}|{})[n]+'.js')).stat().st_size//1024,'КБ')

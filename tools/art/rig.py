@@ -1,4 +1,4 @@
-import subprocess,math,numpy as np
+import subprocess,math,os,numpy as np
 from math import sin,cos,pi
 TAU=2*pi
 A=lambda *v:np.array(v,float)
@@ -42,13 +42,22 @@ class S:
         # групи мають іти підряд, вирізи після тіл
         P=sorted(s.p,key=lambda p:(p[1],p[3]))
         return f'F {W} {H} {ox} {oy} {sc} {yaw} 0 {len(s.m)} {len(P)}\n'+'\n'.join(' '.join(f'{x:.4f}' for x in m) for m in s.m)+'\n'+'\n'.join(' '.join(str(int(x)) if i<4 else f'{x:.4f}' for i,x in enumerate(p)) for p in P)+'\n'
+D2=os.environ.get('D2')# вигляд у дусі Diablo 2: малює rmd.c, без сходинок кольору
+def RMD(n):
+    if not D2:return '/home/claude/boss/'+n
+    b='/tmp/rmd'
+    if not os.path.exists(b):subprocess.check_call(['gcc','-O3','-march=native','-ffast-math','-o',b,os.path.dirname(os.path.abspath(__file__))+'/rmd.c','-lm'])
+    return b
 class R:
-    def __init__(s,ss=2):s.p=subprocess.Popen(['/home/claude/boss/rm',str(ss)],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+    def __init__(s,ss=2):s.p=subprocess.Popen([RMD('rm'),str(ss)],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
     def go(s,t,W,H):
         s.p.stdin.write(t.encode());s.p.stdin.flush();return np.frombuffer(s.p.stdout.read(W*H*4),np.uint8).reshape(H,W,4).copy()
 BY=np.array([0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]).reshape(4,4)
 def finish(im): # темний контур і сходинки кольору, як у решти гри
-    a=im[...,3]>0;H,W=a.shape;p=np.pad(a,1);r=p[1:-1,2:]&p[2:,1:-1];l=p[1:-1,:-2]&p[:-2,1:-1];e=np.where(~r,.42,np.where(~l,.66,1.));c=im[...,:3].astype(float)*e[...,None]
+    a=im[...,3]>0;H,W=a.shape
+    if D2:
+        p=np.pad(a,1);r=p[1:-1,2:]&p[2:,1:-1];o=im.copy();o[...,:3]=(im[...,:3]*np.where(~r,.72,1.)[...,None]).astype(np.uint8);return o
+    p=np.pad(a,1);r=p[1:-1,2:]&p[2:,1:-1];l=p[1:-1,:-2]&p[:-2,1:-1];e=np.where(~r,.42,np.where(~l,.66,1.));c=im[...,:3].astype(float)*e[...,None]
     b=np.tile(BY,(H//4+1,W//4+1))[:H,:W];c=np.clip(np.round((c+(b[...,None]-7.5)*.55)/7)*7,0,255);o=im.copy();o[...,:3]=c;return o
 # --- скелет: усі рухи задані цілями рук і ніг, суглоби рахуються самі ---
 def noise(i,j=0):
