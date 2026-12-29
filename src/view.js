@@ -127,7 +127,7 @@ const gT=DEMO||mode!='play'&&mode!='pan'?null:goal_();if(gT){const w=1+Math.sin(
  // кольорове світло множиться на картинку
  // карта світла вдвічі дрібніша за екран: світло й так м'яке, а малювати вчетверо менше
  if(GF.l>1)gfDark(n,Th);else{const W2=LW+1>>1,H2=LH+1>>1;d2.globalCompositeOperation='source-over';d2.fillStyle=`rgb(${ambL(Th)})`;d2.fillRect(0,0,W2,H2);d2.globalCompositeOperation='lighter';const li=(x,y,r,c)=>{r=Math.max(4,Math.round(r/8)*4);const i=glow(r,c);d2.drawImage(i,(x>>1)-r,(y>>1)-(i.height>>1))};const fl=calm?0:Math.sin(T*9)*2;li(px,py-14,232,'#c8b48c');li(px,py-14,120,'#6a5a44');for(const l of LG.length>70?trLit(LG):LG){const r=l[2]+fl;if(l[0]>-r&&l[0]<LW+r&&l[1]>-r&&l[1]<LH+r)li(l[0],l[1],r,l[3])}
- d2.globalCompositeOperation='source-over';richVig(d2,W2,H2);g.imageSmoothingEnabled=LSM;g.globalCompositeOperation='multiply';g.drawImage(dk2,0,0,W2,H2,0,0,W2*2,H2*2);if(!GF.l){g.globalCompositeOperation='lighter';g.globalAlpha=.16;g.drawImage(dk2,0,0,W2,H2,0,0,W2*2,H2*2)}g.imageSmoothingEnabled=false;richGlow(LG)}
+ d2.globalCompositeOperation='source-over';richVig(d2,W2,H2);g.imageSmoothingEnabled=LSM;g.globalCompositeOperation='multiply';g.drawImage(dk2,0,0,W2,H2,0,0,W2*2,H2*2);if(!GF.l){g.globalCompositeOperation='lighter';g.globalAlpha=hzA();g.drawImage(dk2,0,0,W2,H2,0,0,W2*2,H2*2)}g.imageSmoothingEnabled=false;richGlow(LG)}
  crush();
  // написи
  if(GF.l){gfWrite();return}const k=sc/dp*tx.k;gfText();q.textAlign='center';q.textBaseline='middle';

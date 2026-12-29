@@ -1,15 +1,15 @@
 // Вигляд у дусі Diablo 2: речі, рами й камінь вікон, декорації першого табору. Усе своє, намальоване наперед у tools/art/d2 (pack.py складає аркуші boss/d2i.js, d2u.js, d2w.js).
 // Поки аркуш не приїхав або не відкрився, гра показує старий малюнок.
 root.style.setProperty('--stone0',root.style.getPropertyValue('--stone'));
-const D2={i:null,u:null,w:null},D2C={};
+const D2={i:null,u:null},D2C={};
 const d2Img=s=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=s});
 async function d2Load(k,o){try{
  if(k=='u'){for(const n of['stone','frame','boss'])root.style.setProperty('--d2-'+n,`url(${o[n]})`);root.style.setProperty('--stone','var(--d2-stone)');root.classList.add('d2');if(TCH)for(const[a,b]of[['--tcr','btn'],['--tcs','stick'],['--tck','knob']])root.style.setProperty(a,`url(${o[b]})`);
   const[r,g,l]=await Promise.all(['orb','glass','liq'].map(n=>d2Img(o[n])));d2Orbs(r,g,l);D2.u=1;return}
  const a=await d2Img(o.s);
  if(k=='i'){const m=await d2Img(o.m);D2.i={a,m,r:o.r};D2.f=[0,1,2].map(n=>{const[x,y,w,h]=o.r['flask'+n],c=cnv(w,h);c.getContext('2d').drawImage(a,x,y,w,h,0,0,w,h);return c});for(const q in ICG)delete ICG[q];if(S&&P&&(PL||PR))redraw()}
- if(k=='w'){D2.w={a,r:o.r,g:await d2Img(o.g)};d2World()}}catch(e){console.warn('d2',k,e&&e.message)}}
-for(const f of['u','i']){const s=document.createElement('script');s.src='boss/d2'+f+'.js?r=1';document.head.append(s)}
+ if(k=='w'){const F=await Promise.all(Object.keys(o.f).map(async n=>[n=='g0'?0:n,await d2Img(o.f[n])]));for(const n in o.w)D2W[n]=await d2Img(o.w[n]);d2Prop(a,o.r);for(const[n,m]of F)d2Gr(n,m)}if(k=='c')d2Prop(a,o.r);if(k=='w'){if(S&&S.a&&M)d2Way(M);d2New()}}catch(e){console.warn('d2',k,e&&e.message)}}
+for(const f of['u','i','w','c']){const s=document.createElement('script');s.src='boss/d2'+f+'.js?r='+(f=='u'||f=='i'?1:2);document.head.append(s)}
 /* --- речі --- */
 const D2G={ruby:0,saph:1,emer:2,topa:3,amet:4,diam:5},D2A=[['#1c1510','#6a5640','#c8b490'],['#0c1440','#3a62c8','#c8dcff'],['#3a2606','#c89a28','#fff0b0'],['#2c0504','#b0281c','#ffb8a0'],['#062008','#2f9040','#c0f8c0']];
 // яка комірка аркуша відповідає речі
@@ -43,22 +43,36 @@ function d2Glyph(gl,c,n,rd){const o=cnr(n,n),x=o.getContext('2d'),im=new ImageDa
  x.putImageData(im,0,0);return o}
 {const S_={};sIcon=function(gl,c){const k=gl+c;return S_[k]||(S_[k]=d2Glyph(gl,c,56).toDataURL())}}
 fIcon=function(id,sz){const N_=fTree(fcl())[id],k='d'+N_.c+id+'_'+sz;if(fImg[k])return fImg[k];const s=Object.keys(N_.s)[0],[gl,c]=N_.k==3?CEM[N_.c]:[FG_[s]||'fist',FCL[s]||'#c9a856'];return fImg[k]=d2Glyph(gl,c,sz,1)};
-/* --- декорації й земля першого акту --- */
-function d2World(){const W_=D2.w;for(const k in W_.r){const[x,y,w,h,oy]=W_.r[k],c=cnr(w,h);c.getContext('2d').drawImage(W_.a,x,y,w,h,0,0,w,h);c.oy=oy;c.top=0;OB[k]=c}
- // земля: два набори плиток, трава (0) і утоптана стежка (1)
- const gr=k=>{const o=[];o.wet=[];for(let ty=0;ty<GP;ty++)for(let tx=0;tx<GP;tx++){const c=cnr(32,16),x=c.getContext('2d');x.beginPath();for(let y=0;y<16;y++){const h=y<8?y*2+2:(15-y)*2+2;x.rect(16-h,y,h*2,1)}x.clip();x.drawImage(W_.g,tx*32,ty*16+k*256,32,16,0,0,32,16);o.push(c);o.wet.push(false)}return o};
- W_.f=[gr(0),gr(1)];for(const k in DTM)if(k[0]=='0')delete DTM[k];delete SETS[0];
- // плями, листя й корені поверх плиток: ледь помітні, щоб земля не рябіла
- Object.assign(RM[0],{a:[.80,.80,.80],b:[1.20,1.16,1.10],p:['leaf',[[92,62,36],[70,46,28],[108,82,48],[58,42,26]],.72],f:['root',[58,44,30],[92,74,50],0]});RCL[0]=[[54,44,34],[24,20,17]];
- DTT[0][1]=.10;delete RBG[0];d2Pal();W_.a=W_.g=null;rwOff2();if(typeof FLC=='object')FLC={m:null,c:new Map()}}
+/* --- декорації, земля й стіни --- 
+   D2O: малюнки замість OBJ; D2F: плитки землі за номером місцевості (g1 стежка); D2W: стіни. Головне меню малюється старими (d2M), його вигляд не чіпати. */
+const D2O={},D2F={},D2W={},D2S={};let d2M=0;
+{const a=ob;ob=k=>{const r=d2M?0:D2O[k];return r?r.c||(r.c=d2Cut(r)):a(k)}}
+const d2Cut=({a,r:[x,y,w,h,dx,dy,W,H,oy]})=>{const c=cnv(W,H);c.getContext('2d').drawImage(a,x,y,w,h,dx,dy,w,h);c.oy=oy;return c};
+function d2Prop(a,R){for(const k in R)k.startsWith('tsail')?GYF[k]=d2Cut({a,r:R[k]}):D2O[k]={a,r:R[k]}}
+// аркуш 512 на 256: 16 на 16 клітинок без шва
+const d2Tls=(m,wt)=>{const o=[];o.wet=[];for(let ty=0;ty<GP;ty++)for(let tx=0;tx<GP;tx++){const c=cnr(32,16),x=c.getContext('2d');x.beginPath();for(let y=0;y<16;y++){const h=y<8?y*2+2:(15-y)*2+2;x.rect(16-h,y,h*2,1)}x.clip();x.drawImage(m,tx*32,ty*16,32,16,0,0,32,16);o.push(c);const d=x.getImageData(10,5,12,6).data;let r=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];b+=d[i+2]}o.wet.push(wt&&b>r*1.3)}return o};
+const d2Wls=m=>{const c=(i,h)=>{const o=cnv(32,16+h);o.getContext('2d').drawImage(m,i*32,0,32,16+h,0,0,32,16+h);return o};return{w:[0,1,2,3].map(i=>c(i,WHT)),t:c(4,WHT),s:[5,6,7,8].map(i=>c(i,WLO))}};
+// матеріали великих плям: на нових плитках вони ледь помітні, бо фактура вже намальована
+const D2R={0:{a:[.80,.80,.80],b:[1.20,1.16,1.10],p:['leaf',[[92,62,36],[70,46,28],[108,82,48],[58,42,26]],.72],f:['root',[58,44,30],[92,74,50],0]},
+ 1:{a:[.80,.80,.82],b:[1.16,1.14,1.08],p:['moss',[[34,40,26],[62,68,42]],.74],f:['crack',[14,14,14],[96,96,90],0]},
+ 2:{a:[.80,.76,.76],b:[1.18,1.12,1.08],p:['blood',[[40,10,10],[70,16,16]],.76],f:['crack',[12,8,8],[110,92,80],0]}},
+ D2D={0:{RCL:[[54,44,34],[24,20,17]],DTT:.10,RBG:null},1:{DTT:.10},2:{DTT:.08}},D2X={};
+// меню й гра тримають кожне своє: матеріали, дрібниці, палітру
+function d2Mn(on){if(on==d2M)return;d2M=on;for(const n in D2X){const q=D2X[n][on?0:1];RM[n]=q.RM;if(q.RCL)RCL[n]=q.RCL;if(q.RBG)RBG[n]=q.RBG;else delete RBG[n];if(DTT[n]&&q.DTT!=null&&!(n==0&&vFl))DTT[n][1]=q.DTT}if(on)d2Pal(0)}
+function d2Gr(t,m){D2F[t]=m;if(!D2R[t])return;const d=D2D[t]||{};D2X[t]=[{RM:RM[t],RCL:RCL[t],RBG:RBG[t],DTT:DTT[t]&&DTT[t][1]},{RM:D2R[t],RCL:d.RCL||RCL[t],RBG:d.RBG===null?null:RBG[t],DTT:d.DTT}];const w=d2M;d2M=1;d2Mn(0);if(w)d2Mn(1);delete D2S[t]}
+{const s0=scene;scene=function(t){if(d2M||!D2F[t]||t==0&&vFl)return s0(t);if(D2S[t])return D2S[t];const g_=(p,n)=>Array.from({length:n},(_,i)=>ob(p+i)),s=D2S[t]={f:d2Tls(D2F[t],t==1||t==17),c:null,cd:null};if(D2W[t])Object.assign(s,d2Wls(D2W[t]));if(t==2){s.c=carSet();s.cd=carDiag()}if(!t){s.f9=d2Tls(D2F.g1);s.tr=g_('d2tr',9);s.lo=g_('d2lo',4)}return s}}
+{const a=dtMask;dtMask=function(im,k,...q){return a(im,D2F[+(''+k).split('_')[0]]&&!d2M&&!vFl?'d2'+k:k,...q)}}
+{const a=drawTitle,b=drawMenu;drawTitle=function(t){d2Mn(1);try{return a(t)}finally{d2Mn(0)}};drawMenu=function(t){d2Mn(1);try{return b(t)}finally{d2Mn(0)}}}
 // на новій землі світло не біліє серпанком: темнота лишається темною
-const d2On=()=>D2.w&&S&&S.a&&!S.a.n&&(!S.tw||S.tw==1);{const a=hzA,b=glA;hzA=()=>d2On()?.05:a();glA=()=>d2On()?.55:b()}
-// палітра з дрібнішим кроком: сітка крапок поверх картинки майже зникає, ціна кадру та сама
-function d2Pal(){const n=44,V_=Array.from({length:n+1},(_,i)=>Math.round(Math.pow(i/n,1.45)*255)),[R,G,B]=CRL;for(let r=0;r<16;r++)for(let v=0;v<256;v++){let i=0;while(i<n-1&&V_[i+1]<=v)i++;const c=V_[i+1]>V_[i]&&(v-V_[i])/(V_[i+1]-V_[i])>(BY[r]+.5)/16?V_[i+1]:V_[i],k=r<<8|v;CR[r][v]=c;R[k]=c;G[k]=c<<8;B[k]=c<<16|0xff000000}
+const d2N=()=>S.tw==8?20:S.tw==7?(S.a.n>11?M.n:S.a.n>2?S.a.n:0):S.tw>2&&S.tw!=5?1:S.a.n>11?M.n:S.a.n,d2On=()=>!d2M&&!vFl&&S&&S.a&&M&&D2F[d2N()];{const a=hzA,b=glA;hzA=()=>d2On()?.10:a();glA=()=>d2On()?.75:b()}
+// палітра гри має дрібніший крок: сітка крапок поверх картинки майже зникає, ціна кадру та сама. 0 стара (меню), 1 нова
+let d2P=0;const d2P0=CR.map(r=>r.slice());
+function d2Pal(z){if(z==d2P)return;d2P=z;const n=44,V_=Array.from({length:n+1},(_,i)=>Math.round(Math.pow(i/n,1.45)*255)),[R,G,B]=CRL;for(let r=0;r<16;r++)for(let v=0;v<256;v++){let c=d2P0[r][v];if(z){let i=0;while(i<n-1&&V_[i+1]<=v)i++;c=V_[i+1]>V_[i]&&(v-V_[i])/(V_[i+1]-V_[i])>(BY[r]+.5)/16?V_[i+1]:V_[i]}const k=r<<8|v;CR[r][v]=c;R[k]=c;G[k]=c<<8;B[k]=c<<16|0xff000000}
  if(GX){const l=new Uint8Array(4096);for(let r=0;r<16;r++)l.set(CR[r],r*256);const q=GX.G;q.activeTexture(q.TEXTURE1);q.texImage2D(q.TEXTURE_2D,0,q.LUMINANCE,256,16,0,q.LUMINANCE,q.UNSIGNED_BYTE,l)}}
+{const a=crush;crush=function(){if(!d2M)d2Pal(D2F[0]&&!vFl?1:0);return a.apply(this,arguments)}}
 // потоки землі вже мають старі матеріали: зупинити їх, гра сама створить нові
 function rwOff2(){if(RW.k!=1||!RW.w)return;for(const w of RW.w)w.terminate();RW.w=null;RW.j.clear();RW.dn.length=0}
-{const s0=scene;scene=function(t){if(t||SETS[0]||!D2.w)return s0(t);const g_=(p,n)=>Array.from({length:n},(_,i)=>ob(p+i));return SETS[0]={f:D2.w.f[0],f9:D2.w.f[1],c:null,cd:null,tr:g_('d2tr',9),lo:g_('d2lo',4)}}}
-// утоптані стежки табору: від багаття до людей, наметів і воріт. Лише вигляд, на гру не впливає
-{const g0=genTown;genTown=function(){const m=g0.apply(this,arguments);if(S.tw!=1||S.a.n||!m||m.lz||m.n)return m;const z=new Uint8Array(N*N),C=56.5,mk=(x,y,r)=>{for(let b=-Math.ceil(r);b<=r+1;b++)for(let a=-Math.ceil(r);a<=r+1;a++){const X=(x|0)+a,Y=(y|0)+b;if(Math.hypot(X+.5-x,Y+.5-y)<r&&m.g[Y*N+X])z[Y*N+X]=9}},ln=(x,y,r)=>{const n=Math.ceil(Math.hypot(x-C,y-C)*2),w=hash(x*7|0,y*7|0)*TAU;for(let i=0;i<=n;i++){const t=i/n,o=Math.sin(t*PI)*1.3*Math.sin(w);mk(C+(x-C)*t+o,C+(y-C)*t-o,r+.3*Math.sin(t*9+w))}};
- mk(C,C,3.7);for(const o of m.obj)if(o.k=='npc'||o.k=='merch'||o.k=='stash'){ln(o.x,o.y+.6,1);mk(o.x,o.y+.4,1.5)}else if(o.k=='gate')ln(o.x,o.y+1,1.6);else if(o.k=='prop'&&/^(tent|forge|well)/.test(o.im))mk(o.x+(o.im=='tent2'?0:2),o.y+(o.im=='tent2'?2:0),1.3);m.lz=z;return m}}
+const d2New=()=>{rwOff2();if(typeof FLC=='object')FLC={m:null,c:new Map()}};
+/* стежки таборів: там, де лежали латки ґрунту, тепер утоптана земля з м'яким краєм. Лише вигляд, на гру не впливає */
+function d2Way(m){if(!m||m.lz||!m.flt||!D2F.g1||d2N())return m;const D=[0,1,2].map(i=>GYF['dirt'+i]).filter(Boolean),L=m.flt.filter(f=>D.includes(f.im));if(!L.length)return m;const z=new Uint8Array(N*N),mk=(x,y,r)=>{for(let b=-3;b<4;b++)for(let a=-3;a<4;a++){const X=(x|0)+a,Y=(y|0)+b;if(X>0&&Y>0&&X<N&&Y<N&&Math.hypot(X+.5-x,Y+.5-y)<r)z[Y*N+X]=9}};for(const f of L)mk(f.x,f.y,1.45);for(const o of m.obj)if(/^(npc|merch|stash|gate|cool|frnd)$/.test(o.k))mk(o.x,o.y+.4,o.k=='cool'?3.4:1.7);m.flt=m.flt.filter(f=>!D.includes(f.im));m.lz=z;return m}
+{const a=enter;enter=function(){const r=a.apply(this,arguments);if(S&&S.a&&M)d2Way(M);return r}}

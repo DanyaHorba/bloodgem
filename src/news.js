@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":135,"t":"2026-12-29T16:29:50Z","g":[["Перший акт і обидва табори намальовано заново в дусі Diablo 2", "Act one and both camps are redrawn in the spirit of Diablo 2"]],"l":[
+ ["Мертвий ліс, катакомби, цитадель і табори мають нову землю, стіни, дерева й будинки: справжній камінь, дошки, солома й тканина", "The dead forest, catacombs, citadel and camps have new ground, walls, trees and houses: real stone, planks, thatch and cloth"],
+ ["У таборах утоптані стежки замість латок ґрунту, а темрява довкола вогнів глибша", "The camps have trodden paths instead of patches of dirt, and the dark around the fires is deeper"]]},
 {"n":134,"t":"2026-12-29T15:57:05Z","g":[["Новий вигляд у дусі Diablo 2: сумка, речі, вікна", "New look in the spirit of Diablo 2: bag, items, windows"]],"l":[
  ["Усі речі, зброя, обладунки, камені й руни намальовано заново: важкий метал, різьблене срібло, справжні самоцвіти", "Every item, weapon, armour, gem and rune is redrawn: heavy metal, carved silver, real gems"],
  ["Нові рами вікон із тесаного каменю, кулі здоров’я й мани, фляги та всі іконки вмінь", "New window frames of hewn stone, health and mana orbs, flasks and every skill icon"]]},

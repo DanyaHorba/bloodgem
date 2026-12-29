@@ -82,14 +82,15 @@ I_ float ext(float D,float z,float h,float r){float a=D+r,b=fabsf(z)-h+r;return 
 I_ float bld(float D,float z,float h,float R){return mx(D,(fabsf(z)-h*cl(-D/R,0,1)))*.6f;}
 /* --- матеріали --- */
 enum{NONE,ORB,STEEL,DARK,GOLD,LEA,DLEA,WOOD,DWOOD,CLOTH,BONE,GEM,MAIL,SILV,STR,BLACK,RED,HIDE,STONE,DSTONE,CANV,CANV2,THATCH,BARK,MOSS,ROPE,EMBER,BRICK,FELT,WATER,LEAF,GRASS,PAPER,FUR,PINE,GLOW,COAL,FLESH,EYE,NMAT};
-typedef struct{V c;float met,sp,gl;V e;float bump,bs;int mk;}M; // колір, метал 0..1, сила й гострота відблиску, власне світло, рельєф, його дрібність, маска
+typedef struct M_{V c;float met,sp,gl;V e;float bump,bs;int mk;}M; // колір, метал 0..1, сила й гострота відблиску, власне світло, рельєф, його дрібність, маска
 static H map(V p);
 static V GEMC={.8f,.1f,.12f};
 
 static float TS=1; // дрібність фактури: у речей одиниця мала, у світі велика
 I_ V rgb(float r,float g,float b){return v(powf(r/255,2.2f),powf(g/255,2.2f),powf(b/255,2.2f));}
+static int CAPN=0;static struct M_ (*CAPM)(int,V,V)=0;
 static V CLO,CL2; // колір тканини чи оздоби для цього малюнка
-static M mat(int id,V p,V n){M m;memset(&m,0,sizeof m);V q=mul(p,TS);m.bs=1;float f=fbm(q,4),g=fbm(mul(q,.22f),3);
+static M mat(int id,V p,V n){if(id>=1000)return CAPM(id-1000,p,n);M m;memset(&m,0,sizeof m);V q=mul(p,TS);m.bs=1;float f=fbm(q,4),g=fbm(mul(q,.22f),3);
  switch(id){
  case STEEL:m.c=mixv(rgb(128,132,140),rgb(182,186,194),.5f+f);m.met=.9f;m.sp=1.1f;m.gl=60;m.bump=.10f;m.mk=1;{float r=ss(.12f,.34f,g+f*.35f);m.c=mixv(m.c,rgb(96,80,64),r*.45f);m.met*=1-r*.35f;}break;
  case DARK:m.c=mixv(rgb(70,74,82),rgb(112,116,126),.5f+f);m.met=.8f;m.sp=.8f;m.gl=34;m.bump=.16f;m.mk=1;break;

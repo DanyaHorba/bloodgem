@@ -256,7 +256,7 @@ const OBJ={
  rub:()=>pr(Array.from({length:8},(_,i)=>{const x=(hash(i,5)-.5)*.6,y=(hash(i,6)-.5)*.5,r=.03+hash(i,7)*.06;return[[x,y,r*.5],[x+.04,y,r*.5],r,r*.8,i%2?'#5b5a56':'#4a4844']}),34,20,12,30),
  heal:()=>pr([[[0,0,.1],[0,0,.14],.13,.12,'#b01824',1],[[0,0,.22],[0,0,.34],.05,.05,'#8d8a80',.6],[[0,0,.36],[0,0,.39],.055,.05,'#6b4828']],20,24,18,26),
  gold:()=>{const P=[];for(let i=0;i<9;i++){const a=i*2.4,d=i*.022;P.push([[Math.cos(a)*d,Math.sin(a)*d,.03+(9-i)*.008],[Math.cos(a)*d+.03,Math.sin(a)*d,.03+(9-i)*.008],.045,.045,i%2?'#d9a62c':'#b8862a',1])}return pr(P,24,18,11,30)}};
-const OB={};const obE=(()=>{const c=document.createElement("canvas");c.width=c.height=2;c.oy=2;return c})(),ob=k=>OB[k]||(OBJ[k]?OB[k]=OBJ[k]():obE);
+const OB={};let obE=(()=>{const c=document.createElement("canvas");c.width=c.height=2;c.oy=2;return c})(),ob=k=>OB[k]||(OBJ[k]?OB[k]=OBJ[k]():obE);
 const SETS={};function scene(t){if(SETS[t])return SETS[t];const s={f:floorSet(t),c:t==2?carSet():null,cd:t==2?carDiag():null};if(t)Object.assign(s,wallSet(t));else{s.tr=[deadTree(3),pine(1),oak(7,['#7a2a1a','#96401c','#5a2418','#a8602a']),pine(5),deadTree(24),pine(8),oak(19,['#4a5426','#6a6a2c','#38441e','#8a6a2a']),pine(13),deadTree(31)];s.lo=[lump(2,['#2c3a22','#37452a','#24301c'],26,.42,.26),lump(4,['#55544f','#66645d','#4a4946'],7,.3,.05),lump(7,['#33402a','#2c3a22','#4a4426'],24,.4,.2),lump(9,['#55544f','#5d5b55','#3f4a30'],6,.32,.04)]}return SETS[t]=s}
 
 /* --- самоцвіти, речі, значки вмінь --- */
