@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":128,"t":"2026-12-29T14:47:24Z","l":[
+ ["Гра стала легшою: великі табори, бої з натовпом і боси малюються швидше, картинка та сама", "The game runs lighter: big camps, crowd fights and bosses draw faster, the picture is the same"]]},
 {"n":127,"t":"2026-12-29T14:09:16Z","g":[["Великий табір вигнанців", "The big Camp of the Exiled"]],"l":[
  ["Табір вигнанців теж виріс учетверо: ринок із ятками, плац, суха річка з мостами, хати, вітряк серед жита, каплиця й люди, що ходять своїми справами", "The Camp of the Exiled is four times bigger too: a market with stalls, a training yard, a dry river with bridges, cottages, a windmill in the rye, a chapel and people going about their business"]]},
 {"n":126,"t":"2026-12-29T14:05:42Z","l":[
