@@ -116,3 +116,6 @@ function mLord(c,o,k,i,t){if(k=='lk0')return;const K=LKM[k],e=K.e,q=K.q,s=i%q,br
  if(m&&rd!=0){const l=e*(s==0||s==3?1.9:1.3);mStr(c,o,t,m,l,.11);mStr(c,o,t,m-12,l,.11);if(rd>1||four)mOrg(c,o,t,m+(rd==3?12:0),l*.8,.05)}else if(m&&s!=2)mOrg(c,o,t,m,e*1.7,.07)}
 const msLk=mStep;mStep=function(c,o,k,i,t,hot){return LKM[k]?mLord(c,o,k,i,t):msLk(c,o,k,i,t,hot)};
 const mwLk=mWant;mWant=function(){const b=boss;return lkOn()&&P&&b&&b.k=='lord'&&['play','msg','pan','talk'].includes(mode)?LDO&&LDO.a<4?'lk0':'lk'+Math.min(4,1+(b.p5||0)):mwLk()};
+// край острова падає разом з усім, що на ньому лежало: кістки, вогні й камені не висять у повітрі
+const crbLk=a5Crumb;a5Crumb=function(st,min){if(!lkOn()||!M||!M.ar)return crbLk(st,min);const on=o=>M.g[(o.y|0)*N+(o.x|0)],K=o=>o.k=='prop'||o.k=='torch',L=M.obj.filter(o=>K(o)&&on(o)),D=M.dec.filter(o=>M.g[(o[1]|0)*N+(o[0]|0)]);crbLk(st,min);
+ const x=new Set(L.filter(o=>!on(o)));if(x.size)M.obj=M.obj.filter(o=>!x.has(o));const y=new Set(D.filter(o=>!M.g[(o[1]|0)*N+(o[0]|0)]));if(y.size)M.dec=M.dec.filter(o=>!y.has(o))};
