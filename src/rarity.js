@@ -61,7 +61,7 @@ function rqShow(i){const c=rcl(i);panels(null,null);show('play');xAn('cast',.6);
 /* вибір речі: працює мишею, пальцем і джойстиком */
 function rqPick(s){const p=S.p,L=[...Object.values(p.eq),...p.bag].filter(i=>rqCan(i,s.st));if(!L.length){note('Немає речі, яку підняв би цей камінь','#ffd95e');return}SN.ui();
  msg(RQC[s.st-1].n,'Яку річ підняти? Усе, що в ній є, залишиться.',[...L.map(i=>[i.n,()=>rqAsk(i,s)]),['Назад',()=>rqBack()]]);$('mb').classList.add('rqb');[...$('mb').children].forEach((b,k)=>{const i=L[k];if(!i)return;const on=Object.values(p.eq).includes(i);b.innerHTML=`<img alt="" src="${icon(i)}"><span style="color:${rcl(i)}">${i.n}</span><small>${i.bn?i.bn+', ':''}рівень ${i.il}${on?', одягнено':''}</small>`})}
-function rqAsk(i,s){msg(i.n,'',[['Підняти',()=>{if(rqRaise(i,s))rqShow(i);else rqBack()}],['Назад',()=>rqPick(s)]]);$('mp').innerHTML=`<span class="rqa"><img alt="" src="${bigIc(i)}"><span><b style="color:${rcl(i)}">${RAR[i.r][0]}</b> → <b style="color:${RAR[i.r+1][1]}">${RAR[i.r+1][0]}</b></span></span>`}
+function rqAsk(i,s){msg(i.n,'',[['Підняти річ',()=>{if(rqRaise(i,s))rqShow(i);else rqBack()}],['Назад',()=>rqPick(s)]]);$('mp').innerHTML=`<span class="rqa"><img alt="" src="${bigIc(i)}"><span><b style="color:${rcl(i)}">${RAR[i.r][0]}</b> → <b style="color:${RAR[i.r+1][1]}">${RAR[i.r+1][0]}</b></span></span>`}
 const rqBack=()=>{show('play');panels(null,'inv')};const mgRq=msg;msg=function(){$('mb').classList.remove('rqb');return mgRq.apply(this,arguments)};
 addEventListener('contextmenu',e=>{if(!S||!P||D||SIDE.includes(PL))return;const h=pickI(e.target),i=h&&h.i;if(!isSt(i)||where(i)!='bag')return;e.preventDefault();e.stopImmediatePropagation();$('tt').hidden=true;rqPick(i)},true);
 // камінь можна й просто перетягнути на річ

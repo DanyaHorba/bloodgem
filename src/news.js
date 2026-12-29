@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":142,"t":"2026-12-29T18:06:17Z","l":[
+ ["На невисоких екранах сумка й уміння знову вміщуються в рамку, а на телефоні видно вільні очки вмінь", "On low screens the bag and the skills fit their frame again, and on phones the free skill points are visible"],
+ ["Карта світу: назви більше не лягають одна на одну", "World map: names no longer overlap"]]},
 {"n":141,"t":"2026-12-29T17:55:54Z","l":[
  ["Герой більше не застрягає краєм у стіні після поштовху чи ривка: раніше звідти виводив лише перекат", "The hero no longer gets stuck at the edge of a wall after a push or a dash: before, only a roll could free them"]]},
 {"n":140,"t":"2026-12-29T17:26:15Z","l":[

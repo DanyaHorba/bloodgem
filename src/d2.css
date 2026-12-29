@@ -25,3 +25,7 @@
 .d2 #stashp .grid{margin-top:10px}
 /* головне меню має власний вигляд, його Даня міняти не просив */
 #menu,#bL,#lgb{--stone:var(--stone0)}
+/* невисокі екрани: сумка й уміння вміщуються в раму, назва карти не лягає на акти */
+@media(max-height:745px){body:not(.tc).d2 #inv #doll,.d2 body:not(.tc) #inv #doll{grid-template-rows:54px 43px 38px 31px!important;gap:7px!important;margin:1px 3px 9px!important}body:not(.tc) #inv #gw{width:min(100%,calc((100vh - 482px)/.6));margin-left:auto;margin-right:auto}body:not(.tc) #tree #trb{height:calc(100vh - 336px)!important;min-height:250px}body:not(.tc) #wmap h2{font-size:32px;top:4px}}
+@media(max-height:665px){body:not(.tc).d2 #inv #doll,.d2 body:not(.tc) #inv #doll{grid-template-rows:42px 34px 32px 28px!important;gap:6px!important}body:not(.tc) #inv #gw{width:min(100%,calc((100vh - 450px)/.6))}body:not(.tc) #wmap h2{display:none}}
+.tc #tree #trb{height:calc(var(--ih) - 234px)!important}
