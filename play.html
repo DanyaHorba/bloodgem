@@ -8037,7 +8037,7 @@ const anB=anim;anim=function(e){if(e.k=='sghl'&&e.st=='idle')return['mound',0];i
 // у новому місці постаті, яких тут нема, забуваються, коли їх назбиралося багато: пам'ять не росте від акту до акту
 const warmB=warm;warm=function(ks){if(ks.length>1&&Object.keys(FC).length>2600){const l=[...new Set(ks)];for(const f in FC)if(!l.some(k=>f.startsWith(k)||f.startsWith('B'+k)))delete FC[f]}warmB(ks.filter(k=>!BS[k]))};
 // файли підвантажуються тихо, коли гра вже працює
-if(!self.BOT){const L=['mb1','mb2','king','god'];const nx=()=>{const k=L.shift();if(!k)return;const s=document.createElement('script');s.src='boss/'+k+'.js';s.onload=s.onerror=()=>setTimeout(nx,60);document.head.append(s)};addEventListener('load',()=>setTimeout(nx,500))}
+if(!self.BOT){const L=['a1m','mb1','mb2','king','god'];const nx=()=>{const k=L.shift();if(!k)return;const s=document.createElement('script');s.src='boss/'+k+'.js';s.onload=s.onerror=()=>setTimeout(nx,60);document.head.append(s)};addEventListener('load',()=>setTimeout(nx,500))}
 const enSh=enter;enter=function(){const r=enSh.apply(this,arguments);shWarm();return r};
 </script><script>// Другий акт: замерзле море, ліс із дзвоном і палац хуртовини. Усе своє: карти, люди, завдання, вороги й бої.
 const A2=()=>!!(S&&S.a&&S.a.n>2),A2I=()=>S.a.n-3;
@@ -13109,6 +13109,9 @@ const toRq=tossOut;tossOut=function(o){if(o.i&&!o.i.tk_)Object.defineProperty(o.
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":149,"t":"2026-12-29T20:49:48Z","l":[
+ ["25 ворогів намальовано заново в дусі Diablo 2, серед них Мохлак, Твань, Гаргуйля, Льодовик, Плюйка, Спорник, Піщаний черв, Плакальниця, Багряний ангел і троє босів четвертого акту", "25 enemies are redrawn in the spirit of Diablo 2, among them the mossy dead, the drowned, the gargoyle, the ice golem, the spitter, the spore man, the sand worm, the mourner, the crimson angel and the three bosses of act four"],
+ ["Сила, здоров'я й удари ворогів не змінилися", "Enemy strength, health and attacks are unchanged"]]},
 {"n":148,"t":"2026-12-29T20:09:27Z","l":[
  ["У древа долі знову космос позаду: зорі, туманності й сяйво, як було спочатку", "The fate tree has space behind it again: stars, nebulae and glow, as it was at first"],
  ["Іконки й кнопки вмінь знову такі, як були раніше", "Ability icons and buttons look the way they used to again"],

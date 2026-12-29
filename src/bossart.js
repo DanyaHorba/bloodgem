@@ -23,5 +23,5 @@ const anB=anim;anim=function(e){if(e.k=='sghl'&&e.st=='idle')return['mound',0];i
 // у новому місці постаті, яких тут нема, забуваються, коли їх назбиралося багато: пам'ять не росте від акту до акту
 const warmB=warm;warm=function(ks){if(ks.length>1&&Object.keys(FC).length>2600){const l=[...new Set(ks)];for(const f in FC)if(!l.some(k=>f.startsWith(k)||f.startsWith('B'+k)))delete FC[f]}warmB(ks.filter(k=>!BS[k]))};
 // файли підвантажуються тихо, коли гра вже працює
-if(!self.BOT){const L=['mb1','mb2','king','god'];const nx=()=>{const k=L.shift();if(!k)return;const s=document.createElement('script');s.src='boss/'+k+'.js';s.onload=s.onerror=()=>setTimeout(nx,60);document.head.append(s)};addEventListener('load',()=>setTimeout(nx,500))}
+if(!self.BOT){const L=['a1m','mb1','mb2','king','god'];const nx=()=>{const k=L.shift();if(!k)return;const s=document.createElement('script');s.src='boss/'+k+'.js';s.onload=s.onerror=()=>setTimeout(nx,60);document.head.append(s)};addEventListener('load',()=>setTimeout(nx,500))}
 const enSh=enter;enter=function(){const r=enSh.apply(this,arguments);shWarm();return r};

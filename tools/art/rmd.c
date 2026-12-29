@@ -39,6 +39,9 @@ static float bump(const M*m,V l){float s=m->bs;switch((int)m->bt){
 static inline float pd(const P*p,V q){ // відстань до зрізаного конуса, сплюснутого вздовж n
  V d=sub(q,p->a);
  if(p->ty==2){float h=dot(d,p->ax);V e=sub(d,mul(p->ax,h));float r=len(e)-p->ra;return sqrtf(r*r+h*h)-p->rb;}
+ if(p->ty==3){ // брила: граний брус від a до b, півширини ra (вздовж n) і rb, q звужує кінець b, краї зрізані
+  float h=dot(d,p->ax),t=p->len>1e-6f?cl(h/p->len,0,1):0,s=mixf(1,p->q,t);V w=cross(p->ax,p->n);float x=fabsf(dot(d,p->n)),y=fabsf(dot(d,w)),A=p->ra*s,B=p->rb*s,z=fabsf(h-p->len*.5f)-p->len*.5f;
+  float g=fmaxf(fmaxf(x-A,y-B),fmaxf(z,(x+y-(A+B)*.80f)*.7071f));return g*(p->q<.6f?.80f:.95f);}
  if(p->q<.999f){float e=dot(d,p->n);d=add(d,mul(p->n,e*(1/p->q-1)));}
  float t=p->len>1e-6f?cl(dot(d,p->ax)/p->len,0,1):0;V e=sub(d,mul(p->ax,t*p->len));float r=len(e)-mixf(p->ra,p->rb,t);if(p->q<.999f){float L=len(e)+1e-6f,en=dot(e,p->n),g2=1+(en*en)/(L*L)*(1/(p->q*p->q)-1);return r/sqrtf(g2);}return r;}
 static float map(const L*l,V q,int*mi,int full){float best=1e9;int bm=-1,cg=-999;float gd=1e9;int gm=-1;
@@ -60,7 +63,7 @@ int main(int c,char**v){ // stdin: багато кадрів; stdout: RGBA float
   for(int i=0;i<nm;i++){M*m=&mt[i];if(scanf("%f %f %f %f %f %f %f %f %f %f %f %f",&m->c.x,&m->c.y,&m->c.z,&m->c2.x,&m->c2.y,&m->c2.z,&m->ro,&m->me,&m->em,&m->bt,&m->ba,&m->bs)!=12)return 2;}
   nl=0;for(int i=0;i<np;i++){P*p=&pr[i];if(scanf("%d %d %d %d %f %f %f %f %f %f %f %f %f %f %f %f %f",&p->ty,&p->g,&p->m,&p->op,&p->a.x,&p->a.y,&p->a.z,&p->b.x,&p->b.y,&p->b.z,&p->ra,&p->rb,&p->k,&p->q,&p->n.x,&p->n.y,&p->n.z)!=17)return 3;
    V d=sub(p->b,p->a);p->len=len(d);p->ax=p->len>1e-6f?mul(d,1/p->len):v3(0,0,1);if(p->ty==2)p->ax=nrm(p->n);p->n=nrm(p->n);V h=fabsf(p->ax.z)<.9f?v3(0,0,1):v3(1,0,0);p->u=nrm(cross(h,p->ax));p->v=cross(p->ax,p->u);
-   if(p->ty==2){p->bc=p->a;p->br=p->ra+p->rb;}else{p->bc=mul(add(p->a,p->b),.5f);p->br=p->len*.5f+fmaxf(p->ra,p->rb);}p->br+=mt[p->m<0?0:p->m].ba*1.2f;
+   if(p->ty==3){p->n=nrm(sub(p->n,mul(p->ax,dot(p->n,p->ax))));p->bc=mul(add(p->a,p->b),.5f);p->br=sqrtf(p->len*p->len*.25f+p->ra*p->ra+p->rb*p->rb);}else if(p->ty==2){p->bc=p->a;p->br=p->ra+p->rb;}else{p->bc=mul(add(p->a,p->b),.5f);p->br=p->len*.5f+fmaxf(p->ra,p->rb);}p->br+=mt[p->m<0?0:p->m].ba*1.2f;
    if(p->op==0&&mt[p->m].em>.01f&&nl<64){LG[nl]=p->bc;{float w=fmaxf(p->ra,p->rb)/.075f;w=fminf(w*w,1.2f);LC[nl]=mul(mt[p->m].c,mt[p->m].em*w);}LR[nl]=p->br;nl++;}}
   {float tot=0;for(int i=0;i<nl;i++)tot+=fmaxf(LC[i].x,fmaxf(LC[i].y,LC[i].z));float q=tot>1.1f?1.1f*powf(tot/1.1f,.35f)/tot:1;for(int i=0;i<nl;i++)LC[i]=mul(LC[i],q);}
   float cy=cosf(yaw),sy=sinf(yaw);
@@ -70,7 +73,7 @@ int main(int c,char**v){ // stdin: багато кадрів; stdout: RGBA float
   int TS=8,tw=(W+TS-1)/TS,th=(Hh+TS-1)/TS;unsigned char*o=calloc(W*Hh,4);static L tl,sl;
   static float px[2048],py[2048],pz[2048],prd[2048];for(int i=0;i<np;i++){px[i]=OX+dot(pr[i].bc,V_r)*SC;py[i]=OY-dot(pr[i].bc,V_u)*SC;pz[i]=dot(pr[i].bc,V_dir);prd[i]=pr[i].br*SC;}
   float*acc=calloc(W*Hh*4,sizeof(float));
-  for(int ty=0;ty<th;ty++)for(int tx=0;tx<tw;tx++){float cx=(tx+.5f)*TS,cyy=(ty+.5f)*TS,rr=TS*.72f+3+SC*.17f;tl.n=0;float zt=-1e9;int any=0;for(int i=0;i<np;i++){float dx=px[i]-cx,dy=py[i]-cyy,R=prd[i]+rr;if(dx*dx+dy*dy<R*R){if(pr[i].ty!=2&&pr[i].q>.999f){ // точніше: відрізок проти клітинки
+  for(int ty=0;ty<th;ty++)for(int tx=0;tx<tw;tx++){float cx=(tx+.5f)*TS,cyy=(ty+.5f)*TS,rr=TS*.72f+3+SC*.17f;tl.n=0;float zt=-1e9;int any=0;for(int i=0;i<np;i++){float dx=px[i]-cx,dy=py[i]-cyy,R=prd[i]+rr;if(dx*dx+dy*dy<R*R){if(pr[i].ty<2&&pr[i].q>.999f){ // точніше: відрізок проти клітинки
        float ax=OX+dot(pr[i].a,V_r)*SC,ay=OY-dot(pr[i].a,V_u)*SC,bx=OX+dot(pr[i].b,V_r)*SC,by=OY-dot(pr[i].b,V_u)*SC,ex=bx-ax,ey=by-ay,t=cl(((cx-ax)*ex+(cyy-ay)*ey)/(ex*ex+ey*ey+1e-6f),0,1),qx=cx-ax-ex*t,qy=cyy-ay-ey*t,RR=(fmaxf(pr[i].ra,pr[i].rb)+pr[i].k*.3f+.03f)*SC+rr;if(qx*qx+qy*qy>RR*RR)continue;}
       tl.id[tl.n++]=i;if(pr[i].op==0){any=1;float zz=pz[i]+pr[i].br;if(zz>zt)zt=zz;}}}
    if(!any)continue;
