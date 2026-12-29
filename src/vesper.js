@@ -1,6 +1,6 @@
 // Весперіт у небесному вимірі: той самий бог, що в кат-сценах (корона, роги, темрява в шоломі). Малюнок boss/vesper.js робить tools/art/lord.
 // Спершу він спить згорблений, наче пагорб із рогами; розмова будить його, він підводиться, і лише тоді бій. Після смерті героя він уже стоїть.
-BFR.rise=FR.rise=10;let LPH=0,LRI=null;
+BFR.rise=FR.rise=10;let LPH=0,LRI=null,LEY=null;
 function lordSet(m,im,cr,face){let n=im.length+cr.length;const I=[],C=[],put=(L,i,u)=>shNew('lord',u,s=>{Object.defineProperty(L,i,{get:()=>shGet(s),enumerable:true});if(--n)return;
  // ph: наскільки світяться розломи в шкірі (подоби бою)
  for(let p=2;p>=0;p--)BS['lord'+(p||'')]={m,im:I,cr:C,ph:p};FB.l={};for(const f in FC)if(/^B?lord/.test(f))delete FC[f]});
@@ -13,7 +13,7 @@ const spLd=sprite;sprite=function(k,an,i,dir,x,y,o){const im=spLd(k,an,i,dir,x,y
  if(an=='rise')dir=LDR(dir);const a_=BFR[an]?an:an=='shout'||an=='hurt'?'cast':'idle',q=BS.lord.m[a_+Math.max(0,Math.min(BFR[a_]-1,i|0))+'_'+bMir[dir]];if(!q)return im;
  const p=q[7],s=bFl[dir]?-1:1,[a,b]=iso(x,y),z=o&&o.z||0,al=(o&&o.a||1)*(an=='die'?Math.max(0,1-i/5):an=='rise'?[0,.35,.8][i]??1:1);if(al<=0)return im;
  g.save();g.globalCompositeOperation='lighter';const pu=.82+.18*Math.sin(T*5),G=(X,Y,r,c,v)=>{const l=glow(r,c);g.globalAlpha=Math.min(1,v*al);g.drawImage(l,Math.round(a+s*X-l.width/2),Math.round(b+Y-z-l.height/2))};
- for(const j of[0,3])if(p[j+2]){G(p[j],p[j+1],17,'#a8f020',.62*pu)}
+ LEY=[];LEY.t=T;for(const j of[0,3])if(p[j+2]){LEY.push(a+s*p[j],b+p[j+1]-z);G(p[j],p[j+1],17,'#a8f020',.62*pu)}
  if(p[8]&&an!='rise'){const v=.35+LPH*.28+Math.pow(Math.max(0,Math.sin(T*(2.6+LPH))),6)*.35;G(p[6],p[7],34+LPH*12,'#8ad018',v)}
  g.restore();return im};
 /* --- сон і пробудження --- */

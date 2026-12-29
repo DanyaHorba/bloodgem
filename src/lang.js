@@ -3179,7 +3179,17 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Три відображення|Three Reflections
 Три дзеркала запам’ятали тебе з перших кроків. Торкнись скла, і вийде той, хто всередині.|Three mirrors memorised you from your first steps. Touch the glass, and the one inside will come out.
 Три ключі. Один мене вкусив.|Three keys. One of them bit me.
-Три подоби. Шипи летять віялом, серця кружляють, порожнеча затягує. На останній подобі краї острова осипаються.|Three forms. The spikes fly out in a fan, the hearts circle, the void pulls you in. In the last form the edges of the island crumble.
+Шипи летять віялом, серця кружляють, порожнеча затягує. Коли б’ється його серце, перекочуйся крізь хвилі. Коли гасне світло, стеж за очима.|The spikes fly out in a fan, the hearts circle, the void pulls you in. When his heart beats, roll through the waves. When the light goes out, watch his eyes.
+Весперіт, Що Проковтнув Смерть|Vesperith, Who Swallowed Death
+Я вже помирав сьогодні. Твоя черга.|I have already died today. Your turn.
+Тихо... Невже все?|Quiet... Is it really over?
+Ні. Слухай. Щось б’ється.|No. Listen. Something is beating.
+Смерть теж упала в мене.|Death fell into me too.
+Він проковтнув власну смерть|He swallowed his own death
+Останнє, що в ньому лишилося|The last of what is left in him
+Його серце б’ється. Перекочуйся крізь хвилі!|His heart is beating. Roll through the waves!
+Стеж за очима!|Watch his eyes!
+Тіні тих, хто впав у нього|Shades of those who fell into him
 Тримайся в колі!|Stay in the circle!
 Тримається на ниточці. Кінець тобі!|Hanging by a thread. This is your end!
 Трон замкнено серцями|The throne is locked by hearts

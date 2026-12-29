@@ -1,5 +1,5 @@
 // світло плавно холоднішає там, де ще лежить сніг
-let amV=null;const ambL=Th=>{const t=A4()&&a4Ph()?[206,186,178]:M.lz&&S.a.n>5&&M.lz[(P.y|0)*N+(P.x|0)]==3?[104,122,160]:Th.amb;if(!amV||Math.abs(amV[0]-t[0])>70||!M.lz)amV=[...t];amV=amV.map((v,i)=>v+(t[i]-v)*.03);return amV.map(v=>v|0)};
+let amV=null;let ambL=Th=>{const t=A4()&&a4Ph()?[206,186,178]:M.lz&&S.a.n>5&&M.lz[(P.y|0)*N+(P.x|0)]==3?[104,122,160]:Th.amb;if(!amV||Math.abs(amV[0]-t[0])>70||!M.lz)amV=[...t];amV=amV.map((v,i)=>v+(t[i]-v)*.03);return amV.map(v=>v|0)};
 // Екран: ізометрія, сортування, кольорове світло, темрява.
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Графіка, яку вибрав гравець: 0 повна, 1 легка, 2 найлегша. Решта лежить у gfx.js.
