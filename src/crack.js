@@ -62,6 +62,8 @@ function plBake(p){const[X0,Y0,X1,Y1]=p.bb,w=X1-X0,h=Y1-Y0,H=PLH+8,c=cnv(w,h),x=
  const o=cnv(w,h+H),z=o.getContext('2d');z.imageSmoothingEnabled=false;for(let d=H;d>0;d-=2){const s=1-(d/H)**2.2*.42;z.drawImage(c,w/2*(1-s)|0,(d+h*(1-s)*.35)|0,w*s|0,h*s|0)}z.globalCompositeOperation='source-atop';const S_=plSide().c;for(let i=0;i<w;i+=256)z.drawImage(S_,0,0,256,64,i-(p.k*37&127),h*.42|0,256,Math.max(64,h*.6+H));z.fillStyle='#0a0408';z.globalAlpha=.4;z.fillRect(0,0,w,h*.42|0);for(let i=0;i<5;i++){z.globalAlpha=.2;z.fillRect(0,h*.5+H*(.2+i*.2)|0,w,h+H)}z.globalAlpha=1;z.globalCompositeOperation='source-over';z.drawImage(c,0,0);p.im=o;return o}
 // плита p падає через d секунд; o: {hv: скільки хитається, gr}
 function plDrop(p,d,o){if(p.st)return 0;p.st=1;o=o||{};const s=p.k,r=q=>hash(s,q)*2-1;plN().dn.push({p,t:T+(d||0),hv:o.hv==null?.14+hash(s,3)*.34:o.hv,gr:(o.gr||520)*(.8+hash(s,4)*.45),r:r(5)*.05,w:r(6)*(o.w||.5),q:o.q,vx:r(7)*16,z:3+hash(s,8)*4,pr:[],n:-1});return 1}
+// чи провалилася вже земля в цьому місці
+const plGone=(x,y)=>{if(!PLA||PLA.m!==M||!PLA.h0)return 0;const k=plAt(x,y),p=k!=null&&plOf(k);return p&&p.st>1?1:0};
 const PLKP=new Set(['jgt','fzt','jsky','fzo','frs','fzf','plf','fzd','fzr','a5s']);
 // усе, що стояло на плиті, падає разом із нею
 function plTake(D){const p=D.p,L=PLA,at=(x,y)=>plAt(x,y)==p.k,put=(im,x,y,a)=>{if(im)M.obj.push({k:'plf',im,x,y,D,t:T,a:a||rnd(-1,1)})};
