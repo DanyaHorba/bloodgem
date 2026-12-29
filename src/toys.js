@@ -9,7 +9,7 @@ const tyCup=(x,y,f)=>{for(const[c,a,b,w,h]of[['#120c08',0,0,8,9],['#120c08',8,2,
 const tyA=(t,x,y)=>{const o={k:'svk',t,x:DZC[0]+x+.5,y:DZC[1]+y+.5,s:SVK[t].n};M.obj.push(o);tyL.push(o);return o},tyF=k=>k=='frsev'?dzHome()?dzSv():null:M.obj.find(o=>o.k=='frn'&&o.n==k);
 const enTy=enter;enter=function(){tyL=[];tyG=null;const x=enTy.apply(this,arguments);if(self.BOT||DEMO||!S||!P||!M||!dzOn())return x;
  const put=(x,y)=>{const i=(DZC[1]+Math.round(y))*N+DZC[0]+Math.round(x);M.g[i]=0;M.wl[i]=4};
- tyA('dog',2.4,2.62);tyA('pot',2.4,5.42);tyA('dum',-2.6,8.62);for(const[t,x,y]of[['lute',-2,-6],['keg',6.6,-1],['mugs',-.4,6.2]]){tyA(t,x,y);put(x,y)}tyA('shot',4,-5.2);put(3,-5.2);put(4,-5.2);put(5,-5.2);return x};
+ tyA('dog',2.4,2.62);tyA('pot',14.4,-6.58);tyA('dum',7.4,-19.38);for(const[t,x,y]of[['lute',14.4,11.6],['keg',7,23],['mugs',9.6,15.4]]){tyA(t,x,y);put(x,y)}tyA('shot',4,-5.2);put(3,-5.2);put(4,-5.2);put(5,-5.2);return x};
 // хтось із друзів озивається; якщо Сєви немає вдома, за нього говорить інший
 function tyRe(id,L){const q=dzBag('ty'+id,L.filter(q=>tyF(q[0])));if(!q)return;const o=tyF(q[0]);dzCut(o,q.slice(1));vox(q[0],4);dzCt=Math.max(dzCt,rnd(6,9));if(o.k=='frs')o.c=Math.max(o.c||0,7)}
 const tyTr=(x,y,s,c)=>say({x,y},s,c||'#ffe9b0',1.4),TY={

@@ -512,8 +512,8 @@ const VAS=[[v=>v.m,'Допоможеш знайти гарну зброю?','Wil
  [v=>v.b==2,'Чому твоя пляшка не порожніє?','Why does your bottle never run dry?',[[['b','Так ты её взял? А я думаю, чего мне так трезво. Ладно, оставь. У меня вторая.']],[['b','Она не пустеет, потому что я в неё верю. Попробуй так с кошельком.','drink']]]]].map(([c,u,e,v])=>({c,q:[u,e,v]}));
 {VAS.forEach(a=>a.q[2].forEach(l=>l.forEach(q=>DZR.add(q[1]))));const base=DZL.frsev.ask,s0=dzSay;dzSay=function(k){if(k!='frsev')return s0.apply(this,arguments);const v=S.p.vl;if(v&&v.m)vSyT();DZL.frsev.ask=v&&v.m&&dzQ()>3?[...VAS.filter(a=>a.c(v)).map(a=>a.q),...base]:base;const q=s0.apply(this,arguments);if(TK&&TK.sp=='frsev'&&(vWhoOn()||v&&v.m)){TK.vw=TK.es=1;TK.v0=vNow();if(vWhoOn()){TK.bt.unshift([vWho(),vWhoF,'vrd']);TK.dz=0}}return q}}
 /* --- книга без імені: схована в кущі в таборі друзів --- */
-// п'ять кущів, зсув від вогнища. Коли табір виросте, досить розсунути ці числа
-const VBS=[[-5,6],[-8.3,-.3],[-3.6,-9],[6.2,-9],[3.8,9.4]],VBX=i=>[DZC[0]+VBS[i][0],DZC[1]+VBS[i][1]];
+// п'ять кущів, зсув від вогнища: біля ставка, під вежею, край майданчика, за шинком, коло брами. Порядок не міняти: у збереженні лежить номер куща з книжкою
+const VBS=[[-14.2,8.4],[-21.4,-13.2],[-4,-22.4],[18.6,18.4],[-9.8,16]],VBX=i=>[DZC[0]+VBS[i][0],DZC[1]+VBS[i][1]];
 // у якому з них книжка, кожному героєві випадає своє
 const vBi=()=>{const v=vPr();if(!VBS[v.bi])v.bi=Math.random()*VBS.length|0;return v.bi};
 OBJ.vbu=()=>{const r=rng(77),q=[],G=['#33481f','#3f5826','#4c6a2e','#5d7d38'];for(let i=0;i<13;i++){const a=r()*TAU,l=.3+r()*.3;q.push([[0,0,.02],[Math.cos(a)*l,Math.sin(a)*l,.4+r()*.5],.04,.02,'#3e3020',.1])}for(let i=0;i<150;i++){const a=r()*TAU,z=.1+r()**.8*1.02,R=.74*Math.sqrt(Math.max(.05,1-((z-.38)/.86)**2))*(.72+r()*.3),x=Math.cos(a)*R,y=Math.sin(a)*R,u=.09+r()*.07;q.push([[x*.86,y*.86,z],[x*.86+Math.cos(a)*u,y*.86+Math.sin(a)*u,z+(r()-.35)*.1],.07,.016,G[Math.min(3,(z*2.4+r()*1.2)|0)],.08])}for(let i=0;i<5;i++){const a=r()*TAU;q.push([[Math.cos(a)*.62,Math.sin(a)*.62,.4+r()*.4],[Math.cos(a)*.64,Math.sin(a)*.64,.42+r()*.4],.032,.03,'#7a2420',.3])}return pr(q,76,70,56,38,PI/2)};
@@ -522,7 +522,7 @@ function vBush(a,b,put,lit,e){const c=ob('vbu'),{x,y}=e,f=VG&&VG.bu==e.bi+1,h=!V
 // герой порпається в кущі. У чотирьох порожньо й тихо, а біля п'ятого, з книжкою, підходить Сєва. Просто жарт, нічого не означає
 const VBN=()=>vL(['Лише листя й павутина.','Хтось тут спав. Нікого й нічого.','Уколов палець. Більше нічого.','Порожня пляшка. Здогадуюся, чия.','Самий жук. Хай живе.'],['Only leaves and cobwebs.','Someone slept here. Nobody and nothing now.','Pricked a finger. Nothing else.','An empty bottle. I can guess whose.','Just a beetle. Let it live.']);
 {const d0=dzSev;dzSev=function(o){if(!o.vw)return d0.apply(this,arguments)}}
-function vRust(e){const{x,y,bi:i}=e,yes=vBi()==i;let n=0,at=0,o=yes?dzSv():null;if(o&&(dzQ()<3||Math.hypot(o.x-DZC[0],o.y-DZC[1])>15))o=null;
+function vRust(e){const{x,y,bi:i}=e,yes=vBi()==i;let n=0,at=0,o=yes?dzSv():null;if(o&&(dzQ()<3||!dzIn(o.x,o.y,2)))o=null;if(o)gyCome(o);
  P.goal=null;P.mv=0;P.dir=dirOf(x-P.x,y-P.y);const lf=()=>{puff(x,y,pick(['#4c6a2e','#5d7d38']),7,2,26);kdSnd(rnd(2400,3600),rnd(700,1100),.24,.1,'bandpass')},fin=()=>{VG=null;if(o){o.vw=0;o.m='idle';o.a=0;o.t=2.5}};
  if(o)fx=fx.filter(q=>q.k!='t'||q.o!=o);
  VG={t:0,bu:i+1,f(t,dt){if(!at&&n<(yes?12:3)&&t>.15+n*.62){n++;xAn('pick',.55);lf()}

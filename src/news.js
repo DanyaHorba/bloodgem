@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":124,"t":"2026-12-29T13:43:17Z","g":[["Великий табір друзів", "The big friends’ camp"]],"l":[
+ ["Табір друзів виріс учетверо: ставок із риболовлею, шинок зі сценою, майстерня Данила, вежа з підзорною трубою, лазня, силомір, город і кури", "The friends’ camp is four times bigger: a pond to fish in, a tavern with a stage, Danylo’s workshop, a tower with a spyglass, a bathhouse, a strength tester, a garden and hens"]]},
 {"n":123,"t":"2026-12-29T13:20:52Z","l":[]},
 {"n":122,"t":"2026-12-29T13:18:25Z","l":[
  ["У таборі друзів є нові дрібниці", "There are a few new small things in the friends’ camp"]]},

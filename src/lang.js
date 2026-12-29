@@ -3916,6 +3916,19 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Портвейн приніс порожню пляшку й дуже пишається.|Portwine brought an empty bottle and is very proud.
 Портвейн приніс твою ж рукавицю.|Portwine brought you your own glove.
 Каша Дмитра|Dmytro’s porridge
+Вудка на містку|Rod on the pier
+Силомір|Strength tester
+Лазня|Bathhouse
+Дошка оголошень|Notice board
+Креслення Данила|Danylo’s drafts
+Підзорна труба|Spyglass
+Шинок «Третя бочка»|“Third Barrel” tavern
+Ставок|Pond
+Майстерня Данила|Danylo’s workshop
+Вежа Вови|Vova’s tower
+Кухня Дмитра|Dmytro’s kitchen
+Майданчик|Training yard
+Ударів|Hits
 Гаряче!!!|Hot!!!
 Смачно. Підозріло смачно.|Tasty. Suspiciously tasty.
 Вона моргнула.|It blinked.
