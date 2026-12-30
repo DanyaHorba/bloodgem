@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":176,"t":"2026-12-30T08:27:05Z","g":[["нові завдання третього акту", "new quests in act three"]],"l":[
+ ["Третій акт: три зовсім нові завдання. У болоті, у саду й на корінні тепер вирішуєш ти, і кожен вибір згадають далі.", "Act three: three entirely new quests. In the swamp, the garden and the city on the root the choices are yours, and each one is remembered later."],
+ ["Врятовані люди з’являються в таборі друїдів і можуть заговорити.", "The people you save turn up in the druids’ camp and have something to say."]]},
 {"n":175,"t":"2026-12-30T08:09:07Z","g":[["Нові завдання другого акту: корабель, дві ночі й холодні зали", "New quests in act two: a ship, two nights and the cold halls"]],"l":[
  ["Три завдання другого акту зроблено наново: служба на кораблі, ліс, у якому дві ночі, і палац, де вирішуєш ти", "The three quests of act two are made anew: service aboard a ship, a forest with two nights in it, and a palace where the choice is yours"],
  ["Боси другого акту пам'ятають, що ти зробив до бою", "The bosses of act two remember what you did before the fight"]]},

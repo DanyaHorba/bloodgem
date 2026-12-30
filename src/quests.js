@@ -20,6 +20,8 @@ const qtQQ=qText;qText=function(){const q=qq();if(!q||S.a.st!=1||S.tw==2||S.tw==
 const qkQQ=qTrack;qTrack=function(){const q=qq();if(!q||!P||S.a.st!=1||S.tw==2||S.tw==7||S.tw==3||JG&&JG.st==1)return qkQQ();return[{m:1,t:tq(q.t),l:[{x:tq(q.txt())},...(q.sub?q.sub().map(s=>Array.isArray(s)?{x:tq(s)}:s):[])]}]};
 const glQQ=goal_;goal_=function(){const q=qq();if(!q||!P||!M||S.a.st!=1||S.tw!=0&&S.tw!=4)return glQQ();return q.goal()||null};
 const ptQQ=portal;portal=function(){const q=qq();if(q&&S.tw==4){if(mode=='play'&&P.hp>0)q.leave?q.leave():qqOut();return}return ptQQ()};
+// хтось іде слідом героя: H слід, qFol веде одного до точки сліду
+const qTrl=H=>{const h=H[0];if(!h||Math.hypot(h[0]-P.x,h[1]-P.y)>.4){H.unshift([P.x,P.y]);if(H.length>40)H.pop()}},qFol=(k,t,dt,v)=>{if(!t)return;const x=t[0]-k.x,y=t[1]-k.y,l=Math.hypot(x,y);if(l<.35){k.an='idle';return}const m=Math.min(l,(l>4?v*1.3:v)*dt);k.x+=x/l*m;k.y+=y/l*m;k.an='walk';k.fr=(k.fr||0)+dt*11;k.d=dirOf(x,y)};
 const qqIn=()=>{S.a.den=[P.x,P.y+.3];fdOut(300,1);later(.35,()=>{S.tw=4;enter()})},qqOut=()=>{fdOut(300,1);later(.35,()=>{S.tw=0;S.a.rs=S.a.den;enter()})};
 // перезавантаження гри всередині: місця без коштів на вихід немає, тож повертаємо до входу
 const qdQQ=qDraw;qDraw=function(e,a,b,put,lit){const z=qq();if(z&&z.draw2&&z.draw2(e,a,b,put,lit))return 1;if(e.k!='qo'&&e.k!='qp')return qdQQ(e,a,b,put,lit);const q=qq();if(!q)return 1;if(e.lk){if(!e.nsh)shd(e.x,e.y,e.sh||.42);sprite(e.lk,e.an||'idle',e.an=='walk'?(e.fr|0)%8:(T*2.4+(e.w||0)|0)%4,e.d==null?2:e.d,e.x,e.y,{t:e.tn,a:e.al})}if(e.im)put(ob(e.im));if(q.draw)q.draw(e,a,b,put,lit);if(e.k=='qo'&&e.s&&Math.hypot(e.x-P.x,e.y-P.y)<(e.ls||9)&&(e.lb||qNear(e)))labels.push({x:a,y:b-(e.lh||70),s:tq(e.s),c:e.c||'#ffe0a0',o:e});return 1};
