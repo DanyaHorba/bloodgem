@@ -4505,7 +4505,109 @@ Safari не вміє розгортати гру на весь екран, ал�
 Снаряди відлітають від щита назад.|Projectiles fly back from the shield.
 Викликаєш найсильнішого ворога: ви б’єте одне одного дужче, а решта ранить тебе слабше. Перемога лікує.|You challenge the strongest enemy: you both hit each other harder, and the rest wound you less. Victory heals.
 Після перемоги можна одразу викликати наступного.|After a victory you can challenge the next one at once.
-У двобої твої удари частіше критичні.|In the duel your strikes are critical more often.`;
+У двобої твої удари частіше критичні.|In the duel your strikes are critical more often.
+Комплект|Set
+Увесь комплект героя|The hero’s whole set
+частина комплекту|part of a set
+Частина комплекту|Part of a set
+Перекувати|Reforge
+Частину перековано|Part reforged
+у сумці|in the bag
+у скрині|in the stash
+у кубі|in the cube
+ще не знайдено|not found yet
+діє|active
+2 речі|2 pieces
+3 речі|3 pieces
+4 речі|4 pieces
+2 речі:|2 pieces:
+3 речі:|3 pieces:
+4 речі:|4 pieces:
+А частину комплекту перековує під твій рівень|And it reforges a part of a set to your level
+Ця частина комплекту вже відповідає твоєму рівню|This part of the set already matches your level
+Частину комплекту перековує лише золотий камінь|Only a golden stone can reforge a part of a set
+Золотий камінь творення перековує частину під твій рівень.|A golden stone of making reforges a part to your level.
+Частини зрідка лишають боси, починаючи з третього акту. У Кошмарі частіше, у Пеклі найчастіше.|Bosses seldom leave the parts, from the third act on. More often in Nightmare, most often in Hell.
+Кривавий карб|The Blood Tally
+Кожух боржника|The Debtor’s Sheepskin
+Руки лихваря|The Usurer’s Hands
+Пояс із карбами|The Notched Belt
+Чоботи, що прийшли самі|Boots That Came Alone
+На споді хтось рахував зими. Останню не дорахував.|On the lining someone counted winters. The last one was never finished.
+Беруть охоче, віддають лише кулаком.|They take gladly and give back only with a fist.
+Кожен карб чийсь борг. Вільного місця майже не лишилося.|Every notch is somebody’s debt. There is hardly any room left.
+Уранці стояли біля порога. Власника так і не знайшли.|They stood at the door one morning. The owner was never found.
+Половина кожної рани стає боргом і витікає поволі. Бий ворогів, і борг зникне, а прощений борг ударить усіх довкола.|Half of every wound becomes a debt and drains slowly. Strike enemies and the debt fades, and the debt forgiven hits everyone around you.
+Журавлиний ключ|The Crane Skein
+Сагайдак повернень|The Quiver of Returns
+Пальці тятиви|Bowstring Fingers
+Болотні ходаки|Marsh Walkers
+Журавлине горло|The Crane’s Throat
+Скільки не вистріляй, до ранку знову повний.|However many you shoot, by morning it is full again.
+Пам’ятають кожен постріл, навіть той, що мимо.|They remember every shot, even the ones that missed.
+Сліди від них затягує за мить.|Their tracks close over in a moment.
+Журавлі восени летять геть. Ці щоразу вертаються.|Cranes fly away in autumn. These come back every time.
+Твої стріли лишаються лежати на землі, до десяти. Перекат кличе їх назад, і вони летять до тебе крізь ворогів.|Your arrows stay on the ground, up to ten. A roll calls them back, and they fly to you through your enemies.
+Три негоди|Three Foul Weathers
+Куля трьох негод|The Orb of Three Weathers
+Мантія негоди|The Mantle of Foul Weather
+Перстень без пальця|The Ring Without a Finger
+Крапля, що не впала|The Drop That Never Fell
+Усередині завжди погано, зате щоразу по-різному.|It is always foul inside, but never the same way twice.
+Сохне лише тоді, коли надворі дощ.|It dries only when it rains outside.
+Знайшли на снігу. Сліди вели тільки туди.|Found on the snow. The tracks led only one way.
+Висить уже сорок років. Під нею ніхто не стоїть.|It has hung for forty years. Nobody stands under it.
+Три різні бойові закляття поспіль, і на ворогів падають вогонь, лід і блискавка. Частина мани вертається.|Three different attack spells in a row, and fire, ice and lightning fall on your enemies. Some of the mana returns.
+Поминальний стіл|The Wake Table
+Той, хто сидів скраю|The One Who Sat at the End
+Ряса господаря столу|The Host’s Cassock
+Рушник із труни|The Cloth from the Coffin
+Перстень на двох|A Ring for Two
+Прийшов останнім, пішов першим. Свічку забрав із собою.|He came last and left first. He took the candle with him.
+Господар годує всіх. Сам не їв ні разу.|The host feeds everyone. He himself has never eaten.
+Вишитий на весілля. До весілля не дожили обоє.|Embroidered for a wedding. Neither of the two lived to see it.
+Другий, хто його носить, під землею.|The other one who wears it is under the ground.
+Кожен живий слуга бере на себе десяту частину твоєї рани, разом до половини. Полеглий розлітається кістками, а його дух б’ється ще шість секунд.|Every living servant takes a tenth of your wound, up to half in all. A fallen servant bursts into bones, and its spirit fights for you for six more seconds.
+Дві присяги|Two Oaths
+Панцир першої присяги|The Plate of the First Oath
+Щит другої присяги|The Shield of the Second Oath
+Складені долоні|Folded Palms
+Язик старого дзвону|The Tongue of the Old Bell
+Перша присяга була людям.|The first oath was to people.
+Другу він дав тому, про кого не розповідав.|The second he gave to someone he never spoke of.
+Двом панам не служать. Він служив, і обидва ним пишалися.|No one serves two masters. He did, and both were proud of him.
+Дзвін переплавили, а язик сховали. Він досі гуде перед бідою.|The bell was melted down, the tongue was hidden. It still hums before trouble comes.
+Горять одразу дві аури, друга слабша. Увімкни одну, а потім ще одну.|Two auras burn at once, the second one weaker. Turn on one, then another.
+Скинута шкура|The Shed Skin
+Третя шкура|The Third Skin
+Кігті навиворіт|Claws Inside Out
+Слід, що йде назад|The Track That Leads Back
+Молочний зуб|The Milk Tooth
+Першу дала мати, другу ліс. Про третю він мовчав.|The first came from his mother, the second from the forest. Of the third he said nothing.
+Дряпають того, хто носить. Решту теж.|They scratch the one who wears them. Everyone else too.
+Мисливці дійшли по ньому до власного дому.|Hunters followed it to their own home.
+Вовчий чи дитячий, уже не розібрати.|A wolf’s or a child’s, there is no telling now.
+Зміни подобу, і стара шкура лишиться битися поруч дев’ять секунд.|Change your shape, and the old skin stays to fight beside you for nine seconds.
+Сьомий стібок|The Seventh Stitch
+Котушка без кінця|The Endless Spool
+Наперстки швачки|The Seamstress’s Thimbles
+Тихі підошви|Quiet Soles
+Вушко голки|The Eye of the Needle
+Нитка веде кудись униз. Тягнути не радять.|The thread leads somewhere down. Pulling it is not advised.
+Вона шила савани. Замовлень ніколи не бракувало.|She sewed shrouds. There was never a lack of orders.
+Скрипнули лише раз. Почути було вже нікому.|They creaked only once. No one was left to hear it.
+Крізь нього видно того, хто стоїть за спиною.|Through it you can see who stands behind you.
+Кожен твій удар лишає на ворогові стібок, до семи. Пройди крізь нього перекатом, ривком чи тінню, і нитка вирве всі разом: ворог удруге дістане чверть твоїх ударів.|Every blow of yours leaves a stitch on the enemy, up to seven. Pass through it with a roll, a dash or a shadow step, and the thread rips them all out: the enemy takes a quarter of your blows again.
+Межа вістря|The Spearpoint Border
+Щит межі|The Border Shield
+Нагрудник з однією діркою|The Breastplate with One Hole
+Пояс прикордонниці|The Border Guard’s Belt
+Чоботи, що не відступали|Boots That Never Stepped Back
+Далі цього щита ще ніхто не проходив.|No one has ever passed beyond this shield.
+Діра спереду. Ззаду цілий.|The hole is in front. The back is whole.
+На пряжці стерта назва країни, якої вже немає.|On the buckle is the worn name of a country that is gone.
+Підошви стерті лише з носка.|The soles are worn only at the toes.
+Удар самим вістрям, на всю довжину списа або здалеку, дужчий до третини. Ворога, що підійшов упритул, щит відкидає сам.|A blow with the very point, at full reach or from afar, is up to a third stronger. The shield hurls away an enemy that comes too close.`;
 const LMAP=new Map(ENT.split('\n').map(l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]})),LLOW=new Map([...LMAP].map(([k,v])=>[k.toLowerCase(),v]));
 const CYR=/[А-Яа-яҐґЄєІіЇї]/,LRX=new RegExp('(?<![\\p{L}’])(?:'+[...LLOW.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}’])','giu');
 let LANG='uk';try{LANG=JSON.parse(localStorage.getItem('bg_lang'))||'uk'}catch(e){}

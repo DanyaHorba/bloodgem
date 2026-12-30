@@ -1,0 +1,19 @@
+// node pow.js ../../../src [рівень:локація:складність] : % здоров'я боса й зграї за секунду. R: чотири місця рідкісні, L: легендарні, S: комплект без сили цілого, F: з нею.
+// Герой не стоїть на місці: лучниця й асасинка перекочуються щотри секунди, чаклунка чергує три закляття, друїд міняє подобу, храмовник тримає дві аури. Рани тут не рахуються, їх міряє бот (bot.js).
+const{r}=require('../power/lib.js').open(process.argv[2]);const[lv,n,df]=(process.argv[3]||'34:12:0').split(':').map(Number),CL=(process.argv[4]||'bar,ama,sor,nec,pal,dru,asa,spe').split(',');
+const B={bar:['bar03'],ama:['ama02','ama10'],sor:['sor03','sor10','sor22'],nec:['nec03','nec04'],pal:['pal00'],dru:['dru01'],asa:['asa00'],spe:['spe00','spe01']},
+ A={bar:['bar21'],ama:['ama23'],sor:[],nec:['nec20','nec22'],pal:['pal14','pal13'],dru:['dru00','dru02'],asa:['asa31','asa21'],spe:['spe22']};
+r(`var MOD='R',GSD=1,gear=(c,lv)=>{const p=S.p;seed(GSD*7919);HSD[c].p.forEach((q,k)=>{const s=q[0]=='ri'?'r1':q[0];if(MOD=='R'||MOD=='L'){let b=null;const L=[];for(let i=0;i<9;i++)L.push(mkItem(lv,MOD=='R'?2:3,q[0],c));L.sort((a,b)=>score(a)-score(b));b=L[4];p.eq[s]=b}else p.eq[s]=hsMake(c,k,lv)});stats()};
+var run=(c,lv,n,df,M_,Au,cnt,sec)=>{setB(c,lv,n);S.df=df;const p=S.p;p.sk={};p.au=null;let L=[...M_,...Au].filter(i=>SKL[i]);let pt=lv+2;const need=new Set();for(const i of L)for(let j=0;j<SKL[i].i&&SKL[i].tr<3;j++)need.add(c+SKL[i].tr+j);for(const i of need){p.sk[i]=1;pt--}for(let g=0;pt>0;g++){const i=L[g%L.length];p.sk[i]=(p.sk[i]||0)+1;pt--}
+ gear(c,lv);const off=MOD=='S';const A=M.ar;seed(7);es=[];al=[];tel=[];pr_=[];fire=[];nums=[];corp=[];boss=null;lat.length=0;P.x=A.x;P.y=A.y;P.bf={};P.sk={};P.hp=sf.life;P.mp=sf.mana;const ml=isMel(SKL[M_[0]].k=='bolt'?SKL[M_[0]]:null)&&SKL[M_[0]].k!='bolt',D=c=='spe'?2.6:ml||c=='dru'?.7:4.5;
+ for(let i=0;i<cnt;i++){const e=mkMob(cnt>1?{k:AREA[n].m[0][0],lv:lvA(n),el:0,pk:1,x:0,y:0,id:null}:{k:AREA[n].mb,lv:lvA(n)+2,el:0,pk:1,x:0,y:0,id:null});e.rx=e.mx;e.x=e.x0=P.x+e.r+D+(cnt>1?(i%2)*.9:0);e.y=e.y0=P.y+(cnt>1?(i-2.5)*.6:0);e.st='chase';e.hp=e.mx=1e9;es.push(e)}
+ const rx=es[0].rx,cx=es[0].x0,dt=1/30;let k=0,ro=2,fm=3,side=1;for(let t=0;t<sec;t+=dt){if(off)hsF=false;for(const e of es){e.fz=9;e.x=e.x0;e.y=e.y0;e.kx=e.ky=0}P.inv=.5;P.hp=sf.life;P.mp=Math.max(P.mp,sf.mana*.4);
+  if(!(P.roll>0)&&!P.chg&&!P.leap){P.x=side>0?A.x:cx*2-A.x;P.y=A.y}ro-=dt;fm-=dt;
+  if((c=='ama'||c=='asa')&&ro<=0&&!(P.roll>0)){ro=3;P.rc_=3;P.rcd=0;P.mv=1;P.lx=side;P.ly=0;dodge();side=-side}
+  if(P.cd<=0&&!(P.roll>0)){let d=0;for(const b of Au){const K=SKL[b];if(!K||!p.sk[b])continue;if(K.form){if(!P.form||fm<0&&P.form!=K.form){d=cast(b,cx,A.y);if(d){fm=6;break}}}else if(K.k=='buff'&&!(P.bf[b]>.5)||K.k=='aura'&&p.au!=b&&p.a2!=b&&(!p.au||hsF&&!p.a2)||K.k=='curse'&&!es[0].cu)d=cast(b,cx,A.y);else if(K.k=='sum'&&al.filter(a=>a.id==b).length<Math.floor((K.n||1)+(K.nl||0)*(slv(b)-1))){if(K.corpse&&!corp.length)corp.push({k:'wolf',x:P.x+1,y:P.y,age:0});d=cast(b,cx,A.y)}if(d)break}
+   if(!d){for(let q=0;q<M_.length;q++){const id=M_[k++%M_.length];if(P.sk[id]>0)continue;if(cast(id,cx,A.y))break}}}
+  step(dt);mode='play'}
+ if(!hsF&&MOD=='F')throw Error('комплект не зібрано');return es.reduce((a,e)=>a+1e9-e.hp,0)/sec/rx/cnt*100};`);
+const f=x=>x.toFixed(2).padStart(7);
+if(process.argv[4]==null)console.log('герой       бос %/с: R L S F    F/L | зграя: R L S F   F/L');
+for(const c of CL){const o=[];for(const cnt of[1,6]){const v=['R','L','S','F'].map(m=>{r(`MOD='${m}'`);const Q=m=='R'||m=='L'?[1,2,3,4,5]:[1];return Q.reduce((a,q)=>a+r(`GSD=${q};run('${c}',${lv},${n},${df},${JSON.stringify(B[c])},${JSON.stringify(A[c])},${cnt},14)`),0)/Q.length});o.push(v.map(f).join(' ')+'  '+(v[3]/v[1]).toFixed(2)+' S/L '+(v[2]/v[1]).toFixed(2))}console.log(c.padEnd(6),o.join(' | '))}process.exit();

@@ -3,6 +3,10 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":167,"t":"2026-12-30T01:54:35Z","g":[["Комплекти речей: у кожного героя свій, по чотири частини, і цілий міняє те, як герой б'ється", "Item sets: every hero has their own, four parts each, and a whole one changes the way the hero fights"]],"l":[
+ ["Комплекти речей: вісім нових, по одному на героя. Дві й три частини трохи допомагають, а всі чотири дають особливу силу. Частини зрідка лишають боси з третього акту, у Кошмарі частіше, у Пеклі найчастіше", "Item sets: eight new ones, one for each hero. Two and three parts help a little, and all four give a special power. Bosses seldom leave the parts from the third act on, more often in Nightmare and most often in Hell"],
+ ["Кнопка «Комплект» у сумці показує, які частини вже є, чого бракує і які бонуси діють", "The Set button in the bag shows which parts you have, what is missing and which bonuses are active"],
+ ["Золотий камінь творення тепер ще й перековує частину комплекту під рівень місця, де ти зараз", "A golden stone of making now also reforges a part of a set to the level of the place you are in"]]},
 {"n":166,"t":"2026-12-30T01:03:20Z","g":[["Кожен бос має власну появу і власну смерть", "Every boss has its own entrance and its own death"]],"l":[
  ["Кожен бос виходить на арену по-своєму: перед першим боєм коротка сцена з власними звуками. Її можна пропустити кнопкою, пробілом або джойстиком, а після смерті героя вона не повторюється", "Every boss enters the arena in its own way: a short scene with its own sounds before the first fight. Skip it with the button, Space or a gamepad; it does not replay after your hero dies"],
  ["І помирає кожен бос тепер по-своєму, а не просто падає. Здобич і відлік 15 секунд лишилися, як були", "Every boss now dies in its own way instead of just falling. Loot and the 15 second countdown work as before"]]},

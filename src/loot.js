@@ -10,7 +10,7 @@ const SETS_=[{n:'Остання варта',p:{ar:['Нагрудник варт�
  {n:'Нічний ліс',p:{bo:['Кроки ночі',{spd:9,dod:3}],gl:['Пальці ночі',{as:9,crit:3}],am:['Око сови',{crit:4,cm:20}]},b:[{spd:8,as:10},{crit:10,proj:1,ls:1.5}]},
  {n:'Спадок Ратмора',p:{wp:['Воля Ратмора',{dmg:18,crit:3}],ri:['Обручка Ратмора',{mana:16,dmg:8}],am:['Клятва Ратмора',{life:16,sk:1}]},b:[{dmg:20,mana:25},{sk:2,aoe:20,cdr:15}]}];
 const ist=i=>{if(!i.so&&i.rw==null)return i.s;const o={...i.s},add=s=>{for(const k in s)o[k]=+((o[k]||0)+s[k]).toFixed(1)};for(const g of i.so||[])if(g)add(GEM[g.k].s(g.t));if(i.rw!=null)add(RWS[i.rw][3]);return o};
-const nm=i=>i.un?'Невпізнане: '+(i.sl=='ch'?'талісман':SLOT[i.sl].toLowerCase()):i.n,rcl=i=>i.rw!=null?'#d8b45a':RAR[i.r][1];
+const nm=i=>i.un?'Невпізнане: '+(i.sl=='ch'?'талісман':SLOT[i.sl].toLowerCase()):i.n,rcl=i=>i.set>2?'#62d06c':i.rw!=null?'#d8b45a':RAR[i.r][1];
 // річ зі здобичі: гнізда, набори, «невпізнане»
 function mk2(il,r,cls,shop){const i=mkItem(il,r,null,cls),R=Math.random;if(r==3&&R()<.42){const c=[];SETS_.forEach((s,n)=>{for(const k in s.p)c.push([n,k])});const[n,k]=pick(c),b=mkItem(il,0,k,cls),d=SETS_[n].p[k];b.r=4;b.set=n;b.n=d[0];for(const z in d[1])b.s[z]=+((b.s[z]||0)+(z=='sk'?1:d[1][z]*(.7+il*.05))).toFixed(1);b.un=shop?0:1;return b}
  if(!shop&&r>1)i.un=1;return i}

@@ -61,7 +61,7 @@ static void shield(V p,H*h){float x=p.x-28,y=p.y-28;
  else{const char*s="M28 1L37 6 52 4Q48 16 50 29Q45 46 28 55Q11 46 6 29Q8 16 4 4L19 6z";float D=F2(s,p.x,p.y),cz=8-fabsf(x)*.22f;float rg=L2("M28 6Q20 14 12 12M28 6Q36 14 44 12M10 27Q20 26 28 38M46 27Q36 26 28 38",p.x,p.y);U(h,(ext(D,p.z-cz+2,2.2f,.9f)+.8f*(1-ss(0,1.4f,rg))*ss(-3,-5,D))*.85f,STEEL);U(h,ext(fabsf(D+2)-1.7f,p.z-cz+.8f,1.9f,.9f),GOLD);
   U(h,ext(F2("M28 9L31.4 24 44 27 31.4 30.5 28 47 24.6 30.5 12 27 24.6 24z",p.x,p.y)+.3f,p.z-cz-.2f+fabsf(y+1)*.05f,1.8f-.03f*fabsf(y),.8f),GOLD);jewel(p,h,28,27,9.8f,4.4f);static const float rv[]={10,9,46,9,10.4f,28,45.6f,28,17,43.4f,39,43.4f};rivets(p,h,rv,6,7.6f,1.1f,STEEL);}}
 /* --- рукавиці: дві, одна поверх одної --- */
-static void hand(V q,H*h){ // q: зап'ястя в нулі, пальці вгору (-y), тил долоні до нас
+static void handk(V q,H*h,int B){ // q: зап'ястя в нулі, пальці вгору (-y), тил долоні до нас
  int a=B==0?LEA:B==1?DLEA:STEEL,b=B==0?DLEA:B==1?DARK:DARK;
  {V c=v(q.x,q.y-13,q.z);float k=cl((q.y-2)/22,0,1),r=mix(6.2f,10.6f,k*k);float d=l2(c.x,c.z*1.25f)-r;d=mx(d,fabsf(c.y)-11.4f);if(B==2)d+=.5f*(1-ss(0,.7f,fabsf(wrap(q.y,5.2f))));U(h,d*.72f-.3f,a);U(h,mx(d*.72f-.8f,fabsf(q.y-23.4f)-1.1f),B?GOLD:CLOTH);U(h,mx(d*.72f-.8f,fabsf(q.y-3)-1),b);
   if(B==0)for(int i=0;i<3;i++){float y=8+i*4.6f;float z=r/1.25f+.4f;U(h,cap(q,v(-3.6f,y,z),v(3.6f,y+3,z),.5f,.5f),STR);U(h,cap(q,v(3.6f,y,z),v(-3.6f,y+3,z),.5f,.5f),STR);}
@@ -71,6 +71,7 @@ static void hand(V q,H*h){ // q: зап'ястя в нулі, пальці вг�
  if(B==1)U(h,mx(ell(sub(q,v(0,-5.5f,.7f)),v(7,6.6f,5)),fabsf(q.x)+fabsf(q.y+5.5f)*.7f-6),STEEL);
  static const float fx[4]={-5.7f,-1.9f,1.9f,5.6f},fl[4]={7,9.4f,10,8};for(int i=0;i<4;i++){V k0=v(fx[i],-10,1),k1=v(fx[i]*1.12f,-10-fl[i]*.52f,2.6f),k2=v(fx[i]*1.16f,-10-fl[i],1.2f);U(h,cap(q,k0,k1,2.05f,1.95f),a);U(h,cap(q,k1,k2,1.95f,1.55f),a);if(B){ball(q,h,k0.x,k0.y,k0.z+1.4f,1.9f,B==2?GOLD:STEEL);ball(q,h,k1.x,k1.y,k1.z+.7f,1.75f,b);}}
  {V k0=v(6.4f,-3,.6f),k1=v(10.6f,-6.6f,2.4f),k2=v(11.4f,-11.4f,2.4f);U(h,cap(q,k0,k1,2.8f,2.3f),a);U(h,cap(q,k1,k2,2.3f,1.7f),a);if(B)ball(q,h,k1.x,k1.y,k1.z+1,1.9f,b);}}
+static void hand(V q,H*h){handk(q,h,B);}
 static void gl(V p,H*h){V q=rZ(sub(p,v(17.4f,25.5f,-3)),.17f);q.x=-q.x;hand(q,h);q=rZ(sub(p,v(37.6f,28.6f,5)),-.16f);hand(q,h);}
 /* --- чоботи --- */
 static void boot(V p,H*h){ // стопа праворуч, підошва на y=0
@@ -170,8 +171,9 @@ static void flask(V p,H*h){V o=sub(p,v(14,26,0));float d=smin(ell(o,v(11.4f,11.6
 static void arx(V p,H*h){if(B<3)ar(p,h);else if(B==3)cloak(p,h);else if(B==5)nightsh(p,h);else if(B==9)cuirass(p,h);else robe(p,h,B-6);}
 static void glx(V p,H*h){if(B<3){gl(p,h);return;}V q=rZ(sub(p,v(16.6f,27.5f,-3)),.17f);q.x=-q.x;hand2(q,h);q=rZ(sub(p,v(38.4f,30,5)),-.16f);hand2(q,h);}
 static void bex(V p,H*h){if(B<3)be(p,h);else be2(p,h);}
+#include "sets.h"
 /* --- */
-typedef void(*FN)(V,H*);static const struct{const char*n;FN f;int w,h;}IT[]={{"ar",arx,2,3},{"shield",shield,2,2},{"gl",glx,2,2},{"bo",bo2,2,2},{"be",bex,2,1},{"ri",ri,1,1},{"am",am,1,1},{"axe",axe,1,3},{"mace",mace,1,3},{"bow",bow,2,3},{"staff",staff,1,3},{"wand",wand,1,3},{"sickle",sickle,1,3},{"spear",spear,1,3},{"dagger",dagger,1,3},{"star",star,2,2},{"totem",totem,2,2},{"quiver",quiver,2,2},{"orb",orb,2,2},{"skull",skull,2,2},{"gem",sgem,1,1},{"rune",rune,1,1},{"charm",charm,1,1},{"potion",potion,1,1},{"rew",rew,1,1},{"cre",cre,1,1},{"w4",w4,1,3},{"flask",flask,1,1},{0}};
+typedef void(*FN)(V,H*);static const struct{const char*n;FN f;int w,h;}IT[]={{"ar",arx,2,3},{"shield",shield,2,2},{"gl",glx,2,2},{"bo",bo2,2,2},{"be",bex,2,1},{"ri",ri,1,1},{"am",am,1,1},{"axe",axe,1,3},{"mace",mace,1,3},{"bow",bow,2,3},{"staff",staff,1,3},{"wand",wand,1,3},{"sickle",sickle,1,3},{"spear",spear,1,3},{"dagger",dagger,1,3},{"star",star,2,2},{"totem",totem,2,2},{"quiver",quiver,2,2},{"orb",orb,2,2},{"skull",skull,2,2},{"gem",sgem,1,1},{"rune",rune,1,1},{"charm",charm,1,1},{"potion",potion,1,1},{"rew",rew,1,1},{"cre",cre,1,1},{"w4",w4,1,3},{"flask",flask,1,1},{"s23",setp,2,3},{"s22",setp,2,2},{"s21",setp,2,1},{"s11",setp,1,1},{0}};
 static float IH;static int IT_W4=1;
 #define IW(k) (IT[k].f==w4?IT_W4:IT[k].w)
 static H map(V p){H h={1e9,0};if(IH>80&&IW(K)==1&&IT[K].f!=charm){ // довга зброя лежить трохи навскіс
@@ -185,5 +187,5 @@ static void wcol(const char*n){static const struct{const char*n;int b;float c[9]
   #define MU(a,l) (l+((a)-(l))*.62f)*.80f
   CLO=rgb(MU(k[0],l),MU(k[1],l),MU(k[2],l));CL2=rgb(MU(k[3],m),MU(k[4],m),MU(k[5],m));GEMC=rgb(k[6],k[7],k[8]);}}
 int main(int c,char**a){ninit();float px=atof(a[1]);static const float gc[][3]={{200,40,32},{70,110,220},{70,190,80},{235,190,60},{170,80,220},{225,232,240},{200,110,40},{60,200,190},{70,140,255},{255,190,50},{255,96,24},{180,20,24},{150,184,230},{52,48,46}};
- for(int i=2;i<c;i++){char n[32];int b,t,g=0;if(sscanf(a[i],"%31[^:]:%d:%d:%d",n,&b,&t,&g)<3)return 1;for(K=0;IT[K].n&&strcmp(IT[K].n,n);K++);if(!IT[K].n)return 2;B=b;T=t;PCN=0;if(!strcmp(n,"w4"))IT_W4=b==1?2:1;int hh=!strcmp(n,"charm")?b+1:IT[K].h;IH=hh*28;BW=IW(K)*28;if(!strcmp(n,"flask"))IH=40;BH=IH;GEMC=rgb(gc[g][0],gc[g][1],gc[g][2]);CLO=g==5||g==0?rgb(110,28,24):rgb(gc[g][0]*.55f,gc[g][1]*.5f,gc[g][2]*.5f);TS=.55f;wcol(n);if(g>99)return 3;if(!strcmp(n,"rew")&&b==2){CLO=rgb(76,120,40);CL2=rgb(196,150,52);}
+ for(int i=2;i<c;i++){char n[32];int b,t,g=0;if(sscanf(a[i],"%31[^:]:%d:%d:%d",n,&b,&t,&g)<3)return 1;for(K=0;IT[K].n&&strcmp(IT[K].n,n);K++);if(!IT[K].n)return 2;B=b;T=t;PCN=0;if(!strcmp(n,"w4"))IT_W4=b==1?2:1;int hh=!strcmp(n,"charm")?b+1:IT[K].h;IH=hh*28;BW=IW(K)*28;if(!strcmp(n,"flask"))IH=40;BH=IH;GEMC=rgb(gc[g][0],gc[g][1],gc[g][2]);CLO=g==5||g==0?rgb(110,28,24):rgb(gc[g][0]*.55f,gc[g][1]*.5f,gc[g][2]*.5f);TS=.55f;wcol(n);if(g>99)return 3;if(IT[K].f==setp)scol();if(!strcmp(n,"rew")&&b==2){CLO=rgb(76,120,40);CL2=rgb(196,150,52);}
   C.W=IW(K)*px;C.H=IH/28*px+.5f;C.ppu=px/28;C.r=v(1,0,0);C.d=v(0,1,0);C.f=v(0,0,-1);C.o=v(0,0,60);C.l=norm(v(-.5f,-.62f,.62f));C.eps=.03f;C.tmax=110;C.spp=36;renderTo(stdout);}}

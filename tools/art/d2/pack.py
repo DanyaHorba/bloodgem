@@ -24,6 +24,12 @@ def items():
     im=np.zeros((H,900,4),np.uint8);mk=np.zeros((H,900,3),np.uint8)
     for k,t in T.items():x,y,w,h=R[k];im[y:y+h,x:x+w]=t[:,:,:4];mk[y:y+h,x:x+w]=t[:,:,4:7]//32*32
     a=Image.fromarray(im,'RGBA');a.save('/tmp/d2i.png');(OUT/'d2i.js').write_text('d2Load("i",'+json.dumps({'s':b64(a,quality=90,alpha_quality=95),'m':b64(Image.fromarray(mk),lossless=True),'r':R},separators=(',',':'))+')')
+# частини комплектів (sets.h): вісім героїв по чотири, номер комірки = герой*4 + частина (src/sets.js)
+SZ='s23 s22 s21 s22 s22 s22 s22 s11 s22 s23 s11 s11 s22 s23 s21 s11 s23 s22 s22 s11 s23 s22 s22 s11 s22 s22 s22 s11 s22 s23 s21 s22'.split()
+def sets():
+    cc('items');T={f'set{n}':t for n,t in enumerate(run('items',['56',*[f'{k}:{n}:2:0' for n,k in enumerate(SZ)]]))};R,H=shelf({k:(t.shape[1],t.shape[0]) for k,t in T.items()},700);im=np.zeros((H,700,4),np.uint8)
+    for k,t in T.items():x,y,w,h=R[k];im[y:y+h,x:x+w]=t[:,:,:4]
+    a=Image.fromarray(im,'RGBA');a.save('/tmp/d2s.png');out('s',{'s':b64(a,quality=90,alpha_quality=95),'r':R})
 def ui():
     cc('ui');o={n:b64(Image.fromarray(run('ui',[n])[0][:,:,:4].copy(),'RGBA'),**({'quality':88} if n in('stone','liq') else {'lossless':True})) for n in('stone','frame','boss','orb','glass','liq','btn','stick','knob')}
     (OUT/'d2u.js').write_text('d2Load("u",'+json.dumps(o,separators=(',',':'))+')')
@@ -71,4 +77,4 @@ def world():
     T.update(caps([k for k in D if k not in T and not k.startswith(CAMP)]));a,R=atlas(T);a.save('/tmp/d2w.png');out('w',{'s':b64(a,quality=86,alpha_quality=100),'r':R,'f':floors(['g0','g1',1,2]),'w':{'1':walls(1),'2':walls(2)}})
 def camp():D=json.loads((D_/'caps.json').read_text());a,R=atlas(caps([k for k in D if k.startswith(CAMP)]));a.save('/tmp/d2c.png');out('c',{'s':b64(a,quality=86,alpha_quality=100),'r':R})
 if __name__=='__main__':
-    for n in sys.argv[1:]:globals()[n]();print(n,(OUT/('d2'+({'items':'i','ui':'u','world':'w','camp':'c'}|{f'a{i}':f'a{i}' for i in(2,3,4,5)}|{})[n]+'.js')).stat().st_size//1024,'КБ')
+    for n in sys.argv[1:]:globals()[n]();print(n,(OUT/('d2'+({'items':'i','sets':'s','ui':'u','world':'w','camp':'c'}|{f'a{i}':f'a{i}' for i in(2,3,4,5)}|{})[n]+'.js')).stat().st_size//1024,'КБ')
