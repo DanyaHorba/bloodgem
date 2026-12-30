@@ -12072,7 +12072,7 @@ const STB={};let STT=0;function stBuf(k){if(STB[k])return STB[k];const R=22050,L
  if(k=='fall'){tk(.01,.6,58,.16);clk(0,.6,.02,.4);for(let i=0;i<34;i++){const t=Math.random()**1.4*1.2;clk(t,.42*(1-t/1.5),.002+Math.random()*.01,.3+Math.random()*.6)}rum(7,u=>Math.sin(Math.min(1,u*5)*PI/2)*(1-u)**1.6)}
  if(k=='roar'){for(let i=0;i<90;i++){const t=Math.random()*4;clk(t,.16+.2*Math.random(),.003+Math.random()*.014,.25+Math.random()*.5)}for(let i=0;i<9;i++)tk(Math.random()*3.6,.4,44+Math.random()*30,.18);rum(10,u=>Math.sin(PI*Math.min(1,u*1.08))**.7)}
  let p=0;for(const v of d)p=Math.max(p,Math.abs(v));for(let i=0;i<n;i++)d[i]=Math.tanh(d[i]/p*1.5)*.85;return STB[k]=B}
-function stSnd(k,v){if(!sound||!AC||AC.state!='running'||k!='roar'&&T-STT<.07&&T>=STT)return;if(k!='roar')STT=T;if(k=='crack'&&Math.random()<.5)k='crack2';const c=AC,s=c.createBufferSource(),q=c.createGain();s.buffer=stBuf(k);s.playbackRate.value=rnd(.78,1.25);q.gain.value=v*.62;s.connect(q).connect(c.destination);s.start()}
+function stSnd(k,v){if(!sound||!AC||AC.state!='running'||k!='roar'&&T-STT<.07&&T>=STT)return;if(k!='roar')STT=T;if(k=='crack'&&Math.random()<.5)k='crack2';const c=AC,s=c.createBufferSource(),q=c.createGain();s.buffer=stBuf(k);s.playbackRate.value=rnd(.78,1.25);q.gain.value=v*(M.bd0||FZ()?.43:.62);s.connect(q).connect(c.destination);s.start()}
 const enCr=enter;enter=function(){PLA=null;const r=enCr.apply(this,arguments);if(!DEMO&&A5()&&S.a&&S.a.n>13&&!dzOn()){rubLoad();plN()}return r};
 </script><script>// Падіння людей: тіло справді падає, перекидається, махає руками й шукає ногами опору. Героя й духа малює той самий кістяк, що й у бою (art.js, рух fall),
 // Сєву наперед малює tools/art/friends.py fall (boss/drop.js). airF дає кадр i з 24 на повний оберт, полотно квадратне, середина тіла в центрі.
@@ -13551,9 +13551,9 @@ function afHit(){const o=afBus(2.8);if(!o)return;const c=AC,t=c.currentTime+.03,
  sN(c,o,B-.10,.05,.30,'highpass',2600,5200);mDrum(c,o,B,1);sO(c,o,B,2.6,.8,'sine',70,26);sN(c,o,B,1.2,.20,'bandpass',2400,500,.8);for(let i=0;i<30;i++)sN(c,o,B+.05+hash(i,151)*1.2,.03+.05*hash(i,152),.05+.09*hash(i,153),'highpass',3000+3800*hash(i,154),5200);
  mPad(c,o,B+.1,[26,38,45],4.9,.09);mChoir(c,o,B+.4,50,4.2,.09);mChoir(c,o,B+.6,53,4,.06);for(const[u,m]of[[1.2,81],[2,74],[3.1,69]])mBell(c,o,B+u,m,.04)}
 /* --- місце в кінцівці: після картин --- */
-const tkAf=TALE.fzk;TALE.fzk=()=>[...tkAf(),{s:'k5',x:''},{s:'k6',x:''}];// k0 додає results.js: він останній, після підсумків
+const tkAf=TALE.fzk;TALE.fzk=()=>[...tkAf(),{s:'k5',x:''},{s:'k6',x:''},{s:'k0',x:''}];
 const afS=()=>CN&&CN.id=='fzk'&&CN.l[CN.i]?CN.l[CN.i].s:'',afN=()=>({k5:1,k6:2})[afS()]||0,afQ=()=>afS()=='k0';
-// k0: остання сцена гри, у повній тиші. Темрява, питання про Сєву однією ниткою, темрява, і в рамці Сєва без лиця. AQ: коли що з'являється й гасне
+// k0: після напису Vesperith II, перед підсумками, у повній тиші. Темрява, питання про Сєву однією ниткою, темрява, і в рамці Сєва без лиця. AQ: коли що з'являється й гасне
 const AQ=[1.4,11,12.8,17.4,18.6];SCN.k0={draw(x,W,H){x.fillStyle='#000';x.fillRect(0,0,W,H)}};
 // Письмо, яким ніхто не пише: одна нитка звивається змійкою, літери висять на ній, тож кожен другий рядок догори ногами. Літера: ламані «x,y», 0 це нитка
 const AQG={'х':'0,0 5,10|5,0 0,11','т':'0,3 0,0 5,0 5,3|2.5,0 2.5,12','о':'2.5,0 5,5 2.5,10 0,5 2.5,0','с':'5,1.6 2.5,0 0,5 2.5,10 5,8.4','п':'0,10 0,0 5,0 5,11','р':'0,13 0,0 4,1 5,3.4 4,6 0,6.6','а':'0,10 2.5,0 5,10|1.1,6 3.9,6','в':'3.4,4.8 4.3,2.6 3.4,.4 0,0 0,10 4,9 5,7 3.4,4.8 0,4.5','д':'0,12.5 0,9.5 5.6,9.5 5.6,12.5|1,9.5 2.8,0 4.6,9.5','і':'1,0 1,1|1,3.4 1,10.4','к':'0,0 0,10|5,0 0,5 5,11.4','и':'0,0 0,10 5,0 5,10','й':'0,0 0,10 5,0 5,10|1,-3 2.5,-1.8 4,-3','є':'5,1.6 2.5,0 0,5 2.5,10 5,8.4|0,5 3.6,5','?':'0,2.4 1,0 4,.4 5,3 2.5,5.6 2.5,8|2.5,10 2.5,10.8','.':'1,9 1,9.4',
@@ -13574,7 +13574,7 @@ function afqOff(){const e=$('afq');if(e)e.remove();$('cine').classList.remove('a
 function afqTick(){let e=$('afq');if(!e){e=document.createElement('div');e.id='afq';e.innerHTML='<canvas role="img"></canvas><img alt="">';const c=e.firstChild;c.width=AQW;c.height=AQH;c.setAttribute('aria-label',AQT().replace(/\|/g,' '));e.P=aqMake();e.n=0;$('cine').append(e);$('cine').classList.add('aq');document.body.classList.add('caq')}
  const s=CN.s,f=(a,b)=>clamp(Math.min((s-a)/.8,(b-s)/.6),0,1),i=e.lastChild;if(!i.src||!i.naturalWidth){const u=afqF();if(u&&i.src!=u)i.src=u}{const n=calm?e.P.length:Math.min(e.P.length,Math.max(0,(s-AQ[0])/6.2*e.P.length|0));if(n>e.n){const x=e.firstChild.getContext('2d');for(let q=e.n;q<n;q++){const[a,b,r,c]=e.P[q];x.fillStyle=c?'#8f8468':'#ddd2b6';x.fillRect(a,b,r,r)}e.n=n}}e.firstChild.style.opacity=f(AQ[0]-.8,AQ[1]);i.style.opacity=f(AQ[2],AQ[3])}
 const slAf=slide;slide=function(){const r=slAf.apply(this,arguments),n=afN();$('cine').classList.toggle('nt',!!n||afQ());if(afQ())afqTick();else afqOff();if(CN&&CN.id=='fzk'&&!CN.i)afqF();if(n!=2)iceOff();else iceMake();if(n==1)afRise();else if(n==2)afHit();else afHush();return r};
-const ceAf=cEnd;cEnd=function(){// «Пропустити» веде до наступної частини: картини, асасін, напис, підсумки, Сєва
+const ceAf=cEnd;cEnd=function(){// «Пропустити» веде до наступної частини: картини, асасін, напис, Сєва, підсумки
  if(CN&&CN.id=='fzk'&&CN.i<4){CN.i=4;slide();return}if(afN()==1){CN.i++;slide();return}if(afQ()&&CN.s<1.1)return;if(CN&&CN.id=='fzk'){afqOff();iceOff();afHush();$('cine').classList.remove('nt')}return ceAf.apply(this,arguments)};
 $('cine').onclick=()=>cNext();const cnAf=cNext;cNext=function(){if(afQ()){const s=CN.s,k=AQ.findIndex(t=>s<t);if(s>1.1&&k>=0&&k<4&&!(k==1&&s<AQ[0]+2)&&!(k==3&&s<AQ[2]+1))CN.s=Math.max(s,AQ[k]-(k%2?.6:0));return}const n=afN();if(n&&CN.s<1.1)return;return cnAf.apply(this,arguments)};
 const dcAf=drawCine;drawCine=function(dt){if(afQ()){if(CN.s>AQ[4]){cEnd();return}afqTick()}if(afN()&&(CN.s>AFT[afN()-1]||(afN()==1&&!AFI||afN()==2&&!TLI)&&CN.s>.4)){CN.t=99;cnAf();if(!CN)return}return dcAf(dt)};
@@ -13909,7 +13909,7 @@ const ciCn=cine;cine=function(id,cb){const p=CPK[id];if(!p||CIM[p])return ciCn(i
 const caCn=camp;camp=function(){cnLoad('intro');return caCn.apply(this,arguments)};
 // картини свого акту тягнуться тихо під час гри
 if(!self.BOT)setInterval(()=>{if(mode!='play'||!S||!S.a)return;if(A5()){if(S.tw==7&&CNP.includes('fz')){cnKeep('fz');cnLoad('fz')}return}const p=A4()?'a4':A3()?'a3':A2()?'a2':'a1';if(!CN)cnKeep(p);if(CNP.includes(p))cnLoad(p)},4000);
-</script><script>// Підсумки проходження: зала з кам'яною плитою, лічильники й печать, на якій випалюється оцінка (малюнок boss/res.js). Стоїть у кінцівці після напису, а за нею лише Сєва (`k0` в after.js).
+</script><script>// Підсумки проходження: зала з кам'яною плитою, лічильники й печать, на якій випалюється оцінка (малюнок boss/res.js). Стоїть останнім слайдом кінцівки, після Сєви (`k0` в after.js).
 /* --- лічильники: S.p.tl; f:1 рахує від початку дороги, 0 відколи з'явився лічильник (герой старший за нього) --- */
 const rsNew=(f,p,b)=>p.tl={f,tb:b?p.time|0:0,kb:b?p.kills|0:0,df:S.df||0,d:0,bo:0,el:0,ev:0,mx:0,dg:0};
 const rsT=()=>{if(!S||!S.p||DEMO)return null;return S.p.tl||rsNew(S.p.time<60&&S.p.kills<5?1:0,S.p)};
@@ -13967,11 +13967,11 @@ function rsText(u){const A=RSA;if(u>A.tR+7&&A.done)return;const now=performance.
   T_(tr(RSN[g][0]),536,264,18,g=='S'?'#ffd98a':'#f0b070','center',v(A.tR+.55,.5),190);const w=RSN[g][1],a=v(A.tR+1.2,.6);if(a>0){c.font=F(10);const L=[];let ln='';for(const o of('«'+w+'»').split(' ')){if(ln&&c.measureText(ln+' '+o).width>172*s){L.push(ln);ln=o}else ln=ln?ln+' '+o:o}L.push(ln);L.forEach((l,i)=>T_(l,536,284+i*13,10,'#d8cba8','center',a));T_(tr('Сєва'),536,284+L.length*13,9,'#a8946c','center',a)}}
  T_(tr('Клік або пробіл: далі'),536,348,8.5,'#8c8068','center',v(rsEnd(),.6)*.9);c.globalAlpha=1;if(u>A.tR+6)A.done=1}
 /* --- місце в кінцівці --- */
-const tkRs=TALE.fzk;TALE.fzk=()=>{rsLoad();return[...tkRs(),{s:'k7',x:''},{s:'k0',x:''}]};TALE.fzr=()=>[{s:'k7',x:''}];
+const tkRs=TALE.fzk;TALE.fzk=()=>{rsLoad();return[...tkRs(),{s:'k7',x:''}]};TALE.fzr=()=>[{s:'k7',x:''}];
 const rsOn=()=>!!CN&&CN.l[CN.i]&&CN.l[CN.i].s=='k7';
 const slRs=slide;slide=function(){const r=slRs.apply(this,arguments);if(rsOn()){$('cine').classList.add('nt');rsOpen()}else rsClose();return r};
 const cnRs=cNext;cNext=function(){if(!rsOn())return cnRs.apply(this,arguments);if(CN.s<.5)return;if(CN.s<rsEnd()){CN.s=rsEnd();RSA.n=9;return}cEnd()};
-const ceRs=cEnd;cEnd=function(){if(afN()==2){CN.i++;slide();return}if(rsOn()){if(CN.id=='fzk'){CN.i++;slide();return}rsClose();$('cine').classList.remove('nt')}return ceRs.apply(this,arguments)};
+const ceRs=cEnd;cEnd=function(){if(afN()==2||afQ()){if(!afQ()||CN.s>=1.1){CN.i++;slide()}return}if(rsOn()){rsClose();$('cine').classList.remove('nt')}return ceRs.apply(this,arguments)};
 const mwRs=mWant;mWant=function(){return mode=='cine'&&rsOn()?'fin':mwRs()};
 const rsShow=cb=>{rsLoad();let n=0;const h=setInterval(()=>{if(RSIM||++n>40){clearInterval(h);cine('fzr',cb)}},50)};
 Object.values(RSN).forEach(r=>DZR.add(r[1]));
@@ -14237,6 +14237,9 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":170,"t":"2026-12-30T07:00:07Z","l":[
+ ["Темна сцена в кінці гри тепер іде до підсумків", "The dark scene of the ending now comes before the results"],
+ ["Світ у кінці гри ламається трохи тихіше", "The world breaks a little quieter in the ending"]]},
 {"n":169,"t":"2026-12-30T06:45:43Z","l":[
  ["Рівні в першому акті ростуть повільніше, ближче до Diablo 2: до короля герой доходить десь на 15 рівні, а не на 17. Рівні старих героїв лишаються, як були", "Levels in act one now come more slowly, closer to Diablo 2: the hero reaches the king at about level 15, not 17. Old heroes keep the levels they have"]]},
 {"n":168,"t":"2026-12-30T06:36:43Z","g":[["Дев'ятий герой: Алхімік. Кидає колби, а калюжі вогню, кислоти й льоду змішуються й вибухають", "The ninth hero: the Alchemist. He throws flasks, and puddles of fire, acid and ice mix and explode"]],"l":[

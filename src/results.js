@@ -1,4 +1,4 @@
-// Підсумки проходження: зала з кам'яною плитою, лічильники й печать, на якій випалюється оцінка (малюнок boss/res.js). Стоїть у кінцівці після напису, а за нею лише Сєва (`k0` в after.js).
+// Підсумки проходження: зала з кам'яною плитою, лічильники й печать, на якій випалюється оцінка (малюнок boss/res.js). Стоїть останнім слайдом кінцівки, після Сєви (`k0` в after.js).
 /* --- лічильники: S.p.tl; f:1 рахує від початку дороги, 0 відколи з'явився лічильник (герой старший за нього) --- */
 const rsNew=(f,p,b)=>p.tl={f,tb:b?p.time|0:0,kb:b?p.kills|0:0,df:S.df||0,d:0,bo:0,el:0,ev:0,mx:0,dg:0};
 const rsT=()=>{if(!S||!S.p||DEMO)return null;return S.p.tl||rsNew(S.p.time<60&&S.p.kills<5?1:0,S.p)};
@@ -56,11 +56,11 @@ function rsText(u){const A=RSA;if(u>A.tR+7&&A.done)return;const now=performance.
   T_(tr(RSN[g][0]),536,264,18,g=='S'?'#ffd98a':'#f0b070','center',v(A.tR+.55,.5),190);const w=RSN[g][1],a=v(A.tR+1.2,.6);if(a>0){c.font=F(10);const L=[];let ln='';for(const o of('«'+w+'»').split(' ')){if(ln&&c.measureText(ln+' '+o).width>172*s){L.push(ln);ln=o}else ln=ln?ln+' '+o:o}L.push(ln);L.forEach((l,i)=>T_(l,536,284+i*13,10,'#d8cba8','center',a));T_(tr('Сєва'),536,284+L.length*13,9,'#a8946c','center',a)}}
  T_(tr('Клік або пробіл: далі'),536,348,8.5,'#8c8068','center',v(rsEnd(),.6)*.9);c.globalAlpha=1;if(u>A.tR+6)A.done=1}
 /* --- місце в кінцівці --- */
-const tkRs=TALE.fzk;TALE.fzk=()=>{rsLoad();return[...tkRs(),{s:'k7',x:''},{s:'k0',x:''}]};TALE.fzr=()=>[{s:'k7',x:''}];
+const tkRs=TALE.fzk;TALE.fzk=()=>{rsLoad();return[...tkRs(),{s:'k7',x:''}]};TALE.fzr=()=>[{s:'k7',x:''}];
 const rsOn=()=>!!CN&&CN.l[CN.i]&&CN.l[CN.i].s=='k7';
 const slRs=slide;slide=function(){const r=slRs.apply(this,arguments);if(rsOn()){$('cine').classList.add('nt');rsOpen()}else rsClose();return r};
 const cnRs=cNext;cNext=function(){if(!rsOn())return cnRs.apply(this,arguments);if(CN.s<.5)return;if(CN.s<rsEnd()){CN.s=rsEnd();RSA.n=9;return}cEnd()};
-const ceRs=cEnd;cEnd=function(){if(afN()==2){CN.i++;slide();return}if(rsOn()){if(CN.id=='fzk'){CN.i++;slide();return}rsClose();$('cine').classList.remove('nt')}return ceRs.apply(this,arguments)};
+const ceRs=cEnd;cEnd=function(){if(afN()==2||afQ()){if(!afQ()||CN.s>=1.1){CN.i++;slide()}return}if(rsOn()){rsClose();$('cine').classList.remove('nt')}return ceRs.apply(this,arguments)};
 const mwRs=mWant;mWant=function(){return mode=='cine'&&rsOn()?'fin':mwRs()};
 const rsShow=cb=>{rsLoad();let n=0;const h=setInterval(()=>{if(RSIM||++n>40){clearInterval(h);cine('fzr',cb)}},50)};
 Object.values(RSN).forEach(r=>DZR.add(r[1]));
