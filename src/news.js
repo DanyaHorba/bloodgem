@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":180,"t":"2026-12-30T11:21:32Z","l":[
+ ["У розділі «Сказав Даня» ще 18 смішних розмов Дані з Claude, тепер їх 68", "18 more funny talks between Danya and Claude under “Danya said”, now 68 in all"]]},
 {"n":179,"t":"2026-12-30T11:18:29Z","l":[
  ["У вікні «Доля» тепер чорне небо з білими зірками, без кольорового сяйва позаду. Зірки мерехтять м'яко, а вогники на лініях більше не стрибають, коли тягнеш древо", "The Fate window now has a black sky with white stars and no coloured glow behind. The stars twinkle softly, and the sparks on the lines no longer jump when you drag the tree"]]},
 {"n":178,"t":"2026-12-30T09:01:17Z","g":[["нові завдання п’ятого акту", "new quests in act five"]],"l":[
