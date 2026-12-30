@@ -7919,18 +7919,20 @@ const dodgeF=dodge;dodge=function(){const r=P&&P.roll>0;dodgeF();if(P&&!r&&P.rol
 let zEc=0;const castF=cast;cast=function(id,x,y){const ok=castF(id,x,y);if(ok&&!zEc&&P&&zH('echo')){const K=id=='atk'?null:SKL[id];if(!K||['melee','bolt','nova','aoe','rain','chain','orb'].includes(K.k)){if((P.ecN=(P.ecN||0)+1)>=4){P.ecN=0;later(.22,()=>{if(!P||P.hp<=0||P.leap||P.chg||P.spin>0||P.roll>0)return;const c=P.cd,m=P.mp,s={...P.sk};P.cd=0;P.sk={};P.mp=1e6;zEc=1;try{castF(id,x,y)}finally{zEc=0}P.cd=Math.max(c,.05);P.mp=m;P.sk=s;ring(P.x,P.y,1.4,'#c8d8ff',.35)})}}}return ok};
 /* --- вигляд --- */
 const fIc0=fIcon;fIcon=function(id,sz){const N_=fTree(fcl())[id];if(!N_.z)return fIc0(id,sz);const k='z'+N_.z+'_'+sz;if(fImg[k])return fImg[k];const Z=ZS[N_.z],s=N_.s;N_.s={_:1};const o=FG_._;FG_._=Z.g;FCL._=Z.c;fImg[k]=fIc0(id,sz);N_.s=s;delete fImg[N_.c+id+'_'+sz];return fImg[k]};
-let fBu=[],fQ='',fBG=null;const FST=(()=>{const r=rng(91);return Array.from({length:170},()=>[r()*2400-1200,r()*2400-1200,r(),r()])})();
+let fBu=[],fQ='';
+// зірки древа долі: [x, y, яскравість, мерехтіння], купками й проміжками, більшість ледь помітні
+const FST=(()=>{const r=rng(91),L=[];while(L.length<900){const a=r(),b=r();if(fb(a*6,b*6,6,19)>.3+r()*.4)L.push([a,b,r()**4,r()])}return L})();
 const nCol=a=>a.z?ZS[a.z].c:FCL[Object.keys(a.s)[0]]||'#e0c060',nTxt=a=>(tr(a.n||'')+' '+(a.z?tr(ZS[a.z].d):'')+' '+Object.keys(a.s).map(k=>ST[k]?tr(ST[k][0]):'').join(' ')).toLowerCase();
 drawFate=function(t){const FN=fTree(fcl()),c=fScr(),x=c.getContext('2d'),W=c.width,H=c.height,z=fv.z,X=v=>W/2+(v-fv.x)*z,Y=v=>H/2+(v-fv.y)*z;x.imageSmoothingEnabled=false;x.globalAlpha=1;
- if(!fBG){fBG=cnv(256,256);const im=new ImageData(256,256);for(let y=0;y<256;y++)for(let u=0;u<256;u++){const n=fb(u/32,y/32,8,41)*.7+fb(u/8,y/8,32,44)*.3,i=(y*256+u)*4;im.data[i]=Q(8+n*20,u,y);im.data[i+1]=Q(7+n*17,u,y);im.data[i+2]=Q(14+n*34,u,y);im.data[i+3]=255}fBG.getContext('2d').putImageData(im,0,0)}
- const ox=((-fv.x*z*.6)%256+256)%256-256|0,oy=((-fv.y*z*.6)%256+256)%256-256|0;for(let a=ox;a<W;a+=256)for(let b=oy;b<H;b+=256)x.drawImage(fBG,a,b);
- x.globalCompositeOperation='lighter';FS[fcl()].forEach((k,i)=>{const A=i*TAU/3-PI/2+Math.sin(t*.2+i)*.05,q=FCL[k.split(',')[0]];for(const[r,R,o]of[[430,470,'40'],[900,430,'2c']]){const p=X(Math.cos(A)*r),y=Y(Math.sin(A)*r),G=x.createRadialGradient(p,y,0,p,y,R*z);G.addColorStop(0,q+o);G.addColorStop(1,q+'00');x.fillStyle=G;x.fillRect(p-R*z,y-R*z,R*z*2,R*z*2)}});
- for(const[a,b,r,s]of FST){const p=X(a*1.1+fv.x*.35),y=Y(b*1.1+fv.y*.35);if(p<0||y<0||p>W||y>H)continue;x.globalAlpha=.25+.55*Math.abs(Math.sin(t*(.5+s)+r*9));x.fillStyle=s>.7?'#ffe0a0':'#a8c0ff';const w=r>.85?2:1;x.fillRect(p|0,y|0,w,w)}x.globalAlpha=1;x.globalCompositeOperation='source-over';
+ x.fillStyle='#020205';x.fillRect(0,0,W,H);
+ // кожен шар зірок їде цілим пікселем і загортається за краєм, тож жодна зірка не стрибає
+ for(let i=0,n=Math.min(900,W*H/650);i<n;i++){const[a,b,m,s]=FST[i],d=m>.55?.5:m>.1?.35:.2,w=W+20,h=H+20,p=(((a*w|0)-Math.round(fv.x*z*d))%w+w)%w-10,y=(((b*h|0)-Math.round(fv.y*z*d))%h+h)%h-10,k=(.32+.68*m)*(.82+.18*Math.sin((calm?0:t)*(.4+s*.6)+s*40)),q=m>.55?2:1;
+  x.fillStyle=s<.72?'#e6e8f0':s<.88?'#a8bce8':'#e8d0a8';if(m>.86){x.globalAlpha=k*.3;x.fillRect(p-2,y,6,2);x.fillRect(p,y-2,2,6)}x.globalAlpha=k;x.fillRect(p,y,q,q)}x.globalAlpha=1;
  // обертові кола з рунами-засічками
  for(const[r,w,n,sp]of[[50,3,12,.12],[118,1,0,0],[372,2,48,-.02],[620,1,0,0],[800,3,72,.012],[1010,1,0,0],[1110,4,96,-.008]]){const q=r*z;x.strokeStyle='rgba(190,160,90,.26)';x.lineWidth=Math.max(1,w*z);x.beginPath();x.arc(X(0),Y(0),q,0,TAU);x.stroke();for(let i=0;i<n;i++){const a=i/n*TAU+t*sp,l=i%4?6:14;x.beginPath();x.moveTo(X(Math.cos(a)*(r+5)),Y(Math.sin(a)*(r+5)));x.lineTo(X(Math.cos(a)*(r+5+l)),Y(Math.sin(a)*(r+5+l)));x.stroke()}}
- const inP=new Set(fp),free=fPts(),ok=fp.length<=free,own=new Set([0,...S.p.pv]);let ln=0;
+ const inP=new Set(fp),free=fPts(),ok=fp.length<=free,own=new Set([0,...S.p.pv]);
  for(const a of FN)for(const b of a.e)if(b>a.id){const B=FN[b],x0=X(a.x),y0=Y(a.y),x1=X(B.x),y1=Y(B.y);if(Math.max(x0,x1)<-9||Math.min(x0,x1)>W+9||Math.max(y0,y1)<-9||Math.min(y0,y1)>H+9)continue;const A=own.has(a.id),Z=own.has(b),on=A&&Z,pv=!on&&(inP.has(a.id)||A)&&(inP.has(b)||Z);const L=(w,s)=>{x.lineWidth=Math.max(1,w*Math.max(.5,z));x.strokeStyle=s;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()};
-  if(on){L(13,'rgba(255,150,30,.18)');L(7,'#1a0c02');L(4,'#ffb030');L(1.6,'#fff2c0');const u=(t*.9+ln++*.37)%1;x.fillStyle='#fff';const s=Math.max(2,4*z);x.fillRect(mix(x0,x1,u)-s/2|0,mix(y0,y1,u)-s/2|0,s,s)}else if(pv){L(8,ok?'rgba(120,170,255,.28)':'rgba(255,80,50,.25)');x.setLineDash([6*z+2,4*z+1]);x.lineDashOffset=-t*30;L(3,ok?'#c8dcff':'#e05a40');x.setLineDash([])}else{L(5,'#050507');L(2,A||Z?'#a08c5c':'#4c4a58')}}
+  if(on){L(13,'rgba(255,150,30,.18)');L(7,'#1a0c02');L(4,'#ffb030');L(1.6,'#fff2c0');const u=(t*.9+(a.id*7+b)*.37)%1;x.fillStyle='#fff';const s=Math.max(2,4*z);x.fillRect(mix(x0,x1,u)-s/2|0,mix(y0,y1,u)-s/2|0,s,s)}else if(pv){L(8,ok?'rgba(120,170,255,.28)':'rgba(255,80,50,.25)');x.setLineDash([6*z+2,4*z+1]);x.lineDashOffset=-t*30;L(3,ok?'#c8dcff':'#e05a40');x.setLineDash([])}else{L(5,'#050507');L(2,A||Z?'#a08c5c':'#4c4a58')}}
  const qs=fQ.trim().toLowerCase();
  for(const a of FN){const px=X(a.x),py=Y(a.y),pu=Math.sin(t*2.2+a.id)*.5+.5,r=[9,18,27,32,25][a.k]*z;if(px<-60||px>W+60||py<-60||py>H+60)continue;const on=own.has(a.id),pv=inP.has(a.id),can=!on&&free>0&&a.e.some(n=>own.has(n)),c0=nCol(a),big=a.k==2||a.k==4,fnd=qs&&nTxt(a).includes(qs);
   if(on||big||fnd||a.k==3){const R=r*(on?2.3:1.9)+pu*4*z,G=x.createRadialGradient(px,py,r*.5,px,py,R);G.addColorStop(0,(fnd?'#ffffff':c0)+(on||fnd?'b0':'48'));G.addColorStop(1,c0+'00');x.globalCompositeOperation='lighter';x.fillStyle=G;x.fillRect(px-R,py-R,R*2,R*2);x.globalCompositeOperation='source-over'}
@@ -15312,6 +15314,8 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":179,"t":"2026-12-30T11:18:29Z","l":[
+ ["У вікні «Доля» тепер чорне небо з білими зірками, без кольорового сяйва позаду. Зірки мерехтять м'яко, а вогники на лініях більше не стрибають, коли тягнеш древо", "The Fate window now has a black sky with white stars and no coloured glow behind. The stars twinkle softly, and the sparks on the lines no longer jump when you drag the tree"]]},
 {"n":178,"t":"2026-12-30T09:01:17Z","g":[["нові завдання п’ятого акту", "new quests in act five"]],"l":[
  ["У п’ятому акті чотири нові завдання: живий ключ із власним характером, дзеркала, що запам’ятовують тебе, серця босів і битва за небо", "Four new quests in act five: a living key with a mind of its own, mirrors that remember you, the bosses’ hearts and a battle for the sky"],
  ["Рішення з попередніх актів тепер мають наслідки наприкінці походу", "Decisions from earlier acts now matter at the end of the journey"],
