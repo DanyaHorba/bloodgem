@@ -289,3 +289,5 @@ body.ltm #kn{top:17%}
 #tks{position:absolute;right:14px;top:12px;font-size:15px!important;padding:5px 12px!important;opacity:.8}#tks:hover{opacity:1}#tks[hidden]{display:none}#talk:has(#tks:not([hidden])) #tkt{padding-right:130px}.tc #tks{top:8px;right:10px;min-height:44px;font-size:17px!important}
 /* де стоїть камінь, який посилюють */
 #feat.gsx .gls small{position:relative;font-size:14px;color:#c8bc9c;text-shadow:0 1px 0 #000,0 0 5px #000}#feat.gsx .gls small.rz,.gsu p.rz{color:#e0a860}#feat.gsx .gls button:has(.rz) img{opacity:.72}
+/* довге вікно на невисокому екрані гортається, а журнал лишає кнопку на місці */
+body:not(.tc) #msg{justify-content:safe center;overflow:auto}body:not(.tc) #msg #mp:has(.jl){flex:0 1 auto;min-height:120px;padding:5px 6px;overflow:auto;scrollbar-width:thin;scrollbar-color:#5a4a34 #0c0a09}body:not(.tc) #msg:has(.jl)>:is(h2,#mb){flex:none}
