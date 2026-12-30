@@ -263,11 +263,12 @@ const mnV=menu;menu=function(){vT=0;vSp=null;VG=null;vSet(0);document.body.class
 {const o0=openMap;openMap=function(){if(vT){need1('...');return}return o0.apply(this,arguments)}}
 {const p0=portal;portal=function(){if(vT){if(!VG&&mode=='play'&&vT!=14)vBack();return}return p0()}}
 // у сценах герой не слухається нічого: ні ходи, ні перекату, ні вмінь, ні панелей. Репліки й кнопки в розмовах працюють
-const vLock=()=>!DEMO&&!!S&&!!P&&!!(VG||P.hid&&vT||vT==11&&!vPr().k[1]||vT==12||P.xa&&P.xa.a=='wake'&&P.xa.t>.25&&S.p.vl);
-{const d0=dodge;dodge=function(){if(vLock())return;return d0.apply(this,arguments)};const k0=e=>{if(mode=='play'&&vLock()&&!['Escape','F11','F5','F12'].includes(e.code)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopImmediatePropagation()}};addEventListener('keydown',k0,true);
+let ARX=null;// ARX: поява боса (arise.js), герой теж чекає
+const vLock=()=>!DEMO&&!!S&&!!P&&!!(VG||ARX||P.hid&&vT||vT==11&&!vPr().k[1]||vT==12||P.xa&&P.xa.a=='wake'&&P.xa.t>.25&&S.p.vl);
+{const d0=dodge;dodge=function(){if(vLock())return;return d0.apply(this,arguments)};const k0=e=>{if(ARX&&mode=='play'&&!e.repeat&&['Space','Enter','Escape'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();arSkip();return}if(mode=='play'&&vLock()&&!['Escape','F11','F5','F12'].includes(e.code)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopImmediatePropagation()}};addEventListener('keydown',k0,true);
  let on=false;setInterval(()=>{const n=mode!='menu'&&vLock()&&!(vT==11&&!VG&&mode!='play');if(n!=on){on=n;document.body.classList.toggle('vlk',n);if(n&&mode=='pan')show('play')}},60)}
 {const c0=control;control=function(){if(vLock()){In.f=false;In.r=In.l=0;In.d=-1;In.fb=0;In.qb=null;P.mv=0;return null}return c0()}}
-{const q0=qText;qText=function(){return vT?'':q0()};const k0=qTrack;qTrack=function(){return S&&vT?[]:k0()};const g0=goal_;goal_=function(){return S&&(vT||VG)?null:g0()};const m0=mWant;mWant=function(){return S&&P&&vT&&!['menu','sel','cine','pc'].includes(mode)?'v'+vT:VG&&VG.mu&&S&&P?VG.mu:m0()}}
+{const q0=qText;qText=function(){return vT?'':q0()};const k0=qTrack;qTrack=function(){return S&&vT?[]:k0()};const g0=goal_;goal_=function(){return S&&(vT||VG||ARX)?null:g0()};const m0=mWant;mWant=function(){return S&&P&&vT&&!['menu','sel','cine','pc'].includes(mode)?'v'+vT:VG&&VG.mu&&S&&P?VG.mu:m0()}}
 // малюється як безодня, а поле як трава першого акту
 {const d0=draw;draw=function(){if(!vT||DEMO||!S||!S.a)return d0.apply(this,arguments);const n=S.a.n,t=S.tw;const am=TH[1].amb;if(vGr()){S.tw=0;S.a.n=0}else{S.tw=3;TH[1].amb=vT==14?[84,88,104]:[118,122,138];if(GF.l>1)TH[1].amb=[250,250,250]}try{return d0.apply(this,arguments)}finally{S.tw=t;S.a.n=n;TH[1].amb=am}}}
 {const a0=air;air=function(n,L){if(vGr())return;return a0(n,L)}}

@@ -199,7 +199,7 @@ let RMK=[],RMM=null;const RMS={};function rMark(k){if(RMS[k])return RMS[k];rnT()
 function richMarks(){if(DEMO)return;if(RMM!==M){RMM=M;RMK=[]}for(const f of fx)if(f.k=='x'&&!f.rm&&f.r>.5){f.rm=1;RMK.push({x:f.x,y:f.y,r:f.r,t:T,k:'s'+(RMK.length%3)});if(RMK.length>36)RMK.shift()}
  g.imageSmoothingEnabled=false;const put=(k,x,y,r,al)=>{const im=rMark(k),[a,b]=iso(x,y),w=r*46|0,h=w*im.height/im.width|0;if(a<-w||a>LW+w||b<-h||b>LH+h)return;g.globalAlpha=al;g.drawImage(im,a-w/2|0,b-h/2|0,w,h)};
  for(const m of RMK){const q=T-m.t;if(q>=0&&q<16)put(m.k,m.x,m.y,m.r*1.25,.8*Math.min(1,(16-q)/5))}
- for(const c of corp)if(!/^(skel|bone|mb2|ghos|igol|sgol|iknt|orb4|mirr)$/.test(c.k)&&c.age>.25)put('b'+((c.x*7|0)%3),c.x,c.y,Math.min(1,(c.age-.25)*2.5)*(c.boss?2.6:1.05),.8);g.globalAlpha=1}
+ for(const c of corp)if(!c.bx&&!/^(skel|bone|mb2|ghos|igol|sgol|iknt|orb4|mirr)$/.test(c.k)&&c.age>.25)put('b'+((c.x*7|0)%3),c.x,c.y,Math.min(1,(c.age-.25)*2.5)*(c.boss?2.6:1.05),.8);g.globalAlpha=1}
 // дим здіймається над місцем вибуху вже поверх постатей
 function richSmoke(){if(calm||DEMO||GF.l)return;const im=rMark('smk');for(const m of RMK){const q=T-m.t;if(q<.12||q>1.7)continue;const k=(q-.12)/1.58,[a,b]=iso(m.x,m.y);for(let i=0;i<3;i++){const w=(16+m.r*9)*(.6+k*1.1)*(1-i*.16)|0;g.globalAlpha=.5*(1-k)*(1-i*.2);g.drawImage(im,a-w/2+Math.sin(i*2.6+m.t)*m.r*9|0,b-10-k*(26+i*13)-w*.4|0,w,w*.8|0)}}g.globalAlpha=1}
 /* --- гра сама стежить за плавністю: якщо комп'ютер кілька секунд поспіль не встигає, прибирає спершу серпанок і промені, потім тіні натовпу --- */

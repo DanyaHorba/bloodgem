@@ -160,7 +160,7 @@ function gpRead(){let L=[];try{L=[...navigator.getGamepads()].filter(g=>g&&g.con
 function gpTick(n){if(self.BOT)return;const g=gpRead();if(!g){if(GMP.id>=0){GMP.id=-1;GMP.b=[];if(GMP.on){gpSet(false);if(mode=='play'){note('Джойстик від’єднано');pause()}}}return}
  const e=g.b.map((v,i)=>v&&!GMP.b[i]),r=g.r;GMP.b=g.b;if(!GMP.on){if(!e.some(Boolean)&&!r.some((v,i)=>Math.abs(v)>.5&&Math.abs(v-(GMP.ref[i]||0))>.35))return;GMP.ps=g.ps;gpSet(true);if(gpUi()){GMP.t0=n;e.fill(false)}}
  if(GMP.ps!=g.ps){GMP.ps=g.ps;gpText()}const u=gpUi(),a=[...gpDz(r[0],r[1]),...gpDz(r[2],r[3])];if(u!=GMP.ui){gpRel();GMP.ui=u;GMP.t0=n;GMP.rd=u&&(a[0]||a[1]||g.b[12]||g.b[13]||g.b[14]||g.b[15])?'x':'';if(u)GMP.rp=n+400;else{GMP.f=null;GMP.cx='';$('tt').hidden=true;document.body.classList.remove('gpp')}}
- u?gpMenu(g.b,e,a,n):gpPlay(g.b,e,a);GMP.r=r}
+ if(ARX&&!u){if(e[0]||e[1]||e[9])arSkip()}else u?gpMenu(g.b,e,a,n):gpPlay(g.b,e,a);GMP.r=r}
 const lpGp=loop;loop=function(t){try{gpTick(performance.now())}catch(e){console.error(e)}lpGp(t)};
 // миша або клавіатура одразу забирає керування назад
 {const off=()=>{if(GMP.on){GMP.ref=[...(GMP.r||[0,0,0,0])];gpSet(false)}};let m=null;for(const t of['keydown','pointerdown','wheel'])addEventListener(t,e=>{if(e.isTrusted)off()},{capture:true,passive:true});addEventListener('pointermove',e=>{if(!e.isTrusted||!GMP.on){return}if(!m||performance.now()-m[2]>400)m=[e.clientX,e.clientY,performance.now()];if(Math.hypot(e.clientX-m[0],e.clientY-m[1])>8){m=null;off()}},true)}

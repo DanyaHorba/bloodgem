@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":166,"t":"2026-12-30T01:03:20Z","g":[["Кожен бос має власну появу і власну смерть", "Every boss has its own entrance and its own death"]],"l":[
+ ["Кожен бос виходить на арену по-своєму: перед першим боєм коротка сцена з власними звуками. Її можна пропустити кнопкою, пробілом або джойстиком, а після смерті героя вона не повторюється", "Every boss enters the arena in its own way: a short scene with its own sounds before the first fight. Skip it with the button, Space or a gamepad; it does not replay after your hero dies"],
+ ["І помирає кожен бос тепер по-своєму, а не просто падає. Здобич і відлік 15 секунд лишилися, як були", "Every boss now dies in its own way instead of just falling. Loot and the 15 second countdown work as before"]]},
 {"n":165,"t":"2026-12-30T00:12:54Z","g":[["Повний реліз: Vesperith 1.0. Гра вийшла з раннього доступу", "Full release: Vesperith 1.0. The game has left early access"]],"l":[
  ["Повний реліз: Vesperith 1.0. Гра вийшла з раннього доступу", "Full release: Vesperith 1.0. The game has left early access"]]},
 {"n":164,"t":"2026-12-30T00:06:27Z","l":[
