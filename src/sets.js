@@ -43,7 +43,12 @@ const HSD={
   ['of','Щит межі','Далі цього щита ще ніхто не проходив.',{dmg:1.6,str:1.3,arm:1.3,life:1},{Tspe2:1},1.8],
   ['ar','Нагрудник з однією діркою','Діра спереду. Ззаду цілий.',{life:1.6,str:1.3,dmg:1.2,arm:1.1},{spe20:2},1.7],
   ['be','Пояс прикордонниці','На пряжці стерта назва країни, якої вже немає.',{dmg:1.6,crit:.9,life:1.3,as:.6},{Tspe0:1},1.65],
-  ['bo','Чоботи, що не відступали','Підошви стерті лише з носка.',{str:1.4,dmg:1.2,spd:.8,life:1.2},{Tspe1:1},1.9]]}};
+  ['bo','Чоботи, що не відступали','Підошви стерті лише з носка.',{str:1.4,dmg:1.2,spd:.8,life:1.2},{Tspe1:1},1.9]]},
+ alc:{n:'Останній рецепт',t:'Кожна суміш спрацьовує двічі: за мить іще раз, удвічі слабше.',b:[{mana:12,aoe:6},{dmg:8,sk:1}],p:[
+  ['of','Осад на дні','Він так і не дізнався, що вийшло. Пробувати не радив нікому.',{dmg:1.7,ene:1.4,mana:1.1,as:.8},{Talc0:1},1.7],
+  ['gl','Обпалені пальці','Рукавиці цілі. Обпалено того, хто їх носив.',{dmg:1.6,as:1.1,crit:.9,ene:1},{alc13:2},1.85],
+  ['be','Пояс на дванадцять пляшок','Одинадцять повні. Дванадцятої краще не торкатися.',{dmg:1.5,life:1.3,ene:1.2,crit:.6},{Talc2:1},1.55],
+  ['am','Корок від першої пляшки','Перша вдалася з першого разу. Відтоді він намагається повторити.',{dmg:1.8,ene:1.4,crit:1,life:1},{alc20:2},1.5]]}};
 CK.forEach(c=>{const D=HSD[c],p={};for(const q of D.p)p[q[0]]=[q[1],{}];SETS_.push({n:D.n,h:c,p,b:[]})});
 const isHs=i=>!!i&&i.set>=HS0,hsC=i=>CK[i.set-HS0],hsIx=c=>HS0+CK.indexOf(c),hsK=i=>HSD[hsC(i)].p.findIndex(q=>q[0]==i.sl),hsCol='#62d06c',hsAff=Object.fromEntries(AFF.map(a=>[a[0],a[1]]));
 // річ комплекту залежить лише від рівня: дві однакові завжди рівні, тож золотий камінь може перерахувати її наново
@@ -75,7 +80,7 @@ const hsWorn=p=>{const n=hsIx(p.cls),o={};for(const k in p.eq){const i=p.eq[k];i
 /* --- сили цілих комплектів. z = P.hz, пам'ять на час локації. Їхня шкода йде з позначкою gm: не живить самоцвіт і не запускає інших сил --- */
 const hsNum=(x,y,s,c)=>num(x,y,s,c,1.2);
 // мірка сили героя: його найкращий бойовий удар. Так сила комплекту росте разом із уміннями
-const hsCr=()=>1+sf.crit*sf.cm/1e4,hsB=()=>{let b=1;for(const id in S.p.sk){const K=SKL[id];if(S.p.sk[id]&&K&&K.m&&['melee','bolt','nova','aoe','rain','chain','orb','whirl','leap','charge'].includes(K.k))b=Math.max(b,mulOf(K)/(1+(K.cd||0)))}return b};
+const hsCr=()=>1+sf.crit*sf.cm/1e4,hsB=()=>{let b=1;for(const id in S.p.sk){const K=SKL[id];if(S.p.sk[id]&&K&&K.m&&(['melee','bolt','nova','aoe','rain','chain','orb','whirl','leap','charge'].includes(K.k)||K.k=='x'&&K.tr<3))b=Math.max(b,mulOf(K)/(1+(K.cd||0)))}return b};
 const HSP={
  bar:{// борг: рана ділиться навпіл, друга половина витікає; удари прощають борг
   hurt(d,src,f,z){const h=P.hp,r=f(d*.5,src),l=h-P.hp;if(P.hp>0&&l>0){z.d=(z.d||0)+l;z.r=z.d/4.5}return r},
@@ -107,7 +112,8 @@ const HSP={
  spe:{// вістря й межа
   mul(e,o){const d=dqD(e,P.x,P.y)-e.r,k=hsW?clamp((d-.9)/1.1,0,1):clamp((d-2.5)/3.5,0,1);if(k>.75&&!(e.hsn>T)){e.hsn=T+.25;if(GF.l<2)hsV('hsp',.22,e.x,e.y,{a:Math.atan2(e.y-P.y,e.x-P.x)})}return 1+HSK.tip*k},
   hurt(d,src,f,z){if(src&&src.d&&src.d.boss&&!(z.t>T)&&dqD(P,src.x,src.y)<src.r+2.2){z.t=T+5;hsV('hsw',.4,P.x,P.y,{});SN.hit();d*=.55}return f(d,src)},
-  tick(dt,z){if(z.t>T)return;const L=es.filter(e=>e.hp>0&&!e.sleep&&!e.d.boss&&e.st!='idle'&&dqD(e,P.x,P.y)<e.r+.95);if(!L.length)return;z.t=T+4;hsV('hsw',.4,P.x,P.y,{});SN.hit();dqOn(()=>dR(P.x,P.y,1.7,hsB()*.3,{kb:8,st:.35}))}}};
+  tick(dt,z){if(z.t>T)return;const L=es.filter(e=>e.hp>0&&!e.sleep&&!e.d.boss&&e.st!='idle'&&dqD(e,P.x,P.y)<e.r+.95);if(!L.length)return;z.t=T+4;hsV('hsw',.4,P.x,P.y,{});SN.hit();dqOn(()=>dR(P.x,P.y,1.7,hsB()*.3,{kb:8,st:.35}))}},
+ alc:{}};// суміш двічі: alReact у alch.js
 let hsW=0;const swHs=swing;swing=function(){hsW=1;try{return swHs.apply(this,arguments)}finally{hsW=0}};
 const hsV=(k,t,x,y,o)=>dqV(k,t,x,y,o),
  // помічник комплекту: тінь слуги або шкура

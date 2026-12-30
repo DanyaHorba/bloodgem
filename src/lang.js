@@ -1614,6 +1614,116 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Заражений світ|Infected world
 Ти тут|You are here
 Копійниця|Spearmaiden
+Алхімік|Alchemist
+Кидає колби. Калюжі змішуються й вибухають.|Throws flasks. The puddles mix and explode.
+Колби|Flasks
+Вогняна колба|Fire Flask
+Лишає вогняну калюжу, що палить усіх, хто в ній. З кислотою вибухає, з льодом дає пару.|Leaves a burning puddle that sears everyone in it. Explodes with acid, turns to steam with ice.
+Кислотна колба|Acid Flask
+Лишає калюжу, що їсть броню: облиті дістають на 20% більше шкоди. З льодом стає крихким льодом.|Leaves a puddle that eats armour: those splashed take 20% more damage. Turns into brittle ice with ice.
+Крижана колба|Ice Flask
+Лишає лід. Ворог на ньому ледве йде, а хто застоїться, замерзне.|Leaves ice. Enemies barely walk on it, and those who linger freeze.
+Оберемок|Armful
+Три колби віялом: вогонь, лід і кислота. Одна суміш посередині зачепить усі три.|Three flasks in a fan: fire, ice and acid. One mix in the middle sets off all three.
+Сулія|Demijohn
+Котиться крізь ворогів, збирає в себе калюжі й вибухає. Що більше зібрала, то дужче.|Rolls through enemies, soaks up puddles and explodes. The more it gathers, the harder it hits.
+Настоянки|Tinctures
+Їдка кров|Caustic Blood
+Хто тебе поранить, у того під ногами з’явиться калюжа кислоти.|Whoever wounds you gets a puddle of acid under their feet.
+Міцний шлунок|Iron Stomach
+Більше здоров’я, а фляга лікує довше.|More life, and the flask heals for longer.
+Каламутна настоянка|Murky Tincture
+Десять секунд кидаєш значно швидше. Потім три секунди похмілля.|You throw much faster for ten seconds. Then three seconds of hangover.
+Тверда рука|Steady Hand
+Колби летять далі, удари частіше критичні.|Flasks fly farther, hits are critical more often.
+Камінь у жилах|Stone in the Veins
+Кілька секунд тебе майже не ранять, але ти ледве переставляєш ноги.|For a few seconds almost nothing hurts you, but you can barely move your feet.
+Реакції|Reactions
+Кресало|Flint
+Підриває всі твої калюжі разом, цілитися не треба.|Blows up all your puddles at once, no aiming needed.
+Густе вариво|Thick Brew
+Калюжі ширші й живуть довше.|Puddles are wider and last longer.
+Стік|Drain
+Усі калюжі стікаються під ворогів в одне місце й змішуються.|All puddles flow together under your enemies and mix.
+Летка суміш|Volatile Mix
+Суміші сильніші й повертають трохи мани.|Mixes are stronger and give back a little mana.
+Слизень із казана|Cauldron Slime
+Б’ється за тебе. Вип’є калюжу і якийсь час б’є її силою.|Fights for you. It drinks a puddle and hits with its power for a while.
+Скляний чоловік|Glass Man
+Ставиш скляну подобу себе. Вороги б’ють її, а вона розлітається скалками.|You set up a glass likeness of yourself. Enemies hit it, and it bursts into shards.
+Подоба стоїть на три секунди довше.|The likeness stands three seconds longer.
+На місці подоби лишається крижана калюжа.|A puddle of ice is left where the likeness stood.
+Фальшиве золото|Fool’s Gold
+Ворог стає золотою статуєю, заступає дорогу іншим і розлітається від вибуху. Бос натомість дістає більше шкоди.|An enemy turns into a golden statue, blocks the way for others and shatters in a blast. A boss takes more damage instead.
+З розбитої статуї сиплеться золото.|Gold spills from a shattered statue.
+Поруч золотіє ще один ворог.|One more enemy nearby turns to gold.
+Фляга здоров’я діє довше на|The health flask lasts longer by
+Потім три секунди похмілля|Then three seconds of hangover
+Колба летить далі на|Flasks fly farther by
+Калюжі ширші на|Puddles are wider by
+Калюжі живуть довше на|Puddles last longer by
+Суміші сильніші на|Mixes are stronger by
+Кожна суміш повертає|Each mix gives back
+% мани|% mana
+Колба, лишає калюжу|A flask, leaves a puddle
+Колби, лишають калюжі|Flasks, leave puddles
+Потрібні калюжі|Needs puddles
+Нема кого позолотити|No one to turn to gold
+Спершу розлий бодай одну калюжу|Spill at least one puddle first
+велика реакція|grand reaction
+похмілля|hangover
+Перекинутий казан|Overturned Cauldron
+З неба падає перекинутий казан. Кипляча смола шість секунд палить і тримає всіх, хто в ній.|An overturned cauldron falls from the sky. Boiling pitch burns and holds everyone in it for six seconds.
+Кожен п’ятий удар розбризкує смолу на сусідів ворога.|Every fifth hit splashes pitch over the enemy’s neighbours.
+Живе срібло|Quicksilver
+Дев’ять крапель живого срібла розбігаються, самі шукають ворогів, а тоді збігаються назад до тебе.|Nine drops of quicksilver scatter, seek out enemies on their own, then run back to you.
+Перекат лишає краплю живого срібла, і вона кидається на найближчого ворога.|A roll leaves a drop of quicksilver, and it darts at the nearest enemy.
+Гримуча сіль|Fulminating Salt
+Сиплеш сіль довкола себе, і вибухи розбігаються від тебе спіраллю.|You scatter salt around you, and explosions run out from you in a spiral.
+Кожен четвертий удар за мить вибухає ще раз.|Every fourth hit explodes once more a moment later.
+Жовтий дим|Yellow Smoke
+Шість секунд за тобою ходить хмара жовтого диму. Хто в неї зайде, губить тебе й блукає.|A cloud of yellow smoke follows you for six seconds. Whoever enters it loses you and wanders.
+Хто тебе поранить, сам надихається диму й дві секунди блукає.|Whoever wounds you breathes in the smoke and wanders for two seconds.
+Жива вода|Living Water
+З-під землі б’є джерело живої води: лікує тебе чотири секунди й відкидає всіх довкола.|A spring of living water bursts from the ground: it heals you for four seconds and throws back everyone around.
+Кожен чотирнадцятий удар вибиває краплю живої води. Підбери її, і вона вилікує тебе.|Every fourteenth hit knocks out a drop of living water. Pick it up and it heals you.
+Білий фосфор|White Phosphorus
+Сліпучий спалах. Усі довкола горять, сліпнуть і кілька секунд блукають.|A blinding flash. Everyone around burns, goes blind and wanders for a few seconds.
+Раз на чотири секунди твій удар спалахує, палить і сліпить ворогів.|Once every four seconds your hit flares up, burning and blinding enemies.
+Гомункул|Homunculus
+Троє гомункулів вилазять із колби й десять секунд лупцюють ворогів.|Three homunculi climb out of a flask and pummel enemies for ten seconds.
+Один гомункул завжди біжить поруч і б’ється за тебе.|One homunculus always runs beside you and fights for you.
+Останній рецепт|The Last Recipe
+Кожна суміш спрацьовує двічі: за мить іще раз, удвічі слабше.|Every mix goes off twice: once more a moment later, at half strength.
+Осад на дні|Dregs at the Bottom
+Він так і не дізнався, що вийшло. Пробувати не радив нікому.|He never found out what came of it. He advised no one to taste it.
+Обпалені пальці|Singed Fingers
+Рукавиці цілі. Обпалено того, хто їх носив.|The gloves are whole. The one who wore them got burnt.
+Пояс на дванадцять пляшок|Belt for Twelve Bottles
+Одинадцять повні. Дванадцятої краще не торкатися.|Eleven are full. The twelfth is better left alone.
+Корок від першої пляшки|Cork of the First Bottle
+Перша вдалася з першого разу. Відтоді він намагається повторити.|The first one worked on the first try. He has been trying to repeat it ever since.
+Праща|Sling
+Ремінна праща|Strap Sling
+Праща вигнанця|Exile’s Sling
+Реторта|Retort
+Мідна реторта|Copper Retort
+Реторта аптекаря|Apothecary’s Retort
+Кривава праща|Blood Sling
+Петля Спраги|Noose of Thirst
+Де розбилася колба, туди пісок затягує ворогів.|Where a flask breaks, the sand drags enemies in.
+Густа суміш|Thick Mixture
+Широке горлечко|Wide Neck
+Легка рука|Light Hand
+Подвійна порція|Double Portion
+Звичка до отрут|Used to Poison
+Мідний казан|Copper Cauldron
+Товстий фартух|Thick Apron
+Сам собі ліки|His Own Medicine
+Колодязний холод|Well-Water Cold
+Точна вага|Exact Measure
+Їдкий осад|Caustic Dregs
+Останній дослід|The Last Experiment
 Довгий спис і круглий щит. Б’є здалеку, не підпускаючи ворога.|A long spear and a round shield. Strikes from afar and keeps enemies at bay.
 Спис|Spear
 Бойовий спис|War Spear

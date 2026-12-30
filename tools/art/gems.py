@@ -1,5 +1,5 @@
 # Ограновані самоцвіти Відчаю: 56 каменів у п'яти ступенях, від грубого уламка до чистого каменю з іскрами.
-#   python3 tools/art/gems.py [аркуш.png]   пише boss/gem.js (хвилина роботи)
+#   python3 tools/art/gems.py [аркуш.png] [герой ...]   малює названих героїв (без імен усіх, решту бере з готового аркуша) і пише boss/gem.js (хвилина роботи)
 # Аркуш: ряд на героя, у ряду сім самоцвітів по п'ять ступенів поспіль, комірка 56 на 56 (гра показує вдвічі більшою).
 # Кожен камінь це опукле тіло з площин, крізь яке йдуть заломлені промені. Обрис від героя, колір і знак від самоцвіту: runes.py.
 import sys,math,io,base64,pathlib,numpy as np
@@ -69,16 +69,19 @@ def gem(k,L):
     z+=(np.minimum(np.clip(ref@LT,0,1)**38*(.35,.55,.9,1.1,1.2)[l],.5)*255+env(ref)*F*70)[:,None]+col[None]*255*(0,.03,.08,.13,.2)[l]*np.exp(-(P0[:,0]**2+(P0[:,1]+.05)**2)*3.2)[:,None]
     img=np.zeros((S*S,3));img[I]=z;img=img.reshape(S,S,3);am=A.reshape(S,S)*1.;fi=np.full(S*S,-1);fi[I]=i[I];fi=fi.reshape(S,S)
     ed=blur(((fi!=np.roll(fi,3,0))|(fi!=np.roll(fi,3,1)))*am,1.2);img+=ed[...,None]*(col*.55+.45)*255*(.10,.16,.24,.28,.3)[l]
-    ctr=M@np.array([0,0,top]);g=glyph(k,ctr[0],ctr[1]+(.08 if h=='pal'else 0),(.62 if h not in('asa','spe')else .50)*sc,(.80 if h!='pal'else .72)*sc,.085 if len(R.G[k])<60 else .072)*am;gl=(.35,.5,.68,.88,1)[l]
+    ctr=M@np.array([0,0,top]);g=glyph(k,ctr[0],ctr[1]+(.08 if h=='pal'else 0),(.62 if h not in('asa','spe','alc')else .50)*sc,(.80 if h!='pal'else .72)*sc,.085 if len(R.G[k])<60 else .072)*am;gl=(.35,.5,.68,.88,1)[l]
     img*=1-(blur(np.roll(np.roll(g,-5,0),-5,1),2)*(1-g)*(.65+.5*max(0,col.min()-.2)))[...,None];core=col*255*1.1+np.array([70,62,40.])*(.3+.7*q)+np.clip(blur(g,4)-.62,0,1)[...,None]*300*(.2+.8*q)
     img=img*(1-g[...,None]*gl)+core.clip(0,255)*(g*gl)[...,None];img+=(blur(g,11)*(1-g)*(.1+.42*q)*am)[...,None]*col*255
     for a,b,z in[(-.50,.62,.15),(.46,-.52,.11),(.56,.40,.10)][:(0,0,0,1,3)[l]]:  # іскри на гранях
         dx,dy=np.abs(X-a*sc),np.abs(Y-b*sc);s=np.maximum(np.clip(1-dx/z,0,1)*(dy<.022),np.clip(1-dy/z,0,1)*(dx<.022))+(np.hypot(dx,dy)<.045);img+=(s.clip(0,1)*am*255)[...,None]
     return fin(img.clip(0,255),am)
 if __name__=='__main__':
-    J=[(k,L)for l in R.ROW.values()for k in l.split()for L in range(1,6)]
+    a=sys.argv[1:];out=next((x for x in a if x.endswith('.png')),None);H=[x for x in a if x in R.ROW]or list(R.ROW);old=None
+    if len(H)<len(R.ROW):old=Image.open(io.BytesIO(base64.b64decode((R.R/'boss/gem.js').read_text().split('base64,')[1].split("'")[0]))).convert('RGBA')
+    J=[(k,L)for h in H for k in R.ROW[h].split()for L in range(1,6)]
     with ProcessPoolExecutor()as e:T=list(e.map(gem,*zip(*J),chunksize=4))
-    im=Image.new('RGBA',(35*N,8*N))
-    for i,t in enumerate(T):im.paste(t,(i%35*N,i//35*N))
-    if len(sys.argv)>1:b=Image.new('RGBA',im.size,(26,22,24,255));b.alpha_composite(im);b.convert('RGB').save(sys.argv[1])
+    im=Image.new('RGBA',(35*N,len(R.ROW)*N))
+    if old:im.paste(old,(0,0))
+    for i,t in enumerate(T):im.paste(t,(i%35*N,list(R.ROW).index(H[i//35])*N))
+    if out:b=Image.new('RGBA',im.size,(26,22,24,255));b.alpha_composite(im);b.convert('RGB').save(out)
     f=io.BytesIO();im.save(f,'WEBP',lossless=True,quality=100,method=6);(R.R/'boss/gem.js').write_text("gmLoad('data:image/webp;base64,"+base64.b64encode(f.getvalue()).decode()+"')\n");print(len(f.getvalue()))

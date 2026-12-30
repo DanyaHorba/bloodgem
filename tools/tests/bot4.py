@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 INIT="""window.__iv=[];const _si=setInterval;window.setInterval=(f,ms)=>{const o={f,ms,t:0};__iv.push(o);return __iv.length+1e6};const _ci=clearInterval;window.clearInterval=i=>{if(i>1e6)__iv[i-1e6-1]={f(){},ms:1e9,t:0};else _ci(i)};window.__raf=requestAnimationFrame;window.requestAnimationFrame=()=>0;window.__pn=performance.now.bind(performance);window.__sim=0;performance.now=()=>__sim*1000;"""
 s=open('bot2.py').read();BOT0=re.search(r'BOT=r"""(.*?)"""',s,re.S)[1]
 spend=re.search(r'const spend=.*?stats\(\)\};\n',BOT0,re.S)[0];bt=re.search(r'const BT=\{.*?\};',BOT0)[0]
-BOT="""window.run4=async(aN_,maxMin,log,nw)=>{const D=1/30,N0=maxMin*60*30;"""+spend+bt+"""BT.dru=0;BT.asa=0;BT.spe=0;let id0=0,idS='';let lx=0,ly=0,stuck=0,deaths=0,lv0=S.p.lv,ups=[],lt=0,cx=0,cy=0,okT=0,sig='',sigT=0,wo=null,wt=0,bossT=0,gone=0,seenB=0,lastG='';
+BOT="""window.run4=async(aN_,maxMin,log,nw)=>{const D=1/30,N0=maxMin*60*30;"""+spend+bt+"""BT.dru=0;BT.asa=0;BT.spe=0;BT.alc=0;BT.mnk=0;let id0=0,idS='';let lx=0,ly=0,stuck=0,deaths=0,lv0=S.p.lv,ups=[],lt=0,cx=0,cy=0,okT=0,sig='',sigT=0,wo=null,wt=0,bossT=0,gone=0,seenB=0,lastG='';
  const L=t=>log.push((__sim/60).toFixed(1)+'хв рів'+S.p.lv+' '+t);
  for(let it=0;it<N0;it++){__sim+=D;for(const o of __iv){o.t+=D*1000;if(o.t>=o.ms){o.t=0;try{o.f()}catch(e){L('ТАЙМЕР '+e.message);return log}}}
   if(it%600==0)await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0)});

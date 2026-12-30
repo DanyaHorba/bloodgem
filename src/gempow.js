@@ -38,7 +38,7 @@ const ctQ=control;control=function(){if(P&&P.ib_>T){In.f=false;In.d=-1;In.fb=0;I
 const dqEat=(f,n)=>{let c=0;for(const b of pr_)if(!b.me&&b.t>0&&c<(n||99)&&f(b)){b.t=0;c++;fx.push({k:'h',x:b.x,y:b.y,z:b.z||20,c:'#fff',s:1.2,a:0,t:.18,m:.18})}return c};
 const dqSay=(s,c)=>{if(!DEMO)num(P.x,P.y,s,c||'#e8d8ff',1.2)};
 /* --- примарні помічники, що стоять постійно --- */
-const dqPet=(k,tn,m,v)=>{let a=al.find(z=>z.id=='q'+k);if(a){a.m=m;a.ttl=9;return a}if(v.pt>T)return null;if(v.pt==null){v.pt=T+.6;return null}v.pt=null;const[x,y]=dqAt(P.x+rnd(-1.4,1.4),P.y+rnd(-1.4,1.4)),h=sf.life*.9;a={id:'q'+k,ttl:9,k,x,y,hp:h,mx:h,m,d:{},st:'chase',mv:0,fr:0,sd:rnd(0,9),dir:P.dir,v:6,r:.4,cd:.2,t:0,hit:0,gm:1,tn,gh:.8};al.push(a);dqV('u',.8,x,y,{c:tn,s:1});return a};
+const dqPet=(k,tn,m,v)=>{let a=al.find(z=>z.id=='q'+k);if(a){a.m=m;a.ttl=9;return a}if(v.pt>T)return null;if(v.pt==null){v.pt=T+.6;return null}v.pt=null;const[x,y]=dqAt(P.x+rnd(-1.4,1.4),P.y+rnd(-1.4,1.4)),h=sf.life*.9;a={id:'q'+k,ttl:9,k,x,y,hp:h,mx:h,m,d:{},st:'chase',mv:0,fr:0,sd:rnd(0,9),dir:P.dir,v:6,r:.4,cd:.2,t:0,hit:0,gm:1,tn,gh:.8};al.push(a);dqV('u',.8,x,y,{c:tn||'#c8a070',s:1});return a};
 const dqBoom=(x,y,r,m,o,c)=>{dX(x,y,r,c||'#ffb060',.45);ring(x,y,r,c||'#ffb060',.35);dR(x,y,r,m,o)};
 const dqLine=(X,Y,a,L,st,dt,f)=>{for(let i=1;i*st<=L;i++){const p=X+Math.cos(a)*i*st,q=Y+Math.sin(a)*i*st;if(sol(p,q))break;dqL(i*dt,()=>f(p,q,i))}};
 const dqSeg=(e,x,y,p,q)=>{const u=clamp(((e.x-x)*(p-x)+(e.y-y)*(q-y))/((p-x)**2+(q-y)**2+.01),0,1);return Math.hypot(e.x-mix(x,p,u),e.y-mix(y,q,u))};

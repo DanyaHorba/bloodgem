@@ -10,7 +10,7 @@ async function d2Load(k,o){try{
  if(k=='i'){const m=await d2Img(o.m);D2.i={a,m,r:o.r};D2.f=[0,1,2].map(n=>{const[x,y,w,h]=o.r['flask'+n],c=cnv(w,h);c.getContext('2d').drawImage(a,x,y,w,h,0,0,w,h);return c});for(const q in ICG)delete ICG[q];if(S&&P&&(PL||PR))redraw()}
  if(k=='s'){D2.s={a,r:o.r};if(S&&P&&(PL||PR))redraw()}
  if(k=='w'){const F=await Promise.all(Object.keys(o.f).map(async n=>[n=='g0'?0:n,await d2Img(o.f[n])]));for(const n in o.w)D2W[n]=await d2Img(o.w[n]);d2Prop(a,o.r);for(const[n,m]of F)d2Gr(n,m)}if(k=='c')d2Prop(a,o.r);if(k[0]=='a'){const F=await Promise.all(Object.keys(o.f).map(async n=>[n,await d2Img(o.f[n])]));for(const n in o.w||{})D2W[n]=await d2Img(o.w[n]);d2Act(k[1]-1,a,o.q);for(const[n,m]of F)d2Gr(n,m)}if(k=='w'||k[0]=='a'){if(S&&S.a&&M)d2Way(M);d2New()}}catch(e){console.warn('d2',k,e&&e.message)}}
-for(const f of['u','i','s','w','c']){const s=document.createElement('script');s.src='boss/d2'+f+'.js?r='+(f=='u'?1:2);document.head.append(s)}
+for(const f of['u','i','s','w','c']){const s=document.createElement('script');s.src='boss/d2'+f+'.js?r='+(f=='u'?1:f=='i'||f=='s'?3:2);document.head.append(s)}
 /* --- речі --- */
 const D2G={ruby:0,saph:1,emer:2,topa:3,amet:4,diam:5},D2A=[['#1c1510','#6a5640','#c8b490'],['#0c1440','#3a62c8','#c8dcff'],['#3a2606','#c89a28','#fff0b0'],['#2c0504','#b0281c','#ffb8a0'],['#062008','#2f9040','#c0f8c0']];
 // камінь у звичайній зброї й прикрасі: димчастий кришталь, а не бурштин

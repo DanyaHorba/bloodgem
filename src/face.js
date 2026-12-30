@@ -6,4 +6,4 @@ const fcPut=o=>{for(const k in o)FCN[k]='data:image/webp;base64,'+o[k];if(FCN.da
 {const f0=face;face=k=>FCN[FCA[k]||k]||f0(FCO[k]||k);
 // Сєва після правди: той самий портрет, тільки без лиця
 const v0=vEyF;vEyF=()=>FCN.frsev0||v0()}
-(function fcGet(n){if(self.BOT)return;setTimeout(()=>{const s=document.createElement('script');s.src='boss/faces.js?r=1';s.onerror=()=>{s.remove();if(n<6)fcGet(n+1)};document.head.append(s)},n?2500:1200)})(0);
+(function fcGet(n){if(self.BOT)return;setTimeout(()=>{const s=document.createElement('script');s.src='boss/faces.js?r=2';s.onerror=()=>{s.remove();if(n<6)fcGet(n+1)};document.head.append(s)},n?2500:1200)})(0);

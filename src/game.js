@@ -8,7 +8,7 @@ document.addEventListener('pointerdown',()=>{try{AC=AC||new(self.AudioContext||s
 
 let slow=0,strk=0,strkT=0,PW=[],S=null,P=null,mode='menu',T=0,es=[],al=[],pr_=[],tel=[],dr=[],fx=[],fire=[],nums=[],corp=[],flow=new Int16Array(N*N),gfl=new Int16Array(N*N),gfk=-1,flT=0,shake=0,boss=null,buff=0,sf={},near=null,saveT=0,banner=null,win=0,deadT=0;
 const elv=()=>1+(S.p.lv-1)*LX;
-const HERB={bar:'emer',ama:'topa',sor:'ruby',nec:'amet',pal:'diam',dru:'saph',asa:'topa',spe:'ruby'};
+const HERB={bar:'emer',ama:'topa',sor:'ruby',nec:'amet',pal:'diam',dru:'saph',asa:'topa',spe:'ruby',alc:'emer'};
 function newHero(cls){return{cls,lv:1,xp:0,gold:20,at:[0,0,0,0],ap:0,sk:{[cls+'00']:1},pt:2,ft:{},fp:0,eq:{wp:{...mkItem(1,0,'wp',cls),so:[null,null]}},bag:[],cr:[],pv:[],sc:3,tp:2,cube:[],mc:null,fl:3,flm:3,ml:3,mlm:3,b:{l:'atk',r:cls+'00',q:[null,null,null,null,null]},au:null,time:0,kills:0}}
 const ATN=['str','dex','vit','ene'];
 const SKP=1.25,skIds=()=>Object.keys({...S.p.sk,...(sf.kb||{})}).filter(id=>SKL[id]&&SKL[id].cls==S.p.cls&&(S.p.sk[id]||(sf.kb&&sf.kb[id])));
@@ -99,7 +99,7 @@ const clip=(x,y,mx)=>{let dx=x-P.x,dy=y-P.y;const l=Math.hypot(dx,dy)||1,m=Math.
 // застосувати вміння (або звичайний удар 'atk') у точку світу
 function cast(id,tx,ty){if(!P||P.hp<=0||P.cd>0||P.roll>0||P.leap||P.chg||P.spin>0)return false;const c=S.p.cls,C=CLS[c],K=id=='atk'?null:SKL[id],as=(1+sf.as/100)/.65;let dx=tx-P.x,dy=ty-P.y;const l=Math.hypot(dx,dy)||.01,a=Math.atan2(dy,dx);
  const pose=(an,t)=>{P.an=plAn(an,K,id);P.at=P.atm=t||Math.min(.36,C.cd/as);if(l>.05)P.dir=dirOf(dx,dy)};
- if(!K){P.cd=C.cd/as;pose('atk');SN.atk();dsAtk(a);if(isMel())swing(a,reach(),(c=='spe'&&!P.form&&P.cb%3!=0?.5:.95)+sf.proj*.12,(P.form=='bear'?1.75:P.form?1.35:1.1)+sf.proj*.15,{kb:P.form=='bear'?4:1.5});else for(let i=0;i<=sf.proj;i++){const z=a+(i-sf.proj/2)*.14;if(c=='ama')shoot(z,14,.95,{k:'arrow',c:'#d8d0bc',pi:0});else shoot(z,10,c=='dru'?1:.8,{k:'orb',c:c=='sor'?'#ff8a3a':c=='dru'?'#a8e070':'#7dff9a',el:'n'})}return true}
+ if(!K){P.cd=C.cd/as;pose('atk');SN.atk();dsAtk(a);if(isMel())swing(a,reach(),(c=='spe'&&!P.form&&P.cb%3!=0?.5:.95)+sf.proj*.12,(P.form=='bear'?1.75:P.form?1.35:1.1)+sf.proj*.15,{kb:P.form=='bear'?4:1.5});else for(let i=0;i<=sf.proj;i++){const z=a+(i-sf.proj/2)*.14;if(c=='ama')shoot(z,14,.95,{k:'arrow',c:'#d8d0bc',pi:0});else if(c=='alc')shoot(z,13,.95,{k:'stn',c:'#c8bca0'});else shoot(z,10,c=='dru'?1:.8,{k:'orb',c:c=='sor'?'#ff8a3a':c=='dru'?'#a8e070':'#7dff9a',el:'n'})}return true}
  const lv=slv(id);if(!lv)return cast('atk',tx,ty);if(K.k=='pas')return false;if(P.sk[id]>0)return false;const cost=costOf(K);
  if(K.k=='aura'){S.p.au=S.p.au==id?null:id;P.an='shout';P.at=P.atm=.34;P.sk[id]=.4;stats();SN.cast();save();return true}
  if(P.mp<cost&&!S.p.inf){if((P.nm||0)<T){P.nm=T+2.5;note('Мало мани: поки що б’єш звичайним ударом','#7a8cff')}return cast('atk',tx,ty)}
@@ -121,7 +121,7 @@ function cast(id,tx,ty){if(!P||P.hp<=0||P.cd>0||P.roll>0||P.leap||P.chg||P.spin>
  if(K.k=='tele'){let[x,y]=clip(tx,ty,9),n=0;while((sol(x-.3,y-.3)||sol(x+.3,y+.3)||sol(x+.3,y-.3)||sol(x-.3,y+.3))&&n++<30){x+=(P.x-x)*.12;y+=(P.y-y)*.12}if(n<30){ring(P.x,P.y,1.1,'#7ac0ff');P.x=x;P.y=y;ring(x,y,1.4,'#7ac0ff');P.inv=.25;P.goal=null;SN.zap();flT=0;for(const z of al)if(Math.hypot(z.x-x,z.y-y)>5){z.x=x;z.y=y}}else ok=false}
  if(K.k=='leap'||K.k=='charge'){let[x,y]=clip(tx,ty,K.k=='leap'?6.5:7.5),n=0;while(!wide(P.x,P.y,x,y)&&n++<20){x+=(P.x-x)*.15;y+=(P.y-y)*.15}while((sol(x-.28,y-.28)||sol(x+.28,y+.28)||sol(x+.28,y-.28)||sol(x-.28,y+.28))&&n++<45){x+=(P.x-x)*.15;y+=(P.y-y)*.15}if(K.k=='leap')P.leap={t:0,d:.5,x0:P.x,y0:P.y,x1:x,y1:y,m,r:K.r*A,c:K.col};else P.chg={x,y,m,t:1,h:[]};an='atk';P.goal=null;SN.atk()}
  if(K.k=='whirl'){P.spin=K.t;P.sm=m;P.st=0}
- if(K.k=='x'){ok=NSK[K.x](K,lv,m,a,tx,ty,nkL(id));if(ok)P.sk[id]=K.cd;if(['throw','spring','powder','steal','wall','parry'].includes(K.x))an='atk'}
+ if(K.k=='x'){ok=NSK[K.x](K,lv,m,a,tx,ty,nkL(id));if(ok)P.sk[id]=K.cd;if(['throw','spring','powder','steal','wall','parry'].includes(K.x))an='atk';if(K.an)an=K.an}
  if(!ok)return false;if(K.k!='melee'&&K.k!='whirl')fx.push({k:'h',x:P.x+Math.cos(a)*.5,y:P.y+Math.sin(a)*.5,z:26,c:K.col,s:1.8,a:0,t:.22,m:.22});if(!S.p.inf)P.mp-=cost;P.cd=C.cd/as*(K.k=='melee'&&K.n?1.15:1);if(K.k!='whirl')pose(an);return true}
 const SHP={};for(const c of CK)CLS[c].tr.forEach((t,ti)=>t[1].forEach((a,i)=>{if(a[1]=='bolt')SHP[c+ti+i]=a[2].k}));
 const lat=[];const later=(t,f)=>t<=0?f():lat.push({t,f:fHs?()=>fHush(f):f});const need1=s=>{if((P.nm||0)<T){P.nm=T+1.5;note(s)}};
@@ -190,7 +190,7 @@ function step(dt){T+=dt;S.p.time+=dt;shake=Math.max(0,shake-dt);if(banner&&(bann
   if(e.bn>0){e.bn-=dt;e.hp-=e.bd*dt;if(e.bn<=0)e.bd=0;if(e.hp<=0){die(e);continue}}
   if(e.st=='idle'){const f=flow[(e.y|0)*N+(e.x|0)];if(d<7.5&&f>=0&&f<13)wake(e);continue}
   e.kx*=1-Math.min(1,8*dt);e.ky*=1-Math.min(1,8*dt);if(Math.abs(e.kx)+Math.abs(e.ky)>.2)move(e,e.kx*dt,e.ky*dt,.25,e.d.fly);if(e.fz>0){e.fz-=dt;continue}if(e.sn>0){e.sn-=dt;e.mv=0;continue}if(e.fe_>T){dqFear(e,dt);continue}
-  let tg=null;for(const a of al){const l=Math.hypot(a.x-e.x,a.y-e.y);if(l<d*.95&&l<5){d=l;tg=a}}if(tg){dx=tg.x-e.x;dy=tg.y-e.y;d=d||.01}
+  let tg=null;for(const a of al){const l=Math.hypot(a.x-e.x,a.y-e.y);if(l*(a.tt?.45:1)<d*.95&&l<(a.tt?7:5)){d=l;tg=a}}if(tg){dx=tg.x-e.x;dy=tg.y-e.y;d=d||.01}
   const sl=(e.sl>0?(e.sl-=dt,1-Math.min(60,30+sf.slow*.5)/100*(e.d.boss?.4:1)):1)*(e.cu&&e.cu.slow?1-e.cu.slow/100*(e.d.boss?.35:1):1),dm=z=>tg?hurtA(tg,z,e):hurt(z,e);
   if(e.st=='wind'){e.t-=dt*sl;if(e.t<=0){e.st='hit';e.t=.22;if(e.d.ai=='r')bullet(e,Math.atan2(dy,dx),e.d.orb?5:8,{c:e.d.c,k:e.d.orb?'orb':'arrow'});else if(d<e.r+1.15)dm(e.dm);if(e.q.ice)tel.push({x:P.x,y:P.y,r:1.5,t:.8,m:.8,d:e.dm*.8,c:'110,200,255'})}continue}
   if(e.st=='hit'){e.t-=dt;if(e.t<=0){e.st='chase';e.cd=rnd(.5,1)}continue}e.dir=dirOf(dx,dy);const wind=t=>{e.st='wind';e.t=e.wm=t};

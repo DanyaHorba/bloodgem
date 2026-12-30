@@ -3,6 +3,9 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":168,"t":"2026-12-30T06:36:43Z","g":[["Дев'ятий герой: Алхімік. Кидає колби, а калюжі вогню, кислоти й льоду змішуються й вибухають", "The ninth hero: the Alchemist. He throws flasks, and puddles of fire, acid and ice mix and explode"]],"l":[
+ ["Новий герой Алхімік: 17 умінь, своя праща, реторта, портрет і речі", "A new hero, the Alchemist: 17 skills, his own sling, retort, portrait and gear"],
+ ["Сім нових самоцвітів Алхіміка й комплект «Останній рецепт»", "Seven new Alchemist gems and the set “The Last Recipe”"]]},
 {"n":167,"t":"2026-12-30T01:54:35Z","g":[["Комплекти речей: у кожного героя свій, по чотири частини, і цілий міняє те, як герой б'ється", "Item sets: every hero has their own, four parts each, and a whole one changes the way the hero fights"]],"l":[
  ["Комплекти речей: вісім нових, по одному на героя. Дві й три частини трохи допомагають, а всі чотири дають особливу силу. Частини зрідка лишають боси з третього акту, у Кошмарі частіше, у Пеклі найчастіше", "Item sets: eight new ones, one for each hero. Two and three parts help a little, and all four give a special power. Bosses seldom leave the parts from the third act on, more often in Nightmare and most often in Hell"],
  ["Кнопка «Комплект» у сумці показує, які частини вже є, чого бракує і які бонуси діють", "The Set button in the bag shows which parts you have, what is missing and which bonuses are active"],

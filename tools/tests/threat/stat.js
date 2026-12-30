@@ -1,5 +1,5 @@
 // node stat.js src : частка здоров'я за один удар, статично, для кожного героя й локації
-const {load}=require('./h.js'),fs=require('fs');const src=process.argv[2]||__dirname+'/../../../src',CL=(process.argv[3]||'bar,ama,sor,nec,pal,dru,asa,spe').split(',');
+const {load}=require('./h.js'),fs=require('fs');const src=process.argv[2]||__dirname+'/../../../src',CL=(process.argv[3]||'bar,ama,sor,nec,pal,dru,asa,spe,alc').split(',');
 const J=JSON.parse(fs.readFileSync(__dirname+'/bot4.json','utf8'));const sp=J.BOT.match(/const spend=[\s\S]*?stats\(\)\};\n/)[0],bt=J.BOT.match(/const BT=\{.*?\};/)[0];
 const LV=(process.env.LV||'2,8,14,16,19,22,24,26,28,30,32,34,35,37,38').split(',').map(Number);const out={};
 const g=load(src);if(g.errs.length)console.log(g.errs);const r=c=>g.run(c,'m');

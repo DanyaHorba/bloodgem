@@ -1,6 +1,6 @@
 // Частини комплектів героїв (src/sets.js). B: номер, комплект*4 + частина; розмір каже вид s23, s22, s21, s11. Кожна намальована окремо.
 // Свої матеріали: id 1000 і далі (smat). CLO, CL2, GEMC для кожної речі лежать у SC.
-enum{WFUR=1000,GFUR,BFUR,ORB3,LINEN,THREAD,BRONZE,FEATH,WAX,FLAME,BSTEEL,BLUES,COPPER,DBONE,HORN,IRON,PATCH,CLOUD,GILT};
+enum{WFUR=1000,GFUR,BFUR,ORB3,LINEN,THREAD,BRONZE,FEATH,WAX,FLAME,BSTEEL,BLUES,COPPER,DBONE,HORN,IRON,PATCH,CLOUD,GILT,SKIN};
 static M smat(int k,V p,V n){M m;memset(&m,0,sizeof m);m.bs=1;V q=mul(p,TS);float f=fbm(q,4),g=fbm(mul(q,.22f),3);
  switch(k+1000){
  case WFUR:case GFUR:case BFUR:{V w=v(q.x*2.2f,q.y*.5f,q.z*2.2f);float r=fbm(w,4);float l=cl(.5f+r*1.5f+g*.4f,0,1);m.c=k==0?mixv(rgb(112,98,78),rgb(206,194,168),l):k==1?mixv(rgb(48,46,46),rgb(134,128,120),l):mixv(rgb(26,22,20),rgb(82,68,56),l);m.bump=1.5f;m.sp=.05f;m.gl=8;}break;
@@ -19,7 +19,8 @@ static M smat(int k,V p,V n){M m;memset(&m,0,sizeof m);m.bs=1;V q=mul(p,TS);floa
  case IRON:m.c=mixv(rgb(62,58,56),rgb(118,110,104),cl(.5f+f*1.2f,0,1));m.met=.65f;m.sp=.6f;m.gl=22;m.bump=.4f;{float r=ss(.05f,.3f,g+f*.5f);m.c=mixv(m.c,rgb(104,60,34),r*.55f);m.met*=1-r*.5f;}break;
  case PATCH:m.c=mixv(rgb(104,72,44),rgb(168,126,82),cl(.5f+f*1.1f,0,1));m.bump=.6f;break;
  case CLOUD:m.c=mixv(rgb(58,62,80),rgb(138,146,170),cl(.5f+f*1.3f+g*.5f,0,1));m.bump=.8f;break;
- case GILT:m.c=mixv(rgb(180,130,48),rgb(240,198,106),.5f+f);m.met=.95f;m.sp=1.2f;m.gl=60;m.bump=.08f;break;}
+ case GILT:m.c=mixv(rgb(180,130,48),rgb(240,198,106),.5f+f);m.met=.95f;m.sp=1.2f;m.gl=60;m.bump=.08f;break;
+ case SKIN:m.c=mixv(rgb(142,92,64),rgb(204,150,112),cl(.5f+f+g*.4f,0,1));m.sp=.2f;m.gl=14;m.bump=.15f;break;}
  return m;}
 // дрібні деталі
 static void notch(V p,H*h,float x,float y,float z,float L,float a){V q=rZ(sub(p,v(x,y,z)),a);U(h,cap(q,v(-L,0,0),v(L,0,0),.62f,.35f),RED);}
@@ -209,6 +210,7 @@ static void s_spe_ar(V p,H*h){V m=flip(p,56);float w=fabsf(p.x-28);U(h,pil(F2("M
   U(h,cap(m,v(17,17,8),v(20.6f,11.4f,-1),2.6f,2.4f)*.9f,LEA);}
 /* ---- */
 
-static void setp(V p,H*h){static void(*const F[32])(V,H*)={s_bar_ar,s_bar_gl,s_bar_be,s_bar_bo,s_ama_of,s_ama_gl,s_ama_bo,s_ama_am,s_sor_of,s_sor_ar,s_sor_ri,s_sor_am,s_nec_of,s_nec_ar,s_nec_be,s_nec_ri,s_pal_ar,s_pal_of,s_pal_gl,s_pal_am,s_dru_ar,s_dru_gl,s_dru_bo,s_dru_am,s_asa_of,s_asa_gl,s_asa_bo,s_asa_ri,s_spe_of,s_spe_ar,s_spe_be,s_spe_bo};F[B](p,h);}
+#include "two.h"
+static void setp(V p,H*h){static void(*const F[40])(V,H*)={s_bar_ar,s_bar_gl,s_bar_be,s_bar_bo,s_ama_of,s_ama_gl,s_ama_bo,s_ama_am,s_sor_of,s_sor_ar,s_sor_ri,s_sor_am,s_nec_of,s_nec_ar,s_nec_be,s_nec_ri,s_pal_ar,s_pal_of,s_pal_gl,s_pal_am,s_dru_ar,s_dru_gl,s_dru_bo,s_dru_am,s_asa_of,s_asa_gl,s_asa_bo,s_asa_ri,s_spe_of,s_spe_ar,s_spe_be,s_spe_bo,s_alc_of,s_alc_gl,s_alc_be,s_alc_am,s_mnk_ar,s_mnk_be,s_mnk_of,s_mnk_bo};F[B](p,h);}
 // тканина, друга тканина, камінь для кожної частини
-static void scol(void){static const unsigned char c[8][9]={{120,60,40,80,50,34,200,30,24},{92,104,84,60,66,52,120,190,220},{66,74,112,44,48,76,120,190,255},{46,44,52,70,40,44,150,230,150},{214,196,150,44,42,56,255,210,120},{90,78,54,60,50,36,230,190,60},{52,46,58,34,30,40,210,30,36},{128,44,34,60,40,34,255,130,70}};const unsigned char*k=c[B/4];CLO=rgb(k[0],k[1],k[2]);CL2=rgb(k[3],k[4],k[5]);GEMC=rgb(k[6],k[7],k[8]);if(B==11)GEMC=rgb(110,170,220);if(B==10)GEMC=rgb(80,160,236);CAPM=smat;}
+static void scol(void){static const unsigned char c[10][9]={{120,60,40,80,50,34,200,30,24},{92,104,84,60,66,52,120,190,220},{66,74,112,44,48,76,120,190,255},{46,44,52,70,40,44,150,230,150},{214,196,150,44,42,56,255,210,120},{90,78,54,60,50,36,230,190,60},{52,46,58,34,30,40,210,30,36},{128,44,34,60,40,34,255,130,70},{70,104,52,120,92,44,120,214,70},{96,74,50,50,44,40,230,170,90}};const unsigned char*k=c[B/4];CLO=rgb(k[0],k[1],k[2]);CL2=rgb(k[3],k[4],k[5]);GEMC=rgb(k[6],k[7],k[8]);if(B==11)GEMC=rgb(110,170,220);if(B==10)GEMC=rgb(80,160,236);CAPM=smat;}

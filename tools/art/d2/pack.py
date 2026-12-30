@@ -14,18 +14,18 @@ def shelf(L,W):
     return o,y+h
 def run(ex,a):return rd(subprocess.run(['/tmp/'+ex,*a],capture_output=True,check=True).stdout)
 def items():
-    cc('items');N=['ar','shield','gl','bo','be','ri','am','axe','mace','bow','staff','wand','sickle','spear','dagger','star','totem','quiver','orb','skull']
+    cc('items');N=['ar','shield','gl','bo','be','ri','am','axe','mace','bow','staff','wand','sickle','spear','dagger','star','totem','quiver','orb','skull','sling','retort','wraps','beads']
     A=[(f'{n}{b}',f'{n}:{b}:2:0') for n in N for b in range(3)]
     # одяг за родом: 3-5 ухилення, 6-8 щит, ar9 кіраса; шкірянка береться зі шкіряної куртки
     A+=[(f'{n}{b}',f'{n}:{b}:2:0') for n in('ar','gl','bo','be') for b in range(3,9) if (n,b)!=('ar',4)]+[('ar9','ar:9:2:0')]
     A+=[(f'charm{b}',f'charm:{b}:0') for b in range(3)]+[(f'rune{t}',f'rune:0:{t}') for t in range(12)]+[(f'gem{g}{b}',f'gem:{b}:0:{g}') for g in range(7) for b in range(5)]
-    A+=[(f'rew{b}',f'rew:{b}:0:{g}') for b,g in enumerate([11,10,0,9,12])]+[(f'cre{b}',f'cre:{b}:0:{8+b}') for b in range(3)]+[(f'w4{b}',f'w4:{b}:0:10') for b in range(8)]+[('flask0','flask:0:0:13'),('flask1','flask:1:0:11'),('flask2','flask:1:0:8')]
+    A+=[(f'rew{b}',f'rew:{b}:0:{g}') for b,g in enumerate([11,10,0,9,12])]+[(f'cre{b}',f'cre:{b}:0:{8+b}') for b in range(3)]+[(f'w4{b}',f'w4:{b}:0:10') for b in range(8)]+[('w48','w4a:0:0:10'),('w49','w4b:0:0:10')]+[('flask0','flask:0:0:13'),('flask1','flask:1:0:11'),('flask2','flask:1:0:8')]
     T=dict(zip([a for a,_ in A],run('items',['56',*[a for _,a in A]])));R,H=shelf({k:(t.shape[1],t.shape[0]) for k,t in T.items()},900)
     im=np.zeros((H,900,4),np.uint8);mk=np.zeros((H,900,3),np.uint8)
     for k,t in T.items():x,y,w,h=R[k];im[y:y+h,x:x+w]=t[:,:,:4];mk[y:y+h,x:x+w]=t[:,:,4:7]//32*32
     a=Image.fromarray(im,'RGBA');a.save('/tmp/d2i.png');(OUT/'d2i.js').write_text('d2Load("i",'+json.dumps({'s':b64(a,quality=90,alpha_quality=95),'m':b64(Image.fromarray(mk),lossless=True),'r':R},separators=(',',':'))+')')
-# частини комплектів (sets.h): вісім героїв по чотири, номер комірки = герой*4 + частина (src/sets.js)
-SZ='s23 s22 s21 s22 s22 s22 s22 s11 s22 s23 s11 s11 s22 s23 s21 s11 s23 s22 s22 s11 s23 s22 s22 s11 s22 s22 s22 s11 s22 s23 s21 s22'.split()
+# частини комплектів (sets.h): десять героїв по чотири, номер комірки = герой*4 + частина (src/sets.js)
+SZ='s23 s22 s21 s22 s22 s22 s22 s11 s22 s23 s11 s11 s22 s23 s21 s11 s23 s22 s22 s11 s23 s22 s22 s11 s22 s22 s22 s11 s22 s23 s21 s22 s22 s22 s21 s11 s23 s21 s22 s22'.split()
 def sets():
     cc('items');T={f'set{n}':t for n,t in enumerate(run('items',['56',*[f'{k}:{n}:2:0' for n,k in enumerate(SZ)]]))};R,H=shelf({k:(t.shape[1],t.shape[0]) for k,t in T.items()},700);im=np.zeros((H,700,4),np.uint8)
     for k,t in T.items():x,y,w,h=R[k];im[y:y+h,x:x+w]=t[:,:,:4]

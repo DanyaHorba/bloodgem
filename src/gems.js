@@ -1,5 +1,5 @@
 // Самоцвіти: у кожного класу своя сімка. Дає їх лише дух, і тип сили обираєш ти сам.
-const GPO={bar:['axe','great','blood'],ama:['ice','star'],sor:['fire','storm','beam'],nec:['skull','plague'],pal:['hammer','sword'],dru:['pack','thorn'],asa:['knives','shade','time'],spe:['bolt']};
+const GPO={bar:['axe','great','blood'],ama:['ice','star'],sor:['fire','storm','beam'],nec:['skull','plague'],pal:['hammer','sword'],dru:['pack','thorn'],asa:['knives','shade','time'],spe:['bolt'],alc:[]};
 for(const[id,c,n,g,col,co,s]of[
  ["quak","bar","Гнів гори","quake","#c89050",30,{dmg:8,arm:12}],
  ["whir","bar","Сокирний вир","whirl","#ff9a5a",26,{as:7,aoe:8}],
@@ -38,7 +38,14 @@ for(const[id,c,n,g,col,co,s]of[
  ["come","spe","Спис-комета","meteor","#ff9a50",34,{burn:10,cm:18}],
  ["volt","spe","Грозовий стрій","bolts","#90b8ff",28,{chain:14,as:5}],
  ["valk","spe","Валькірія","wing","#fff0d0",24,{spd:6,dod:3}],
- ["orbi","spe","Коло вістрів","arc","#ffe0a0",26,{thorn:40,reg:1}]]){DSP[id]={n,g,c:col,co,s};DSK.push(id);GPO[c].push(id)}
+ ["orbi","spe","Коло вістрів","arc","#ffe0a0",26,{thorn:40,reg:1}],
+ ["kazn","alc","Перекинутий казан","cldr","#d0a050",32,{burn:14,aoe:8}],
+ ["rtut","alc","Живе срібло","orb","#c8d4e0",26,{as:6,crit:3}],
+ ["gsil","alc","Гримуча сіль","bolts","#fff0a0",30,{dmg:9,cm:14}],
+ ["dyma","alc","Жовтий дим","poison","#e0c840",28,{slow:12,dod:4}],
+ ["zhiv","alc","Жива вода","heart","#70d8c0",34,{reg:1.6,life:16}],
+ ["fosf","alc","Білий фосфор","sun","#e8ffd0",30,{crit:4,burn:12}],
+ ["homu","alc","Гомункул","golem","#e0a888",32,{min:16,life:12}]]){DSP[id]={n,g,c:col,co,s};DSK.push(id);GPO[c].push(id)}
 for(const c in GPO)DS0[c]=GPO[c].slice(0,3);
 /* --- вибір у духа: спершу тип сили, потім один самоцвіт із трьох --- */
 const GTY=[['d2','Пасивна','Діє завжди, у кожного каменя по-своєму.','shield','#7ac0ff'],['ds','На кнопку F','Випускаєш сам, коли захочеш.','flame','#ff9a4a'],['d3','Сама спрацьовує','Вмикається від події, у кожного каменя своя.','bolt','#c8a0ff']];let fTy=null;
