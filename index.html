@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><title>Vesperith</title>
 <meta name="claude:search" content="Сайт гри Vesperith. Грати можна просто в браузері на комп'ютері або на телефоні.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Vesperith. Бог прокинувся, і світ почав гнити.">
-<link rel="icon" href="img/icon.png"><link rel="preload" as="image" href="img/w/forest.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Vesperith 1.0. Повний реліз. Бог прокинувся, і світ почав гнити.">
+<link rel="icon" href="img/icon.png"><link rel="preload" as="image" href="img/w/forest2.webp">
 <style>
 @font-face{font-family:Mire;src:url(img/title.woff2) format("woff2");font-display:swap}@font-face{font-family:RuneT;src:url(img/text.woff2) format("woff2");font-display:swap}@font-face{font-family:Rune;src:url(img/rune.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--ink:#e8dcc4;--dim:#b3a68c;--gold:#d9b05c;--hot:#a81a20;--bg:#070507;--pad:clamp(64px,9vw,132px)}
@@ -15,7 +15,9 @@ h2{font:400 clamp(34px,4.4vw,66px)/1.05 Rune,serif;color:#f6e6c4;margin:0;text-w
 /* перший екран */
 #top{position:relative;height:100svh;min-height:600px;max-height:1500px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(34px,4.5svh,80px) 16px 0;overflow:hidden;background:#06080a}#top>*{position:relative;z-index:2}#top>canvas{position:absolute;z-index:0;inset:0;width:100%;height:100%}#top::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(#040507d0,#04050780 40%,#04050733 60%,#0000 72%,#07050700 88%,#070507 100%)}
 h1{font:400 clamp(58px,15vw,230px)/1 Mire,Rune,serif;margin:0;color:#c81420;white-space:nowrap}
-#story{max-width:64ch;margin:0 auto clamp(18px,2.6svh,30px);font-size:clamp(19px,1.65vw,25px);line-height:1.42;color:#f4ead6;text-shadow:0 2px 6px #000,0 0 14px #000;text-wrap:balance}#how{margin:18px 0 0;font-size:18px;color:#dccfb2;text-shadow:0 2px 5px #000,0 0 8px #000}#story,#top .btn,#how{animation:up .9s .5s both}#top .btn{animation-delay:.7s}#how{animation-delay:.9s}@keyframes up{from{opacity:0;transform:translateY(20px)}}
+/* повний реліз: викувана смуга під назвою */
+#rl{display:grid;justify-items:center;gap:2px;margin:clamp(-14px,-1.2vw,-4px) 0 clamp(16px,2.4svh,28px);color:#f0d9a4;font-size:clamp(18px,1.5vw,23px);line-height:1.25;text-shadow:0 2px 4px #000,0 0 12px #000}#rl b{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);font:400 clamp(36px,4.8vw,72px)/1.08 Rune,serif;color:#ffd27a;text-shadow:0 3px 0 #2a0a04,0 0 22px #e0501a99,0 0 60px #c8300e66;white-space:nowrap}#rl b::before,#rl b::after{content:"";width:clamp(26px,9vw,150px);height:3px;background:linear-gradient(90deg,#0000,#a07a3c 60%,#ffd98c);box-shadow:0 2px 0 #0a0605}#rl b::after{transform:scaleX(-1)}
+#story{max-width:64ch;margin:0 auto clamp(18px,2.6svh,30px);font-size:clamp(19px,1.65vw,25px);line-height:1.42;color:#f4ead6;text-shadow:0 2px 6px #000,0 0 14px #000;text-wrap:balance}#how{margin:18px 0 0;font-size:18px;color:#dccfb2;text-shadow:0 2px 5px #000,0 0 8px #000}#rl,#story,#top .btn,#how{animation:up .9s .5s both}#rl{animation-delay:.25s}#top .btn{animation-delay:.7s}#how{animation-delay:.9s}@keyframes up{from{opacity:0;transform:translateY(20px)}}
 #nv{position:absolute!important;left:max(3vw,16px);top:14px;display:flex;gap:24px;font-size:20px}#nv a{color:#f0e2cc;text-decoration:none;padding:6px 2px;border-bottom:2px solid #0000;text-shadow:0 2px 4px #000}#nv a.v2{color:#a8dcff}#nv a:hover{color:#fff}#nv a[aria-current]{color:#ffd68a;border-color:#c8242c}
 #lg{position:absolute!important;right:max(3vw,16px);top:16px;font:inherit;font-size:17px;color:#fff;background:#0009;border:1px solid #a07a3c;padding:5px 14px;cursor:pointer}#lg:hover{background:#2a1410}
 /* п'ять земель */
@@ -44,9 +46,10 @@ body>footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#9c8f7
 </style></head><body>
 <header id="top"><canvas id="c0" aria-hidden="true"></canvas><nav id="nv"><a href="index.html" aria-current="page">Гра</a><a href="history.html">Історія</a><a class="v2" href="vesperith2.html">Vesperith II</a></nav><button id="lg" type="button">English</button>
 <h1>Vesperith</h1>
+<div id="rl"><span>Vesperith 1.0</span><b>Повний реліз</b><span>Гра вийшла з раннього доступу</span></div>
 <p id="story">П’ять тисяч років тому бога приспали. Тепер він прокинувся, і світ почав гнити. Усі, кого його слуги привели на ритуал, мали загинути. Вижив лише ти.</p>
 <a class="btn" href="play.html">Грати</a>
-<p id="how">Повна версія. На комп’ютері й на телефоні, просто в браузері.</p></header>
+<p id="how">На комп’ютері й на телефоні, просто в браузері.</p></header>
 <main>
 <section id="acts" aria-label="П’ять актів">
 <a class="act" id="a1" href="play.html"><canvas aria-hidden="true"></canvas><small>Акт I</small><h2>Прогнилий трон</h2><p>Ліс згнив, а в цитаделі досі горить світло.</p></a>
@@ -55,7 +58,7 @@ body>footer{padding:26px 16px 34px;text-align:center;font-size:17px;color:#9c8f7
 <a class="act" id="a4" href="play.html"><canvas aria-hidden="true"></canvas><small>Акт IV</small><h2 lang="en">Hollow Dawn</h2><p>Пустеля, де під піском хтось голодний.</p></a>
 <a class="act" id="a5" href="play.html"><canvas aria-hidden="true"></canvas><small>Акт V</small><h2 lang="en">Blood Crown</h2><p>Острів, де горять свічки й ніхто не спить.</p></a></section>
 <section id="walk" aria-label="Герої"><canvas id="wk" aria-hidden="true"></canvas><div id="who"><b></b><span></span></div></section>
-<div class="wrap"><section id="nums" class="fr" aria-label="Гра в числах"><div><b data-n="8">8</b><span>героїв</span></div><div><b data-n="120">120</b><span>умінь</span></div><div><b data-n="16">16</b><span>босів</span></div><div><b data-n="56">56</b><span>самоцвітів відчаю</span></div></section>
+<div class="wrap"><section id="nums" class="fr" aria-label="Гра в числах"><div><b data-n="8">8</b><span>героїв</span></div><div><b data-n="136">136</b><span>умінь</span></div><div><b data-n="16">16</b><span>босів</span></div><div><b data-n="56">56</b><span>самоцвітів відчаю</span></div></section>
 <button id="fact" type="button" aria-label="Наступний факт"></button>
 <section id="shots" aria-label="Кадри з гри"></section></div>
 <section id="rel"><canvas id="rd" aria-hidden="true"></canvas><div class="wrap"><h2>Від першого вогнища до останньої брами</h2><p>Усі п’ять актів відкрито. Грай мишею й клавіатурою, геймпадом або пальцями на телефоні, безкоштовно й без завантаження.</p><a class="btn" href="play.html">Почати дорогу</a></div></section>
@@ -70,13 +73,15 @@ fireLogo(document.querySelector('h1'),'Vesperith');
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,TA=Math.PI*2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),hs=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
 // кадри з гри
 const SH=[['fight1','Чаклунка б’є ланцюгом блискавок у нічному лісі','A sorceress strikes with chain lightning in the night forest'],['fight3','Бій із крижаними потворами в засніженому лісі','A fight with ice beasts in a snowy forest'],['fight4','Ходячі гриби в червоному саду','Walking mushrooms in the red garden'],['fight2','Молот світла в цитаделі','A hammer of light in the citadel'],['fight5','Битва в мертвій пустелі','A battle in the dead desert'],['fight6','Бій серед прапорів на кривавому острові','A fight among banners on the island of blood']],ZM=$('zm'),ZI=ZM.querySelector('img');
-for(const[f,a]of SH){const b=document.createElement('button'),i=document.createElement('i'),m=new Image(512,288);b.type='button';b.className='fr';m.className='px';m.loading='lazy';m.src='img/w/'+f+'.webp';m.alt=a;i.append(m);b.append(i);b.onclick=()=>{ZI.src=m.src;ZI.alt=m.alt;ZM.showModal()};$('shots').append(b)}ZM.onclick=()=>ZM.close();
+for(const[f,a]of SH){const b=document.createElement('button'),i=document.createElement('i'),m=new Image(512,288);b.type='button';b.className='fr';m.className='px';m.loading='lazy';m.src='img/w/'+f+'b.webp';m.alt=a;i.append(m);b.append(i);b.onclick=()=>{ZI.src=m.src;ZI.alt=m.alt;ZM.showModal()};$('shots').append(b)}ZM.onclick=()=>ZM.close();
 // мова
 const E=new Map(`П’ять тисяч років тому бога приспали. Тепер він прокинувся, і світ почав гнити. Усі, кого його слуги привели на ритуал, мали загинути. Вижив лише ти.|Five thousand years ago a god was put to sleep. Now he has awakened, and the world has begun to rot. Everyone his servants brought to the ritual was meant to die. Only you survived.
 Грати|Play
 Гра|Game
 Історія|History
-Повна версія. На комп’ютері й на телефоні, просто в браузері.|The full version. On a computer or a phone, right in your browser.
+На комп’ютері й на телефоні, просто в браузері.|On a computer or a phone, right in your browser.
+Повний реліз|Full release
+Гра вийшла з раннього доступу|The game has left early access
 Акт I|Act I
 Акт II|Act II
 Акт III|Act III
@@ -129,14 +134,14 @@ const team=(g,s,t)=>{const two=s.W<340,cx=414-s.X,cy=230-s.Y,sp=two?Math.min(47,
  P.map((p,i)=>[...p,i]).sort((a,b)=>a[1]-b[1]).forEach(([x,y,i])=>{const on=i==act,f=on?4+(still?3:Math.floor(t*10)%8):Math.floor(t*3+i*1.3)%4;g.fillStyle='#0008';g.beginPath();g.ellipse(x,y+1,13,5,0,0,TA);g.fill();if(on){g.strokeStyle='#ffd040';g.lineWidth=1;g.beginPath();g.ellipse(x,y+1,16+Math.sin(t*4),7+Math.sin(t*4)*.5,0,0,TA);g.stroke();const G=g.createRadialGradient(x,y-22,2,x,y-22,46);G.addColorStop(0,'rgba(255,200,120,.30)');G.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=G;g.fillRect(x-46,y-68,92,92)}g.globalAlpha=on?1:.86;g.drawImage(HI,f*110,i*110,110,110,Math.round(x-55),Math.round(y-91),110,110);g.globalAlpha=1})};
 const pos=e=>pt=[e.offsetX,e.offsetY];WK.addEventListener('pointermove',pos);WK.addEventListener('pointerdown',pos);WK.addEventListener('pointerleave',()=>pt=null);
 const F3=(...l)=>l.flatMap(([x,y])=>[[x,y,3],[x+6,y+2,3],[x+12,y-2,3]]),SC=[
- scene('c0','forest',{w:1080,h:620,at:[495,446],y:innerWidth>800?.86:.82,f:[[475,388,20]],p:[46,-.05,['#ffb050','#ff7a28','#ffe08a','#c04a18'],5]}),
- scene('a1','act1',{wide:1,w:440,h:560,at:[205,215],f:[[26,36,9],[330,76,9],[170,108,9],[307,167,3],[314,164,3],[128,264,3],[135,261,3],[312,300,3],[319,297,3],[282,452,9]],p:[26,-.07,['#ff9a3a','#ff6a20','#ffd070'],3]}),
- scene('a2','act2',{wide:1,w:440,h:560,at:[238,250],f:[],p:[80,.09,['#ffffff','#d8ecff','#a8d0f4'],-9]}),
- scene('a3','act3',{wide:1,w:440,h:560,at:[215,250],f:[],p:[44,-.045,['#ffd890','#ff9a50','#fff0c8'],6]}),
- scene('a4','act4',{wide:1,w:440,h:560,at:[205,280],f:[],p:[60,.06,['#c87a60','#e0a080','#8a3a2c'],22]}),
- scene('a5','act5',{wide:1,w:440,h:560,at:[185,300],f:[[97,-29,11],...F3([420,51],[227,83],[306,113],[165,195],[113,346],[19,385],[96,405]),[321,339,11]],p:[36,-.06,['#ff5a40','#d82028','#ffb070'],-4]}),
- scene('wk','camp',{k:innerWidth>800?3:2,w:760,h:380,at:[414,230],y:innerWidth>800?.60:.50,f:[[394,172,20]],over:team,p:[18,-.06,['#ffb050','#ff7a28'],4]}),
- scene('rd','castle',{w:1000,h:420,at:[540,190],y:.28,f:[[505,57,11],[345,137,11],[761,185,11],[-7,201,11],[601,265,11],...F3([383,138],[316,265],[438,283],[287,397])],p:[40,-.05,['#ff5a40','#ff9a50','#b81820'],5]})];
+ scene('c0','forest2',{w:1080,h:620,at:[495,446],y:innerWidth>800?.86:.82,f:[[475,388,20]],p:[46,-.05,['#ffb050','#ff7a28','#ffe08a','#c04a18'],5]}),
+ scene('a1','act1b',{wide:1,w:440,h:560,at:[205,215],f:[[26,36,9],[330,76,9],[170,108,9],[307,167,3],[314,164,3],[128,264,3],[135,261,3],[312,300,3],[319,297,3],[282,452,9]],p:[26,-.07,['#ff9a3a','#ff6a20','#ffd070'],3]}),
+ scene('a2','act2b',{wide:1,w:440,h:560,at:[238,250],f:[],p:[80,.09,['#ffffff','#d8ecff','#a8d0f4'],-9]}),
+ scene('a3','act3b',{wide:1,w:440,h:560,at:[215,250],f:[],p:[44,-.045,['#ffd890','#ff9a50','#fff0c8'],6]}),
+ scene('a4','act4b',{wide:1,w:440,h:560,at:[205,280],f:[],p:[60,.06,['#c87a60','#e0a080','#8a3a2c'],22]}),
+ scene('a5','act5b',{wide:1,w:440,h:560,at:[185,300],f:[[97,-29,11],...F3([420,51],[227,83],[306,113],[165,195],[113,346],[19,385],[96,405]),[321,339,11]],p:[36,-.06,['#ff5a40','#d82028','#ffb070'],-4]}),
+ scene('wk','camp2',{k:innerWidth>800?3:2,w:760,h:380,at:[414,230],y:innerWidth>800?.60:.50,f:[[394,172,20]],over:team,p:[18,-.06,['#ffb050','#ff7a28'],4]}),
+ scene('rd','castle2',{w:1000,h:420,at:[540,190],y:.28,f:[[505,57,11],[345,137,11],[761,185,11],[-7,201,11],[601,265,11],...F3([383,138],[316,265],[438,283],[287,397])],p:[40,-.05,['#ff5a40','#ff9a50','#b81820'],5]})];
 const all=t=>{for(const s of SC)s.draw(t)},size=()=>{for(const s of SC)s.size();all(still?4:performance.now()/1000)};size();addEventListener('resize',size);
 addEventListener('pointermove',e=>{const v=(e.clientX/innerWidth-.5);SC[0].pan=v*26;SC[7].pan=v*30});
 {const O=new IntersectionObserver(l=>{for(const a of l){const s=SC.find(q=>q.el==a.target);s.see=a.isIntersecting}},{rootMargin:'60px'});for(const s of SC)O.observe(s.el)}
