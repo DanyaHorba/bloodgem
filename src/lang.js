@@ -2257,6 +2257,9 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Кригорик, Пожирач Зим|Krygoryk, Devourer of Winters
 Не відходь! Вогонь має розгорітися.|Do not walk away! The fire must burn up.
 Стара Мотря|Old Motrya
+Параска|Paraska
+Юхим|Yukhym
+Макар|Makar
 Лісник Тур|Tur the forester
 Мала Квітка|Little Kvitka
 Скільки я спала? Каша ж википіла.|How long did I sleep? The porridge must have boiled over.

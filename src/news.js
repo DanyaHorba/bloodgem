@@ -3,6 +3,10 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":174,"t":"2026-12-30T07:50:29Z","g":[["Нові завдання першого акту: стеження, свідок і облога", "New quests in act one: a pursuit, a witness and a siege"]],"l":[
+ ["Три завдання першого акту зроблено наново: тепер треба стежити, розпитувати, вирішувати й обороняти двір", "The three quests of act one are made anew: now you follow, question, decide and defend a courtyard"],
+ ["У таборі троє нових людей", "Three new people live in the camp"],
+ ["Хто вже посеред локації, догриває її зі старим завданням", "If you are in the middle of a location, you finish it with its old quest"]]},
 {"n":173,"t":"2026-12-30T07:05:51Z","l":[
  ["Трьом босам четвертого акту теж повернуто перші портрети", "Three bosses of act four have their first portraits back too"]]},
 {"n":172,"t":"2026-12-30T07:03:36Z","g":[["Десятий герой: Монах. Б'ється голими руками, а серія ударів дедалі довша та швидша", "The tenth hero: the Monk. He fights bare-handed, and his combo grows ever longer and faster"]],"l":[
