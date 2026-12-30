@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":169,"t":"2026-12-30T06:45:43Z","l":[
+ ["Рівні в першому акті ростуть повільніше, ближче до Diablo 2: до короля герой доходить десь на 15 рівні, а не на 17. Рівні старих героїв лишаються, як були", "Levels in act one now come more slowly, closer to Diablo 2: the hero reaches the king at about level 15, not 17. Old heroes keep the levels they have"]]},
 {"n":168,"t":"2026-12-30T06:36:43Z","g":[["Дев'ятий герой: Алхімік. Кидає колби, а калюжі вогню, кислоти й льоду змішуються й вибухають", "The ninth hero: the Alchemist. He throws flasks, and puddles of fire, acid and ice mix and explode"]],"l":[
  ["Новий герой Алхімік: 17 умінь, своя праща, реторта, портрет і речі", "A new hero, the Alchemist: 17 skills, his own sling, retort, portrait and gear"],
  ["Сім нових самоцвітів Алхіміка й комплект «Останній рецепт»", "Seven new Alchemist gems and the set “The Last Recipe”"]]},
