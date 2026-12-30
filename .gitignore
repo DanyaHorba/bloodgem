@@ -5,5 +5,4 @@ tools/tests/bot4d.py
 img/dev.jpg
 tools/tests/threat/out/
 tools/tests/threat/bot4.json
-tools/art/faces/out/
 __pycache__/

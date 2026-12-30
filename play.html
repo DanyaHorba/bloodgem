@@ -192,7 +192,7 @@ h1,h2,h3,#cn,#bna,#nmt,#menu button,#sel button,#msg button,#tkn,#gsl b,#fc b,#f
 h1{font-size:clamp(90px,13vw,170px);line-height:1;letter-spacing:0;background:linear-gradient(#fff0c4 12%,#e0a848 44%,#7a3a10 58%,#c8842c 74%,#ffd98a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:#0000}
 #menu button,#sel button,#msg button{font-size:26px}#bna{font-size:54px;line-height:1.1}
 #tkp{position:absolute;left:max(3vw,50% - 560px);bottom:34px;width:180px;background:#0c0a08;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #2a2218,0 0 0 9px #000;text-align:center;animation:tkI .22s ease-out}
-#tkf{display:block;width:180px;height:180px}#tkn{display:block;font-size:22px;line-height:1.05;padding:7px 4px 8px;color:#8ad8ff;border-top:3px solid #7a6c4e}#tkn.b{color:#ff9a7a}
+#tkf{display:block;width:180px;height:180px;image-rendering:pixelated;filter:brightness(1.2)}#tkn{display:block;font-size:22px;line-height:1.05;padding:7px 4px 8px;color:#8ad8ff;border-top:3px solid #7a6c4e}#tkn.b{color:#ff9a7a}
 #tkp.bb #tkf{animation:tkB .24s steps(3) infinite}@keyframes tkB{50%{transform:translateY(2px)}}@keyframes tkI{from{transform:translateY(24px);opacity:0}}
 #tkx{animation:tkI .26s ease-out}#tkb button{animation:tkI .2s ease-out both}#tkb button:nth-child(2){animation-delay:.06s}#tkb button:nth-child(3){animation-delay:.12s}
 /* вікна й речі оживають */
@@ -301,7 +301,7 @@ body.gp,body.gp *{cursor:none!important}#gpf{position:fixed;z-index:90;pointer-e
 body.ltm #kn{top:17%}
 #fd{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:30}#hudw{transition:opacity .5s}body.pt #hudw{opacity:0;transition:none}body.th #hudw{opacity:0;pointer-events:none}body.kd #ltm,body.kt #ltm{opacity:0}
 #ice{position:fixed;left:50%;top:50%;transform:translate(-50%,-52%);z-index:12;pointer-events:none;image-rendering:pixelated}#cine.nt #cbox{visibility:hidden}#cine.nt{background:none}
-#afq{position:fixed;inset:0;z-index:12;pointer-events:none;display:grid;place-items:center;text-align:center}#afq>*{grid-area:1/1;opacity:0}#afq canvas{width:min(94vw,164vh);height:auto;image-rendering:pixelated}#afq img{width:max(25vh,120px);height:max(25vh,120px);background:#0c0a08;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #2a2218,0 0 0 9px #000}#cine.aq #cskip{opacity:0}body.caq #lgb,body.caq #cskip{visibility:hidden}
+#afq{position:fixed;inset:0;z-index:12;pointer-events:none;display:grid;place-items:center;text-align:center}#afq>*{grid-area:1/1;opacity:0}#afq canvas{width:min(94vw,164vh);height:auto;image-rendering:pixelated}#afq img{width:max(25vh,120px);height:max(25vh,120px);image-rendering:pixelated;filter:brightness(1.2);background:#0c0a08;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #2a2218,0 0 0 9px #000}#cine.aq #cskip{opacity:0}body.caq #lgb,body.caq #cskip{visibility:hidden}
 /* посилення самоцвіту: дві вкладки, збірка в кілька рядів, «було» і «стало» */
 .gtb{display:flex;justify-content:center;gap:10px;margin-bottom:12px}#feat.gsx .gtb button{display:block;padding:9px 26px!important;font:21px var(--rn);color:#b8a888;background:linear-gradient(#2a2622,#171412)!important;border:0;box-shadow:0 0 0 2px #000,0 0 0 4px #5a5040}#feat.gsx .gtb .on{color:#ffe9b0;background:linear-gradient(#4a3a20,#251b10)!important;box-shadow:0 0 0 2px #000,0 0 0 4px #c89a4a}
 #feat.gsx .gls.many{flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:4px 0;margin-top:12px;max-height:min(46vh,330px);overflow-y:auto;overflow-x:hidden;padding-top:10px}#feat.gsx .gls.many button{flex:0 0 118px}#feat.gsx .gls.many img{width:56px!important;height:56px!important;animation:none!important;filter:none!important}#feat.gsx .gls.many button::before,#feat.gsx .gls.many button::after{display:none}#feat.gsx .gls.many b{font-size:15px!important;margin-top:2px}#feat.gsx .gls.many .on{transform:none}#feat.gsx .gls.many .on img{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px #fff)!important}
@@ -386,7 +386,7 @@ body.ltm #kn.sd{top:44%}.tc #kn.sd,.tc body.ltm #kn.sd,body.tc.ltm #kn.sd{left:8
 .dvfb{display:flex;gap:6px}#msg .dvfb button{padding:3px 7px 4px;font-size:16px;line-height:1;white-space:nowrap}#msg .dvbg{position:absolute;inset:6px;z-index:3;width:auto;margin:0;padding:12px;background:#0a0806f2;box-shadow:none;filter:none}.dvbg img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
 /* повідомлення: прибитий цвяхами аркуш */
 #dvs.s2{background:var(--stone) #2c2822;padding:14px;display:grid;align-items:safe center}.dvr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 30px;align-items:center;min-height:min(100%,430px);padding:34px 44px 30px;background-size:100% 100%;image-rendering:pixelated}
-.dvi2{position:relative;display:block;width:270px;height:270px;background:#1a1410;border:4px solid #1c110a;outline:4px solid #6a4a26}.dvi2 img{display:block;width:100%;height:100%}.dvi2 i{position:absolute;right:-20px;bottom:-26px;width:72px;height:72px;background:var(--lvw) 0 0/100% 100% no-repeat;image-rendering:pixelated}
+.dvi2{position:relative;display:block;width:270px;height:270px;background:#1a1410;border:4px solid #1c110a;outline:4px solid #6a4a26}.dvi2 img{display:block;width:100%;height:100%;image-rendering:pixelated}.dvi2 i{position:absolute;right:-20px;bottom:-26px;width:72px;height:72px;background:var(--lvw) 0 0/100% 100% no-repeat;image-rendering:pixelated}
 .dvq{display:block;font-size:23px;line-height:1.22;color:#2e1509}.dvq span{display:block}.dvq span+span{margin-top:9px}.dvq em{font-style:normal;color:#a00c14}.dvr,.dvr *{text-shadow:none!important}.dvr .dve{grid-column:1/3;text-align:right;color:#5a3a20;margin:6px 0 0}
 /* розмови: здобич на підлозі, як у бою з увімкненими назвами речей */
 #dvs.s3{display:grid;grid-template-rows:minmax(0,1fr) 236px;overflow:hidden}.dvd{position:relative;display:grid;min-height:0;overflow:auto;scrollbar-color:#5a4a34 #0c0a09}.dvd .dvc{position:sticky;top:0;grid-area:1/1;height:100%;min-height:0}
@@ -8569,7 +8569,7 @@ let A2G=null,A2W=0,A2H=0,A2B=26,A2K={};
 const acA2=act;act=function(){const o=near;if(!A2()||!o||!/^a2/.test(o.k))return acA2();const a=S.a;if(!qNear(o))return;
  if(o.k=='a2b'){A2G={o,k:0,w:0};SN.fire();ring(o.x,o.y,3,'#ffb040',.8);note('Не відходь! Вогонь має розгорітися.','#ffb040');return}
  if(o.k=='a2i'){const k=A2K[o.i]=(A2K[o.i]||0)+1;P.at=P.atm=.35;P.an='atk';P.dir=dirOf(o.x-P.x,o.y-P.y);SN.ice();shake=.25;puff(o.x,o.y,'#a8dcff',16,4,30);for(let i=0;i<4;i++)fx.push({k:'gq',s:'ice',x:o.x+rnd(-.8,.8),y:o.y+rnd(-.8,.8),r:.8,t:.4,m:.4});if(k<4){num(o.x,o.y,k+' / 4','#a8dcff',1.3);return}a.ib[o.i]=1;save();SN.boom();flash=.3;ring(o.x,o.y,4,'#a8dcff',.7);for(let i=0;i<5;i++)later(.8+i*.2,()=>a2Rise(o.x+rnd(-5,5),o.y+rnd(-5,5)));
-  tkOpen({sp:['motr','tur','kvit'][o.i],nm:['Стара Мотря','Лісник Тур','Мала Квітка'][o.i],vx:['f','m','olen'][o.i],l:[[['b','Скільки я спала? Каша ж википіла.'],['b','Дзвонар? Та він мій брат. Я йому казала: спускайся, усі вже вдома. А він не чув за дзвоном.']],[['b','Не бий! Я живий. Здається.'],['b','Ми прийшли тоді всі. На той дзвін і прийшли. Гукали його знизу, а мотузка примерзла до рук.']],[['b','Ти теж замерз? Ні? Дивно.'],['b','Тато казав: дядько дзвонить, доки не побачить моїх слідів. А я прийшла з іншого боку. Сліду не було.']]][o.i],bt:[['Іди до вогню',()=>{TK=null;show('play');for(const q of M.obj)if(q==o)q.gone=1;note('Звільнено: '+iN()+' / 3','#a8dcff');if(a2Dn())later(1.5,()=>note('Усі троє вільні. Натисни T і повернися до Рути.','#ffd95e'))}]]});return}
+  tkOpen({sp:'olen',nm:['Стара Мотря','Лісник Тур','Мала Квітка'][o.i],vx:['f','m','olen'][o.i],l:[[['b','Скільки я спала? Каша ж википіла.'],['b','Дзвонар? Та він мій брат. Я йому казала: спускайся, усі вже вдома. А він не чув за дзвоном.']],[['b','Не бий! Я живий. Здається.'],['b','Ми прийшли тоді всі. На той дзвін і прийшли. Гукали його знизу, а мотузка примерзла до рук.']],[['b','Ти теж замерз? Ні? Дивно.'],['b','Тато казав: дядько дзвонить, доки не побачить моїх слідів. А я прийшла з іншого боку. Сліду не було.']]][o.i],bt:[['Іди до вогню',()=>{TK=null;show('play');for(const q of M.obj)if(q==o)q.gone=1;note('Звільнено: '+iN()+' / 3','#a8dcff');if(a2Dn())later(1.5,()=>note('Усі троє вільні. Натисни T і повернися до Рути.','#ffd95e'))}]]});return}
  if(o.k=='a2m'){a.mr[o.i]=(a.mr[o.i]+1)%4;o.tw=T;SN.ice();ring(o.x,o.y,2,'#8ad8ff',.4);save();if(a.mr[o.i]==MIRS[o.i]){SN.lvl();flash=.35;note('Світло дісталося кристала: '+mN()+' / 4','#a8e4ff');if(a2Dn())later(1.2,()=>{shake=.6;SN.boom();note('Брама почала танути. Натисни T і повернися до Рути.','#ffd95e')})}return}
  if(o.k=='a2g'){SN.boom();travel(2)}};
 const a2Rise=(x,y,k)=>{if(sol(x,y)||sol(x+.3,y+.3)||sol(x-.3,y-.3))return;const m=mkMob({k:k||pick(['mrz','mrz','sghl']),el:0,x,y,lv:lvA(S.a.n)+1,pk:-5,id:null});m.st='chase';m.cd=.8;m.sum=1;es.push(m);puff(x,y,'#dcecff',12,2.4,14);ring(x,y,1.3,'#a8dcff',.5)};
@@ -14237,6 +14237,8 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":171,"t":"2026-12-30T07:00:55Z","l":[
+ ["Повернулися перші, старі портрети в розмовах: у людей всіх таборів, друзів, героїв і босів", "The first, old portraits are back in the talk window: people of every camp, the friends, the heroes and the bosses"]]},
 {"n":170,"t":"2026-12-30T07:00:07Z","l":[
  ["Темна сцена в кінці гри тепер іде до підсумків", "The dark scene of the ending now comes before the results"],
  ["Світ у кінці гри ламається трохи тихіше", "The world breaks a little quieter in the ending"]]},
@@ -15480,16 +15482,6 @@ function d2Way(m){if(!m||m.lz||!m.flt||!D2F.g1||d2N())return m;const D=[0,1,2].m
 // аркуші інших актів ідуть разом із самим актом
 const d2Get=(f,v)=>{const s=document.createElement('script');s.src='boss/d2'+f+'.js?r='+v;s.onerror=()=>D2G_.delete(f);document.head.append(s)},D2G_=new Set(),d2Aq=n=>{if(D2G_.has('a'+n))return;D2G_.add('a'+n);d2Get('a'+n,1)};
 {const a=a2Load,b=a3Load,c=a4Load,d=a5Load;a2Load=function(f){d2Aq(2);return a(f)};a3Load=function(f){d2Aq(3);return b(f)};a4Load=function(f){d2Aq(4);return c(f)};a5Load=function(f){d2Aq(5);return d(f)}}
-</script>
-<script>// Намальовані портрети у вікні розмови (просив Даня 30 грудня: не симетричні 3D-ляльки, а мальовані персонажі, усі однакового масштабу).
-// Малює їх tools/art/faces: folk.py описує кожного, pack.py складає boss/faces.js. Поки файл не приїхав, видно старий портрет.
-// Нова людина в грі: дописати її у folk.py з тим самим ключем, що й у tkOpen({sp:…}). Кому портрета немає, тому лишається старий.
-const FCN={},FCA={pus:'god'},FCO={motr:'olen',tur:'olen',kvit:'olen',dan2:'frdan'};
-const fcPut=o=>{for(const k in o)FCN[k]='data:image/webp;base64,'+o[k];if(FCN.dan2)FCE.dan2=FCN.dan2;if(TK&&mode=='talk'){const w=TK.l[TK.i][0],k=w=='b'?TK.sp:S.p.cls;if(k!='vsl')$('tkf').src=face(k)}};
-{const f0=face;face=k=>FCN[FCA[k]||k]||f0(FCO[k]||k);
-// Сєва після правди: той самий портрет, тільки без лиця
-const v0=vEyF;vEyF=()=>FCN.frsev0||v0()}
-(function fcGet(n){if(self.BOT)return;setTimeout(()=>{const s=document.createElement('script');s.src='boss/faces.js?r=2';s.onerror=()=>{s.remove();if(n<6)fcGet(n+1)};document.head.append(s)},n?2500:1200)})(0);
 </script>
 <script>// Бій із Весперітом (`lord`): два життя по дві подоби, несправжня смерть і воскресіння, його власна музика (органний похід на 6/8, у другому житті 7/8) і голос.
 // Вантажиться останнім: `die` тут зовнішній, тож перша смерть не дає ані здобичі, ані відліку, ані фіналу. Напади першого життя в act5.js (BM5), другого тут.
