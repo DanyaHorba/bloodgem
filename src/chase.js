@@ -45,7 +45,7 @@ const dgC=dodge;dodge=function(){if(P&&!DEMO&&stunned())return;dgC()};// зар�
 function chSqz(dt,mv,st){let n=0;if(st&&mv<dt*1.1&&P.roll<=0&&!stunned())for(const e of es)if(wallE(e)&&!e.d.boss&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+.6)n++;chSq=n?chSq+dt:Math.max(0,chSq-dt*2);
  if(chSq<CH.sq||P.sq_>T)return;chSq=0;P.sq_=T+CH.sqc;P.gh_=T+.7;ring(P.x,P.y,2.2,'#ffe9a8',.4);puff(P.x,P.y,'#8a7a62',14,3.4,10);SN.boom();shake=Math.max(shake,.2);for(const e of es)if(e.hp>0&&!e.d.boss&&!e.sleep){const x=e.x-P.x,y=e.y-P.y,l=Math.hypot(x,y)||.01;if(l<2){e.kx=x/l*9;e.ky=y/l*9;e.sn=Math.max(e.sn||0,.4);e.lu=null}}}
 /* --- цілі, скрині й виходи замкнені, поки поруч живі вороги --- */
-const LKO=new Set(['shard','den','bell','cage','alt','portal','went','chest','fgt','a2b','a2i','a2m','a2g','a3s','a3t','a4m','a4n','a5m','a5a']);
+const LKO=new Set(['qo','shard','den','bell','cage','alt','portal','went','chest','fgt','a2b','a2i','a2m','a2g','a3s','a3t','a4m','a4n','a5m','a5a']);
 function foesO(o){const L=[];if(!P||!Number.isFinite(o.x))return L;for(const e of es){if(!chOk(e)||e.k=='knot')continue;const f=chFlow(e);if(f<0||f>17)continue;const a=Math.hypot(e.x-P.x,e.y-P.y),b=Math.hypot(e.x-o.x,e.y-o.y);if(b<(e.d.v?7:4)||e.st!='idle'&&e.d.v&&a<9)L.push(e)}return L}
 function lockO(o,h){if(DEMO||self.BOT||!chArea()||!LKO.has(o.k)||P.lk_>T)return 0;const n=foesO(o).length;if(n&&h&&mode=='play'){chLk=T+.3;need1('Спершу здолай ворогів поруч: '+n)}return n}
 const nrC=qNear;qNear=function(o){const r=nrC(o);return r&&LKO.has(o.k)&&lockO(o,Math.hypot(o.x-P.x,o.y-P.y)<2.4)?0:r};

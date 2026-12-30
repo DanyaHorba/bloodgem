@@ -44,7 +44,7 @@ const wkT1=wake;wake=function(e){if(e&&e.fd&&!e.fh)return;return wkT1(e)};
 const t1Up=e=>{if(!e.fd||e.fh)return;e.fh=1;e.act=null;e.st='chase';e.hu=1;e.cd=rnd(.1,.5)};
 const htT1=hit;hit=function(e){if(e&&e.fd)t1Up(e);return htT1.apply(this,arguments)};
 function t1Mob(k,x,y,lv,o){const e=mkMob({k,el:0,x,y,lv,pk:-7,id:null,...o});es.push(e);fx.push({k:'u',x,y,c:'#a8d030',t:.5,m:.5,s:1.1});return e}
-function fdTick(dt){for(const e of es){if(!e.fd||e.fh||e.hp<=0)continue;const x=e.fd.x-e.x,y=e.fd.y-e.y,l=Math.hypot(x,y);if(e.ri>0)continue;if(l>(e.fd.r||1)){e.act=null;go(e,x/l,y/l,(e.fd.v||1.9),dt)}else{e.mv=0;e.dir=dirOf(x,y);e.fd.f(e,dt)}}}
+function fdTick(dt){for(const e of es){if(!e.fd||e.fh||e.hp<=0)continue;const x=e.fd.x-e.x,y=e.fd.y-e.y,l=Math.hypot(x,y);if(e.ri>0)continue;if(l>(e.fd.r||1)){e.act=null;go(e,x/l,y/l,(e.fd.v||1.9),dt);/* уперся в стіну: далі шукає дорогу до героя, як усі */if((e.fs=(e.fs||0)+dt)>1){if(e.fx!=null&&Math.hypot(e.x-e.fx,e.y-e.fy)<.35)t1Up(e);e.fs=0;e.fx=e.x;e.fy=e.y}}else{e.mv=0;e.dir=dirOf(x,y);e.fd.f(e,dt)}}}
 const t1Hot=r=>es.some(e=>e.hp>0&&!e.sleep&&(e.st!='idle'||e.fd)&&Math.hypot(e.x-P.x,e.y-P.y)<r);
 function t1Win(t,s,h){const p=S.p,q=q1S(),n=S.a.n;S.a.sqd=1;S.a.sh=[1,1,1];(q.d=q.d||[])[n]=1;save();SN.know();flash=.4;gain('#c8f060',`<i class="ry"></i><h3>${tr('Завдання виконано')}</h3><h2>${tq(T1J[n][0])}</h2><div class="bx">${tq(t)}</div>`,5);later(.5,()=>xp(need(p.lv)*T1X[n]));if(s)later(5,()=>note(tq(s),'#ffd95e'))}
 // скільки рівня дає завдання: коротша локація не має лишати героя слабшим

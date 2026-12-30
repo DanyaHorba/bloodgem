@@ -69,7 +69,7 @@ const d2Fl=n=>D2T[n]||(D2T[n]=d2Tls(D2F[n],n==1||n==17)),d2Ic=k=>{const m=ob(k),
 {const a=dtMask;dtMask=function(im,k,...q){return a(im,D2F[+(''+k).split('_')[0]]&&!d2M&&!vFl?'d2'+k:k,...q)}}
 {const a=drawTitle,b=drawMenu;drawTitle=function(t){d2Mn(1);try{return a(t)}finally{d2Mn(0)}};drawMenu=function(t){d2Mn(1);try{return b(t)}finally{d2Mn(0)}}}
 // на новій землі світло не біліє серпанком: темнота лишається темною
-const d2N=()=>S.tw==8?20:S.tw==7?(S.a.n>11?M.n:S.a.n>2?S.a.n:0):S.tw>2&&S.tw!=5?1:S.a.n>11?M.n:S.a.n,d2On=()=>!d2M&&!vFl&&S&&S.a&&M&&D2F[d2N()];{const a=hzA,b=glA;hzA=()=>d2On()?.10:a();glA=()=>d2On()?.75:b()}
+const d2N=()=>M&&M.tn!=null?M.tn:S.tw==8?20:S.tw==7?(S.a.n>11?M.n:S.a.n>2?S.a.n:0):S.tw>2&&S.tw!=5?1:S.a.n>11?M.n:S.a.n,d2On=()=>!d2M&&!vFl&&S&&S.a&&M&&D2F[d2N()];{const a=hzA,b=glA;hzA=()=>d2On()?.10:a();glA=()=>d2On()?.75:b()}
 // палітра гри має дрібніший крок: сітка крапок поверх картинки майже зникає, ціна кадру та сама. 0 стара (меню), 1 нова
 let d2P=0;const d2P0=CR.map(r=>r.slice());
 function d2Pal(z){if(z==d2P)return;d2P=z;const n=44,V_=Array.from({length:n+1},(_,i)=>Math.round(Math.pow(i/n,1.45)*255)),[R,G,B]=CRL;for(let r=0;r<16;r++)for(let v=0;v<256;v++){let c=d2P0[r][v];if(z){let i=0;while(i<n-1&&V_[i+1]<=v)i++;c=V_[i+1]>V_[i]&&(v-V_[i])/(V_[i+1]-V_[i])>(BY[r]+.5)/16?V_[i+1]:V_[i]}const k=r<<8|v;CR[r][v]=c;R[k]=c;G[k]=c<<8;B[k]=c<<16|0xff000000}
