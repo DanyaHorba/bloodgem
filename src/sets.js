@@ -48,7 +48,12 @@ const HSD={
   ['of','Осад на дні','Він так і не дізнався, що вийшло. Пробувати не радив нікому.',{dmg:1.7,ene:1.4,mana:1.1,as:.8},{Talc0:1},1.7],
   ['gl','Обпалені пальці','Рукавиці цілі. Обпалено того, хто їх носив.',{dmg:1.6,as:1.1,crit:.9,ene:1},{alc13:2},1.85],
   ['be','Пояс на дванадцять пляшок','Одинадцять повні. Дванадцятої краще не торкатися.',{dmg:1.5,life:1.3,ene:1.2,crit:.6},{Talc2:1},1.55],
-  ['am','Корок від першої пляшки','Перша вдалася з першого разу. Відтоді він намагається повторити.',{dmg:1.8,ene:1.4,crit:1,life:1},{alc20:2},1.5]]}};
+  ['am','Корок від першої пляшки','Перша вдалася з першого разу. Відтоді він намагається повторити.',{dmg:1.8,ene:1.4,crit:1,life:1},{alc20:2},1.5]]},
+ mnk:{n:'Мовчазна обітниця',t:'Коли віддаєш вервицю, половина намистин лишається, а саме вміння відновлюється вдвічі швидше.',b:[{life:14,as:5},{dmg:8,sk:1}],p:[
+  ['ar','Ряса мовчальника','Рот зашито на каптурі. Той, хто носив, казав, що так тепліше.',{life:1.7,arm:1,dex:1.4,dmg:.9},{Tmnk1:1},1.9],
+  ['be','Вузол обітниці','Розв’язати можна лише раз.',{dex:1.5,dmg:1.3,life:1.1,as:.6},{mnk14:2},1.55],
+  ['of','Вервиця без однієї намистини','Він знає, яку саме загубив. І де.',{dmg:1.7,crit:1.2,as:.8,dex:1},{Tmnk0:1},1.7],
+  ['bo','Взуття, якого немає','Старійшина сказав, що воно дуже зручне.',{dex:1.5,dmg:1.2,spd:.8,life:1.1},{Tmnk2:1},1.9]]}};
 CK.forEach(c=>{const D=HSD[c],p={};for(const q of D.p)p[q[0]]=[q[1],{}];SETS_.push({n:D.n,h:c,p,b:[]})});
 const isHs=i=>!!i&&i.set>=HS0,hsC=i=>CK[i.set-HS0],hsIx=c=>HS0+CK.indexOf(c),hsK=i=>HSD[hsC(i)].p.findIndex(q=>q[0]==i.sl),hsCol='#62d06c',hsAff=Object.fromEntries(AFF.map(a=>[a[0],a[1]]));
 // річ комплекту залежить лише від рівня: дві однакові завжди рівні, тож золотий камінь може перерахувати її наново
@@ -113,7 +118,7 @@ const HSP={
   mul(e,o){const d=dqD(e,P.x,P.y)-e.r,k=hsW?clamp((d-.9)/1.1,0,1):clamp((d-2.5)/3.5,0,1);if(k>.75&&!(e.hsn>T)){e.hsn=T+.25;if(GF.l<2)hsV('hsp',.22,e.x,e.y,{a:Math.atan2(e.y-P.y,e.x-P.x)})}return 1+HSK.tip*k},
   hurt(d,src,f,z){if(src&&src.d&&src.d.boss&&!(z.t>T)&&dqD(P,src.x,src.y)<src.r+2.2){z.t=T+5;hsV('hsw',.4,P.x,P.y,{});SN.hit();d*=.55}return f(d,src)},
   tick(dt,z){if(z.t>T)return;const L=es.filter(e=>e.hp>0&&!e.sleep&&!e.d.boss&&e.st!='idle'&&dqD(e,P.x,P.y)<e.r+.95);if(!L.length)return;z.t=T+4;hsV('hsw',.4,P.x,P.y,{});SN.hit();dqOn(()=>dR(P.x,P.y,1.7,hsB()*.3,{kb:8,st:.35}))}},
- alc:{}};// суміш двічі: alReact у alch.js
+ alc:{},mnk:{}};// суміш двічі: alReact у alch.js; половина вервиці: mnUse у monk.js
 let hsW=0;const swHs=swing;swing=function(){hsW=1;try{return swHs.apply(this,arguments)}finally{hsW=0}};
 const hsV=(k,t,x,y,o)=>dqV(k,t,x,y,o),
  // помічник комплекту: тінь слуги або шкура

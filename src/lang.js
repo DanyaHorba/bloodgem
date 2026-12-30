@@ -1614,6 +1614,110 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Заражений світ|Infected world
 Ти тут|You are here
 Копійниця|Spearmaiden
+Монах|Monk
+Голі руки й серія, що дедалі довша та швидша.|Bare hands and a combo that grows ever longer and faster.
+Кулаки|Fists
+Кам’яний кулак|Stone Fist
+Прямий удар, що дістає і ворога, який стоїть позаду.|A straight blow that also reaches the enemy standing behind.
+Дощ долонь|Rain of Palms
+Град швидких ударів. Що довша серія, то їх більше.|A hail of quick strikes. The longer the combo, the more of them.
+Підсічка|Leg Sweep
+Б’є по ногах довкола й валить ворогів на землю.|Strikes the legs all around and knocks enemies to the ground.
+Політ коліном|Flying Knee
+Влітаєш коліном у першого ворога. Серія за цей час не згасає.|You fly knee first into the first enemy. The combo does not fade meanwhile.
+Сто восьмий удар|Hundred and Eighth Blow
+Уся вервиця в одному ударі. Що більше намистин, то він страшніший.|The whole string of beads in one blow. The more beads, the more terrible it is.
+Дихання|Breath
+Рівне дихання|Even Breath
+Більше здоров’я, а серія довше не згасає.|More life, and the combo takes longer to fade.
+Видих|Exhale
+Віддаєш вервицю, і рани гояться.|You give up the beads and your wounds heal.
+Легка стопа|Light Foot
+Частіше ухиляєшся й швидше бігаєш.|You dodge more often and run faster.
+Затриманий подих|Held Breath
+П’ять секунд серія не згасає, і ніхто її не зіб’є.|For five seconds the combo does not fade and nobody can break it.
+Давня присяга|Old Oath
+Кожна намистина додає шкоди й гасить удари по тобі.|Every bead adds damage and softens the blows you take.
+Далека долоня|Far Palm
+Стиснене повітря б’є ворога здаля.|Compressed air strikes an enemy from afar.
+Тупіт|Stomp
+Б’єш ногою об землю: вороги відлітають і завмирають.|You stamp the ground: enemies fly back and freeze in place.
+Луна|Echoing Hands
+Десять секунд кожен твій удар повторюється на сусідньому ворогові.|For ten seconds every blow of yours repeats on a nearby enemy.
+Іскри з-під рук|Sparks off the Hands
+Коли серія від десяти намистин, удари б’ють блискавкою по сусідах.|From ten beads on, your blows strike neighbours with lightning.
+Кам’яна долоня|Stone Palm
+З землі виростає кам’яна рука, хапає ворогів і стискає.|A stone hand grows out of the ground, grabs enemies and squeezes.
+Перехоплення|Interception
+Удар у мить, коли ворог замахнувся, зриває його атаку й додає п’ять намистин. Бос від цього лише слабшає.|A blow at the moment an enemy winds up breaks its attack and adds five beads. A boss is only weakened by it.
+Вдале перехоплення приголомшує й сусідів.|A successful interception stuns the neighbours too.
+Після вдалого можна майже одразу перехопити ще раз.|After a successful one you can intercept again almost at once.
+Розсипана вервиця|Scattered Beads
+Намистини розлітаються по всіх довкола. Половина повертається до тебе.|The beads fly at everyone around. Half of them return to you.
+Намистини летять далі й пробивають ворогів наскрізь.|The beads fly farther and pierce enemies.
+Повертаються три чверті намистин.|Three quarters of the beads return.
+Серія тримається довше на|The combo holds longer by
+Кожна намистина лікує|Each bead heals
+Кожна намистина:|Each bead:
+Повна вервиця гасить|A full string absorbs
+Луна б’є на|The echo strikes for
+Іскра:|Spark:
+Забирає всю вервицю|Spends the whole string of beads
+Спершу набери бодай п’ять намистин|Gather at least five beads first
+Ти й так цілий|You are already at full health
+серію збито|combo broken
+перехоплено|intercepted
+Дзвін без язика|Bell Without a Tongue
+Удар по дзвону, якого немає. Чотири хвилі гулу розходяться від тебе й глушать ворогів.|A blow on a bell that is not there. Four waves of its hum spread from you and stun enemies.
+Кожен дванадцятий удар гуде: хвиля б’є всіх довкола.|Every twelfth blow hums: a wave strikes everyone around.
+Тиша|Silence
+Довкола тебе западає тиша. П’ять секунд чужі стріли в ній зникають, а вороги слабнуть і ледве рухаються.|Silence falls around you. For five seconds enemy arrows vanish in it, and enemies weaken and barely move.
+Раз на три секунди твій удар западає беззвучно: глушить ворога й б’є значно сильніше.|Once every three seconds your blow lands without a sound: it stuns the enemy and hits much harder.
+Двоє твоїх відлунь десять секунд б’ються поруч голими руками.|Two echoes of you fight bare-handed at your side for ten seconds.
+Кожен восьмий удар за мить повторює твоя тінь.|Every eighth blow is repeated a moment later by your shadow.
+Страж брами|Gate Guardian
+Кам’яний страж брами стає поруч на дванадцять секунд і приймає удари на себе.|A stone gate guardian stands by you for twelve seconds and takes the blows.
+Броня більша на чверть. Хто тебе вдарить, під тим здіймається камінь.|A quarter more armour. Stone rises under whoever hits you.
+Босі кроки|Bare Footsteps
+Вогняні сліди розбігаються від тебе у вісім боків і спалахують один за одним.|Fiery footprints run from you in eight directions and flare up one after another.
+За тобою лишаються сліди, і за мить кожен спалахує.|You leave footprints behind, and a moment later each one flares up.
+Сто свічок|Hundred Candles
+Довкола тебе спалахує коло свічок. Шість секунд усі всередині горять.|A ring of candles lights up around you. For six seconds everyone inside burns.
+Поруч горить до п’яти свічок. Кожен удар гасить одну, і її вогонь б’є ворога.|Up to five candles burn beside you. Each blow puts one out, and its fire strikes the enemy.
+Подих гори|Breath of the Mountain
+Три секунди з твоїх долонь дме гірський вітер: ріже всіх попереду й відкидає геть.|For three seconds a mountain wind blows from your palms: it cuts everyone ahead and throws them back.
+Кожен п’ятий удар випускає порив вітру.|Every fifth blow releases a gust of wind.
+Мовчазна обітниця|The Silent Vow
+Коли віддаєш вервицю, половина намистин лишається, а саме вміння відновлюється вдвічі швидше.|When you spend the beads, half of them remain, and the ability recovers twice as fast.
+Ряса мовчальника|Robe of the Silent One
+Рот зашито на каптурі. Той, хто носив, казав, що так тепліше.|The mouth is sewn shut on the hood. The one who wore it said it was warmer that way.
+Вузол обітниці|Knot of the Vow
+Розв’язати можна лише раз.|It can be untied only once.
+Вервиця без однієї намистини|String Missing One Bead
+Він знає, яку саме загубив. І де.|He knows exactly which one he lost. And where.
+Взуття, якого немає|Shoes That Are Not There
+Старійшина сказав, що воно дуже зручне.|The elder said they are very comfortable.
+Обмотки|Wraps
+Шкіряні обмотки|Leather Wraps
+Обмотки з цвяхами|Studded Wraps
+Вервиця|Prayer Beads
+Кістяна вервиця|Bone Beads
+Вервиця старця|Elder’s Beads
+Криваві обмотки|Bloody Wraps
+Дві Тиші|Two Silences
+Повна вервиця б’є колом і приголомшує.|A full string of beads strikes in a circle and stuns.
+Швидкі п’ястуки|Quick Fists
+Намозолені кісточки|Calloused Knuckles
+Довгий крок|Long Stride
+Без перепочинку|Without Rest
+Рівний подих|Steady Breathing
+Гнучка спина|Supple Back
+Тверді гомілки|Hard Shins
+Нерухома гора|Unmoving Mountain
+Сухе повітря|Dry Air
+Знайти точку|Find the Spot
+Легкі ноги|Light Feet
+Остання намистина|The Last Bead
 Алхімік|Alchemist
 Кидає колби. Калюжі змішуються й вибухають.|Throws flasks. The puddles mix and explode.
 Колби|Flasks
@@ -1665,6 +1769,7 @@ IV. Прогнилий трон|IV. The Rotten Throne
 Суміші сильніші на|Mixes are stronger by
 Кожна суміш повертає|Each mix gives back
 % мани|% mana
+% сили удару|% of its power
 Колба, лишає калюжу|A flask, leaves a puddle
 Колби, лишають калюжі|Flasks, leave puddles
 Потрібні калюжі|Needs puddles

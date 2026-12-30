@@ -1,6 +1,6 @@
 #!/bin/bash
 # all.sh src мітка : найсильніші збірки всіх героїв на трьох етапах
-cd "$(dirname "$0")";mkdir -p /tmp/p;for c in ${CL:-bar ama sor nec pal dru asa spe alc}; do for s in ${ST:-9:2 20:6 34:12}; do echo $c $s; done; done | OUT=/tmp/p/$2 xargs -P 4 -L1 sh -c "timeout 900 node best.js $1 \$0 \$1 ${SEC:-6}" 2>/dev/null | grep -E '^[a-z]{3} [0-9]' | sort > /tmp/p/$2.txt
+cd "$(dirname "$0")";mkdir -p /tmp/p;for c in ${CL:-bar ama sor nec pal dru asa spe alc mnk}; do for s in ${ST:-9:2 20:6 34:12}; do echo $c $s; done; done | OUT=/tmp/p/$2 xargs -P 4 -L1 sh -c "timeout 900 node best.js $1 \$0 \$1 ${SEC:-6}" 2>/dev/null | grep -E '^[a-z]{3} [0-9]' | sort > /tmp/p/$2.txt
 python3 - $2 <<'P'
 import sys
 seen={}

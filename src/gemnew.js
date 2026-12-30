@@ -21,6 +21,29 @@ DP.fosf={cast:(a,m,v,x,y)=>{if(v.t>T)return;const e=dqNr(P.x+Math.cos(a)*2,P.y+M
 DQ.homu={co:50,t:'Троє гомункулів вилазять із колби й десять секунд лупцюють ворогів.',p:'Один гомункул завжди біжить поруч і б’ється за тебе.',
  f:(a,x,y,m)=>{SN.cast();alSn&&alSn('glass');ghs('homu',3,10,1.5*m,3)}};
 DP.homu={st:o=>{o.life*=1.06},tick:(dt,m,v)=>{dqPet('homu',0,1.35*m,v)}};
+/* --- монах --- */
+DQ.dzvn={co:40,t:'Удар по дзвону, якого немає. Чотири хвилі гулу розходяться від тебе й глушать ворогів.',p:'Кожен дванадцятий удар гуде: хвиля б’є всіх довкола.',
+ f:(a,x,y,m)=>{const X=P.x,Y=P.y;for(let i=0;i<4;i++)dqL(i*.42,()=>{nkSn('bell');dqV('nkwv',.55,X,Y,{r:5.2,c:i%2?'#fff0b8':'#e8b850'});dR(X,Y,5.2,1.7*m,{el:'h',st:.55,kb:2})})}};
+DP.dzvn={hit:(e,d,m,v)=>{if((v.n=(v.n||0)+1)%12)return;nkSn('bell');dqV('nkwv',.4,P.x,P.y,{r:2.6,c:'#ffd870'});dR(P.x,P.y,2.6,1.5*m,{el:'h',st:.2})}};
+DQ.tysh={co:42,t:'Довкола тебе западає тиша. П’ять секунд чужі стріли в ній зникають, а вороги слабнуть і ледве рухаються.',p:'Раз на три секунди твій удар западає беззвучно: глушить ворога й б’є значно сильніше.',
+ f:(a,x,y,m)=>{SN.cast();const X=P.x,Y=P.y;dqV('dqts',5,X,Y,{r:4.4});dqAdd({id:'tysh',t:5,every:.4,n:.1,fn:()=>dqEat(b=>Math.hypot(b.x-X,b.y-Y)<4.4),ev:()=>{for(const e of dqF(X,Y,4.4)){dqH(e,.55*m,{dot:1});e.sl=1;e.cu={...(e.cu||{}),weak:Math.max(35,e.cu&&e.cu.weak||0),t:Math.max(.8,e.cu&&e.cu.t||0),c:'#c0c8d8'}}}})}};
+DP.tysh={hit:(e,d,m,v)=>{if(v.t>T)return;v.t=T+3;dqV('nkbu',.3,e.x,e.y);ring(e.x,e.y,1.2,'#d8e0f0',.3);dqH(e,5*m,{st:1})}};
+DQ.vidl={co:46,t:'Двоє твоїх відлунь десять секунд б’ються поруч голими руками.',p:'Кожен восьмий удар за мить повторює твоя тінь.',
+ f:(a,x,y,m)=>{SN.cast();ghs('mnk',2,10,1.9*m,2,'#ffd890')}};
+DP.vidl={hit:(e,d,m,v)=>{if((v.n=(v.n||0)+1)%8)return;dqV('nkhu',.45,P.x,P.y,{d:P.dir,f:P.form||S.p.cls});dqL(.16,()=>{if(e.hp>0){SN.hit();dqV('nkbu',.25,e.x,e.y);dqH(e,1.5*m,{kb:1})}})}};
+DQ.brmy={co:50,t:'Кам’яний страж брами стає поруч на дванадцять секунд і приймає удари на себе.',p:'Броня більша на чверть. Хто тебе вдарить, під тим здіймається камінь.',
+ f:(a,x,y,m)=>{SN.boom();ghs('gole',1,12,4.4*m,1)}};
+DP.brmy={st:o=>{o.arm*=1.25},hurt:(s,m,v)=>{if(v.t>T||!s||!(s.hp>0))return;v.t=T+1.2;SN.boom();dqV('gq',.6,s.x,s.y,{s:'rock',r:1});dR(s.x,s.y,1.4,2.4*m,{st:.6})}};
+const dqSt=(x,y,w,m,t)=>{if(sol(x,y))return;dqV('dqft',t+.25,x,y,{a:w,b:t});dqL(t,()=>{dqV('fcol',.45,x,y,{r:.7});dR(x,y,1.2,m,{el:'f'})})};
+DQ.bosy={co:34,t:'Вогняні сліди розбігаються від тебе у вісім боків і спалахують один за одним.',p:'За тобою лишаються сліди, і за мить кожен спалахує.',
+ f:(a,x,y,m)=>{SN.fire();const X=P.x,Y=P.y;for(let i=0;i<8;i++)for(let j=1;j<7;j++){const w=a+i*PI/4,s=(j%2?-.14:.14);dqSt(X+Math.cos(w)*j*.95-Math.sin(w)*s,Y+Math.sin(w)*j*.95+Math.cos(w)*s,w,1.5*m,.2+j*.1)}}};
+DP.bosy={tick:(dt,m,v)=>{if(!P.mv&&!DEMO||(v.t=(v.t||0)-dt)>0)return;v.t=.32;v.s=-(v.s||1);const w=Math.atan2(P.ly,P.lx);dqSt(P.x-Math.sin(w)*v.s*.14,P.y+Math.cos(w)*v.s*.14,w,.8*m,.55)}};
+DQ.svch={co:40,t:'Довкола тебе спалахує коло свічок. Шість секунд усі всередині горять.',p:'Поруч горить до п’яти свічок. Кожен удар гасить одну, і її вогонь б’є ворога.',
+ f:(a,x,y,m)=>{SN.fire();const X=P.x,Y=P.y;dqV('dqsv',6,X,Y,{r:3.6});dR(X,Y,3.7,1.6*m,{el:'f'});dqAdd({id:'svch',t:6,every:.45,ev:()=>{for(const e of dqF(X,Y,3.7))dqH(e,.62*m,{dot:1,el:'f'})}})}};
+DP.svch={tick:(dt,m,v)=>{v.n=v.n||0;if(v.n<5&&(v.t=(v.t||0)-dt)<=0){v.t=.7;v.n++}if(!(v.f>T)){v.f=T+30;dqV('dqor',30,P.x,P.y,{c:'#ffc860',v,r:18,s:'v'})}},hit:(e,d,m,v)=>{if(!v.n||v.g>T)return;v.n--;v.g=T+.12;dqV('dqlb',.18,P.x,P.y,{x2:e.x,y2:e.y,c:'#ffb040'});dqH(e,.95*m,{el:'f'})}};
+DQ.hora={co:38,t:'Три секунди з твоїх долонь дме гірський вітер: ріже всіх попереду й відкидає геть.',p:'Кожен п’ятий удар випускає порив вітру.',
+ f:(a,x,y,m)=>{SN.roll();dqAdd({id:'hora',t:3,every:.16,a,fn:z=>{const e=dqNr(P.x,P.y,8);if(e){const d=Math.atan2(e.y-P.y,e.x-P.x)-z.a;z.a+=clamp(Math.atan2(Math.sin(d),Math.cos(d)),-.05,.05)}},ev:z=>dShot(z.a+rnd(-.16,.16),12,.62*m,{k:'twist',c:'#c8f0f4',pi:99,r:.8,t:.6,kb:4})})}};
+DP.hora={cast:(a,m,v)=>{if((v.n=(v.n||0)+1)%5)return;SN.roll();dShot(a,11,2.5*m,{k:'twist',c:'#c8f0f4',pi:99,r:.9,t:.7})}};
 /* --- вигляд --- */
 PRD.hg=(e,a,y,lit)=>{const l=Math.hypot(e.vx,e.vy)||1,ux=(e.vx-e.vy)/l,uy=(e.vx+e.vy)/l*.5,s=e.big?1.3:1;for(let i=4;i>0;i--)C2(a-ux*i*5*s,y+12-uy*i*5*s,Math.max(1,(5-i)*s)|0,i>2?'#4a5460':'#7e8a98',.8);C2(a,y+12,6*s|0,'#1a1e24',1);C2(a,y+12,5*s|0,'#8e9aa8',1);C2(a-1,y+11,3,'#ccd8e4',1);g.fillStyle='#fff';g.fillRect(a-3|0,y+9|0,2,2);lit(a,y+8,24,'#a8b8c8')};
 FXD.dqhg=(f,a,b,lit)=>{const k=1-f.t/f.m,s=Math.sin(Math.min(1,k*2)*PI/2);C2(a,b-4-Math.sin(k*PI)*5,7*s|0,'#1a1e24',1);C2(a,b-4-Math.sin(k*PI)*5,6*s|0,'#8e9aa8',1);C2(a-2,b-6-Math.sin(k*PI)*5,2,'#f0f8ff',1);lit(a,b-6,30,'#a8b8c8')};
@@ -36,3 +59,12 @@ FXD.dqdz=(f,a,b,lit)=>{const o=dqA(f),H=(34+Math.sin(T*9)*4)*o;for(let i=0;i<9;i
 FXD.dqlv=(f,a,b,lit)=>{dqO(f);if(!(f.o.t>0))return;const y=b-9+Math.sin(T*3.4+f.x)*2,o=dqA(f);g.globalAlpha=o;pg('#0c3034',[a,y-10],[a+6,y+1],[a+3,y+6],[a-3,y+6],[a-6,y+1]);pg('#4ac0b0',[a,y-8],[a+4,y+1],[a+2,y+4],[a-2,y+4],[a-4,y+1]);g.fillStyle='#e8fffa';g.fillRect(a-2|0,y-1|0,2,3);g.globalAlpha=1;lit(a,y,34,'#60d8c8')};
 FXG.dqfs=f=>{const k=1-f.t/f.m;g.globalAlpha=(1-k)*.9;ell(f.x,f.y,f.r*Math.sqrt(Math.min(1,k*2)),'#f4ffd8',3);g.globalAlpha=(1-k)*.4;ell(f.x,f.y,f.r*Math.sqrt(Math.min(1,k*2)),'#f8ffe0');g.globalAlpha=1};
 FXD.dqfs=(f,a,b,lit)=>{const k=1-f.t/f.m,n=f.r>3?18:9,R=f.r*22*Math.sqrt(Math.min(1,k*1.6));for(let i=0;i<n;i++){const w=i*TAU/n+f.x,c=Math.cos(w),s=Math.sin(w)*.5;dqLn(4*(1-k)+.5,i%2?'#fff':'#d8f078',1-k,[[a+c*R*.5,b-16+s*R*.5],[a+c*R,b-16+s*R]])}if(k<.18)C2(a,b-18,Math.min(46,f.r*9)|0,'#fff',.85);lit(a,b-20,f.r*46*(1-k)+10,'#f0ffc8')};
+// тиша: сіре коло, у якому завмирає пил
+FXG.dqts=f=>{const o=dqA(f,4,2);g.globalAlpha=o;ell(f.x,f.y,f.r,'rgba(40,46,60,.42)');ell(f.x,f.y,f.r,'#a8b0c4',1.6);ell(f.x,f.y,f.r*.94,'#4a5264',1);g.globalAlpha=1};
+FXD.dqts=(f,a,b)=>{const o=dqA(f,4,2);for(let i=0;i<(GF.l>1?10:26);i++){const w=i*2.4,r=f.r*21*Math.sqrt((i+.5)/26);g.globalAlpha=o*(.35+.3*hash(i,3));g.fillStyle=i%3?'#8a92a8':'#dce2f0';g.fillRect(a+Math.cos(w)*r|0,b-6-hash(i,9)*40+Math.sin(w)*r*.5+Math.sin(T*.5+i)*2|0,2,2)}g.globalAlpha=1};
+// слід босої ноги, що жевріє перед спалахом
+FXG.dqft=(f,a,b)=>{const u=f.m-f.t,h=u/f.b,w=Math.atan2((Math.cos(f.a)+Math.sin(f.a))*.5,Math.cos(f.a)-Math.sin(f.a));if(h>1)return;dqRt(a,b,w,()=>{const c=h>.6?'#ffd070':'#c85a18';g.fillStyle=c;g.fillRect(-5,-2,7,4);g.fillRect(-7,-2,3,3);for(let i=0;i<4;i++)g.fillRect(3,-3+i*2,2,1)})};
+// свічки по колу: віск, ґніт, вогник
+const dqCn=(x,y,h)=>{g.fillStyle='#1a120a';g.fillRect(x-3|0,y-h-1|0,6,h+2);g.fillStyle='#b8a47c';g.fillRect(x-2|0,y-h|0,4,h);g.fillStyle='#efe2bc';g.fillRect(x-2|0,y-h|0,1,h);flame(x,y-h,4,T+x,0)};
+FXG.dqsv=f=>{const o=dqA(f,5,3);g.globalAlpha=o*.5;ell(f.x,f.y,f.r,'#6a3a10');g.globalAlpha=o;ell(f.x,f.y,f.r,'#c87828',1.4);g.globalAlpha=1};
+FXD.dqsv=(f,a,b,lit)=>{const n=GF.l>1?12:22,u=(f.m-f.t)*22;for(let i=0;i<n;i++){if(i>u)break;const w=i*TAU/n,[x,y]=iso(f.x+Math.cos(w)*f.r,f.y+Math.sin(w)*f.r);if(f.t*22>n-i)dqCn(x|0,y|0,6+hash(i,4)*7|0)}lit(a,b-10,f.r*40*dqA(f,5,3),'#ffb050')};

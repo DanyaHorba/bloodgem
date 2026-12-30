@@ -8,7 +8,7 @@ document.addEventListener('pointerdown',()=>{try{AC=AC||new(self.AudioContext||s
 
 let slow=0,strk=0,strkT=0,PW=[],S=null,P=null,mode='menu',T=0,es=[],al=[],pr_=[],tel=[],dr=[],fx=[],fire=[],nums=[],corp=[],flow=new Int16Array(N*N),gfl=new Int16Array(N*N),gfk=-1,flT=0,shake=0,boss=null,buff=0,sf={},near=null,saveT=0,banner=null,win=0,deadT=0;
 const elv=()=>1+(S.p.lv-1)*LX;
-const HERB={bar:'emer',ama:'topa',sor:'ruby',nec:'amet',pal:'diam',dru:'saph',asa:'topa',spe:'ruby',alc:'emer'};
+const HERB={bar:'emer',ama:'topa',sor:'ruby',nec:'amet',pal:'diam',dru:'saph',asa:'topa',spe:'ruby',alc:'emer',mnk:'topa'};
 function newHero(cls){return{cls,lv:1,xp:0,gold:20,at:[0,0,0,0],ap:0,sk:{[cls+'00']:1},pt:2,ft:{},fp:0,eq:{wp:{...mkItem(1,0,'wp',cls),so:[null,null]}},bag:[],cr:[],pv:[],sc:3,tp:2,cube:[],mc:null,fl:3,flm:3,ml:3,mlm:3,b:{l:'atk',r:cls+'00',q:[null,null,null,null,null]},au:null,time:0,kills:0}}
 const ATN=['str','dex','vit','ene'];
 const SKP=1.25,skIds=()=>Object.keys({...S.p.sk,...(sf.kb||{})}).filter(id=>SKL[id]&&SKL[id].cls==S.p.cls&&(S.p.sk[id]||(sf.kb&&sf.kb[id])));
@@ -70,7 +70,7 @@ function hurtA(a,d,src){a.hp-=d*(src&&src.cu?1-(src.cu.weak||0)/100:1);a.hit=.08
 /* --- уміння --- */
 const note=(s,c)=>{if(DEMO)return;const l=$('log');if([...l.children].some(e=>e.textContent==s))return;const d=document.createElement('div');d.textContent=s;d.style.color=c||'#d8cfb4';l.append(d);while(l.children.length>5)l.firstChild.remove();setTimeout(()=>d.remove(),4200)};
 const reach=()=>(P.form?(P.form=='bear'?2.1:1.9):Math.min(S.p.cls=='spe'?2.6:1.8,CLS[S.p.cls].rg))*(1+sf.aoe/250);
-const isMel=K=>!K?!!P.form||['bar','pal','asa','spe'].includes(S.p.cls):K.k=='melee';
+const isMel=K=>!K?!!P.form||['bar','pal','asa','spe','mnk'].includes(S.p.cls):K.k=='melee'||!!K.mel;
 function shoot(a,v,mul,o){pr_.push({me:1,x:P.x,y:P.y,z:24,vx:Math.cos(a)*v,vy:Math.sin(a)*v,mul,t:1.15,h:[],r:.3,...o})}
 // спогади з осколків і голоси босів
 const MEM=['Спогад: корона новенька, і молодий король сміється, бо вона завелика на нього.', 'Спогад: королева просить не брати теплий камінь у руки. Він уже взяв.', 'Спогад: Лісник був його другом. Він перший сказав «ні».', 'Спогад: лікар замку зшиває мертвих, щоб камінь не був голодний.', 'Спогад: сходи до підземелля затопили навмисно. Знизу стукали.', 'Спогад: королева ховає щось синє й холодне під плащем.', 'Спогад: у тронній залі вже нікого немає, а король усе одно накриває стіл на всіх.', 'Спогад: він просить її розбити корону. Сам він уже не може.', 'Спогад: королева йде на північ із синім каменем. Вона обіцяє повернутися.'],BSAY={'mb1': ['Коріння, тримай його!', 'Ліс пам’ятає всіх…', 'Нарешті… тиша…', 'Знову ти. Ліс не втомлюється.'], 'mb2': ['Лежи спокійно. Це швидко.', 'Діти мої, вставайте!', 'Я лише… хотів допомогти…', 'Повертаєшся по шви? Лягай.'], 'king': ['Вечеря холоне!', 'Воно говорить моїм голосом!', 'Дякую… знайди її… на півночі…', 'Стіл ще накрито. Сідай або бийся.']};
@@ -94,7 +94,7 @@ const POW={
  giant:{n:'Вага гір',c:'#e0b060',t:'Важкий удар приголомшує й відкидає всіх поруч.',f:(e,d)=>{if(d>e.mx*.3&&pwR('giant',1.4)){ring(e.x,e.y,2.2,'#e0b060',.4);puff(e.x,e.y,'#8a7050',12,4,10);for(const z of es)if(z.hp>0&&!z.d.boss&&Math.hypot(z.x-e.x,z.y-e.y)<2.2){z.sn=Math.max(z.sn,.7);const l=Math.hypot(z.x-P.x,z.y-P.y)||1;z.kx=(z.x-P.x)/l*7;z.ky=(z.y-P.y)/l*7}}}},
  blades:{n:'Танок лез',c:'#e8e8f0',t:'Критичний удар викидає три летючі клинки.',f:(e,d,cr)=>{if(cr&&pwR('blades',.5))for(let i=0;i<3;i++)pr_.push({me:1,mi:1,x:e.x,y:e.y,z:22,vx:Math.cos(i*2.1+T)*9,vy:Math.sin(i*2.1+T)*9,mul:.55,t:.8,h:[e],k:'spear',c:'#e8e8f0',r:.3,pi:3})}}};
 const powOf=i=>i&&i.sl=='wp'&&!i.un&&i.r>=2?i.pw||(i.pw=Object.keys(POW)[([...(i.id||'x')].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>1)%6]):null;
-function swing(a,R,w,mul,o,c){P.sd=-(P.sd||1);{const l=.16;if(!P.leap&&!P.chg)move(P,Math.cos(a)*l,Math.sin(a)*l,.27)}smash(P.x+Math.cos(a)*R*.55,P.y+Math.sin(a)*R*.55,R*.6);fx.push({k:'s',x:P.x,y:P.y,a,w,r:R*1.08,t:.24,m:.24,c:c||(PW[0]?POW[PW[0]].c:'#e8d8b0'),d:P.sd,...(S.p.cls=='spe'&&!P.form&&w<.8?{k:'th'}:{})});for(const e of es)if(e.hp>0){const x=e.x-P.x,y=e.y-P.y,d=Math.hypot(x,y);if(d-e.r<R){let z=Math.atan2(y,x)-a;z=Math.abs(Math.atan2(Math.sin(z),Math.cos(z)));if(z<w||d<.7)hit(e,mul,o)}}}
+function swing(a,R,w,mul,o,c){P.sd=-(P.sd||1);{const l=.16;if(!P.leap&&!P.chg)move(P,Math.cos(a)*l,Math.sin(a)*l,.27)}smash(P.x+Math.cos(a)*R*.55,P.y+Math.sin(a)*R*.55,R*.6);fx.push({k:'s',x:P.x,y:P.y,a,w,r:R*1.08,t:.24,m:.24,c:c||(PW[0]?POW[PW[0]].c:'#e8d8b0'),d:P.sd,...(S.p.cls=='spe'&&!P.form&&w<.8?{k:'th'}:S.p.cls=='mnk'&&!P.form?{k:'mnj',t:.17,m:.17}:{})});for(const e of es)if(e.hp>0){const x=e.x-P.x,y=e.y-P.y,d=Math.hypot(x,y);if(d-e.r<R){let z=Math.atan2(y,x)-a;z=Math.abs(Math.atan2(Math.sin(z),Math.cos(z)));if(z<w||d<.7)hit(e,mul,o)}}}
 const clip=(x,y,mx)=>{let dx=x-P.x,dy=y-P.y;const l=Math.hypot(dx,dy)||1,m=Math.min(l,mx);return[P.x+dx/l*m,P.y+dy/l*m]};
 // застосувати вміння (або звичайний удар 'atk') у точку світу
 function cast(id,tx,ty){if(!P||P.hp<=0||P.cd>0||P.roll>0||P.leap||P.chg||P.spin>0)return false;const c=S.p.cls,C=CLS[c],K=id=='atk'?null:SKL[id],as=(1+sf.as/100)/.65;let dx=tx-P.x,dy=ty-P.y;const l=Math.hypot(dx,dy)||.01,a=Math.atan2(dy,dx);

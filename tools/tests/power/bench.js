@@ -1,5 +1,5 @@
 // node bench.js [src] [класи] : шкода кожного вміння: % здоров'я боса за секунду й скільки разів за секунду гине кожен у зграї з шести. STG=рівень:локація,...
-const fs=require('fs'),{r}=((L)=>L.open(process.argv[2]))(require('./lib.js'));const CL=(process.argv[3]||'bar,ama,sor,nec,pal,dru,asa,spe,alc').split(',');
+const fs=require('fs'),{r}=((L)=>L.open(process.argv[2]))(require('./lib.js'));const CL=(process.argv[3]||'bar,ama,sor,nec,pal,dru,asa,spe,alc,mnk').split(',');
 const STG=(process.env.STG||'5:1,12:3,20:6,28:9,36:13').split(',').map(s=>s.split(':').map(Number)),SEC=+(process.env.SEC||20);
 const out={},f1=x=>x==null?'   - ':x.toFixed(x<10?2:1).padStart(5);
 for(const c of CL)for(const [lv,n] of STG){r(`setB('${c}',${lv},${n})`);const o=JSON.parse(r(`(()=>{const o={},L=lvA(${n}),mh=mkMob({k:AREA[${n}].m[0][0],lv:L,el:0,pk:1,x:0,y:0,id:null}).mx,bh=mkMob({k:AREA[${n}].mb,lv:L+2,el:0,pk:1,x:0,y:0,id:null}).mx;o._={mh,bh,L};

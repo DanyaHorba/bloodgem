@@ -13,7 +13,7 @@ function simu(sl,k,sec,mel){const D=1/30;for(let i=0;i<sec*30;i++){__sim+=D;cons
   if(i%150==149){const a=i*2;P.lx=Math.cos(a);P.ly=Math.sin(a);P.mv=1;dodge()}
   for(const z of es)if(z.fz>0||z.sn>0||z.fe_>T)CC+=D/es.length;const pk=es.length>2;if(pk&&i%45==20){const z=es[i%es.length];if(NEW&&S.p.eq.d2){const Q=dqP();if(Q&&Q.kill)dqOn(()=>Q.kill(z,dqM,P.dv))}if(corp.length<8)corp.push({k:'zomb',x:z.x,y:z.y,dir:1,age:9})}
   if(pk&&i%240==60)dsTrg('kill',es[0].x,es[0].y);if(i%420==200)dsTrg('low',es[0].x,es[0].y);if(NEW&&i%360==100)dsTrg('flask');step(D);HEAL+=(P.hp-sf.life*.6)/sf.life+HURT-u0;es.forEach((e,j)=>{e.hp=1e9*(1-.78*((T*.07+j/9)%1))})}}`);
-const res={},mel=['bar','pal','asa','spe'].includes(CL),SEC=+process.env.SEC||14;
+const res={},mel=['bar','pal','asa','spe','mnk'].includes(CL),SEC=+process.env.SEC||14;
 const one=(sl,k,b)=>{r(`setup('${CL}','${sl}',${k?`'${k}'`:'null'},${b})`);try{r(`simu('${sl}',${k?`'${k}'`:'null'},${SEC},${mel})`)}catch(e){res.err=(res.err||[]).concat(k+' '+sl+' '+e.stack.slice(0,300))}return[+(r('DMG')/SEC).toFixed(2),+(r('HURT-HEAL')/SEC).toFixed(3),+(r('CC')/SEC).toFixed(2)]};
 const av=(k,n)=>['ds','d2','d3'].reduce((o,s)=>{o[s]=[0,1].map(b=>{const L=[...Array(n)].map(()=>one(s,k,b));return[0,1,2].map(i=>+(L.reduce((a,q)=>a+q[i],0)/n).toFixed(3))});return o},{});
 res.base=av(null,3);for(const k of(only?only.split(','):r('DSK.join()').split(',')))res[k]=av(k,1);
