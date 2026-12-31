@@ -3,16 +3,16 @@
 #include "d2.h"
 typedef struct{V a,b;float r0,r1;V c;float me;int em,ty;V ax;float l,seed;}CP;
 static CP*K;static int N;static float Yaw,Kp;static int GN[3];static V G0;static float GS;static int*GI,*GC;static float*GD;static int GCAP;static int NAT=0; // NAT: рослина чи хутро
-// 0 тканина/шкіра, 1 метал, 2 дерево, 3 камінь, 4 зелень, 5 світло, 6 солома, 7 кістка
-static int kind(V c,float me,int em,float r,float l){float R=c.x*255,G=c.y*255,B=c.z*255,mxv=mx(R,mx(G,B)),mnv=mn(R,mn(G,B)),s=mxv>0?(mxv-mnv)/mxv:0,lu=R*.3f+G*.59f+B*.11f;if(em)return 5;if(me>=.7f)return 1;if(s<.20f)return 3;if(R>=G&&G>=B&&s<.36f&&lu>140)return 7;if(R>G&&G>B&&s>.42f&&lu>112&&r<.13f&&R-G<58)return 6;if(R>G&&G>=B&&s>.3f&&lu<150&&R-G<R*.45f)return 2;if(G>R&&G>B)return 4;return 0;}
+// 0 тканина/шкіра, 1 метал, 2 дерево, 3 камінь, 4 зелень, 5 світло, 6 солома, 7 кістка, 8 сніг
+static int kind(V c,float me,int em,float r,float l){float R=c.x*255,G=c.y*255,B=c.z*255,mxv=mx(R,mx(G,B)),mnv=mn(R,mn(G,B)),s=mxv>0?(mxv-mnv)/mxv:0,lu=R*.3f+G*.59f+B*.11f;if(em)return 5;if(me>.04f&&me<.06f)return 8;if(me>=.7f)return 1;if(s<.20f)return 3;if(R>=G&&G>=B&&s<.36f&&lu>140)return 7;if(R>G&&G>B&&s>.42f&&lu>112&&r<.13f&&R-G<58)return 6;if(R>G&&G>=B&&s>.3f&&lu<150&&R-G<R*.45f)return 2;if(G>R&&G>B)return 4;return 0;}
 static float cd(const CP*k,V p,float*tt){V ap=sub(p,k->a),ab=sub(k->b,k->a);float t=cl(dot(ap,ab)/(dot(ab,ab)+1e-9f),0,1);*tt=t;return len(sub(ap,mul(ab,t)))-mx(mix(k->r0,k->r1,t),.55f/Kp);}
 static H map(V p){H h={1e9,0};int i=(p.x-G0.x)/GS,j=(p.y-G0.y)/GS,k=(p.z-G0.z)/GS;
  if(p.x<G0.x||p.y<G0.y||p.z<G0.z||i>=GN[0]||j>=GN[1]||k>=GN[2]){V c=v(cl(p.x,G0.x,G0.x+GN[0]*GS),cl(p.y,G0.y,G0.y+GN[1]*GS),cl(p.z,G0.z,G0.z+GN[2]*GS));h.d=len(sub(p,c))+GS*.6f;return h;}
  int g=(k*GN[1]+j)*GN[0]+i,n=GC[g];if(!n){h.d=GD[g];return h;}const int*L=GI+(long)g*GCAP;float d1=1e9;int id=0;float t;
  float ds[64];int m=n>64?64:n;for(int q=0;q<m;q++){ds[q]=cd(K+L[q],p,&t);if(ds[q]<d1){d1=ds[q];id=L[q];}}
  // сусідні частини одного матеріалу сходяться м'яко, метал лишається чітким
- const CP*c=K+id;float d=d1,s=c->ty==1||c->ty==5?.004f:c->ty==0?.11f:c->ty==3?.035f:c->ty==4?.05f:c->ty==6?.03f:.022f;for(int q=0;q<m;q++)if(L[q]!=id&&K[L[q]].ty==c->ty)d=smin(d,ds[q],s);
- if(d<.10f){V q=mul(p,9);switch(c->ty){case 3:d+=.030f*fbm(mul(p,5.5f),3)+.010f*ns(mul(p,24));break;case 2:{V o=sub(p,c->a);float u=dot(o,c->ax);V w=sub(o,mul(c->ax,u));d+=.007f*ns(v(w.x*30+c->seed,w.y*30+u*2.2f,w.z*30))+.006f*ns(v(w.x*13,w.y*13+c->seed,w.z*13+u*1.4f));}break;case 6:{V o=sub(p,c->a);float u=dot(o,c->ax);V w=sub(o,mul(c->ax,u));d+=.026f*ns(v(w.x*26+c->seed,w.y*26+u*2,w.z*26));}break;case 4:d+=.050f*fbm(mul(p,8.5f),2)+.02f*ns(mul(p,27));break;case 0:d+=.008f*fbm(q,2);break;case 7:d+=.006f*ns(q);break;}}
+ const CP*c=K+id;float d=d1,s=c->ty==1||c->ty==5?.004f:c->ty==8?.05f:c->ty==0?.11f:c->ty==3?.035f:c->ty==4?.05f:c->ty==6?.03f:.022f;for(int q=0;q<m;q++)if(L[q]!=id&&K[L[q]].ty==c->ty)d=smin(d,ds[q],s);
+ if(d<.10f){V q=mul(p,9);switch(c->ty){case 3:d+=.030f*fbm(mul(p,5.5f),3)+.010f*ns(mul(p,24));break;case 2:{V o=sub(p,c->a);float u=dot(o,c->ax);V w=sub(o,mul(c->ax,u));d+=.007f*ns(v(w.x*30+c->seed,w.y*30+u*2.2f,w.z*30))+.006f*ns(v(w.x*13,w.y*13+c->seed,w.z*13+u*1.4f));}break;case 6:{V o=sub(p,c->a);float u=dot(o,c->ax);V w=sub(o,mul(c->ax,u));d+=.026f*ns(v(w.x*26+c->seed,w.y*26+u*2,w.z*26));}break;case 4:d+=.050f*fbm(mul(p,8.5f),2)+.02f*ns(mul(p,27));break;case 0:d+=.008f*fbm(q,2);break;case 7:d+=.006f*ns(q);break;case 8:d+=.018f*fbm(mul(p,7),2);break;}}
  h.d=d*.86f;h.id=1000+id;return h;}
 static M cmat(int id,V p,V n){const CP*c=K+id;M m;memset(&m,0,sizeof m);m.bs=1;float f=fbm(mul(p,7),4),g=fbm(mul(p,1.9f),3);float l=.3f*c->c.x+.59f*c->c.y+.11f*c->c.z;
  V b=mixv(v(l,l,l),c->c,c->ty==5?1.f:.66f);b=v(powf(b.x,2.2f),powf(b.y,2.2f),powf(b.z,2.2f));b=mul(b,c->ty==5?1.3f:c->ty==7?.72f:c->ty==6?.82f:.98f);if(c->ty==0||c->ty==7){float q=mx(b.x,mx(b.y,b.z));if(q>.42f)b=mul(b,.42f/q+.25f*(1-.42f/q));}
@@ -23,6 +23,7 @@ static M cmat(int id,V p,V n){const CP*c=K+id;M m;memset(&m,0,sizeof m);m.bs=1;f
  case 4:m.c=mul(b,cl(.95f+f*1.7f+(h1((int)c->seed)-.5f)*.3f,.2f,2.1f));m.bump=1.1f;break;
  case 5:m.c=mul(b,.4f);m.e=mul(b,1.15f+.5f*f);break;
  case 6:{V o=sub(p,c->a);float u=dot(o,c->ax);V w=sub(o,mul(c->ax,u));float r=ns(v(w.x*30+c->seed,w.y*30+u*1.6f,w.z*30));m.c=mul(b,cl(.92f+r*.85f+g*.6f,.25f,1.9f));m.bump=.7f;}break;
+ case 8:m.c=mul(v(.60f,.68f,.80f),cl(.96f+f*.35f+g*.2f,.6f,1.25f));m.bump=.35f;return m;
  case 7:m.c=mul(b,.95f+.6f*f+.3f*g);m.sp=.16f;m.gl=16;m.bump=.2f;break;
  default:m.c=mul(b,cl(.95f+f*.8f+g*.5f,.3f,1.7f));m.sp=c->me>.2f?.4f:.05f;m.gl=18;m.bump=.3f;}
  // низ брудніший: земля й мокрість

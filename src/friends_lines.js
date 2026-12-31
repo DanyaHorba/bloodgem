@@ -205,6 +205,8 @@ const DZL={
     ['b','Тоді клич Сєву. Дихне, і стане вільніше.','Then call Sieva. One breath and you’ll have more room.']]]]],
   more:[['b','Слухаю.','I’m listening.']],
   chat:[['Готуйтеся до дикого пінга.','Get ready for wild ping.'],['Ахахах, оце м’ясо буде.','Ahahah, this is gonna be a massacre.'],['Я все бачу.','I see everything.'],['Сєва, ліворуч дерево. Друге ліворуч.','Sieva, tree on your left. Your other left.',2]]}, // (с) перші дві
+ frden:{ // Денис. Його фрази скаже Даня, поки порожньо й нічого не вигадувати. Записувати так само, як у frdan: before, any, after, ask, more, chat
+  before:[],any:[],after:[],ask:[],more:[],chat:[]},
  frsev:{ // Сєва: завжди напідпитку, лише алкоголь
   found:[
    ['b','Бля, я потерялся.'], // (с)

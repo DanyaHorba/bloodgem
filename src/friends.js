@@ -1,11 +1,11 @@
 // Табір друзів на півночі першого акту, завдання про кубок і камінь шляхів: перенесення між пройденими місцями.
 // Поки герой у гостях, S.a це тимчасове місце, а справжній похід чекає в S.vs. У збереження завжди йде справжній похід.
-const DZN={frdan:'Данило',frdim:'Дмитро',frvov:'Вова',frsev:'Сєва'},DZC=[98,98],// табір складається з кількох галявин: [праворуч униз, ліворуч униз, радіус] від вогню. dzIn(x,y,запас) каже, чи це ще табір
+const DZN={frdan:'Данило',frdim:'Дмитро',frvov:'Вова',frsev:'Сєва',frden:'Денис'},DZC=[98,98],// табір складається з кількох галявин: [праворуч униз, ліворуч униз, радіус] від вогню. dzIn(x,y,запас) каже, чи це ще табір
 DZA=[[0,0,11.4],[-21,3,10],[-14,-12,9],[5,-20,9],[17.5,-8,7.4],[11,18,9.6],[-4,20.5,7]],dzIn=(x,y,m=0)=>DZA.some(([a,b,r])=>Math.hypot(x-DZC[0]-a,y-DZC[1]-b)<r+m),
 dzOn=()=>!!(S&&S.vs&&S.vs.fr),dzVis=()=>!!(S&&S.vs&&!S.vs.fr);
 for(const k in DZN){LOOK[k]=LOOK.eld;BSC[k]=40;NPC[k]={n:DZN[k],t:''}}
-Object.assign(VX,{frdan:[122,.2,.3,.085,.05],frdim:[96,.14,.36,.1,.12],frvov:[88,.1,.36,.12,.08],frsev:[134,.5,.32,.13,.3]});
-(function dzGet(n){const go=()=>{const s=document.createElement('script');s.src='boss/friends.js';s.onerror=()=>n<6&&setTimeout(()=>dzGet(n+1),2500);document.head.append(s)};if(!self.BOT)setTimeout(go,n?0:1500)})(0);
+Object.assign(VX,{frdan:[122,.2,.3,.085,.05],frdim:[96,.14,.36,.1,.12],frvov:[88,.1,.36,.12,.08],frsev:[134,.5,.32,.13,.3],frden:[112,.4,.36,.07,.2]});
+(function dzGet(n){const go=()=>{const s=document.createElement('script');s.src='boss/friends.js?r=2';s.onerror=()=>n<6&&setTimeout(()=>dzGet(n+1),2500);document.head.append(s)};if(!self.BOT)setTimeout(go,n?0:1500)})(0);
 const dzFr=frame;frame=function(k,an,i,dir,tint,hit){if(DZN[k]&&(!BS[k]||k!='frsev'))return BS[k]?dzFr(k,'idle',(T*5+k.charCodeAt(3)|0)%8,dir,tint,hit):dzFr(k,'idle',(i|0)%4,dir,tint,hit);return dzFr(k,an,i,dir,tint,hit)};
 Object.defineProperty(WLT[0],0,{get:()=>dzOn()?'Табір друзів':'Лісова глушина'});
 const dzP=()=>S.p.fr||(S.p.fr={q:0,b:[0,0,0],ch:[]}),dzQ=()=>S.p.fr?S.p.fr.q:0;
@@ -104,7 +104,7 @@ const tkFr=talk;talk=function(k){if(!DZN[k])return tkFr(k);SN.ui();const F=dzP()
 const dzSv=()=>M&&M.obj.find(o=>o.k=='frs'),dzHome=()=>{const o=dzSv();return!!o&&dzIn(o.x,o.y,.6)};
 function dzWin(){TK=null;show('play');const F=dzP(),p=S.p,g_=250+p.lv*20;F.q=4;p.gold+=g_;let t='Золото: '+g_;if(p.flm+p.mlm<12){p.flm++;p.fl=p.flm;t='Фляг здоров’я тепер на одну більше. '+t}save();const o=M.obj.find(o=>o.k=='frk');if(o){ring(o.x,o.y,2.6,'#ffd860',.8);puff(o.x,o.y,'#ffe8a0',20,2.4,40)}xAn('shout',.6);flash=.3;SN.lvl();gain('#ffd060',`<i class="ry"></i><h3>Завдання виконано</h3><h2>Кубок повернуто</h2><div class="bx">${t}</div>`,4.4)}
 /* --- Сєва: хитається, п'є, падає, встає --- */
-const dzHic=()=>{kdSnd(520,1100,.09,.1);vox('frsev',1)},dzCut=(o,q)=>{let s=dzT(q[0],q[1]);const f=gyFar(o);if(f){const n=DZN[o.n||'frsev'],r=DZR.has(s);s=(LANG=='en'?{Данило:'Danylo',Дмитро:'Dmytro',Вова:'Vova',Сєва:'Sieva'}[n]:n)+': '+s;if(r)DZR.add(s)}say(f||o,s,'#ffe9b0',1.8+s.length*.05)},dzCry=(o,l)=>{const q=Math.random()<.72&&dzBag(l==DZL.frsev.follow?'follow':'shout',l);if(q){dzCut(o,q);vox('frsev',4)}else{say(o,'Гик!','#d8f0a8',1.2);dzHic()}};
+const dzHic=()=>{kdSnd(520,1100,.09,.1);vox('frsev',1)},dzCut=(o,q)=>{let s=dzT(q[0],q[1]);const f=gyFar(o);if(f){const n=DZN[o.n||'frsev'],r=DZR.has(s);s=(LANG=='en'?{Данило:'Danylo',Дмитро:'Dmytro',Вова:'Vova',Сєва:'Sieva',Денис:'Denys'}[n]:n)+': '+s;if(r)DZR.add(s)}say(f||o,s,'#ffe9b0',1.8+s.length*.05)},dzCry=(o,l)=>{const q=Math.random()<.72&&dzBag(l==DZL.frsev.follow?'follow':'shout',l);if(q){dzCut(o,q);vox('frsev',4)}else{say(o,'Гик!','#d8f0a8',1.2);dzHic()}};
 // Данило, Дмитро й Вова теж перемовляються біля вогню, по одному й не навперебій
 let dzCt=5,dzCw=null;const dzChat=dt=>{if((dzCt-=dt)>0)return;dzCt=1.2;if(fx.some(f=>f.k=='t'&&f.o&&f.o.k&&/^fr[ns]$/.test(f.o.k)))return;const L=M.obj.filter(o=>o.k=='frn'&&Math.hypot(o.x-P.x,o.y-P.y)<9),o=pick(L.length>1?L.filter(o=>o!=dzCw):L);if(!o)return;const q=dzBag('c'+o.n,DZL[o.n].chat.filter(q=>dzNow(q[2])));if(!q)return;dzCw=o;dzCut(o,q);vox(o.n,3);dzCt=rnd(8,14)};
 const dzPull=()=>{const o=dzSv();if(o&&o.fl){o.x=P.x-.9;o.y=P.y+.6}};
@@ -149,7 +149,7 @@ const mpFr=mapDraw;mapDraw=function(x,W,H,z,cx,cy,o){const r=mpFr.apply(this,arg
 /* --- малюнок --- */
 const qdFr=qDraw;qDraw=function(e,a,b,put,lit){const lb=(y,s,c)=>labels.push({x:a,y:b-y,s,c,o:e}),d=Math.hypot(e.x-P.x,e.y-P.y);
  if(e.k=='frs'){const[an,i]=dzPose(e);shd(e.x,e.y,e.m=='lie'?.7:.45);sprite('frsev',BS.frsev?an:'idle',BS.frsev?i:0,e.dir||1,e.x,e.y,{h:hov&&hov.o==e});lit(a,b-20,56,'#ffd27a');lb(e.m=='lie'?34:68,'Сєва','#d8cfb4');return 1}
- if(e.k=='frn'){shd(e.x,e.y,.5);sprite(e.n,'idle',0,2,e.x,e.y,{h:hov&&hov.o==e});lit(a,b-20,56,'#ffd27a');lb(e.n=='frvov'?72:66,e.s,'#d8cfb4');return 1}
+ if(e.k=='frn'){shd(e.x,e.y,.5);sprite(e.n,'idle',0,2,e.x,e.y,{h:hov&&hov.o==e});lit(a,b-20,56,'#ffd27a');lb(e.n=='frden'?90:e.n=='frvov'?72:66,e.s,'#d8cfb4');return 1}
  if(e.k=='frb'){const on=dzQ()==1&&!dzP().b[e.i];put(ob('frbt'));if(on){ell(e.x,e.y,.8+.08*Math.sin(T*4),'#a8e080',1.5);lit(a,b-8,70,'#a8e080');lb(26,'Порожня пляшка','#c8f0a0')}return 1}
  if(e.k=='frk'){const o=ob('crates');put(o);if(dzQ()>3){const c=ob('frcup');g.drawImage(c,a-c.width/2|0,b-c.oy-22|0);lit(a,b-34,80,'#ffd060');if(!calm&&Math.random()<.05)fx.push({k:'p',x:e.x,y:e.y,z:44,vx:0,vy:0,vz:30,c:'#fff0b0',t:.6,b:2})}return 1}
  if(e.k=='frg'){put(ob('frsg'));lit(a,b-40,80,'#ffc070');lb(72,'Стежка до друзів','#ffe0a8');return 1}

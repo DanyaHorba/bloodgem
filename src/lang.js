@@ -4106,6 +4106,14 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Дмитро|Dmytro
 Вова|Vova
 Сєва|Sieva
+Денис|Denys
+Запускай феєрверк!|Set off the fireworks!
+З Новим роком!|Happy New Year!
+Подарунок відкрито|Gift opened
+Подарунок|A gift
+Порожня коробка|An empty box
+Порожньо. Новий подарунок буде наступної зими.|Empty. A new gift will be here next winter.
+Сумка повна, річ лежить біля тебе|Your bag is full, the item lies next to you
 Чуєш? Бом.|Hear that? Bong.
 Обережно!|Careful!
 Що з ним?|What’s wrong with him?

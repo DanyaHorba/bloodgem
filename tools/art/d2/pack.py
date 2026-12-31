@@ -34,9 +34,9 @@ def ui():
     cc('ui');o={n:b64(Image.fromarray(run('ui',[n])[0][:,:,:4].copy(),'RGBA'),**({'quality':88} if n in('stone','liq') else {'lossless':True})) for n in('stone','frame','boss','orb','glass','liq','btn','stick','knob')}
     (OUT/'d2u.js').write_text('d2Load("u",'+json.dumps(o,separators=(',',':'))+')')
 def lit(t,k):t=t.copy();c=t[:,:,:3].astype(float)/255;t[:,:,:3]=np.clip((1-(1-np.clip(c,0,1))**k)*255,0,255);return t # світліше, та білого не випалює
-def caps(keys,spp='36'):
+def caps(keys,spp='36',D=None):
     from capsbin import enc
-    cc('caps');D=json.loads((D_/'caps.json').read_text());r=subprocess.run(['/tmp/caps',spp],input=enc(D,keys),capture_output=True,check=True).stdout
+    cc('caps');D=D or json.loads((D_/'caps.json').read_text());r=subprocess.run(['/tmp/caps',spp],input=enc(D,keys),capture_output=True,check=True).stdout
     return {k:(t[:,:,:4].copy(),round(D[k]['oy0'])) for k,t in zip(keys,rd(r))}
 def atlas(T,W=1000):# лише видима частина кожного малюнка, довкола неї його повний розмір
     B={}
@@ -76,5 +76,7 @@ def world():
     T={l[0]:(lit(t[:,:,:4],1.45 if l[0][:3]=='pal' else .82 if l[0][:4]=='d2lo' else 1.15),int(l[3])) for l,t in zip(L,run('world',[l[0] for l in L]))};D=json.loads((D_/'caps.json').read_text())
     T.update(caps([k for k in D if k not in T and not k.startswith(CAMP)]));a,R=atlas(T);a.save('/tmp/d2w.png');out('w',{'s':b64(a,quality=86,alpha_quality=100),'r':R,'f':floors(['g0','g1',1,2]),'w':{'1':walls(1),'2':walls(2)}})
 def camp():D=json.loads((D_/'caps.json').read_text());a,R=atlas(caps([k for k in D if k.startswith(CAMP)]));a.save('/tmp/d2c.png');out('c',{'s':b64(a,quality=86,alpha_quality=100),'r':R})
+def ny():# новорічні декорації (src/ny_art.js): опис капсулами знімає tools/art/d2/ny.js у /tmp/ny.json
+    subprocess.run(['node',str(D/'ny.js')],check=True);D_J=json.loads(pathlib.Path('/tmp/ny.json').read_text());a,R=atlas(caps(list(D_J),D=D_J),600);a.save('/tmp/d2ny.png');(OUT/'d2ny.js').write_text('d2Load("c",'+json.dumps({'s':b64(a,quality=88,alpha_quality=100),'r':R},separators=(',',':'))+')')
 if __name__=='__main__':
-    for n in sys.argv[1:]:globals()[n]();print(n,(OUT/('d2'+({'items':'i','sets':'s','ui':'u','world':'w','camp':'c'}|{f'a{i}':f'a{i}' for i in(2,3,4,5)}|{})[n]+'.js')).stat().st_size//1024,'КБ')
+    for n in sys.argv[1:]:globals()[n]();print(n,(OUT/('d2'+({'items':'i','sets':'s','ui':'u','world':'w','camp':'c','ny':'ny'}|{f'a{i}':f'a{i}' for i in(2,3,4,5)}|{})[n]+'.js')).stat().st_size//1024,'КБ')

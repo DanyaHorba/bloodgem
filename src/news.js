@@ -3,6 +3,10 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":181,"t":"2026-12-31T11:22:34Z","g":[["новорічний табір друзів", "the friends' camp at New Year"]],"l":[
+ ["З Новим роком! У таборі друзів і в першому таборі падає сніг, хати в снігу, на них гірлянди, біля вогню стоїть велика ялинка", "Happy New Year! Snow falls in the friends' camp and in the first camp, the huts are covered with snow and garlands, and a big fir tree stands by the fire"],
+ ["Під ялинкою в таборі друзів лежить подарунок: кожен герой може відкрити його раз за зиму", "A gift lies under the fir in the friends' camp: each hero can open it once a winter"],
+ ["У таборі друзів новий друг із бенгальським вогнем, він запускає феєрверки", "A new friend with a sparkler has come to the friends' camp, and he launches fireworks"]]},
 {"n":180,"t":"2026-12-30T11:21:32Z","l":[
  ["У розділі «Сказав Даня» ще 18 смішних розмов Дані з Claude, тепер їх 68", "18 more funny talks between Danya and Claude under “Danya said”, now 68 in all"]]},
 {"n":179,"t":"2026-12-30T11:18:29Z","l":[

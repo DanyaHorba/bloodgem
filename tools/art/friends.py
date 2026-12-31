@@ -26,11 +26,12 @@ def guy(c,an='idle',u=0,tilt=0):
         for n,g,o in(('fr',1,0),('fl',-1,2.5)):t=.42+sin(q+o)*.78;b_=.95+cos(q+o+.4)*.72;d[n]=A(g*.17,sin(t)*.44+sin(t-b_)*.43,max(-.1,.9-cos(t)*.44-cos(t-b_)*.43))
         d['le']=.12;d['hp']=-.1+.25*sin(q)
     if an=='cast' and c.get('it')=='bottle':q=sm(min(1,u*2.4))*(1-sm((u-.80)/.2));d['hr']=lerp(d['hr'],A(.13,.30,1.50),q);d['ax']=nr(lerp(d['ax'],A(-.25,-.62,.70),q));d['hp']=.34*q;d['le']=lerp(d['le'],-.12,q)
+    if c.get('wild') and an=='idle':d['z']+=.035*abs(sin(ph));d['hr']=A(.42+.18*sin(ph),.10,1.88+.05*cos(ph));d['hl']=A(-.44,.16+.10*sin(ph),.84+.16*cos(ph));d['ax']=nr(A(.35*sin(ph),.1,1));d['ro']=.07*sin(ph)
     d['hp']+=tilt or .14
     j=J(d,O);pel,ch,cu,nk,hd=j.pel,j.ch,j.cu,j.nk,j.hd;s=S()
     M=lambda n,v,ro=.8,me=0,em=0,bt=4,ba=.008,bs=16,k=.62:s.mat(n,v,dk(v,k),ro,me,em,bt,ba,bs)
     M('top',c['top']);M('leg',c['leg']);M('skn',c.get('skn','#d8a284'),.6,bt=5,ba=.003,k=.8);M('hai',c['hai'],.7,bt=8,ba=.014,bs=20,k=.5);M('shoe',c.get('shoe','#26262c'),.6);M('sock',c.get('sock','#e8e6e0'));M('dark','#15110f',.5,bt=0,ba=0);M('rim',c.get('rim','#2a2624'),.4,.3,0,0,0);M('eyew','#e8e2da',.4,bt=0,ba=0,k=.9);M('lip','#a8685a',.6,bt=0,ba=0);h1,h2=[[int(c[q][i:i+2],16) for i in(1,3,5)] for q in('hai','skn')];M('stub','#%02x%02x%02x'%tuple(int(x*c.get('mix',.5)+y*(1-c.get('mix',.5))) for x,y in zip(h1,h2)),.8,bt=5,ba=.004,k=.8);M('lens','#a8c4d4',.15,bt=0,ba=0);M('white','#f4f2ee',.6,0,.35,0,0);M('trim',c.get('trim','#888888'))
-    M('glass','#4a7a3c',.15,.2,0,0,0);M('lbl','#e8dcb0',.8,bt=0,ba=0);M('scr','#a8d8ff',.2,0,.9,0,0);M('phone','#1c1c22',.3,.5,0,0,0)
+    M('glass','#4a7a3c',.15,.2,0,0,0);M('lbl','#e8dcb0',.8,bt=0,ba=0);M('scr','#a8d8ff',.2,0,.9,0,0);M('phone','#1c1c22',.3,.5,0,0,0);M('cap','#24242b',.75,bt=0,ba=0);M('brm','#3a3a44',.5,bt=0,ba=0);M('shd','#120e10',.12,.2,0,0,0);M('spk','#fff0b0',.4,0,1,0,0)
     # ноги: шорти відкривають литки
     for g in(1,-1):
         h,k,a,to=j.leg[g];lb=b**.6;s.grp()
@@ -73,6 +74,10 @@ def guy(c,an='idle',u=0,tilt=0):
         s.grp();s.c(hd(-.017,.1045+th*.45,-.050),hd(.017,.1045+th*.45,-.050),.0055,.0055,'lip',.002)
     if c.get('glasses'):
         s.grp();[s.t(hd(g*.039,.106,.024),nr(hd.d(g*.18,1,0)),.030,.0032,'rim') for g in(-1,1)];s.c(hd(-.012,.114,.032),hd(.012,.114,.032),.0032,.0032,'rim');[s.c(hd(g*.070,.100,.034),hd(g*.102,.0,.03),.0032,.0032,'rim') for g in(-1,1)]
+    if c.get('shades'):# темні овальні окуляри
+        s.grp();[s.c(hd(g*.026,.108,.026),hd(g*.054,.098,.027),.024,.022,'shd',.004) for g in(-1,1)];s.c(hd(-.014,.114,.032),hd(.014,.114,.032),.006,.006,'shd');[s.c(hd(g*.074,.092,.032),hd(g*.104,.0,.03),.006,.006,'shd') for g in(-1,1)];s.grp();[s.e(hd(g*.034-.008,.127,.036),.006,'eyew') for g in(-1,1)]
+    if c.get('cap'):# кашкет із козирком
+        s.grp();s.c(hd(0,-.014,.086),hd(0,-.024,.076),.108*fw,.110*fw,'cap',.03);s.c(hd(0,.0,.140),hd(0,-.02,.140),.062,.066,'cap',.05);s.grp();s.c(hd(-.036,.150,.070),hd(.036,.150,.070),.074,.074,'brm',.01,.22,nr(hd.d(0,-.12,1)));s.grp();s.e(hd(0,-.012,.219),.012,'cap')
     # зачіска
     hr=c['hair']
     if hr=='curly':
@@ -94,6 +99,7 @@ def guy(c,an='idle',u=0,tilt=0):
         s.grp();s.c(cu(0,-.215,.05),pel(0,-.21,.12),.125,.135,'dark',.05,.8);[(s.grp(),s.chain(spl([cu(g*.115,-.12,.17),cu(g*.120,.02,.185),cu(g*.118,.125,.10),cu(g*.125,.135,-.06),cu(g*.16,.03,-.16)],4),.020,.020,'dark',.01)) for g in(-1,1)]
     Hn=j.arm[1][2];ax=nr(d['ax'])
     if c.get('it')=='bottle':s.grp();P=lambda t:Hn+ax*t+A(0,.03,0);s.c(P(-.10),P(.12),.050,.050,'glass',.02);s.c(P(.12),P(.27),.040,.018,'glass',.03);s.grp();s.t(P(.0),ax,.047,.022,'lbl')
+    if c.get('it')=='spark':s.grp();s.c(Hn-ax*.05,Hn+ax*.34,.011,.009,'eyew',.004);s.grp();s.e(Hn+ax*.36,.026,'spk')
     if c.get('it')=='phone':s.grp();n=A(.0,1,.25);s.c(Hn+A(-.02,.045,-.03),Hn+A(-.02,.045,.13),.050,.050,'phone',.004,.25,n);s.grp();[s.e(Hn+A(-.04+.03*(i%2),.066,.115+.03*(i//2)-.02),.011,'scr' if i==0 else 'dark') for i in range(3)]
     dr=c.get('drunk',0)
     if dr and an=='idle':D(s,lambda p:lean(p,.13*sin(ph)*dr))
@@ -107,6 +113,7 @@ F_=dict(
  frdim=dict(top='#6d1828',leg='#33343b',sleeve=.60,hai='#1c1614',hair='short',skn='#d8a382',H=1.12,b=1.34,face=1.06,hr=(.46,.10,.66),hl=(-.46,.10,.66),beard='full',mix=1,polo=1,tryz=1,watch=1,shoe='#20222c'),
  frvov=dict(top='#eceef2',leg='#1d1d22',cargo=1,hai='#33241e',hair='wavy',skn='#dba68a',H=1.25,b=1.10,hr=(-.13,.235,1.02),hl=(.15,.275,.98),beard='chin',mix=.42,glasses=1,pack=1,crew=1,shoe='#1a1a1e',baggy=1),
  frsev=dict(top='#2b2f3e',leg='#202228',shorts=1,stripe=1,trim='#a8c020',hai='#c9a664',hair='messy',skn='#dca78c',H=1.16,b=.98,hr=(.36,.24,.86),hl=(-.40,.16,.74),glasses=1,rim='#8a8e98',hood=1,it='bottle',drunk=1,baggy=1,beard='chin',mix=.35,shoe='#d8d8d4'))
+F_['frden']=dict(top='#1f2846',leg='#17181f',shorts=1,hai='#241a16',hair='',cap=1,shades=1,hood=1,skn='#dcab92',H=1.15,b=1.0,hr=(.30,.16,1.60),hl=(-.44,.16,.84),it='spark',wild=1,shoe='#dcdcd8')
 SC=32
 def one(rr,k,an,u,d,sc=SC):W=int(sc*6.4);oy=int(W*.78);im=finish(rr.go(guy(F_[k],an,u).text(W,W,W/2,oy,sc,d*pi/4),W,W));y,x=np.where(im[...,3]>0);x0,x1,y0,y1=x.min(),x.max()+1,y.min(),y.max()+1;return im[y0:y1,x0:x1].copy(),int(x0-W//2),int(y0-oy)
 def job(a):
@@ -144,7 +151,8 @@ if __name__=='__main__':
         for f in o:q=f[4];a,b=q.shape[:2];t=C[100-a:100,x:x+b];t[q[...,3]>0]=q[...,:3][q[...,3]>0];x+=b+8
         C=cv2.resize(C,None,fx=2,fy=2,interpolation=0);Q=np.hstack(P);Z=np.zeros((90,1640,3),np.uint8);Z[:,:Q.shape[1]]=Q;Image.fromarray(np.vstack([C,Z])).save('/tmp/fr.png');sys.exit()
     out=''
-    for k in F_:
+    only=sys.argv[2:] if sys.argv[1:2]==['add'] else None# python3 friends.py add frden : лише один друг, решту не чіпати
+    for k in only or F_:
         with Pool(4) as p:o=p.map(job,jobs(k),chunksize=4)
         o.sort(key=lambda f:-f[4].shape[0]);AW=900;x=y=h=0;pl=[]
         for f in o:
@@ -158,4 +166,5 @@ if __name__=='__main__':
                 for a,b in((0,1),(6,1),(7,1)):m[f'idle{i}_{a}']=m[f'idle{i}_{b}']
         b=io.BytesIO();Image.fromarray(at).save(b,'WEBP',quality=88,method=6);fc='data:image/webp;base64,'+base64.b64encode(cv2.imencode('.webp',port(k)[...,::-1],[cv2.IMWRITE_WEBP_QUALITY,101])[1]).decode()
         out+="bossSet('%s',%s,'data:image/webp;base64,%s','%s');\n"%(k,json.dumps(m,separators=(',',':')),base64.b64encode(b.getvalue()).decode(),fc)
+    if only:o=open(HERE+'/../../boss/friends.js').read();out=''.join(l+'\n' for l in o.splitlines() if not any(l.startswith("bossSet('%s'"%k) for k in only))+out
     open(HERE+'/../../boss/friends.js','w').write(out);print(len(out)//1024,'КБ')
