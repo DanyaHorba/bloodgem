@@ -5581,7 +5581,7 @@ function human(o,an,u){const GM=GMV[an],G=(k,v=u)=>k?key(v,...k):0;if(GM&&GM.tm)
  // зброя
  const hd1=P.length;
  // LY: щит, лук чи друге лезо лежать на землі поруч із рукою
- const LY=WK&&(an=='wake'?u<.6:an=='down'?u>.5:u>.3);
+ const LY=WK&&(an=='wake'?u<.6:an=='down'?u>.5:u>.47);
  const[HR,ar]=HA[1],[HL]=HA[-1],wa=WK?bw+(an=='wake'?key(u,0,1.62,.7,1.62,1,2.08):key(u,0,2.08,.15,2.3,.5,1.62)):o.wp=='spear'?(SL?key(u,0,2.4,.4,3.3,.62,1.25,1,1.5):B2?1.55:A?key(u,0,2,.3,1.6,.85,1.56,1,2.2):SO||K?2.9:W?2.55:2.95):ar+(B2?key(u,0,1.1,.4,1.3,.62,.7,1,1):SL?key(u,0,1.3,.4,1.6,.62,.7,1,.9):A?key(u,0,1.3,.38,1.5,.62,.9,1,.7):K?1.4:1.35),wd=[0,Math.sin(wa),-Math.cos(wa)],pt=(l,s)=>[HR[0]+(s||0)+(A?-.12*l*Math.sin(tw):.06*l),HR[1]+wd[1]*l,HR[2]+wd[2]*l],w=AI||WK&&aw&&LY||TH3&&!aw||DR&&o.wp=='claw'?0:o.wp,wc=o.wc||'#b9c0c8',wl=o.wl||1;
  if(TH3&&u<.58)C(HR,HR,.075,.075,'#ffe9a8',.4,1);if(DR&&u<.92){const c=an=='drink'?'#e02034':'#2a62e8',m=[HL[0],HL[1]+.05,HL[2]+.05];C(m,m,.085,.085,c,.6,.6);C(m,[m[0]-.02,m[1]-.05,m[2]+.13],.035,.03,'#d8e0e8',.8)}
  if(w=='sword'){C(pt(-.12),pt(.08),.022,.022,'#4a2e1a');C(pt(.1,-.11),pt(.1,.11),.025,.025,'#a07c34',1);C(pt(.12),pt(.85*wl),.042,.018,wc,1)}
@@ -15511,6 +15511,7 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":187,"t":"2026-12-31T13:08:46Z","l":[]},
 {"n":186,"t":"2026-12-31T13:04:25Z","l":[
  ["На початку гри герой устає в лісі як жива людина: приходить до тями, спирається на руки, озирається й аж тоді підводиться", "At the start of the game the hero gets up in the forest like a real person: comes to, props up on both arms, looks around and only then rises"],
  ["Коли герой гине, у нього підгинаються коліна або його відкидає на спину, а зброя й щит падають поруч", "When the hero dies, their knees give way or they are thrown onto their back, and the weapon and shield drop beside them"],
