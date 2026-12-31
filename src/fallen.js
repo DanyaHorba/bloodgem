@@ -15,7 +15,7 @@ const airK=()=>P&&P.form||S.p.cls,AY={tin:2.0,frsev:0},airY=k=>AY[k]==null?1.35:
 function airP(k,an,i,x,y,z,hg,c){const f=airF(k,i,airY(k),an);c=c||g;c.imageSmoothingEnabled=false;if(!f){const m=frame(k,'hurt',1,(T*10|0)%8);c.drawImage(m,x-m.width*z/2|0,y-m.oy*z*.6|0,m.width*z|0,m.height*z|0);return f}
  if(hg){x-=f.h[0]*z;y-=f.h[1]*z}c.drawImage(f,Math.round(x-f.width*z/2),Math.round(y-f.height*z/2),Math.round(f.width*z),Math.round(f.height*z));return[x,y]}
 // усе, що знадобиться в польоті, малюється ще до стрибка, по кадру за раз
-let AIRW=null;function airWarmP(tn){const id=airK()+(tn?1:0);if(!AIRW||AIRW.id!=id){AIRW=[];AIRW.id=id;for(const k of tn?[airK(),'tin']:[airK()])for(const[a,n]of[['fall',AIRN],['hang',16],...(k=='tin'?[['lift',8]]:[['lift',8],['grip',16]])])for(let i=0;i<n;i++)AIRW.push([k,i,airY(k),a])}if(AIRW.length)airF(...AIRW.pop())}
+let AIRW=null;function airWarmP(tn){if(SLB.length<3){slab(SLB.length);return}const id=airK()+(tn?1:0);if(!AIRW||AIRW.id!=id){AIRW=[];AIRW.id=id;for(const k of tn?[airK(),'tin']:[airK()])for(const[a,n]of[['fall',AIRN],['hang',16],...(k=='tin'?[['lift',8]]:[['lift',8],['grip',16]])])for(let i=0;i<n;i++)AIRW.push([k,i,airY(k),a])}if(AIRW.length)airF(...AIRW.pop())}
 const smq=(a,b,t)=>{t=clamp((t-a)/(b-a),0,1);return t*t*(3-2*t)};
 // вхід у портал: x,y ноги; a,cy середина порталу; rm нижній край, за який хапаються; t від початку стрибка (JT у way.js)
 function airSuck(k,x,y,a,cy,rm,t){const h=(LOOK[k]&&LOOK[k][1]||22)*.82;
