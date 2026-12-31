@@ -13008,7 +13008,7 @@ let HGP=[0,0];function fzDrop(u){const W=LW,H=LH,l=GF.l;g.setTransform(1,0,0,1,0
   gA=4.3,gB=7.3,herM=u=>u<gA?u>gA-.45?[0,0,0,'lift',(u*12|0)%8]:[6.2*u,0,0]:u<gB?[0,0,0,'hang',(u*9|0)%8+(u>gB-1.2?8:0)]:[6.8*(u-gB),0,10*smq(0,1.2,u-gB)];
  const T_=man('tin',2,-4.6,20,300,116,242,170,.55,'rgba(120,110,210,.22)','#4a3a90');if(T_)for(let i=0;i<(l>1?5:12);i++){const z=(u*.7+hash(i,71))%1;px(T_[0]-4+hash(i,72)*10+Math.sin(u*3+i)*4*z,T_[1]-8-z*46,z<.5?2:1,z<.5?2:1,i%3?'#5a48a0':'#9a86e0',(1-z)*.8)}
  const V=man('frsev',0,-7.4,2,338,128,402,214,0,'rgba(120,150,220,.12)',0,sevM);{const h=u-hS,q=1-Math.pow(1-clamp(hS/4.2,0,1),3),X=mix(338,402,q)+Math.sin(hS*.7)*11,Y=mix(128,214,q)+Math.sin(hS*.9)*9+30;brk(10,X-2+(h>0?h*30:0),h<0?Y+8-h*96:Y+8+h*40+h*h*7,h<0?.1:.1+h*1.1);if(h>0&&h<.8)for(let i=0;i<8;i++){const w=hash(i,3)*TAU;px(X+Math.cos(w)*h*60,Y-8+Math.sin(w)*h*30+h*h*40,2,2,i%2?'#8088a8':'#4a5068',1-h/.8)}}if(V){const c=u*2.1,x=V[0]+30+Math.sin(u*.8)*4,y=V[1]-26-Math.sin(u*.6)*5;for(let j=-3;j<4;j++)px(x+Math.cos(c)*j,y+Math.sin(c)*j,j>1?1:2,j>1?1:2,j>1?'#7ab08a':j==-2?'#a8d8b4':'#3a6a4c')}
- const H_=man(S.p.cls,1.35,6.2,3,318,124,322,192,.95,'rgba(120,150,220,.10)',0,herM);if(H_){const w=u<gA?0:smq(gA,gB,u)*.42,z=u<gA?gA-u:0,o=u>gB?u-gB:0,f=H_[2].h;if(!o&&f)HGP=[H_[0]+f[0],H_[1]+f[1]];else if(!o)HGP=[H_[0],H_[1]-30];{const A=-w-o*.7,c=Math.cos(-w),n=Math.sin(-w);brk(6,HGP[0]+39*c-17*n+z*10,HGP[1]+39*n+17*c+z*z*50+z*24-o*o*34,A)}}
+ const H_=man(S.p.cls,1.35,6.2,3,318,124,322,192,.95,'rgba(120,150,220,.10)',0,herM);if(H_){const w=u<gA?0:smq(gA,gB,u)*.42,z=u<gA?gA-u:0,o=u>gB?u-gB:0,f=H_[2].h;if(!o&&f)HGP=[H_[0]+f[0],H_[1]+f[1]];else if(!o)HGP=[H_[0],H_[1]-30];{const A=-w-o*.7,c=Math.cos(-w),n=Math.sin(-w);brk(6,HGP[0]+39*c-17*n+z*60,HGP[1]+39*n+17*c+z*z*50+z*24-o*o*34,A)}}
  // пил і травинки зблизу
  for(let i=0;i<(l>1?8:l?16:26);i++){const z=hash(i,81),y=(hash(i,82)*460-u*(70+90*z)*(1-out*.85)+9200)%460-40;px(hash(i,83)*640+Math.sin(u+i)*6,y,1+(z>.7),2+z*4|0,i%4?'#5a6480':'#6c9a86',.35+.35*z)}
  g.restore();
@@ -13187,7 +13187,7 @@ const SLB=[];function slab(n){if(SLB[n])return SLB[n];const W=[92,76,54][n],H=[5
  for(let X=0;X<W;X++){let e=-1;for(let Y=0;Y<H;Y++){let l=-1;if(top(X,Y)){e=Y;const[q,id]=vor(X/27,Y/13,16,n+3),v=fb(X/9,Y/6,8,n+7);l=(q<.035?.42:q<.07?.60:.56+v*.46+id*.10)*(1-.16*(vn(X/5,Y/3,16,n+21)>.70));if(!top(X,Y-1)||!top(X-1,Y))l=1.12;else if(!top(X,Y+1))l=.9}else if(e>=0&&Y-e<=D*(.62+.42*hash(X>>2,n+9))){const q=(Y-e)/D;l=(.40-q*.26)*(.74+.5*hash(X>>1,(Y>>1)+n*7));if((X+(Y>>2))%13==0)l*=.6}if(l<0)continue;const i=(Y*W+X)*4;d[i]=l*138;d[i+1]=l*122;d[i+2]=l*156;d[i+3]=255}}
  x.putImageData(I,0,0);return SLB[n]=c}
 let KTM=null,KM0=9;// KTM: свій годинник тіл, коли політ довгий; KM0: де були минулого кадру
-const KMQ=[[-104,46],[92,-6]];// де вдаряється і де хапається, від середини тунелю
+const KMQ=[[-104,40],[92,-62]];// де вдаряється і де хапається, від середини тунелю
 function airTun(u,cx,cy,H){const k=airK(),s=H/360,tn=JG&&JG.tin,v=u-KM0;KM0=u;const ev=t=>v>0&&v<.4&&u>=t&&u-v<t,B=(x,y)=>[cx+x*s,cy+y*s],[A,C]=KMQ,Z=2*s,
   st=(n,x,y,a,z)=>{const q=flRot('sl'+n,slab(n),a),w=q.width*z*s;g.drawImage(q,Math.round(cx+x*s-w/2),Math.round(cy+y*s-w/2),Math.round(w),Math.round(w))},
   hit=(x,y,n,p)=>{for(let i=0;i<n;i++){const q=(u-p)*1.5,w=hash(i,p*100|0)*TAU,r=(.3+hash(i,7))*q*150;if(q<0||q>1)return;const z=(1-q)*(3+hash(i,9)*4)*s;g.fillStyle=['#8a8296','#5a5266','#c8bcd8'][i%3];g.fillRect(cx+(x+Math.cos(w)*r)*s-z/2|0,cy+(y+Math.sin(w)*r*.7-q*60)*s|0,z+1|0,z+1|0)}};
@@ -15491,6 +15491,8 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":184,"t":"2026-12-31T12:38:45Z","l":[
+ ["У польоті крізь портал видно всього героя, коли він висить на брилі, і того, хто тримається за нього", "While flying through the portal you can see the whole hero hanging from the slab, and the one holding on to him"]]},
 {"n":183,"t":"2026-12-31T12:34:35Z","l":[
  ["Люди підводяться по-справжньому: спершу на руки, тоді на коліно й на ноги. І герой після падіння, і Сєва, коли прокидається", "People get up for real: hands first, then a knee, then their feet. Both the hero after a fall and Sieva when he wakes"],
  ["Портал тягне, а герой упирається: ноги шкребуть землю, він хапається за край, висить і зривається", "The portal pulls and the hero fights it: feet drag on the ground, he grabs the rim, hangs on and slips"],

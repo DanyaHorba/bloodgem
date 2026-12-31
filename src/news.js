@@ -3,6 +3,8 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":184,"t":"2026-12-31T12:38:45Z","l":[
+ ["У польоті крізь портал видно всього героя, коли він висить на брилі, і того, хто тримається за нього", "While flying through the portal you can see the whole hero hanging from the slab, and the one holding on to him"]]},
 {"n":183,"t":"2026-12-31T12:34:35Z","l":[
  ["Люди підводяться по-справжньому: спершу на руки, тоді на коліно й на ноги. І герой після падіння, і Сєва, коли прокидається", "People get up for real: hands first, then a knee, then their feet. Both the hero after a fall and Sieva when he wakes"],
  ["Портал тягне, а герой упирається: ноги шкребуть землю, він хапається за край, висить і зривається", "The portal pulls and the hero fights it: feet drag on the ground, he grabs the rim, hangs on and slips"],
