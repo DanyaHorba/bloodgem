@@ -15511,6 +15511,10 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":188,"t":"2026-12-31T14:05:31Z","l":[
+ ["Сніг тепер падає всюди: у головному меню, у кожному таборі, на кожній дорозі й на аренах босів, а під дахом і під землею ледь-ледь", "Snow now falls everywhere: in the main menu, in every camp, on every road and in the boss arenas, and just a little indoors and underground"],
+ ["Сніг, іскри феєрверка й сніжки могли не показуватися на повній графіці. Тепер їх видно", "Snow, firework sparks and snowballs could stay invisible at full graphics. Now you can see them"],
+ ["Новорічне свято триває до кінця 1 січня. Квест і подарунок під ялинкою теж", "The New Year holiday lasts until the end of January 1. So do the quest and the gift under the fir tree"]]},
 {"n":187,"t":"2026-12-31T13:08:46Z","l":[]},
 {"n":186,"t":"2026-12-31T13:04:25Z","l":[
  ["На початку гри герой устає в лісі як жива людина: приходить до тями, спирається на руки, озирається й аж тоді підводиться", "At the start of the game the hero gets up in the forest like a real person: comes to, props up on both arms, looks around and only then rises"],
@@ -17204,10 +17208,11 @@ const rnNy=(x,y)=>{const X=x|0,Y=y|0,u=x-X,v=y-Y;return mix(mix(hash(X,Y),hash(X
 // які точки малюнка належать дахові
 const NYR={gl_hut:(r,g,b,y)=>y<.74&&r>g*1.42&&r>b*1.42&&r>36&&r-g>18,gl_ban:(r,g,b,y,x)=>y<.72&&!(x>.68&&y>.5&&x-y>.06)&&g>b*1.25&&g>=r*.98,gl_tav:(r,g,b,y)=>y<.5&&r>70&&(r>g*1.6||b>r*.6),gl_tow:(r,g,b,y)=>y<.31&&r<200&&r<g*1.5,tent0:(r,g,b,y)=>y<.6&&r+g+b>300,tent1:(r,g,b,y)=>y<.6&&r+g+b>300,tent2:(r,g,b,y)=>y<.6&&r+g+b>300},nyLf=(r,g,b,y)=>y<.8&&r+g+b>150;
 </script><script>// Новорічне свято (просив Даня 31 грудня 2026): сніг, прибраний табір друзів, ялинки, подарунок і Денис із бенгальським вогнем.
-// Свято вмикається саме з 15 грудня до 14 січня за годинником гравця, решту року табір звичайний; Денис лишається завжди.
+// Свято вмикається саме з 15 грудня до кінця 1 січня за годинником гравця, решту року все звичайне; Денис лишається завжди.
+// Відкрита гра опівночі 2 січня теж скидає свято (nyStop у nyq.js), тому NYO не стала.
 // Перевірка: ?ny=1 вмикає, ?ny=0 вимикає. У збереження йде лише S.p.ny: рік, за який герой уже забрав подарунок.
-const nyQ=/[?&#]ny=(\d)/.exec(location.href),nyD=new Date,NYO=nyQ?nyQ[1]!='0':nyD.getMonth()==11&&nyD.getDate()>14||!nyD.getMonth()&&nyD.getDate()<15,
- nyYear=()=>{const d=new Date;return d.getFullYear()+(d.getMonth()>5?1:0)},nyNight=()=>{const d=new Date,m=d.getMonth(),n=d.getDate();return m==11&&n==31||!m&&n==1};
+const nyQ=/[?&#]ny=(\d)/.exec(location.href),nyYear=()=>{const d=new Date;return d.getFullYear()+(d.getMonth()>5?1:0)},nyNight=()=>{const d=new Date,m=d.getMonth(),n=d.getDate();return m==11&&n==31||!m&&n==1};
+let nyOn=()=>{const d=new Date,m=d.getMonth(),n=d.getDate();return m==11&&n>14||!m&&n<2},NYO=nyQ?nyQ[1]!='0':nyOn();
 if(NYO){const s=document.createElement('script');s.src='boss/d2ny.js?r=1';document.head.append(s)}
 let nyIn=0;// кадр малює святковий табір друзів
 const nyHere=()=>NYO&&!DEMO&&!!M&&!!M.fr&&dzOn();
@@ -17227,12 +17232,17 @@ const gfNy=genFr;genFr=function(){const m=gfNy();m.obj.push({k:'frn',n:'frden',s
 const NYS=new WeakMap(),nyKey=k=>/^(gl_(?!lil)|tent|crates|hay|well|cart|anvil|dummy|rack|stash|torch|tuft|fern|r_|frsd|frsg)/.test(k);
 const obNy=ob;ob=k=>{const c=obNy(k);return nyIn&&nyKey(k)?nyCap(c,3,NYR[k]):c};
 const scNy=scene;scene=t=>{const s=scNy(t);if(!nyIn||t||!s.tr)return s;let q=NYS.get(s);if(!q){const f=L=>L.map(i=>nyCap(i,3,nyLf));NYS.set(s,q={...s,tr:f(s.tr),lo:f(s.lo)})}return q};
-const drNy=draw;draw=function(){nyIn=nyHere();try{nyUp.length=0;drNy.apply(this,arguments);for(const u of nyUp)nyBang(...u);nyAir()}finally{nyIn=0}};
-/* --- сніг у повітрі: в таборі друзів, а легший у першому таборі й лісі. Готові числа, лише прямокутники, тож видно на кожному рівні графіки --- */
+const drNy=draw;draw=function(){nyIn=nyHere();nyDr=1;try{nyUp.length=0;drNy.apply(this,arguments)}finally{nyIn=nyDr=0}};
+// Сніг, феєрверк і сніжки лягають поверх темряви, але до crush: він віддає кадр відеокарті, і намальованого після нього на повній графіці не видно.
+let nyDr=0,nyMn=null,nyTop_=null;const crNy=crush;crush=function(){if(nyDr&&!DEMO){for(const u of nyUp)nyBang(...u);if(nyTop_)nyTop_();nyAir()}else if(nyMn!=null&&NYO&&!calm)nySnow([260,150,80][GF.l],nyMn,[0,0]);return crNy.apply(this,arguments)};
+// головне меню й вибір героя: той самий краєвид, лише зверху падає сніг
+{const w=f=>function(t){nyMn=t;try{return f.apply(this,arguments)}finally{nyMn=null}};drawTitle=w(drawTitle);drawMenu=w(drawMenu)}
+/* --- сніг у повітрі: густий у таборі друзів, звичайний просто неба, рідкий під дахом і під землею. Готові числа, лише прямокутники, тож видно на кожному рівні графіки --- */
 const NYF=Array.from({length:320},(_,i)=>[hash(i,71),hash(i,72),hash(i,73),hash(i,74)*TAU]);
-function nySnow(n){const W=LW+40,H=LH+40,t=T;g.fillStyle='#e4ecfa';for(let i=0;i<n;i++){const f=NYF[i],s=f[2],z=.55+s*.85,b=s>.86?3:s>.35?2:1;let x=(f[0]*W+t*-11*z-cam[0]*(.75+s*.45)+Math.sin(t*(.7+s*.6)+f[3])*11*z)%W,y=(f[1]*H+t*(24+s*30)-cam[1]*(.75+s*.45))%H;if(x<0)x+=W;if(y<0)y+=H;x=x-20|0;y=y-20|0;g.globalAlpha=.4+s*.45;if(b>2){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}else g.fillRect(x,y,b,b)}g.globalAlpha=1}
-// лягає поверх темряви, інакше вночі снігу не видно
-const nyAir=()=>{if(!NYO||calm||DEMO||!P||!S||!S.a||!M)return;const f=nyIn?1:S.a.n<3&&(S.tw==1||S.tw==7)&&M.town&&M.tn==null&&!M.vfd?.6:0;if(f)nySnow(([320,170,80][GF.l]*f)|0)};
+function nySnow(n,t=T,cm=cam){const W=LW+40,H=LH+40;g.fillStyle='#e4ecfa';for(let i=0;i<n;i++){const f=NYF[i],s=f[2],z=.55+s*.85,b=s>.86?3:s>.35?2:1;let x=(f[0]*W+t*-11*z-cm[0]*(.75+s*.45)+Math.sin(t*(.7+s*.6)+f[3])*11*z)%W,y=(f[1]*H+t*(24+s*30)-cm[1]*(.75+s*.45))%H;if(x<0)x+=W;if(y<0)y+=H;x=x-20|0;y=y-20|0;g.globalAlpha=.4+s*.45;if(b>2){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}else g.fillRect(x,y,b,b)}g.globalAlpha=1}
+// Північ (3-5) на повній графіці вже має свій сніг, тому там додається менше. Безодня бога, фінал і сцени без снігу.
+const nyK=()=>{const n=S.a.n,w=S.tw;if(vT||w==6||w>7||S.a.fin)return 0;if(w==3||w==4||M.tn!=null||w!=1&&w!=5&&w!=7&&[1,2,5,11,13].includes(n))return .2;return n>2&&n<6&&!GF.l&&!w?.3:.6},
+ nyAir=()=>{if(!NYO||calm||!P||!S||!S.a||!M)return;const f=nyIn?1:nyK();if(f)nySnow(([320,170,80][GF.l]*f)|0)};
 /* --- вогники на ялинках і гірлянди на будівлях --- */
 const NYB=['#ff4a3a','#ffc83a','#5ad06a','#5aa8ff','#ff7ad0'],nyBulb=(x,y,i)=>{const on=calm||Math.sin(T*2.2+i*2.1)>-.45;g.fillStyle='#1a120c';g.fillRect(x-1|0,y-2|0,3,1);g.fillStyle=on?NYB[i%5]:'#5a3a34';g.fillRect(x-1|0,y-1|0,3,3);if(on){g.fillStyle='#fff6e0';g.fillRect(x|0,y-1|0,1,1)}return on};
 // мотузка з лампочками через точки, зсув від підніжжя будівлі
@@ -17255,7 +17265,7 @@ GYA.ny=o=>{const p=S.p,Y=nyYear();if(p.ny>=Y){note('Порожньо. Новий
 GYD.ny=(e,a,b,put,lit,lb)=>{const on=!(S.p.ny>=nyYear());put(ob(on?'ny_gift':'ny_open'));if(on){lit(a,b-14,74,'#ffd070');if(!calm&&Math.random()<.06)fx.push({k:'p',x:e.x+rnd(-.5,.5),y:e.y+rnd(-.5,.5),z:8,vx:0,vy:0,vz:34,c:'#fff0b0',t:.8,b:2});lb(44+Math.sin(T*3)*2,e.s,'#ffd95e')}else lb(36,'Порожня коробка')};
 const dgNy=dzGoCamp;dzGoCamp=function(){dgNy.apply(this,arguments);if(NYO)banner.b='З Новим роком!'};
 /* --- Денис: до звичайної розмови додається феєрверк --- */
-const dsNy=dzSay;dzSay=function(k,l,mn){return dsNy(k,l,k=='frden'&&!mn?[['Запускай феєрверк!',()=>{dzByeF();const o=M.obj.find(o=>o.n==k);if(o){vox(k,3);nyShow(o.x-1,o.y-1)}}]]:mn)};
+const dsNy=dzSay;dzSay=function(k,l,mn){return dsNy(k,l,k=='frden'&&!mn&&NYO?[['Запускай феєрверк!',()=>{dzByeF();const o=M.obj.find(o=>o.n==k);if(o){vox(k,3);nyShow(o.x-1,o.y-1)}}]]:mn)};
 // кінчик бенгальського вогню в кожному з восьми кадрів (tools/art/friends.py, frden)
 const NYT=[[-14,-70],[-21,-69],[-24,-68],[-21,-67],[-14,-67],[-7,-67],[-5,-68],[-7,-69]];
 const qdNy=qDraw;qDraw=function(e,a,b,put,lit){const r=qdNy.apply(this,arguments);if(e.k=='frn'&&e.n=='frden'&&BS.frden){const[u,v]=NYT[(T*5+e.n.charCodeAt(3)|0)%8],x=a+u|0,y=b+v|0;g.fillStyle='#fff8dc';g.fillRect(x-1,y-1,3,3);if(!calm)for(let i=0;i<(GF.l>1?5:11);i++){const w=hash(i,T*18|0)*TAU,d=2+hash(i+9,T*18|0)*8;g.fillStyle=i&1?'#ffd870':'#fff4c8';g.fillRect(x+Math.cos(w)*d|0,y+Math.sin(w)*d|0,1,1)}lit(x,y,58,'#ffe0a0')}return r};
@@ -17344,7 +17354,7 @@ const NQL={
  cb:['Рахуємо разом','Count with us'],
  end:['Рік перемкнувся','The year has switched over'],gold:['Золото','Gold'],
  toast:[['frdan','Рік працює! Нічого не чіпайте!','The year works! Don’t touch anything!'],['frdim','Астрологи об’явили тиждень салатів.','Astrologers proclaim the week of salads.'],['frvov','Стабільно. Уперше за рік.','Stable. First time this year.'],['frsev','Ну, за то, что стоим! Кто стоит.'],['frden','Красава, бро. Цей рік оріг.','Legend, bro. This year’s an original.']],
- bye:['Дід Завірюха знову сніговик. До наступної зими.','Old Man Blizzard is a snowman again. Until next winter.'],after:['Сніговик мовчить. Але морквина підморгує.','The snowman says nothing. But the carrot winks.'],
+ end2:['Свято скінчилося. Сніг і ялинки повернуться наступної зими.','The holiday is over. The snow and the fir trees will be back next winter.'],bye:['Дід Завірюха знову сніговик. До наступної зими.','Old Man Blizzard is a snowman again. Until next winter.'],after:['Сніговик мовчить. Але морквина підморгує.','The snowman says nothing. But the carrot winks.'],
  call:['Друзі кличуть на Новий рік: стежка на північ або камінь шляхів','Your friends invite you for New Year: take the path north or the waystone'],need:['Новий рік тут чекає на Сєву. Спершу поверни його й кубок.','New Year here is waiting for Sieva. Bring him and the goblet back first.'],full:['Сумка повна, річ лежить біля тебе','Your bag is full, the item is lying next to you'],
  q:[['Спитай Данила про Новий рік','Ask Danylo about New Year'],['Знайди чужого сніговика','Find the strange snowman'],['Рознеси подарунки: ','Deliver the presents: '],['Поговори з Дідом біля ялинки','Talk to the old man by the fir tree'],['Загадай Дідові бажання','Tell the old man your wish'],['Влуч сніжкою в кожного: ','Hit everyone with a snowball: ']]};
 </script><script>// Новорічний квест «Новий рік запізнився» і шапки друзів. Репліки в ny_lines.js. Є лише під час свята (NYO з ny.js) і лише коли кубок уже повернуто.
@@ -17409,7 +17419,7 @@ let nqSd=null;const enNq=enter;enter=function(){nqB=null;nqLk=0;const r=enNq.app
  if(dzOn()){const d=nqD();if(d)nqMan(d);if(d&&nqS()>4)d.s='Сніговик';if(dzQ()<4)later(5,()=>dzOn()&&dzQ()<4&&note(nqT(NQL.need),'#a8dcff'))}
  // запрошення раз на відвідини гри: стежка й камінь є лише в тих, хто вже може ними піти
  else if(S.tw==1&&!S.vs&&nqS()<5&&M.obj.some(o=>o.k=='frg'||o.k=='frw'&&dzUp())&&nqSd!=S.p){nqSd=S.p;later(6,()=>S&&S.tw==1&&!S.vs&&mode=='play'&&note(nqT(NQL.call),'#a8dcff'))}return r};
-const drNq=draw;draw=function(){drNq.apply(this,arguments);if(nqB)nqDraw()};
+nyTop_=()=>{if(nqB)nqDraw()};
 const gpNq=gpObj;gpObj=function(){const r=gpNq();return nqB&&r[0]&&r[0]==near?[near,'Кинути']:r};
 const nqGoal=()=>{const s=nqS();return nqB?near:!s?nqP('frdan'):s==2?NQF.filter(k=>!nq().g.includes(k)).map(nqP).filter(Boolean).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0]:nqLk?null:nqD()};
 const glNq=goal_;goal_=function(){return S&&P&&M&&nqOn()?nqGoal()||null:glNq()};
@@ -17418,6 +17428,10 @@ const qkNq=qTrack;qTrack=function(){const L=qkNq();return nqOn()?[{m:1,t:nqT(NQL
 /* --- новорічні шапки: окремий шар поверх готових постатей і портретів, лише в таборі друзів і лише у свято --- */
 const NYP={};if(NYO&&!self.BOT){const s=document.createElement('script');s.src='boss/nyhat.js?r=3';document.head.append(s)}
 const spNq=sprite;sprite=function(k,an,i,dir,x,y,o){const r=spNq.apply(this,arguments);if(nyIn&&DZN[k]&&BS[k]&&BS['nh_'+k])k=='frsev'?spNq('nh_'+k,an,i,dir,x,y,o):spNq('nh_'+k,'idle',(T*5+k.charCodeAt(3)|0)%8,dir,x,y,o);return r};
-{const h=document.createElement('img');h.id='tkw';h.alt='';h.hidden=true;$('tkp').append(h);const t=talkL;talkL=function(){t();const k=TK&&TK.l[TK.i][0]=='b'&&TK.sp,on=!!k&&NYP[k]&&dzOn()&&!(vAsk()||vEy14());h.hidden=!on;if(on)h.src=NYP[k]}}
+{const h=document.createElement('img');h.id='tkw';h.alt='';h.hidden=true;$('tkp').append(h);const t=talkL;talkL=function(){t();const k=TK&&TK.l[TK.i][0]=='b'&&TK.sp,on=NYO&&!!k&&NYP[k]&&dzOn()&&!(vAsk()||vEy14());h.hidden=!on;if(on)h.src=NYP[k]}}
+/* --- опівночі 2 січня свято гасне й у вже відкритій грі. Відлік і розмову даємо закінчити, а табір друзів збирається наново без ялинок і ями в стінах, герой лишається там, де стояв --- */
+function nyStop(){if(!NYO||nyQ||nyOn())return;const h=!!(S&&P&&M)&&nyHere();if(h&&(mode!='play'||nqLk||P.hp<=0))return;NYO=false;nqB=null;if(!h)return;
+ const x=P.x,y=P.y;dzMove(()=>{dzKeep();S.vs.fr=1;dzArea(0,{ch:dzP().ch});S.tw=7;return()=>sol(x,y)?[M.start.x,M.start.y]:[x,y]});note(nqT(NQL.end2),'#a8dcff')}
+if(!self.BOT)setInterval(nyStop,1000);
 </script>
 </body></html>

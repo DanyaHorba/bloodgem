@@ -60,7 +60,7 @@ let nqSd=null;const enNq=enter;enter=function(){nqB=null;nqLk=0;const r=enNq.app
  if(dzOn()){const d=nqD();if(d)nqMan(d);if(d&&nqS()>4)d.s='Сніговик';if(dzQ()<4)later(5,()=>dzOn()&&dzQ()<4&&note(nqT(NQL.need),'#a8dcff'))}
  // запрошення раз на відвідини гри: стежка й камінь є лише в тих, хто вже може ними піти
  else if(S.tw==1&&!S.vs&&nqS()<5&&M.obj.some(o=>o.k=='frg'||o.k=='frw'&&dzUp())&&nqSd!=S.p){nqSd=S.p;later(6,()=>S&&S.tw==1&&!S.vs&&mode=='play'&&note(nqT(NQL.call),'#a8dcff'))}return r};
-const drNq=draw;draw=function(){drNq.apply(this,arguments);if(nqB)nqDraw()};
+nyTop_=()=>{if(nqB)nqDraw()};
 const gpNq=gpObj;gpObj=function(){const r=gpNq();return nqB&&r[0]&&r[0]==near?[near,'Кинути']:r};
 const nqGoal=()=>{const s=nqS();return nqB?near:!s?nqP('frdan'):s==2?NQF.filter(k=>!nq().g.includes(k)).map(nqP).filter(Boolean).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0]:nqLk?null:nqD()};
 const glNq=goal_;goal_=function(){return S&&P&&M&&nqOn()?nqGoal()||null:glNq()};
@@ -69,4 +69,8 @@ const qkNq=qTrack;qTrack=function(){const L=qkNq();return nqOn()?[{m:1,t:nqT(NQL
 /* --- новорічні шапки: окремий шар поверх готових постатей і портретів, лише в таборі друзів і лише у свято --- */
 const NYP={};if(NYO&&!self.BOT){const s=document.createElement('script');s.src='boss/nyhat.js?r=3';document.head.append(s)}
 const spNq=sprite;sprite=function(k,an,i,dir,x,y,o){const r=spNq.apply(this,arguments);if(nyIn&&DZN[k]&&BS[k]&&BS['nh_'+k])k=='frsev'?spNq('nh_'+k,an,i,dir,x,y,o):spNq('nh_'+k,'idle',(T*5+k.charCodeAt(3)|0)%8,dir,x,y,o);return r};
-{const h=document.createElement('img');h.id='tkw';h.alt='';h.hidden=true;$('tkp').append(h);const t=talkL;talkL=function(){t();const k=TK&&TK.l[TK.i][0]=='b'&&TK.sp,on=!!k&&NYP[k]&&dzOn()&&!(vAsk()||vEy14());h.hidden=!on;if(on)h.src=NYP[k]}}
+{const h=document.createElement('img');h.id='tkw';h.alt='';h.hidden=true;$('tkp').append(h);const t=talkL;talkL=function(){t();const k=TK&&TK.l[TK.i][0]=='b'&&TK.sp,on=NYO&&!!k&&NYP[k]&&dzOn()&&!(vAsk()||vEy14());h.hidden=!on;if(on)h.src=NYP[k]}}
+/* --- опівночі 2 січня свято гасне й у вже відкритій грі. Відлік і розмову даємо закінчити, а табір друзів збирається наново без ялинок і ями в стінах, герой лишається там, де стояв --- */
+function nyStop(){if(!NYO||nyQ||nyOn())return;const h=!!(S&&P&&M)&&nyHere();if(h&&(mode!='play'||nqLk||P.hp<=0))return;NYO=false;nqB=null;if(!h)return;
+ const x=P.x,y=P.y;dzMove(()=>{dzKeep();S.vs.fr=1;dzArea(0,{ch:dzP().ch});S.tw=7;return()=>sol(x,y)?[M.start.x,M.start.y]:[x,y]});note(nqT(NQL.end2),'#a8dcff')}
+if(!self.BOT)setInterval(nyStop,1000);

@@ -1,8 +1,9 @@
 // Новорічне свято (просив Даня 31 грудня 2026): сніг, прибраний табір друзів, ялинки, подарунок і Денис із бенгальським вогнем.
-// Свято вмикається саме з 15 грудня до 14 січня за годинником гравця, решту року табір звичайний; Денис лишається завжди.
+// Свято вмикається саме з 15 грудня до кінця 1 січня за годинником гравця, решту року все звичайне; Денис лишається завжди.
+// Відкрита гра опівночі 2 січня теж скидає свято (nyStop у nyq.js), тому NYO не стала.
 // Перевірка: ?ny=1 вмикає, ?ny=0 вимикає. У збереження йде лише S.p.ny: рік, за який герой уже забрав подарунок.
-const nyQ=/[?&#]ny=(\d)/.exec(location.href),nyD=new Date,NYO=nyQ?nyQ[1]!='0':nyD.getMonth()==11&&nyD.getDate()>14||!nyD.getMonth()&&nyD.getDate()<15,
- nyYear=()=>{const d=new Date;return d.getFullYear()+(d.getMonth()>5?1:0)},nyNight=()=>{const d=new Date,m=d.getMonth(),n=d.getDate();return m==11&&n==31||!m&&n==1};
+const nyQ=/[?&#]ny=(\d)/.exec(location.href),nyYear=()=>{const d=new Date;return d.getFullYear()+(d.getMonth()>5?1:0)},nyNight=()=>{const d=new Date,m=d.getMonth(),n=d.getDate();return m==11&&n==31||!m&&n==1};
+let nyOn=()=>{const d=new Date,m=d.getMonth(),n=d.getDate();return m==11&&n>14||!m&&n<2},NYO=nyQ?nyQ[1]!='0':nyOn();
 if(NYO){const s=document.createElement('script');s.src='boss/d2ny.js?r=1';document.head.append(s)}
 let nyIn=0;// кадр малює святковий табір друзів
 const nyHere=()=>NYO&&!DEMO&&!!M&&!!M.fr&&dzOn();
@@ -22,12 +23,17 @@ const gfNy=genFr;genFr=function(){const m=gfNy();m.obj.push({k:'frn',n:'frden',s
 const NYS=new WeakMap(),nyKey=k=>/^(gl_(?!lil)|tent|crates|hay|well|cart|anvil|dummy|rack|stash|torch|tuft|fern|r_|frsd|frsg)/.test(k);
 const obNy=ob;ob=k=>{const c=obNy(k);return nyIn&&nyKey(k)?nyCap(c,3,NYR[k]):c};
 const scNy=scene;scene=t=>{const s=scNy(t);if(!nyIn||t||!s.tr)return s;let q=NYS.get(s);if(!q){const f=L=>L.map(i=>nyCap(i,3,nyLf));NYS.set(s,q={...s,tr:f(s.tr),lo:f(s.lo)})}return q};
-const drNy=draw;draw=function(){nyIn=nyHere();try{nyUp.length=0;drNy.apply(this,arguments);for(const u of nyUp)nyBang(...u);nyAir()}finally{nyIn=0}};
-/* --- сніг у повітрі: в таборі друзів, а легший у першому таборі й лісі. Готові числа, лише прямокутники, тож видно на кожному рівні графіки --- */
+const drNy=draw;draw=function(){nyIn=nyHere();nyDr=1;try{nyUp.length=0;drNy.apply(this,arguments)}finally{nyIn=nyDr=0}};
+// Сніг, феєрверк і сніжки лягають поверх темряви, але до crush: він віддає кадр відеокарті, і намальованого після нього на повній графіці не видно.
+let nyDr=0,nyMn=null,nyTop_=null;const crNy=crush;crush=function(){if(nyDr&&!DEMO){for(const u of nyUp)nyBang(...u);if(nyTop_)nyTop_();nyAir()}else if(nyMn!=null&&NYO&&!calm)nySnow([260,150,80][GF.l],nyMn,[0,0]);return crNy.apply(this,arguments)};
+// головне меню й вибір героя: той самий краєвид, лише зверху падає сніг
+{const w=f=>function(t){nyMn=t;try{return f.apply(this,arguments)}finally{nyMn=null}};drawTitle=w(drawTitle);drawMenu=w(drawMenu)}
+/* --- сніг у повітрі: густий у таборі друзів, звичайний просто неба, рідкий під дахом і під землею. Готові числа, лише прямокутники, тож видно на кожному рівні графіки --- */
 const NYF=Array.from({length:320},(_,i)=>[hash(i,71),hash(i,72),hash(i,73),hash(i,74)*TAU]);
-function nySnow(n){const W=LW+40,H=LH+40,t=T;g.fillStyle='#e4ecfa';for(let i=0;i<n;i++){const f=NYF[i],s=f[2],z=.55+s*.85,b=s>.86?3:s>.35?2:1;let x=(f[0]*W+t*-11*z-cam[0]*(.75+s*.45)+Math.sin(t*(.7+s*.6)+f[3])*11*z)%W,y=(f[1]*H+t*(24+s*30)-cam[1]*(.75+s*.45))%H;if(x<0)x+=W;if(y<0)y+=H;x=x-20|0;y=y-20|0;g.globalAlpha=.4+s*.45;if(b>2){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}else g.fillRect(x,y,b,b)}g.globalAlpha=1}
-// лягає поверх темряви, інакше вночі снігу не видно
-const nyAir=()=>{if(!NYO||calm||DEMO||!P||!S||!S.a||!M)return;const f=nyIn?1:S.a.n<3&&(S.tw==1||S.tw==7)&&M.town&&M.tn==null&&!M.vfd?.6:0;if(f)nySnow(([320,170,80][GF.l]*f)|0)};
+function nySnow(n,t=T,cm=cam){const W=LW+40,H=LH+40;g.fillStyle='#e4ecfa';for(let i=0;i<n;i++){const f=NYF[i],s=f[2],z=.55+s*.85,b=s>.86?3:s>.35?2:1;let x=(f[0]*W+t*-11*z-cm[0]*(.75+s*.45)+Math.sin(t*(.7+s*.6)+f[3])*11*z)%W,y=(f[1]*H+t*(24+s*30)-cm[1]*(.75+s*.45))%H;if(x<0)x+=W;if(y<0)y+=H;x=x-20|0;y=y-20|0;g.globalAlpha=.4+s*.45;if(b>2){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}else g.fillRect(x,y,b,b)}g.globalAlpha=1}
+// Північ (3-5) на повній графіці вже має свій сніг, тому там додається менше. Безодня бога, фінал і сцени без снігу.
+const nyK=()=>{const n=S.a.n,w=S.tw;if(vT||w==6||w>7||S.a.fin)return 0;if(w==3||w==4||M.tn!=null||w!=1&&w!=5&&w!=7&&[1,2,5,11,13].includes(n))return .2;return n>2&&n<6&&!GF.l&&!w?.3:.6},
+ nyAir=()=>{if(!NYO||calm||!P||!S||!S.a||!M)return;const f=nyIn?1:nyK();if(f)nySnow(([320,170,80][GF.l]*f)|0)};
 /* --- вогники на ялинках і гірлянди на будівлях --- */
 const NYB=['#ff4a3a','#ffc83a','#5ad06a','#5aa8ff','#ff7ad0'],nyBulb=(x,y,i)=>{const on=calm||Math.sin(T*2.2+i*2.1)>-.45;g.fillStyle='#1a120c';g.fillRect(x-1|0,y-2|0,3,1);g.fillStyle=on?NYB[i%5]:'#5a3a34';g.fillRect(x-1|0,y-1|0,3,3);if(on){g.fillStyle='#fff6e0';g.fillRect(x|0,y-1|0,1,1)}return on};
 // мотузка з лампочками через точки, зсув від підніжжя будівлі
@@ -50,7 +56,7 @@ GYA.ny=o=>{const p=S.p,Y=nyYear();if(p.ny>=Y){note('Порожньо. Новий
 GYD.ny=(e,a,b,put,lit,lb)=>{const on=!(S.p.ny>=nyYear());put(ob(on?'ny_gift':'ny_open'));if(on){lit(a,b-14,74,'#ffd070');if(!calm&&Math.random()<.06)fx.push({k:'p',x:e.x+rnd(-.5,.5),y:e.y+rnd(-.5,.5),z:8,vx:0,vy:0,vz:34,c:'#fff0b0',t:.8,b:2});lb(44+Math.sin(T*3)*2,e.s,'#ffd95e')}else lb(36,'Порожня коробка')};
 const dgNy=dzGoCamp;dzGoCamp=function(){dgNy.apply(this,arguments);if(NYO)banner.b='З Новим роком!'};
 /* --- Денис: до звичайної розмови додається феєрверк --- */
-const dsNy=dzSay;dzSay=function(k,l,mn){return dsNy(k,l,k=='frden'&&!mn?[['Запускай феєрверк!',()=>{dzByeF();const o=M.obj.find(o=>o.n==k);if(o){vox(k,3);nyShow(o.x-1,o.y-1)}}]]:mn)};
+const dsNy=dzSay;dzSay=function(k,l,mn){return dsNy(k,l,k=='frden'&&!mn&&NYO?[['Запускай феєрверк!',()=>{dzByeF();const o=M.obj.find(o=>o.n==k);if(o){vox(k,3);nyShow(o.x-1,o.y-1)}}]]:mn)};
 // кінчик бенгальського вогню в кожному з восьми кадрів (tools/art/friends.py, frden)
 const NYT=[[-14,-70],[-21,-69],[-24,-68],[-21,-67],[-14,-67],[-7,-67],[-5,-68],[-7,-69]];
 const qdNy=qDraw;qDraw=function(e,a,b,put,lit){const r=qdNy.apply(this,arguments);if(e.k=='frn'&&e.n=='frden'&&BS.frden){const[u,v]=NYT[(T*5+e.n.charCodeAt(3)|0)%8],x=a+u|0,y=b+v|0;g.fillStyle='#fff8dc';g.fillRect(x-1,y-1,3,3);if(!calm)for(let i=0;i<(GF.l>1?5:11);i++){const w=hash(i,T*18|0)*TAU,d=2+hash(i+9,T*18|0)*8;g.fillStyle=i&1?'#ffd870':'#fff4c8';g.fillRect(x+Math.cos(w)*d|0,y+Math.sin(w)*d|0,1,1)}lit(x,y,58,'#ffe0a0')}return r};
