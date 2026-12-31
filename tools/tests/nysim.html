@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Перевірка свята</title>
+<!-- Новорічний табір (src/ny.js). ?x=1&y=3 місце від вогню; &tw=1 перший табір замість табору друзів; &l=en; &g=0..2 графіка; &touch=1 телефон боком (&w=); &ny=0 звичайна пора; &f=probe.html інша збірка; &clean=1 без банера;
+ &do=gift подарунок, talk розмова з Денисом, fire феєрверк, chk самоперевірка (підсумок у заголовку й на екрані). Герой тимчасовий, збереження не чіпає -->
+<style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}pre{position:fixed;left:8px;top:8px;margin:0;color:#fff;background:#000c;padding:8px;font:14px monospace;z-index:9;white-space:pre-wrap}</style><iframe id="f"></iframe>
+<script>
+const q=new URLSearchParams(location.search),f=document.getElementById('f'),W=f.contentWindow;if(q.get('touch')){W.name='vsm';f.style.width=(q.get('w')||844)+'px';f.style.height='390px'}
+f.src='../../'+(q.get('f')||'play.html')+'?'+(q.get('touch')?'touch&':'')+'ny='+(q.get('ny')||1)+'&'+Date.now();
+f.onload=()=>setTimeout(async()=>{const E=s=>f.contentWindow.eval(s),zz=t=>new Promise(r=>setTimeout(r,t)),say=t=>{const o=document.createElement('pre');o.textContent=t;document.body.append(o);document.title=t.slice(0,300)};
+ try{E(`save=()=>{};AK.cur='Т';setLang('${q.get('l')?'en':'uk'}');window.ERR=[];addEventListener('error',e=>ERR.push(e.message+' '+e.lineno+':'+e.colno));
+ S={v:2,p:newHero('${/^[a-z]{3}$/.test(q.get('c')||'')?q.get('c'):'bar'}'),a:null};Object.assign(S.p,{pr:1,kd:1,rg:1,wk:1,chr:1,lv:12});newArea(0);S.tw=1;enter();show('play');${q.get('g')?`gfSet(${q.get('g')|0});`:''}`);
+ if(!q.get('tw'))E('dzGoCamp(1)');await zz(600);if(!q.get('tw')||q.get('x'))E(`P.x=DZC[0]+${+(q.get('x')||1)};P.y=DZC[1]+${+(q.get('y')||3)};P.goal=null`);if(q.get('clean'))E("banner=null");
+ const d=q.get('do');if(d=='gift')E("GYA.ny(M.obj.find(o=>o.t=='ny'))");if(d=='talk')E("talk('frden')");if(d=='fire')setInterval(()=>E('nyShow(P.x-3,P.y-3)'),2600);
+ if(d=='chk'){await zz(1500);say(E(`(()=>{const R=[],ok=(n,v)=>R.push((v?'ok ':'ПОМИЛКА ')+n),at=(x,y)=>Math.floor(y)*N+Math.floor(x);
+  const seen=new Uint8Array(N*N),Q=[at(P.x,P.y)];seen[Q[0]]=1;while(Q.length){const i=Q.pop();for(const d of[1,-1,N,-N])if(M.g[i+d]&&!seen[i+d]){seen[i+d]=1;Q.push(i+d)}}
+  const near2=o=>{for(let v=-2;v<3;v++)for(let u=-2;u<3;u++)if(seen[at(o.x+u,o.y+v)])return 1};
+  const T_=M.obj.filter(o=>/^(frn|frs|frg|frb|frw|svy|svk)$/.test(o.k)),bad=T_.filter(o=>!near2(o));ok('дійти до всіх '+T_.length+' ('+bad.map(o=>o.n||o.t||o.k).join()+')',!bad.length);
+  ok('Денис один',M.obj.filter(o=>o.n=='frden').length==1);const o=M.obj.find(o=>o.t=='ny');ok('свято',NYO==!!o);
+  if(o){const p=S.p,g0=p.gold,b0=JSON.stringify(p.bag||p.inv||0).length;GYA.ny(o);ok('золото',p.gold==g0+150+p.lv*15);ok('рік',p.ny==nyYear());const g1=p.gold;GYA.ny(o);ok('вдруге порожньо',p.gold==g1);const s=JSON.parse(JSON.stringify(S));ok('рік у збереженні',s.p.ny==p.ny)}
+  talk('frden');ok('розмова відкрита',mode!='play');ok('помилок немає: '+ERR.join('; '),!ERR.length);ok('слідів сцени',NYS instanceof WeakMap);return R.join('\\n')})()`))}
+ }catch(e){say('ПОМИЛКА '+e.message)}
+ setInterval(()=>{const e=E('ERR.join("; ")');if(e&&!q.get('do'))say('ПОМИЛКА '+e)},3000)},3000);
+</script>
