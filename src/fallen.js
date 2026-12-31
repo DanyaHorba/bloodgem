@@ -32,7 +32,7 @@ const SLB=[];function slab(n){if(SLB[n])return SLB[n];const W=[92,76,54][n],H=[5
  for(let X=0;X<W;X++){let e=-1;for(let Y=0;Y<H;Y++){let l=-1;if(top(X,Y)){e=Y;const[q,id]=vor(X/27,Y/13,16,n+3),v=fb(X/9,Y/6,8,n+7);l=(q<.035?.42:q<.07?.60:.56+v*.46+id*.10)*(1-.16*(vn(X/5,Y/3,16,n+21)>.70));if(!top(X,Y-1)||!top(X-1,Y))l=1.12;else if(!top(X,Y+1))l=.9}else if(e>=0&&Y-e<=D*(.62+.42*hash(X>>2,n+9))){const q=(Y-e)/D;l=(.40-q*.26)*(.74+.5*hash(X>>1,(Y>>1)+n*7));if((X+(Y>>2))%13==0)l*=.6}if(l<0)continue;const i=(Y*W+X)*4;d[i]=l*138;d[i+1]=l*122;d[i+2]=l*156;d[i+3]=255}}
  x.putImageData(I,0,0);return SLB[n]=c}
 let KTM=null,KM0=9;// KTM: свій годинник тіл, коли політ довгий; KM0: де були минулого кадру
-const KMQ=[[-104,46],[92,-6]];// де вдаряється і де хапається, від середини тунелю
+const KMQ=[[-104,40],[92,-62]];// де вдаряється і де хапається, від середини тунелю
 function airTun(u,cx,cy,H){const k=airK(),s=H/360,tn=JG&&JG.tin,v=u-KM0;KM0=u;const ev=t=>v>0&&v<.4&&u>=t&&u-v<t,B=(x,y)=>[cx+x*s,cy+y*s],[A,C]=KMQ,Z=2*s,
   st=(n,x,y,a,z)=>{const q=flRot('sl'+n,slab(n),a),w=q.width*z*s;g.drawImage(q,Math.round(cx+x*s-w/2),Math.round(cy+y*s-w/2),Math.round(w),Math.round(w))},
   hit=(x,y,n,p)=>{for(let i=0;i<n;i++){const q=(u-p)*1.5,w=hash(i,p*100|0)*TAU,r=(.3+hash(i,7))*q*150;if(q<0||q>1)return;const z=(1-q)*(3+hash(i,9)*4)*s;g.fillStyle=['#8a8296','#5a5266','#c8bcd8'][i%3];g.fillRect(cx+(x+Math.cos(w)*r)*s-z/2|0,cy+(y+Math.sin(w)*r*.7-q*60)*s|0,z+1|0,z+1|0)}};
