@@ -15342,7 +15342,7 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
-{"n":181,"t":"2026-12-31T11:20:26Z","g":[["новорічний табір друзів", "the friends' camp at New Year"]],"l":[
+{"n":181,"t":"2026-12-31T11:22:34Z","g":[["новорічний табір друзів", "the friends' camp at New Year"]],"l":[
  ["З Новим роком! У таборі друзів і в першому таборі падає сніг, хати в снігу, на них гірлянди, біля вогню стоїть велика ялинка", "Happy New Year! Snow falls in the friends' camp and in the first camp, the huts are covered with snow and garlands, and a big fir tree stands by the fire"],
  ["Під ялинкою в таборі друзів лежить подарунок: кожен герой може відкрити його раз за зиму", "A gift lies under the fir in the friends' camp: each hero can open it once a winter"],
  ["У таборі друзів новий друг із бенгальським вогнем, він запускає феєрверки", "A new friend with a sparkler has come to the friends' camp, and he launches fireworks"]]},
@@ -17040,7 +17040,7 @@ const gfNy=genFr;genFr=function(){const m=gfNy();m.obj.push({k:'frn',n:'frden',s
 const NYS=new WeakMap(),nyKey=k=>/^(gl_(?!lil)|tent|crates|hay|well|cart|anvil|dummy|rack|stash|torch|tuft|fern|r_|frsd|frsg)/.test(k);
 const obNy=ob;ob=k=>{const c=obNy(k);return nyIn&&nyKey(k)?nyCap(c,3,NYR[k]):c};
 const scNy=scene;scene=t=>{const s=scNy(t);if(!nyIn||t||!s.tr)return s;let q=NYS.get(s);if(!q){const f=L=>L.map(i=>nyCap(i,3,nyLf));NYS.set(s,q={...s,tr:f(s.tr),lo:f(s.lo)})}return q};
-const drNy=draw;draw=function(){nyIn=nyHere();try{drNy.apply(this,arguments);nyAir()}finally{nyIn=0}};
+const drNy=draw;draw=function(){nyIn=nyHere();try{nyUp.length=0;drNy.apply(this,arguments);for(const u of nyUp)nyBang(...u);nyAir()}finally{nyIn=0}};
 /* --- сніг у повітрі: в таборі друзів, а легший у першому таборі й лісі. Готові числа, лише прямокутники, тож видно на кожному рівні графіки --- */
 const NYF=Array.from({length:320},(_,i)=>[hash(i,71),hash(i,72),hash(i,73),hash(i,74)*TAU]);
 function nySnow(n){const W=LW+40,H=LH+40,t=T;g.fillStyle='#e4ecfa';for(let i=0;i<n;i++){const f=NYF[i],s=f[2],z=.55+s*.85,b=s>.86?3:s>.35?2:1;let x=(f[0]*W+t*-11*z-cam[0]*(.75+s*.45)+Math.sin(t*(.7+s*.6)+f[3])*11*z)%W,y=(f[1]*H+t*(24+s*30)-cam[1]*(.75+s*.45))%H;if(x<0)x+=W;if(y<0)y+=H;x=x-20|0;y=y-20|0;g.globalAlpha=.4+s*.45;if(b>2){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}else g.fillRect(x,y,b,b)}g.globalAlpha=1}
@@ -17054,10 +17054,13 @@ const nyPt=(k,x,y,z)=>[(y-x)*.7071*k,((x+y)*.3536-z*.87)*k],NYH={gl_arc:[36,[.2,
 for(const k in NYH){const[q,...L]=NYH[k],R=L.map(p=>nyPt(q,...p)),f=PRL[k];PRL[k]=(a,b,lit)=>{if(f)f(a,b,lit);if(nyIn)nyRope(a,b,R,lit)}}
 for(const k in NYL)PRL[k]=(a,b,lit)=>{const big=k=='ny_tree';for(const[x,y,i]of NYL[k]){if(i<0){const p=.6+.4*Math.sin(T*2);lit(a+x|0,b+y|0,96,'#ffd870');if(!calm&&GF.l<2){g.globalAlpha=.35+.4*p;g.fillStyle='#fff4c0';g.fillRect(a+x-9|0,b+y|0,19,1);g.fillRect(a+x|0,b+y-9|0,1,19);g.globalAlpha=1}}else if(nyBulb(a+x,b+y,i)&&i%(big?6:5)==2)lit(a+x|0,b+y|0,big?38:28,NYB[i%5])}if(big)lit(a,b-50,150,'#8a6a40')};
 /* --- феєрверк: ракета злітає, розсипається й гасне. Екран не спалахує й не труситься --- */
-FXD.nyf=(f,a,b,lit)=>{const u=f.m-f.t,h=f.h,up=.7;if(u<up){const q=u/up,y=b-h*(1-(1-q)*(1-q)),x=a+Math.sin(q*5+f.s)*4;g.fillStyle='#ffe8b0';g.fillRect(x-1|0,y|0,2,5);g.fillStyle='#c87a30';for(let i=1;i<6;i++)g.fillRect(x+Math.sin(i*2+T*20)*2|0,y+4+i*4|0,1,2);lit(x|0,y|0,40,'#ffc070');return}
- const k=(u-up)/(f.m-up),n=GF.l>1?18:GF.l?34:58,o=1-Math.pow(1-k,3),y0=b-h;for(let i=0;i<n;i++){const w=i*2.39996+f.s,r=f.r*(.35+.65*Math.sqrt((i+.5)/n))*o,X=a+Math.cos(w)*r,Y=y0+Math.sin(w)*r*.9+k*k*34;g.globalAlpha=clamp((1-k)*1.7,0,1)*(k>.55&&(i+(T*14|0))%3==0?.35:1);g.fillStyle=k<.18?'#fff':i%3?f.c:f.c2;const z=k<.6?2:1;g.fillRect(X|0,Y|0,z,z);if(GF.l<1&&k<.7){g.globalAlpha*=.4;g.fillRect(X-Math.cos(w)*4|0,Y-Math.sin(w)*4|0,1,1)}}g.globalAlpha=1;lit(a|0,y0|0,150*(1-k)+20|0,f.c)};
+const nyUp=[],nyTop=(f,b)=>Math.max(40,Math.min(f.h,b-f.r-26));// вибух не вище за край екрана
+FXD.nyf=(f,a,b,lit)=>{nyUp.push([f,a,b]);const u=f.m-f.t,k=clamp((u-.7)/(f.m-.7),0,1);lit(a|0,b-nyTop(f,b)|0,u<.7?40:170*(1-k)+20|0,u<.7?'#ffc070':f.c)};
+// самі іскри малюються поверх темряви, разом зі снігом
+function nyBang(f,a,b){const u=f.m-f.t,h=nyTop(f,b),up=.7;if(u<up){const q=u/up,y=b-h*(1-(1-q)*(1-q)),x=a+Math.sin(q*5+f.s)*4;g.fillStyle='#ffe8b0';g.fillRect(x-1|0,y|0,2,5);g.fillStyle='#c87a30';for(let i=1;i<6;i++)g.fillRect(x+Math.sin(i*2+T*20)*2|0,y+4+i*4|0,1,2);return}
+ const k=(u-up)/(f.m-up),n=GF.l>1?18:GF.l?34:58,o=1-Math.pow(1-k,3),y0=b-h;for(let i=0;i<n;i++){const w=i*2.39996+f.s,r=f.r*(.35+.65*Math.sqrt((i+.5)/n))*o,X=a+Math.cos(w)*r,Y=y0+Math.sin(w)*r*.9+k*k*34;g.globalAlpha=clamp((1-k)*2,0,1)*(k>.55&&(i+(T*14|0))%3==0?.35:1);g.fillStyle=k<.18?'#fff':i%3?f.c:f.c2;const z=k<.35?3:k<.7?2:1;g.fillRect(X|0,Y|0,z,z);if(GF.l<1&&k<.7){g.globalAlpha*=.4;g.fillRect(X-Math.cos(w)*4|0,Y-Math.sin(w)*4|0,1,1)}}g.globalAlpha=1}
 const NYC=[['#ff5a4a','#ffd860'],['#5ab8ff','#e0f4ff'],['#7ae07a','#f4ffb0'],['#ffc83a','#ff7a3a'],['#e07aff','#ffd0f4']];
-function nyFire(x,y,q=1){const c=pick(NYC),v=.05*q;fx.push({k:'nyf',x,y,t:2.4,m:2.4,c:c[0],c2:c[1],h:rnd(120,165),r:rnd(40,62),s:rnd(0,TAU)});kdSnd(500,2200,.55,v);later(.7,()=>{kdSnd(260,60,.5,v*3);later(.18,()=>kdSnd(3800,2400,.5,v*.7))})}
+function nyFire(x,y,q=1){const c=pick(NYC),v=.05*q;fx.push({k:'nyf',x,y,t:2.4,m:2.4,c:c[0],c2:c[1],h:rnd(120,165),r:rnd(46,72),s:rnd(0,TAU)});kdSnd(500,2200,.55,v);later(.7,()=>{kdSnd(260,60,.5,v*3);later(.18,()=>kdSnd(3800,2400,.5,v*.7))})}
 const nyShow=(x,y)=>{for(let i=0;i<6;i++)later(i*.42,()=>{if(M&&M.fr)nyFire(x+rnd(-3,3),y+rnd(-3,1))})};
 /* --- подарунок: один на героя за зиму. Рідкісна річ до рівня місця, де зараз похід, і золото --- */
 GYA.ny=o=>{const p=S.p,Y=nyYear();if(p.ny>=Y){note('Порожньо. Новий подарунок буде наступної зими.');return}p.ny=Y;const z=150+p.lv*15,i=mk2(lvA(Math.min(14,(S.vs?S.vs.a:S.a).n))+1,2,p.cls,0,rqSl());i.un=0;p.gold+=z;const at=!put(i);if(at)item(i,P.x,P.y);save();
