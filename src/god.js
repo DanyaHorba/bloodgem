@@ -5,7 +5,7 @@ function genGod(){const r=rng(666),g=new Uint8Array(N*N),wl=new Uint8Array(N*N),
  for(let i=0;i<N*N;i++)vf[i]=r()*6|0;obj.push({k:'god',x:GGD[0],y:GGD[1]});for(const[x,y]of[[-7,0],[0,-7],[-5.6,-4],[-4,-5.6]]){const k=(C+Math.round(y))*N+C+Math.round(x);g[k]=0;wl[k]=4;obj.push({k:'prop',im:'colm',x:C+x+.5,y:C+y+.5})}for(const[x,y]of GPL)obj.push({k:'prop',im:'colm',x,y,ch:1});for(const[x,y]of[[-6,3],[3,-6],[7,1],[1,7]])obj.push({k:'braz',x:C+x,y:C+y,c:1});
  for(let k=0;k<60;k++){const a=r()*TAU,d=2+r()*7;dec.push([C+.5+Math.cos(a)*d,C+.5+Math.sin(a)*d,r()<.5?'rub':'bones',r()*3|0])}return{n:1,town:1,abs:1,g,rooms:[],obj,mobs:[],vf,wl,lights:[],dec,start:{x:GHR[0],y:GHR[1]-1.3},ex:{x:C,y:C},car:0}}
 const gtG=genTown;genTown=function(){return S.tw==6?genGod():gtG()};QNR.god=.01;
-const enG=enter;enter=function(){GS=null;XB=null;document.body.classList.remove('gd');const r=enG.apply(this,arguments);if(S.tw==6){P.x=GHR[0];P.y=GHR[1];P.dir=dirOf(-1,-1);banner=null;fx=[];document.body.classList.add('gd');GS={st:0,t:0};flash=1.2;xAn('wake',2.6);kdDrone(36,5,.24)}return r};
+const enG=enter;enter=function(){GS=null;XB=null;document.body.classList.remove('gd');const r=enG.apply(this,arguments);if(S.tw==6){P.x=GHR[0];P.y=GHR[1];P.dir=dirOf(-1,-1);banner=null;fx=[];document.body.classList.add('gd');GS={st:0,t:0};flash=1.2;xAn('wake',2.6,1);kdDrone(36,5,.24)}return r};
 // вибух у тронній залі
 function godGo(){if(XB||S.a.gd||self.BOT)return;XB={t:0};P.goal=null;P.mv=0;banner=null;pr_=[];tel=[];document.body.classList.add('kd');kdDrone(50,3,.24);kdSnd(80,3200,2,.3)}
 const gOn=(O,k,t,f)=>{if(O.t>=t&&!O[k]){O[k]=1;f()}},gMe=()=>FEM.includes(S.p.cls),gSay=(x,t)=>say(P,x,'#e8f2ff',t||2.2);

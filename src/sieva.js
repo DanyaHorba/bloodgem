@@ -83,7 +83,7 @@ function svFish(dt){const f=svF,h=svQ;if(!f){if(svG('fish')==1&&Math.hypot(P.x-h
 /* --- крок --- */
 // що робить сам: у кожній сцені свій набір, без походів, щоб не заважав
 const SVM={fish:['idle','idle','drink'],ice:['sway','drink','fall','idle'],still:['sway','drink','idle','drink'],lusya:['lie'],mir:['sway','idle','fall'],sarc:['lie'],sea5:['sway','sway','drink'],two:['sway','drink','fall'],guard:['idle','idle','drink']};
-function svLive(o,dt){o.t-=dt;o.a=(o.a||0)+dt;if(o.t>0)return;if(o.m=='fall'){o.m='lie';o.t=rnd(2,3.6)}else if(o.m=='lie'&&!SVM[o.r].includes('lie')){o.m='up';o.t=1.6}else{const m=pick(SVM[o.r]);o.m=m;o.t={idle:rnd(1.4,3),sway:rnd(1.8,3.4),drink:1.9,fall:.6,lie:4}[m]}o.a=0}
+function svLive(o,dt){o.t-=dt;o.a=(o.a||0)+dt;if(o.t>0)return;if(o.m=='fall'){o.m='lie';o.t=rnd(2,3.6)}else if(o.m=='lie'&&!SVM[o.r].includes('lie')){o.m='up';o.t=1.6}else{const m=pick(SVM[o.r]);o.m=m;o.t={idle:rnd(1.4,3),sway:rnd(1.8,3.4),drink:1.9,fall:1,lie:4}[m]}o.a=0}
 const svLock=()=>svC.r=='ice'&&svG('ice')<9&&!svC.op||svC.r=='sarc'&&!svG('sarc')&&!svQ.op;
 const spSv=step;step=function(dt){const o=svC;spSv(dt);if(!P||DEMO||mode!='play'||P.hp<=0)return;
  if(svDz>T&&P.roll<=0&&!P.leap&&calmNear()){move(P,Math.sin(T*2.1)*.9*dt,Math.cos(T*1.7)*.9*dt,.27);if(!calm&&Math.random()<dt*3)fx.push({k:'p',x:P.x,y:P.y,z:54,vx:rnd(-.3,.3),vy:rnd(-.3,.3),vz:50,c:pick(['#e8f8c0','#ffd0e0','#c8e890']),t:.8,b:3})}
@@ -101,7 +101,7 @@ const nrSv=qNear;qNear=function(o){const k=o.k;if(k[0]!='s'||k[1]!='v')return nr
 const acSv=act;act=function(){const o=near;if(!o||o.k[0]!='s'||o.k[1]!='v')return acSv();if(!svC)return;if(!calmNear()){need1('Спершу розберися з ворогами. Сєва почекає.');return}
  if(o.k=='svh')return svPull();
  if(o.k=='svb'){M.obj=M.obj.filter(q=>q!=o);svB=svB.filter(q=>q!=o);S.p.sv.b[o.i]=1;save();SN.know();puff(o.x,o.y,'#ff5a50',10,2,20);note(svBd()?'Усі ягоди в тебе. Віднеси їх Сєві.':'Кислиця: '+svBn()+' / '+(svZ()-1),'#ffd95e');return}
- const s=svC;if(s.r=='ice'&&svLock()){const i=s.hn=(s.hn||0)+1;SN.ice();SN.hit();xAn('slam',.4);puff(s.x,s.y,'#d8f0ff',12,2.6,40);shards(s.x,s.y,['#d8ecff','#8ac0e8'],calm?2:6,3,4);dzCut(s,[SVL.ice.hit[i-1]]);vox('frsev',3);if(i>2){s.op=1;SN.boom();flash=.3;shards(s.x,s.y,['#d8ecff','#8ac0e8','#fff'],calm?6:22,5,6);s.m='fall';s.a=0;s.t=.6;s.hd=T+1.7;later(1.6,()=>{if(svC==s&&mode=='play'){s.m='up';s.a=0;s.t=.8;note('Це четвертий. Про нього Рута не казала.','#a8dcff');svHi()}})}return}
+ const s=svC;if(s.r=='ice'&&svLock()){const i=s.hn=(s.hn||0)+1;SN.ice();SN.hit();xAn('slam',.4);puff(s.x,s.y,'#d8f0ff',12,2.6,40);shards(s.x,s.y,['#d8ecff','#8ac0e8'],calm?2:6,3,4);dzCut(s,[SVL.ice.hit[i-1]]);vox('frsev',3);if(i>2){s.op=1;SN.boom();flash=.3;shards(s.x,s.y,['#d8ecff','#8ac0e8','#fff'],calm?6:22,5,6);s.m='fall';s.a=0;s.t=1;s.hd=T+1.7;later(1.6,()=>{if(svC==s&&mode=='play'){s.m='up';s.a=0;s.t=.8;note('Це четвертий. Про нього Рута не казала.','#a8dcff');svHi()}})}return}
  if(s.hd>T)return;if(s.r=='sarc'&&svLock()){svQ.op=1;SN.boom();puff(s.x,s.y,'#c8a878',22,3,30);s.m='lie';later(.7,()=>{if(svC==s&&mode=='play')svHi()});return}
  if(s.r=='sarc'&&!svQ.op)svQ.op=1;return svHi()};
 /* --- дрібне завдання під головним і значки на мапі --- */

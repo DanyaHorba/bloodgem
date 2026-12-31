@@ -67,6 +67,6 @@ const glNq=goal_;goal_=function(){return S&&P&&M&&nqOn()?nqGoal()||null:glNq()};
 const nqTx=()=>{const s=nqS();return nqB?nqT(NQL.q[5])+NQF.filter(k=>!nqB.hp[k]).length+' / 5':nqT(NQL.q[s])+(s==2?nq().g.length+' / 5':'')};
 const qkNq=qTrack;qTrack=function(){const L=qkNq();return nqOn()?[{m:1,t:nqT(NQL.t),l:[{x:nqTx(),d:0}]}]:L};const qtNq=qText;qText=function(){return nqOn()?nqTx():qtNq()};
 /* --- новорічні шапки: окремий шар поверх готових постатей і портретів, лише в таборі друзів і лише у свято --- */
-const NYP={};if(NYO&&!self.BOT){const s=document.createElement('script');s.src='boss/nyhat.js?r=2';document.head.append(s)}
+const NYP={};if(NYO&&!self.BOT){const s=document.createElement('script');s.src='boss/nyhat.js?r=3';document.head.append(s)}
 const spNq=sprite;sprite=function(k,an,i,dir,x,y,o){const r=spNq.apply(this,arguments);if(nyIn&&DZN[k]&&BS[k]&&BS['nh_'+k])k=='frsev'?spNq('nh_'+k,an,i,dir,x,y,o):spNq('nh_'+k,'idle',(T*5+k.charCodeAt(3)|0)%8,dir,x,y,o);return r};
 {const h=document.createElement('img');h.id='tkw';h.alt='';h.hidden=true;$('tkp').append(h);const t=talkL;talkL=function(){t();const k=TK&&TK.l[TK.i][0]=='b'&&TK.sp,on=!!k&&NYP[k]&&dzOn()&&!(vAsk()||vEy14());h.hidden=!on;if(on)h.src=NYP[k]}}

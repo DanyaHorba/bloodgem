@@ -95,7 +95,7 @@ function fzFall(dt){if((FZW-=dt)>0)return;const f=FZ(),u=T-FZT;FZW=f==1?rnd(.05,
  for(let q=0;q<60;q++){const w=rnd(0,TAU),r=(f==3?FZR:2)+Math.sqrt(Math.random())*R,x=O.x+Math.cos(w)*r|0,y=O.y+Math.sin(w)*r|0,i=y*N+x;if(x<3||y<3||x>N-4||y>N-4||!(M.g[i]||M.wl[i])||S_[i])continue;fzCut(x+.5,y+.5,f==1?rnd(1.2,2.4+Math.min(1.4,u*.2)):f==0?rnd(.9,3):rnd(.8,f==3?1.7:2.1),(a,b,j)=>S_[j]);if(Math.random()<.3)kdSnd(150,50,.7,.08*clamp(1.2-r/24,.2,1)*(f==3&&FZD?.5:1));return}}
 /* --- портал духа: герой сам у нього стрибає --- */
 function fzPort(x,y,f,s){if(JG)return;const t=M.obj.find(o=>o.k=='fzt')||P,o={k:'jgt',x,y};M.obj.push(o);JG={o,sp:t,ice:0,f,st:0,t:0,tin:s};kdDrone(58,2.6,.18);kdSnd(140,1900,2.1,.2)}
-const fzTo=z=>{S.a.fz=z;S.a.fv=3;S.tw=7;enter();P.x=M.start.x;P.y=M.start.y;P.dir=dirOf(0,-1);P.fall=null;P.jz=0;P.inv=2;flash=.2;banner=null;xAn('wake',1.7);save()};
+const fzTo=z=>{S.a.fz=z;S.a.fv=3;S.tw=7;enter();P.x=M.start.x;P.y=M.start.y;P.dir=dirOf(0,-1);P.fall=null;P.jz=0;P.inv=2;flash=.2;banner=null;xAn('wake',1.7,1);save()};
 // слова духа в польоті
 const ktFz=kdTunnel;kdTunnel=function(u){const O=JG;if(O&&O.tin&&KTT)KTT=()=>{const W=tx.width,H=tx.height,k=tx.k;q.textAlign='center';const s=O.tin,v=Math.min((u-.15)*5,(2-u)*9);if(v>0){q.globalAlpha=Math.min(1,v);q.font=`${24*k}px ${FNT}`;q.lineWidth=24*k*.2;q.strokeStyle='#000';q.strokeText(tr(s),W/2,H*.2);q.fillStyle='#d8c8ff';q.fillText(tr(s),W/2,H*.2)}q.globalAlpha=1};return ktFz(u)};
 // дух пливе туди, де він потрібен, а в портал стрибає слідом
@@ -133,7 +133,7 @@ const enFz=enter;enter=function(){
  return r};
 // Сєва живе своїм життям і тут
 function fzSv(dt){const o=fzS();if(!o)return;if(!(TK&&TK.sp=='frsev'))o.a=(o.a||0)+dt;const set=m=>{o.m=m;o.a=0};if(o.m=='walk'){const[X,Y]=o.go,x=X-o.x,y=Y-o.y;dzStep(o,Math.atan2(y,x),3.2,dt);if(Math.hypot(x,y)<.7||o.a>4)set('sway');return}
- if(o.m=='drink'&&o.a>1.9||o.m=='sway'&&o.a>2.4||o.m=='up'&&o.a>1.6)set('idle');else if(o.m=='fall'&&o.a>.6)set('lie');else if(o.m=='lie'&&o.a>3)set('up');else if(o.m=='idle'&&o.a>3){o.dir=dirOf(P.x-o.x,P.y-o.y);set(Math.random()<.45?'drink':'sway')}}
+ if(o.m=='drink'&&o.a>1.9||o.m=='sway'&&o.a>2.4||o.m=='up'&&o.a>1.6)set('idle');else if(o.m=='fall'&&o.a>1)set('lie');else if(o.m=='lie'&&o.a>3)set('up');else if(o.m=='idle'&&o.a>3){o.dir=dirOf(P.x-o.x,P.y-o.y);set(Math.random()<.45?'drink':'sway')}}
 function fzHits(dt){if(!FZD||T-FZD<2.4||(FZBT-=dt)>0)return;FZBT=rnd(.5,1.7);if(FZB.length<4)FZB.push({t:T,f:rnd(0,TAU),q:rnd(.25,1.25),s:rnd(4,9)});{const w=rnd(0,TAU),r=rnd(11,22);plRock(FZI[0]+Math.cos(w)*r,FZI[1]+Math.sin(w)*r,330,{vz:-40,vx:0,vy:0,b:Math.random()<.3})}}
 // в арені ніщо не лишається висіти: ні саме тіло, ні стовпи й кристали довкола
 let FZLT=0;function fzLoose(dt){for(const c of corp)if(c.boss){if(!c.fl){if(!plNear(c.x,c.y,2.6).some(plHas)){c.fl=T;stSnd('fall',.7);kdSnd(120,24,1.8,.2)}}else if(T-c.fl>2.6)c.gone=1}corp=corp.filter(c=>!c.gone);

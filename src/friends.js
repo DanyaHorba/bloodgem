@@ -5,7 +5,7 @@ DZA=[[0,0,11.4],[-21,3,10],[-14,-12,9],[5,-20,9],[17.5,-8,7.4],[11,18,9.6],[-4,2
 dzOn=()=>!!(S&&S.vs&&S.vs.fr),dzVis=()=>!!(S&&S.vs&&!S.vs.fr);
 for(const k in DZN){LOOK[k]=LOOK.eld;BSC[k]=40;NPC[k]={n:DZN[k],t:''}}
 Object.assign(VX,{frdan:[122,.2,.3,.085,.05],frdim:[96,.14,.36,.1,.12],frvov:[88,.1,.36,.12,.08],frsev:[134,.5,.32,.13,.3],frden:[112,.4,.36,.07,.2]});
-(function dzGet(n){const go=()=>{const s=document.createElement('script');s.src='boss/friends.js?r=4';s.onerror=()=>n<6&&setTimeout(()=>dzGet(n+1),2500);document.head.append(s)};if(!self.BOT)setTimeout(go,n?0:1500)})(0);
+(function dzGet(n){const go=()=>{const s=document.createElement('script');s.src='boss/friends.js?r=5';s.onerror=()=>n<6&&setTimeout(()=>dzGet(n+1),2500);document.head.append(s)};if(!self.BOT)setTimeout(go,n?0:1500)})(0);
 const dzFr=frame;frame=function(k,an,i,dir,tint,hit){if(DZN[k]&&(!BS[k]||k!='frsev'))return BS[k]?dzFr(k,'idle',(T*5+k.charCodeAt(3)|0)%8,dir,tint,hit):dzFr(k,'idle',(i|0)%4,dir,tint,hit);return dzFr(k,an,i,dir,tint,hit)};
 Object.defineProperty(WLT[0],0,{get:()=>dzOn()?'Табір друзів':'Лісова глушина'});
 const dzP=()=>S.p.fr||(S.p.fr={q:0,b:[0,0,0],ch:[]}),dzQ=()=>S.p.fr?S.p.fr.q:0;
@@ -96,7 +96,7 @@ const ttFr=talkTick;talkTick=function(dt){ttFr(dt);if(TK&&TK.sp=='frsev'){const 
 addEventListener('keydown',e=>{if(mode!='talk'||!TK||TK.dz==null||$('tkb').hidden)return;const d={ArrowDown:[0,1],KeyS:[0,1],ArrowUp:[0,-1],KeyW:[0,-1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]}[e.code];if(!d)return;e.preventDefault();
  const C=[...$('tkb').children],f=C.includes(document.activeElement)?document.activeElement:C[0],r=f.getBoundingClientRect();let b=null,bd=1e9;for(const c of C){if(c==f)continue;const q=c.getBoundingClientRect(),x=(q.left+q.right-r.left-r.right)/2,y=(q.top+q.bottom-r.top-r.bottom)/2,m=x*d[0]+y*d[1];if(d[0]?m<8||Math.abs(y)>4:m<8)continue;const v=d[0]?m:m*4+Math.max(0,Math.max(q.left-r.right,r.left-q.right))+Math.abs(x)*.2;if(v<bd){bd=v;b=c}}if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});SN.tick()}});
 // що робить Сєва посеред фрази
-function dzDo(a){const o=dzSv()||svC;if(!o)return;const m={sway:'sway',hic:'sway',drink:'drink',fall:'fall',sleep:'fall',up:'up',stand:'idle'}[a];if(!m)return;if(m=='sway'&&o.m=='sway');else{o.m=m;o.a=0}o.t=1;if(a=='hic')dzHic();if(m=='fall'){puff(o.x,o.y,'#6a6048',8,2,8);SN.hit()}if(a=='sleep')say(o,'Хр-р...','#c8d8f0',2)}
+function dzDo(a){const o=dzSv()||svC;if(!o)return;const m={sway:'sway',hic:'sway',drink:'drink',fall:'fall',sleep:'fall',up:'up',stand:'idle'}[a];if(!m)return;if(m=='sway'&&o.m=='sway');else{o.m=m;o.a=0}o.t=1;if(a=='hic')dzHic();if(m=='fall')later(.8,()=>{puff(o.x,o.y,'#6a6048',8,2,8);SN.hit()});if(a=='sleep')say(o,'Хр-р...','#c8d8f0',2)}
 const tkFr=talk;talk=function(k){if(!DZN[k])return tkFr(k);SN.ui();const F=dzP(),D=DZL[k];if(k!='frdan')return dzTalk(k);dzLt.q=null;
  if(F.q==0)return dzSay(k,D.start,[['Я знайду Сєву',()=>{dzByeF();F.q=1;save();qNote('Нове завдання',['Сєва поцупив кубок і зник у лісі','Іди за порожніми пляшками'])}]]);
  if(F.q==3)return dzHome()?dzSay(k,D.done,[['Тримай кубок',dzWin]]):dzSay(k,D.lead);
@@ -122,7 +122,7 @@ function dzSev(o,dt){o.t-=dt;o.a=(o.a||0)+dt;const d=Math.hypot(P.x-o.x,P.y-o.y)
  const q=Math.random();if(q<.2&&o.m!='drink')set('drink',1.9);else if(q<.3&&o.m!='up'){set('fall',.6);puff(o.x,o.y,'#6a6048',8,2,8);if(near_)SN.hit()}
  else{if(gyRoam(o,set))return;const hm=gyHome(o);for(let i=0;i<20;i++){const w=rnd(0,TAU),l=rnd(2.6,hm[2]),x=DZC[0]+hm[0]+Math.cos(w)*l,y=DZC[1]+hm[1]+Math.sin(w)*l;if(sol(x,y)||!los(o.x,o.y,x,y)||M.obj.some(z=>z!=o&&z.k!='torch'&&Math.hypot(z.x-x,z.y-y)<1.3))continue;o.gx=x;o.gy=y;o.v=Math.random()<.35?4:1.9;set('walk',6);return}set('idle',1)}}
 function dzStep(o,a,v,dt){a+=Math.sin(T*2.6)*.62+Math.sin(T*1.1)*.3;const x=Math.cos(a)*v*dt,y=Math.sin(a)*v*dt;move(o,x,y,.25);o.dir=dirOf(x,y);o.fr=(o.fr||0)+dt*v*2.4}
-const dzPose=o=>{const u=o.a||0;return o.m=='walk'?['walk',(o.fr|0)%8]:o.m=='sway'?['die',[0,1,2,1,0,0][(u*3.4|0)%6]]:o.m=='drink'?['cast',clamp(u/1.9*8|0,0,7)]:o.m=='fall'?['up',clamp(9-u/.6*10|0,0,9)]:o.m=='lie'?['up',0]:o.m=='up'?['up',clamp(u/1.6*10|0,0,9)]:['idle',(T*6|0)%8]};
+const dzPose=o=>{const u=o.a||0;return o.m=='walk'?['walk',(o.fr|0)%8]:o.m=='sway'?['die',[0,1,2,1,0,0][(u*3.4|0)%6]]:o.m=='drink'?['cast',clamp(u/1.9*8|0,0,7)]:o.m=='fall'?['dn',clamp(u/.95*10|0,0,9)]:o.m=='lie'?['up',0]:o.m=='up'?['up',clamp(u/1.6*10|0,0,9)]:['idle',(T*6|0)%8]};
 Object.assign(QNR,{frn:1.8,frs:1.9,frb:1.8,frw:2.1,frg:2,frk:.01});
 const nrFr=qNear;qNear=function(o){return o.k=='frs'?!o.fl&&(dzQ()!=3||!M.obj.some(z=>z.n=='frdan'&&Math.hypot(z.x-P.x,z.y-P.y)<2.8)):o.k=='frb'?dzQ()==1&&!dzP().b[o.i]:o.k=='frw'||o.k=='frg'||o.k=='frn'?1:o.k=='frk'?0:nrFr(o)};
 const acFr=act;act=function(){const o=near;if(!o)return acFr();

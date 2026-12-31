@@ -1,5 +1,5 @@
 // Рухи й предмети: удари серіями, ковтки, кидки, уламки, речі, що летять дугою.
-const xAn=(a,t)=>{if(P)P.xa={a,t,m:t}};
+const xAn=(a,t,lk)=>{if(P)P.xa={a,t,m:t,lk}};// lk: доки рух не скінчиться, герой не слухає керування
 // три різні удари поспіль; хто б'є рідше, починає серію спочатку
 function plAn(an,K,id){const c=S.p.cls;
  if(!K){if(c=='ama'&&!P.form)return an;if(T-(P.cbt||-9)>1.2)P.cb=0;P.cbt=T;const n=P.cb=(P.cb||0)+1;return isMel()?['atk','atk2','slam'][(n-1)%3]:n%2?'atk':'atk2'}

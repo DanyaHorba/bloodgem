@@ -24,7 +24,7 @@ const qdF=qDraw;qDraw=function(e,a,b,put,lit){if(e.k!='fgt')return qdF(e,a,b,put
   // героя крутить і стискає в саму середину
   if(P.hid&&t<KE[6]){const u=uE(t,KE[5],KE[5]+.75),x=mix(p,a,u),y=mix(r-22,b-54,u)-Math.sin(u*PI)*26;g.globalAlpha=1;airP(airK(),u<.4?'lift':'fall',u<.4?t*15|0:(u-.4)*34|0,x,y,1-u*.94);if(u>.8){g.globalAlpha=1-(u-.8)*4;g.fillStyle='#fff';g.fillRect(a-LW*(u-.8)*3,b-55,LW*(u-.8)*6,3);g.globalAlpha=1}}}
  else if(!KD){labels.push({x:a,y:b-214,s:'Табір',c:'#ffe0a0'});const v=.5+.5*Math.sin(T*3);lit(a,b-60,120+v*30,'#7ab020');for(let i=0;i<18;i++){const q=(T*(.18+hash(i,3)*.2)+hash(i,4))%1,w=(hash(i,5)-.5)*150;g.globalAlpha=(1-q)*.5;g.fillStyle=i%3?'#5a7a20':'#a8d030';const z=3+q*7|0;g.fillRect(a+w+Math.sin(T+i)*8|0,b-20-q*110|0,z,z)}g.globalAlpha=1}return 1};
-const enF=enter;enter=function(){KD=null;enF();if(S.tw==5){banner={t:3.4,a:'Мертвий ліс',b:'Десь тут мають бути люди'};xAn('wake',2.6);later(2.9,()=>say(P,FEM.includes(S.p.cls)?'Я жива... Треба когось знайти.':'Я живий... Треба когось знайти.','#f0e2c0',3.2));S.wd=0}else if(S.tw==3&&!S.p.rg){banner=null;P.fall=0;P.jz=300}};
+const enF=enter;enter=function(){KD=null;enF();if(S.tw==5){banner={t:3.4,a:'Мертвий ліс',b:'Десь тут мають бути люди'};xAn('wake',3.6,1);later(3.7,()=>say(P,FEM.includes(S.p.cls)?'Я жива... Треба когось знайти.':'Я живий... Треба когось знайти.','#f0e2c0',3.2));S.wd=0}else if(S.tw==3&&!S.p.rg){banner=null;P.fall=0;P.jz=300}};
 /* --- викрадення: ціла сцена --- */
 // 0 гаснуть вогні · 1.5 оживають вартові · 2.3 відкривається портал · 3 хапають руки · 4.2 тягнуть · 5.6 затягує · 6.5 падіння тунелем · 9 удар об камінь
 const KE=[0,1.5,2.3,3,4.2,5.6,6.5,9];
@@ -34,7 +34,7 @@ const once=(k,t,f)=>{if(KD&&KD.t>=t&&!KD[k]){KD[k]=1;f()}};
 function kdEnd(){S.p.kd=1;S.tw=3;P.jz=0;P.hid=0;document.body.classList.remove('kd','kt');enter();flash=1.1;P.fall=0;P.jz=300;xAn('hurt',.62);P.xa.a='roll';save()}
 const stF=step;step=function(dt){stF(dt);if(DEMO||!P||P.hp<=0||mode!='play')return;
  // політ на камінь безодні
- if(P.fall!=null){P.fall+=dt;const k=Math.min(1,P.fall/.62);P.jz=300*(1-k*k);P.goal=null;P.inv=1;if(k<1)P.xa={a:'roll',t:.62-P.fall,m:.62};else if(!P.fl2){P.fl2=1;P.jz=0;shake=.7;SN.boom();kdSnd(400,60,.7,.3,'lowpass');ring(P.x,P.y,4,'#b090ff',.7);ring(P.x,P.y,2.2,'#fff',.4);puff(P.x,P.y,'#6a6a7a',34,4.5,14);shards(P.x,P.y,['#5a5a68','#3a3a46','#7a7488'],calm?5:18,4,5);xAn('wake',2.6)}if(P.fall>3.1){P.fall=null;if(!S.p.rg)say(P,'Де я?','#d8d0ff',2.4);else if(bWait())bTalk()}}
+ if(P.fall!=null){P.fall+=dt;const k=Math.min(1,P.fall/.62);P.jz=300*(1-k*k);P.goal=null;P.inv=1;if(k<1)P.xa={a:'fall',t:1-((18.2+k*11.6)%24)/24,m:1};else if(!P.fl2){P.fl2=1;P.jz=0;shake=.7;SN.boom();kdSnd(400,60,.7,.3,'lowpass');ring(P.x,P.y,4,'#b090ff',.7);ring(P.x,P.y,2.2,'#fff',.4);puff(P.x,P.y,'#6a6a7a',34,4.5,14);shards(P.x,P.y,['#5a5a68','#3a3a46','#7a7488'],calm?5:18,4,5);xAn('wake',2.6)}if(P.fall>3.1){P.fall=null;if(!S.p.rg)say(P,'Де я?','#d8d0ff',2.4);else if(bWait())bTalk()}}
  // дух з'являється, коли підходиш ближче
  if(S.tw==3){const o=M.obj.find(o=>o.n=='tin'&&!o.tmp);if(o&&!S.p.rg){const d=Math.hypot(o.x-P.x,o.y-P.y);if(o.ap==null)o.ap=0;if(d<7.5&&o.ap<1){if(!o.ap){kdDrone(70,3,.12);kdSnd(200,1400,1.6,.1)}o.ap=Math.min(1,o.ap+dt*.8);if(Math.random()<.8)puff(o.x+rnd(-.6,.6),o.y+rnd(-.6,.6),pick(['#2a2048','#6a50c0','#120e24']),2,1.6,50);if(o.ap>=1){ring(o.x,o.y,3,'#a890ff',.7);SN.zap()}}}}
  if(S.tw!=5)return;const o=M.obj.find(o=>o.k=='fgt');
