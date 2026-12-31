@@ -15416,7 +15416,7 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
-{"n":182,"t":"2026-12-31T11:55:10Z","g":[["новорічний квест і шапки друзів", "a New Year quest and hats for the friends"]],"l":[
+{"n":182,"t":"2026-12-31T11:58:07Z","g":[["новорічний квест і шапки друзів", "a New Year quest and hats for the friends"]],"l":[
  ["Новий рік запізнився! У таборі друзів є новорічний квест: чужий сніговик, мішок подарунків без підписів, бій сніжками й опівніч під ялинкою. Нагорода легендарна, і її вид обираєш ти. Почни з Данила, коли Сєва й кубок уже вдома", "New Year is running late! There is a New Year quest in the friends' camp: a strange snowman, a sack of presents with no name tags, a snowball fight and midnight by the fir tree. The reward is legendary, and you choose its kind. Start with Danylo once Sieva and the goblet are home"],
  ["Друзі в таборі вдягли новорічні шапки", "The friends in the camp have put on New Year hats"],
  ["Друг із бенгальським вогнем заговорив: перевірить, чи твоя зброя не підробка", "The friend with the sparkler talks now: he will check whether your weapon is a fake"]]},
@@ -17270,7 +17270,7 @@ const acNq=act;act=function(){const o=near;if(nqB){if(o)nqThrow(o);return}if(nqL
 /* --- бій сніжками: друзі кидають у білі кола, герой кидає, підійшовши ближче. Здоров'я ні в кого не меншає --- */
 const nqPut=(k,x,y)=>{const o=nqP(k);if(!o)return;let b=null,bd=99;for(let r=0;r<5;r+=.5)for(let i=0;i<(r?14:1);i++){const X=DZC[0]+.5+x+Math.cos(i/14*TAU)*r,Y=DZC[1]+.5+y+Math.sin(i/14*TAU)*r;if([-.4,0,.4].some(u=>[-.4,0,.4].some(v=>sol(X+u,Y+v)))||M.obj.some(z=>z!=o&&Math.hypot(z.x-X,z.y-Y)<1.2))continue;if(r<bd){bd=r;b=[X,Y]}}if(!b)return;puff(o.x,o.y,'#e8f2ff',8,2,24);[o.x,o.y]=b;puff(o.x,o.y,'#e8f2ff',8,2,24);if(o.k=='frs'){o.m='idle';o.t=9;o.rt=null;o.dir=1}};
 const NQH={frdan:3,frdim:3,frvov:4,frsev:1,frden:3};// скільки влучань витримує кожен
-function nqWar(){nqB={hp:{},L:[],t:2.4,h:0,cd:0};for(const k of NQF)nqB.hp[k]=NQH[k];for(const[k,x,y]of[['frdan',-7,-4.6],['frdim',5.6,-7.4],['frvov',-7.4,3.6],['frsev',2.4,7],['frden',7.4,1]])nqPut(k,x,y);P.goal=null;SN.lvl();banner={t:2.6,a:nqT(NQL.war.a),b:nqT(NQL.war.b)};later(2.8,()=>nqB&&note(nqT(NQL.war.how),'#a8dcff'))}
+function nqWar(){nqB={hp:{},L:[],t:2.4,h:0,cd:0,im:0};for(const k of NQF)nqB.hp[k]=NQH[k];for(const[k,x,y]of[['frdan',-7,-4.6],['frdim',5.6,-7.4],['frvov',-7.4,3.6],['frsev',2.4,7],['frden',7.4,1]])nqPut(k,x,y);P.goal=null;SN.lvl();banner={t:2.6,a:nqT(NQL.war.a),b:nqT(NQL.war.b)};later(2.8,()=>nqB&&note(nqT(NQL.war.how),'#a8dcff'))}
 const nqBall=(a,b,m,f)=>nqB.L.push({x:a.x,y:a.y,X:b.x,Y:b.y,t:0,m,f}),nqKey=o=>o.k=='frs'?'frsev':o.n,nqSnow=(x,y)=>{puff(x,y,'#f0f6ff',calm?5:14,2.2,30);kdSnd(900,260,.12,.14)},nqCry=(k,q)=>{const o=nqP(k);if(o){dzCut(o,q);vox(k,3)}};
 function nqThrow(o){const B=nqB,k=nqKey(o);if(!B.hp[k]||T<B.cd)return;B.cd=T+.8;P.goal=null;P.dir=dirOf(o.x-P.x,o.y-P.y);xAn('slam',.35);kdSnd(300,900,.12,.1);
  nqBall(P,o,.34,()=>{if(!B.hp[k])return;const D=NQL.hit[k],i=NQH[k]-B.hp[k];B.hp[k]--;nqSnow(o.x,o.y);if(B.hp[k])return nqCry(k,D.d[i%D.d.length]);SN.hit();nqCry(k,D.o);if(o.k=='frs'){o.m='fall';o.t=.6;o.a=0}
@@ -17280,9 +17280,9 @@ function nqTick(dt){const B=nqB,A=NQF.filter(k=>B.hp[k]);if(!nyHere()||Math.hypo
  for(const b of B.L){b.t+=dt;if(b.t>=b.m){b.x=NaN;b.f()}if(nqB!=B)return}B.L=B.L.filter(b=>b.t<b.m);
  // хто ближчий, той і ціль: кидати можна з чотирьох кроків
  near=null;let nl=4.4;for(const k of A){const o=nqP(k),l=o?Math.hypot(o.x-P.x,o.y-P.y):99;if(l<nl){nl=l;near=o}}
- const vx=(P.x-(B.x==null?P.x:B.x))/dt,vy=(P.y-(B.y==null?P.y:B.y))/dt;B.x=P.x;B.y=P.y;if((B.t-=dt)>0||!A.length)return;B.t=rnd(.38,.72);
+ const vx=(P.x-(B.x==null?P.x:B.x))/dt,vy=(P.y-(B.y==null?P.y:B.y))/dt;B.x=P.x;B.y=P.y;if((B.t-=dt)>0||!A.length)return;B.t=rnd(.38,.72)*(1.6-A.length*.12);
  const k=pick(A),o=nqP(k);if(!o)return;const u=Math.random()<.65?1:0,to={x:P.x+clamp(vx,-6,6)*u+rnd(-.5,.5),y:P.y+clamp(vy,-6,6)*u+rnd(-.5,.5)};if(Math.random()<.22)nqCry(k,NQL.hit[k].t);
- nqBall(o,to,1.05,()=>{nqSnow(to.x,to.y);if(Math.hypot(P.x-to.x,P.y-to.y)>.95||P.roll>0)return;B.h++;B.cd=Math.max(B.cd,T+1);P.goal=null;say(P,nqT(NQL.pfu),'#e8f2ff',.9);vox(hVox(),1)})}
+ nqBall(o,to,1.05,()=>{nqSnow(to.x,to.y);if(Math.hypot(P.x-to.x,P.y-to.y)>.95||P.roll>0||T<B.im)return;B.h++;B.im=T+2.4;B.cd=Math.max(B.cd,T+.8);/* після влучання 2,4 с спокою, щоб завжди встигнути кинути у відповідь */P.goal=null;say(P,nqT(NQL.pfu),'#e8f2ff',.9);vox(hVox(),1)})}
 const nqDraw=()=>{const B=nqB;if(!B)return;for(const b of B.L){const u=b.t/b.m;if(b.m>1){ell(b.X,b.Y,.95,`rgba(232,242,255,${.35+.5*u})`,1.5);ell(b.X,b.Y,.95*u,'rgba(232,242,255,.28)')}const[p,q]=iso(mix(b.x,b.X,u),mix(b.y,b.Y,u)),z=30*(1-u)+Math.sin(u*PI)*(b.m>1?70:22);g.fillStyle='#8aa0c0';g.fillRect(p-3|0,q-z-3|0,7,7);g.fillStyle='#fff';g.fillRect(p-3|0,q-z-3|0,5,5)}
  for(const k of NQF){const n=B.hp[k],o=nqP(k);if(!n||!o)continue;const[a,b]=iso(o.x,o.y);for(let i=0;i<n;i++){g.fillStyle='#1a2030';g.fillRect(a+(i-n/2)*9|0,b+7|0,8,8);g.fillStyle='#e8f2ff';g.fillRect(a+(i-n/2)*9+1|0,b+8|0,6,6)}if(o==near)ell(o.x,o.y,.8,T<B.cd?'#8a94a8':'#ffe070',1.5)}};
 /* --- бажання, відлік і новий рік --- */
