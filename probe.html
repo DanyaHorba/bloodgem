@@ -15342,7 +15342,7 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
-{"n":181,"t":"2026-12-31T11:14:05Z","g":[["новорічний табір друзів", "the friends' camp at New Year"]],"l":[
+{"n":181,"t":"2026-12-31T11:18:39Z","g":[["новорічний табір друзів", "the friends' camp at New Year"]],"l":[
  ["З Новим роком! У таборі друзів і в першому таборі падає сніг, хати в снігу, на них гірлянди, біля вогню стоїть велика ялинка", "Happy New Year! Snow falls in the friends' camp and in the first camp, the huts are covered with snow and garlands, and a big fir tree stands by the fire"],
  ["Під ялинкою в таборі друзів лежить подарунок: кожен герой може відкрити його раз за зиму", "A gift lies under the fir in the friends' camp: each hero can open it once a winter"],
  ["У таборі друзів новий друг із бенгальським вогнем, він запускає феєрверки", "A new friend with a sparkler has come to the friends' camp, and he launches fireworks"]]},
@@ -17035,16 +17035,17 @@ function nyMake(m){const r=rng(2027),{g:G,wl,obj,flt}=m,[X0,Y0]=DZC,A=(k,x,y,o)=
  A('prop',-3.8,-5.4,{im:'ny_tree',kp:1,ht:1});for(const[x,y]of[[-4,-6],[-3,-6],[-4,-5],[-3,-5],[-5,-5]])wall(x,y,1);A('prop',-2.1,-7,{im:'ny_gifts',kp:1});wall(-2.1,-7,1);A('svy',-1.4,-5.4,{t:'ny',s:'Подарунок'});wall(-1.4,-5.4,1);A('prop',-5.8,15.2,{im:'ny_man',kp:1});wall(-5.8,15.2,1);
  // малі ялинки довкола галявин: не на стежках, не біля речей і не в смузі праворуч від вогню
  const L=[];for(const[a,b,R]of DZA)for(let k=0;k<9;k++){const q=k/9*TAU+a,x=a+Math.cos(q)*(R-1.7),y=b+Math.sin(q)*(R-1.7);if(x>6&&y>-2&&y<9||!off(x,y,2.4)||VBS.some(v=>Math.hypot(v[0]-x,v[1]-y)<2.6)||L.some(p=>Math.hypot(p[0]-x,p[1]-y)<5)||obj.some(o=>o.k!='svy'||o.t!='hen'?Math.hypot(o.x-X0-.5-x,o.y-Y0-.5-y)<2.5:0))continue;let ok=1;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)if(!G[(Y0+Math.round(y)+v)*N+X0+Math.round(x)+u])ok=0;if(!ok)continue;L.push([x,y]);A('prop',x,y,{im:'ny_fir'+(L.length&1),kp:1,ht:1});wall(x,y,1)}}
-const gfNy=genFr;genFr=function(){const m=gfNy();m.obj.push({k:'frn',n:'frden',s:DZN.frden,x:DZC[0]+5.1,y:DZC[1]+1.4});if(NYO)nyMake(m);return m};
+const gfNy=genFr;genFr=function(){const m=gfNy();m.obj.push({k:'frn',n:'frden',s:DZN.frden,x:DZC[0]+7.7,y:DZC[1]+.9});if(NYO)nyMake(m);return m};
 /* --- снігові шапки: той самий малюнок із білими верхами, рахується раз на малюнок --- */
 const NYS=new WeakMap(),nyKey=k=>/^(gl_(?!lil)|tent|crates|hay|well|cart|anvil|dummy|rack|stash|torch|tuft|fern|r_|frsd|frsg)/.test(k);
 const obNy=ob;ob=k=>{const c=obNy(k);return nyIn&&nyKey(k)?nyCap(c,3,NYR[k]):c};
 const scNy=scene;scene=t=>{const s=scNy(t);if(!nyIn||t||!s.tr)return s;let q=NYS.get(s);if(!q){const f=L=>L.map(i=>nyCap(i,3,nyLf));NYS.set(s,q={...s,tr:f(s.tr),lo:f(s.lo)})}return q};
-const drNy=draw;draw=function(){nyIn=nyHere();try{return drNy.apply(this,arguments)}finally{nyIn=0}};
+const drNy=draw;draw=function(){nyIn=nyHere();try{drNy.apply(this,arguments);nyAir()}finally{nyIn=0}};
 /* --- сніг у повітрі: в таборі друзів, а легший у першому таборі й лісі. Готові числа, лише прямокутники, тож видно на кожному рівні графіки --- */
 const NYF=Array.from({length:150},(_,i)=>[hash(i,71),hash(i,72),hash(i,73),hash(i,74)*TAU]);
-function nySnow(n){const W=LW+40,H=LH+40,t=T;g.fillStyle='#f4f8ff';for(let i=0;i<n;i++){const f=NYF[i],s=f[2],z=.55+s*.85,b=s>.93?3:s>.5?2:1;let x=(f[0]*W+t*-11*z-cam[0]*(.75+s*.45)+Math.sin(t*(.7+s*.6)+f[3])*11*z)%W,y=(f[1]*H+t*(24+s*30)-cam[1]*(.75+s*.45))%H;if(x<0)x+=W;if(y<0)y+=H;x=x-20|0;y=y-20|0;g.globalAlpha=.5+s*.45;if(b>2){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}else g.fillRect(x,y,b,b)}g.globalAlpha=1}
-const arNy=air;air=function(n){arNy.apply(this,arguments);if(!NYO||calm||DEMO||!P||!S.a)return;const f=nyIn?1:S.a.n<3&&(S.tw==1||S.tw==7)&&M.town&&M.tn==null&&!M.vfd?.6:0;if(f)nySnow(([150,80,44][GF.l]*f)|0)};
+function nySnow(n){const W=LW+40,H=LH+40,t=T;g.fillStyle='#e4ecfa';for(let i=0;i<n;i++){const f=NYF[i],s=f[2],z=.55+s*.85,b=s>.93?3:s>.5?2:1;let x=(f[0]*W+t*-11*z-cam[0]*(.75+s*.45)+Math.sin(t*(.7+s*.6)+f[3])*11*z)%W,y=(f[1]*H+t*(24+s*30)-cam[1]*(.75+s*.45))%H;if(x<0)x+=W;if(y<0)y+=H;x=x-20|0;y=y-20|0;g.globalAlpha=.4+s*.45;if(b>2){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}else g.fillRect(x,y,b,b)}g.globalAlpha=1}
+// лягає поверх темряви, інакше вночі снігу не видно
+const nyAir=()=>{if(!NYO||calm||DEMO||!P||!S||!S.a||!M)return;const f=nyIn?1:S.a.n<3&&(S.tw==1||S.tw==7)&&M.town&&M.tn==null&&!M.vfd?.6:0;if(f)nySnow(([150,80,44][GF.l]*f)|0)};
 /* --- вогники на ялинках і гірлянди на будівлях --- */
 const NYB=['#ff4a3a','#ffc83a','#5ad06a','#5aa8ff','#ff7ad0'],nyBulb=(x,y,i)=>{const on=calm||Math.sin(T*2.2+i*2.1)>-.45;g.fillStyle='#1a120c';g.fillRect(x-1|0,y-2|0,3,1);g.fillStyle=on?NYB[i%5]:'#5a3a34';g.fillRect(x-1|0,y-1|0,3,3);if(on){g.fillStyle='#fff6e0';g.fillRect(x|0,y-1|0,1,1)}return on};
 // мотузка з лампочками через точки, зсув від підніжжя будівлі
