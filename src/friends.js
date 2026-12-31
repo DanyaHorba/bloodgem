@@ -5,7 +5,7 @@ DZA=[[0,0,11.4],[-21,3,10],[-14,-12,9],[5,-20,9],[17.5,-8,7.4],[11,18,9.6],[-4,2
 dzOn=()=>!!(S&&S.vs&&S.vs.fr),dzVis=()=>!!(S&&S.vs&&!S.vs.fr);
 for(const k in DZN){LOOK[k]=LOOK.eld;BSC[k]=40;NPC[k]={n:DZN[k],t:''}}
 Object.assign(VX,{frdan:[122,.2,.3,.085,.05],frdim:[96,.14,.36,.1,.12],frvov:[88,.1,.36,.12,.08],frsev:[134,.5,.32,.13,.3],frden:[112,.4,.36,.07,.2]});
-(function dzGet(n){const go=()=>{const s=document.createElement('script');s.src='boss/friends.js?r=3';s.onerror=()=>n<6&&setTimeout(()=>dzGet(n+1),2500);document.head.append(s)};if(!self.BOT)setTimeout(go,n?0:1500)})(0);
+(function dzGet(n){const go=()=>{const s=document.createElement('script');s.src='boss/friends.js?r=4';s.onerror=()=>n<6&&setTimeout(()=>dzGet(n+1),2500);document.head.append(s)};if(!self.BOT)setTimeout(go,n?0:1500)})(0);
 const dzFr=frame;frame=function(k,an,i,dir,tint,hit){if(DZN[k]&&(!BS[k]||k!='frsev'))return BS[k]?dzFr(k,'idle',(T*5+k.charCodeAt(3)|0)%8,dir,tint,hit):dzFr(k,'idle',(i|0)%4,dir,tint,hit);return dzFr(k,an,i,dir,tint,hit)};
 Object.defineProperty(WLT[0],0,{get:()=>dzOn()?'Табір друзів':'Лісова глушина'});
 const dzP=()=>S.p.fr||(S.p.fr={q:0,b:[0,0,0],ch:[]}),dzQ=()=>S.p.fr?S.p.fr.q:0;
@@ -118,11 +118,11 @@ function dzSev(o,dt){o.t-=dt;o.a=(o.a||0)+dt;const d=Math.hypot(P.x-o.x,P.y-o.y)
   if(d<1.9){if(o.m!='idle')set('idle',9);return}const s=los(o.x,o.y,P.x,P.y)?[P.x-o.x,P.y-o.y]:down(flow,o)||[P.x-o.x,P.y-o.y];o.m='walk';dzStep(o,Math.atan2(s[1],s[0]),d>5?5.4:3.4,dt);return}
  if(o.m=='walk'){const X=o.gx-o.x,Y=o.gy-o.y,l=Math.hypot(X,Y),a=o.x,b=o.y;dzStep(o,Math.atan2(Y,X),o.v,dt);const st=o.t<=0||Math.hypot(o.x-a,o.y-b)<o.v*dt*.2;if(l<.8||st){if(!st&&o.rt&&o.rt.length)[o.gx,o.gy]=o.rt.shift(),o.t=12;else{o.rt=null;set('idle',rnd(.6,1.8))}}return}
  if(o.t>0)return;
- if(o.m=='fall'){set('lie',rnd(2,4));return}if(o.m=='lie'){set('up',.8);return}
+ if(o.m=='fall'){set('lie',rnd(2,4));return}if(o.m=='lie'){set('up',1.6);return}
  const q=Math.random();if(q<.2&&o.m!='drink')set('drink',1.9);else if(q<.3&&o.m!='up'){set('fall',.6);puff(o.x,o.y,'#6a6048',8,2,8);if(near_)SN.hit()}
  else{if(gyRoam(o,set))return;const hm=gyHome(o);for(let i=0;i<20;i++){const w=rnd(0,TAU),l=rnd(2.6,hm[2]),x=DZC[0]+hm[0]+Math.cos(w)*l,y=DZC[1]+hm[1]+Math.sin(w)*l;if(sol(x,y)||!los(o.x,o.y,x,y)||M.obj.some(z=>z!=o&&z.k!='torch'&&Math.hypot(z.x-x,z.y-y)<1.3))continue;o.gx=x;o.gy=y;o.v=Math.random()<.35?4:1.9;set('walk',6);return}set('idle',1)}}
 function dzStep(o,a,v,dt){a+=Math.sin(T*2.6)*.62+Math.sin(T*1.1)*.3;const x=Math.cos(a)*v*dt,y=Math.sin(a)*v*dt;move(o,x,y,.25);o.dir=dirOf(x,y);o.fr=(o.fr||0)+dt*v*2.4}
-const dzPose=o=>{const u=o.a||0;return o.m=='walk'?['walk',(o.fr|0)%8]:o.m=='sway'?['die',[0,1,2,1,0,0][(u*3.4|0)%6]]:o.m=='drink'?['cast',clamp(u/1.9*8|0,0,7)]:o.m=='fall'?['die',clamp(u/.6*7|0,0,6)]:o.m=='lie'?['die',6]:o.m=='up'?['die',clamp(6-u/.8*7|0,0,6)]:['idle',(T*6|0)%8]};
+const dzPose=o=>{const u=o.a||0;return o.m=='walk'?['walk',(o.fr|0)%8]:o.m=='sway'?['die',[0,1,2,1,0,0][(u*3.4|0)%6]]:o.m=='drink'?['cast',clamp(u/1.9*8|0,0,7)]:o.m=='fall'?['up',clamp(9-u/.6*10|0,0,9)]:o.m=='lie'?['up',0]:o.m=='up'?['up',clamp(u/1.6*10|0,0,9)]:['idle',(T*6|0)%8]};
 Object.assign(QNR,{frn:1.8,frs:1.9,frb:1.8,frw:2.1,frg:2,frk:.01});
 const nrFr=qNear;qNear=function(o){return o.k=='frs'?!o.fl&&(dzQ()!=3||!M.obj.some(z=>z.n=='frdan'&&Math.hypot(z.x-P.x,z.y-P.y)<2.8)):o.k=='frb'?dzQ()==1&&!dzP().b[o.i]:o.k=='frw'||o.k=='frg'||o.k=='frn'?1:o.k=='frk'?0:nrFr(o)};
 const acFr=act;act=function(){const o=near;if(!o)return acFr();
@@ -132,7 +132,7 @@ const acFr=act;act=function(){const o=near;if(!o)return acFr();
  if(o.k=='frb'){const F=dzP();F.b[o.i]=1;save();SN.know();puff(o.x,o.y,'#a8e080',10,2,14);const n=F.b.filter(Boolean).length;note(n>2?'Остання пляшка ще холодна. Він десь поруч.':'Порожня пляшка: '+n+' / 3. Слід веде далі.','#ffd95e');if(n>2){F.q=2;save()}return}
  if(o.k=='frs'){const F=dzP();if(F.q>2){if(!['lie','fall'].includes(o.m)){o.m='idle';o.t=1;o.dir=dirOf(P.x-o.x,P.y-o.y)}dzTalk('frsev');return}
   if(!F.q){note('Він міцно спить. Спитай про нього в таборі.','#ffd95e');return}if(!calmNear()||es.some(e=>e.hp>0&&Math.hypot(e.x-o.x,e.y-o.y)<8)){note('Спершу віджени від нього звірів.','#ff8a7a');return}
-  o.sl=0;o.m='up';o.t=.8;o.a=0;P.goal=null;F.q=3;F.b=[1,1,1];save();o.fl=1;o.c=99;later(.9,()=>{if(!dzOn())return;o.m='idle';o.t=9;dzSay('frsev',DZL.frsev.found,[['Ходімо в табір',()=>{TK=null;show('play');o.c=2;SN.lvl();qNote('Кубок знайдено',['Сєва йде за тобою','Повернися до Данила (T)'])},1]])});return}
+  o.sl=0;o.m='up';o.t=1.6;o.a=0;P.goal=null;F.q=3;F.b=[1,1,1];save();o.fl=1;o.c=99;later(1.7,()=>{if(!dzOn())return;o.m='idle';o.t=9;dzSay('frsev',DZL.frsev.found,[['Ходімо в табір',()=>{TK=null;show('play');o.c=2;SN.lvl();qNote('Кубок знайдено',['Сєва йде за тобою','Повернися до Данила (T)'])},1]])});return}
  return acFr()};
 /* --- крок, мета, список завдань, музика --- */
 const stFr=step;step=function(dt){stFr(dt);if(!P||DEMO||mode!='play'||P.hp<=0||!dzOn())return;const o=dzSv();if(o)dzSev(o,dt);dzChat(dt);

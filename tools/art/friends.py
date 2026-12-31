@@ -25,10 +25,20 @@ def guy(c,an='idle',u=0,tilt=0):
         for n,g,o in(('hr',1,0),('hl',-1,2.1)):t=2.05+sin(q+o)*1.05;w=.75+.35*cos(q+o+1);d[n]=A(g*(.24+.42*sin(w)),sin(t)*cos(w)*.50,1.30/1.1-cos(t)*cos(w)*.50)
         for n,g,o in(('fr',1,0),('fl',-1,2.5)):t=.42+sin(q+o)*.78;b_=.95+cos(q+o+.4)*.72;d[n]=A(g*.17,sin(t)*.44+sin(t-b_)*.43,max(-.1,.9-cos(t)*.44-cos(t-b_)*.43))
         d['le']=.12;d['hp']=-.1+.25*sin(q)
+    if an=='hang':# висить на лівій руці, ноги шукають опору, пляшка лишається в правій
+        q=ph;d['hl']=A(-.25,.06,1.92);d['hr']=A(.62,.12+.10*sin(q),1.05+.28*sin(q+1))
+        for n,g,o in(('fr',1,0),('fl',-1,2.6)):t=.25+sin(q+o)*.62;b_=.70+cos(q+o+.4)*.55;d[n]=A(g*.15,sin(t)*.44+sin(t-b_)*.43,max(-.1,.9-cos(t)*.44-cos(t-b_)*.43))
+        d['le']=.02;d['ro']=.10*sin(q)
+    if an=='up':# підводиться сам: з боку сідає, спирається рукою об землю, тоді на коліно й на ноги
+        K=lambda *v:key(u,*[x for t,y in zip((0,.14,.34,.5,.68,.84),v) for x in(t,y)],1,v[6])
+        V=lambda *v:A(*[K(*[q[i] for q in v]) for i in range(3)])
+        d['z']=K(.24,.23,.17,.27,.47,.72,.90);d['le']=K(.42,.34,.10,.72,.80,.40,.06);d['y']=K(0,0,-.05,.02,.02,0,0);d['ro']=K(0,0,.10,-.08,.10,-.06,0);d['hp']=K(.35,.30,.05,-.25,-.20,.10,0)
+        d['fr']=V((.17,.40,0),(.17,.42,0),(.20,.52,0),(.20,.32,0),(.18,.18,0),(.16,.04,0),(.15,-.06,0));d['fl']=V((-.15,.26,0),(-.15,.28,0),(-.20,.36,0),(-.20,-.10,.02),(-.18,-.24,.02),(-.17,-.10,0),(-.16,.10,0))
+        d['hl']=V((-.12,.42,.40),(-.36,.30,.10),(-.52,-.16,.05),(-.34,.46,.04),(-.24,.42,.20),(-.30,.24,.52),c['hl']);d['hr']=V((.26,.44,.36),(.30,.42,.40),(.46,.30,.42),(.56,.28,.62),(.58,.16,.92),(.50,.12,1.0),c['hr'])
     if an=='cast' and c.get('it')=='bottle':q=sm(min(1,u*2.4))*(1-sm((u-.80)/.2));d['hr']=lerp(d['hr'],A(.13,.30,1.50),q);d['ax']=nr(lerp(d['ax'],A(-.25,-.62,.70),q));d['hp']=.34*q;d['le']=lerp(d['le'],-.12,q)
     if c.get('wild') and an=='idle':d['z']+=.035*abs(sin(ph));d['hr']=A(.42+.18*sin(ph),.10,1.88+.05*cos(ph));d['hl']=A(-.44,.16+.10*sin(ph),.84+.16*cos(ph));d['ax']=nr(A(.35*sin(ph),.1,1));d['ro']=.07*sin(ph)
     d['hp']+=tilt or .14
-    j=J(d,O);pel,ch,cu,nk,hd=j.pel,j.ch,j.cu,j.nk,j.hd;s=S()
+    j=J(d,O);pel,ch,cu,nk,hd=j.pel,j.ch,j.cu,j.nk,j.hd;s=S();s.hn=j.arm[-1][2]
     M=lambda n,v,ro=.8,me=0,em=0,bt=4,ba=.008,bs=16,k=.62:s.mat(n,v,dk(v,k),ro,me,em,bt,ba,bs)
     M('top',c['top']);M('leg',c['leg']);M('skn',c.get('skn','#d8a284'),.6,bt=5,ba=.003,k=.8);M('hai',c['hai'],.7,bt=8,ba=.014,bs=20,k=.5);M('shoe',c.get('shoe','#26262c'),.6);M('sock',c.get('sock','#e8e6e0'));M('dark','#15110f',.5,bt=0,ba=0);M('rim',c.get('rim','#2a2624'),.4,.3,0,0,0);M('eyew','#e8e2da',.4,bt=0,ba=0,k=.9);M('lip','#a8685a',.6,bt=0,ba=0);h1,h2=[[int(c[q][i:i+2],16) for i in(1,3,5)] for q in('hai','skn')];M('stub','#%02x%02x%02x'%tuple(int(x*c.get('mix',.5)+y*(1-c.get('mix',.5))) for x,y in zip(h1,h2)),.8,bt=5,ba=.004,k=.8);M('lens','#a8c4d4',.15,bt=0,ba=0);M('white','#f4f2ee',.6,0,.35,0,0);M('trim',c.get('trim','#888888'))
     M('glass','#4a7a3c',.15,.2,0,0,0);M('lbl','#e8dcb0',.8,bt=0,ba=0);M('scr','#a8d8ff',.2,0,.9,0,0);M('phone','#1c1c22',.3,.5,0,0,0);M('cap','#24242b',.75,bt=0,ba=0);M('brm','#3a3a44',.5,bt=0,ba=0);M('shd','#120e10',.12,.2,0,0,0);M('spk','#fff0b0',.4,0,1,0,0)
@@ -109,6 +119,7 @@ def guy(c,an='idle',u=0,tilt=0):
     if dr and an=='idle':D(s,lambda p:lean(p,.13*sin(ph)*dr))
     if dr and an=='walk':D(s,lambda p:lean(p,.24*sin(ph)*dr)+A(0,.05*sin(ph*2)*sm(p[2]),0))
     if an=='fall':D(s,lambda p:(lambda y,z:A(p[0],y*cos(-ph)+z*sin(-ph),1.05+z*cos(-ph)-y*sin(-ph)))(p[1],p[2]-1.05))
+    if an=='up':q=key(u,0,1.40,.14,1.16,.34,.16,.5,-.06,.68,.05,1,0);D(s,lambda p:A(p[0]*cos(q)+p[2]*sin(q)-.30*max(0,q),p[1],max(.02,p[2]*cos(q)-p[0]*sin(q)+.16*max(0,q))))
     if an=='die':# падає на бік і засинає
         q=sm(u);D(s,lambda p:A(p[0]*cos(q*1.45)+p[2]*sin(q*1.45)-.55*q,p[1],max(.02,p[2]*cos(q*1.45)-p[0]*sin(q*1.45)+.16*q)))
     return s
@@ -126,12 +137,12 @@ def job(a):
     global RR
     try:RR
     except NameError:RR=Rr(3)
-    k,an,i,m,d=a;return (k,an,i,d)+one(RR,k,an,i/m if an in('idle','walk') else i/(m-1),d)
+    k,an,i,m,d=a;return (k,an,i,d)+one(RR,k,an,i/m if an in('idle','walk') else i/((7 if an=='die' else m)-1),d)
 def hj(a):# лише шапка: різниця між постаттю в шапці й без неї, тож усе, що її затуляє, лишається попереду
     global RR
     try:RR
     except NameError:RR=Rr(3)
-    k,an,i,m,d=a;u=i/m if an in('idle','walk') else i/(m-1);W=int(SC*6.4);oy=int(W*.78);r=lambda c:finish(RR.go(guy(c,an,u).text(W,W,W/2,oy,SC,d*pi/4),W,W)).astype(int)
+    k,an,i,m,d=a;u=i/m if an in('idle','walk') else i/((7 if an=='die' else m)-1);W=int(SC*6.4);oy=int(W*.78);r=lambda c:finish(RR.go(guy(c,an,u).text(W,W,W/2,oy,SC,d*pi/4),W,W)).astype(int)
     A_,B_=r(F_[k]),r(dict(F_[k],hat=HT[k]));m=(B_[...,3]>0)&((np.abs(B_[...,:3]-A_[...,:3]).max(-1)>26)|(A_[...,3]==0));m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((2,2),np.uint8))>0
     n,l,st,_=cv2.connectedComponentsWithStats(m.astype(np.uint8),connectivity=8);m&=np.isin(l,[j for j in range(1,n) if st[j,4]>5]);im=np.where(m[...,None],B_,0).astype(np.uint8);y,x=np.where(m)
     if not len(y):return (k,an,i,d,np.zeros((1,1,4),np.uint8),0,0)
@@ -140,16 +151,16 @@ def port(k):# портрет для розмови малюється окрем
     import ports;return ports.fin(ports.ALL[k]())
 def jobs(k):
     L=[('idle',i,8,d) for i in range(8) for d in((1,2) if k!='frsev' else(0,1,2,6,7))]
-    if k=='frsev':L+=[(an,i,m,d) for an,m in(('walk',8),('cast',8),('die',7)) for i in range(m) for d in(0,1,2,6,7)]
+    if k=='frsev':L+=[(an,i,m,d) for an,m in(('walk',8),('cast',8),('die',3),('up',10)) for i in range(m) for d in(0,1,2,6,7)]
     return [(k,)+x for x in L]
 def fall():# python3 friends.py fall : Сєва падає, 24 кадри на оберт, boss/drop.js
     Rr(3).p.kill()# спершу збирається трасувальник, тоді працюють усі
-    with Pool(4) as p:o=p.map(fj,range(24))
+    with Pool(4) as p:o=p.map(fj,range(32))# 24 падіння, 8 висить на руці
     AW=560;x=y=h=0;m=[];pl=[]
-    for q,ox,oy in o:
+    for q,ox,oy,*hd_ in o:
         a,b=q.shape[:2]
         if x+b+1>AW:x=0;y+=h+1;h=0
-        m.append([x,y,b,a,ox,oy]);pl.append((q,x,y));x+=b+1;h=max(h,a)
+        m.append([x,y,b,a,ox,oy]+hd_);pl.append((q,x,y));x+=b+1;h=max(h,a)
     at=np.zeros((y+h,AW,4),np.uint8)
     for q,x,y in pl:at[y:y+q.shape[0],x:x+q.shape[1]]=q
     b=io.BytesIO();Image.fromarray(at).save(b,'WEBP',quality=88,method=6);Image.fromarray(at).save('/tmp/drop.png');open(HERE+'/../../boss/drop.js','w').write('airSet(%s,"data:image/webp;base64,%s");\n'%(json.dumps(m,separators=(',',':')),base64.b64encode(b.getvalue()).decode()));print(at.shape)
@@ -157,9 +168,16 @@ def fj(i):
     global RR
     try:RR
     except NameError:RR=Rr(3)
-    sc=SC;W=int(sc*6.4);oy=int(W*.5+1.05*sc*.86);im=finish(RR.go(guy(F_['frsev'],'fall',i/24).text(W,W,W/2,oy,sc,pi/4),W,W));y,x=np.where(im[...,3]>0);x0,x1,y0,y1=x.min(),x.max()+1,y.min(),y.max()+1;return im[y0:y1,x0:x1].copy(),int(x0-W//2),int(y0-W//2)
+    sc=SC;W=int(sc*6.4);oy=int(W*.5+1.05*sc*.86);G_=guy(F_['frsev'],*(('fall',i/24) if i<24 else('hang',(i-24)/8)));im=finish(RR.go(G_.text(W,W,W/2,oy,sc,pi/4),W,W));y,x=np.where(im[...,3]>0);x0,x1,y0,y1=x.min(),x.max()+1,y.min(),y.max()+1;h=G_.hn;c=cos(pi/4)
+    return (im[y0:y1,x0:x1].copy(),int(x0-W//2),int(y0-W//2))+((round((-h[0]*c+h[1]*c)*sc),round(((h[0]*c+h[1]*c)*.5-h[2]*.86)*sc+1.05*sc*.86)) if i>23 else ())
 if __name__=='__main__':
     if sys.argv[1:2]==['fall']:fall();sys.exit()
+    if sys.argv[1:2]==['mv']:# python3 friends.py mv up 10 : усі кадри руху Сєви в /tmp/mv.png
+        an,m=sys.argv[2],int(sys.argv[3])
+        with Pool(4) as p:o=p.map(job,[('frsev',an,i,m,d) for d in(1,7,2) for i in range(m)])
+        C=np.zeros((360,m*66,3),np.uint8)+np.uint8([70,60,56])
+        for n,f in enumerate(o):q=f[4];a,b=q.shape[:2];X=(n%m)*66+33+f[5];Y=100+110*(n//m)+f[6];C[max(0,Y):Y+a,max(0,X):X+b][q[max(0,-Y):,max(0,-X):,3]>0]=q[max(0,-Y):,max(0,-X):,:3][q[max(0,-Y):,max(0,-X):,3]>0]
+        Image.fromarray(cv2.resize(C,None,fx=2.6,fy=2.6,interpolation=0)).save('/tmp/mv.png');sys.exit()
     if sys.argv[1:2]==['pv']:
         with Pool(4) as p:o=p.map(job,[(k,'idle',0,8,d) for k in F_ for d in(1,2)]+[('frsev',an,i,m,1) for an,i,m in(('walk',1,8),('walk',5,8),('cast',3,8),('die',3,7),('die',6,7))]);P=p.map(port,F_)
         C=np.zeros((110,820,3),np.uint8)+np.uint8([70,60,56]);x=6
@@ -198,5 +216,7 @@ if __name__=='__main__':
                 for a,b in((0,1),(6,1),(7,1)):m[f'idle{i}_{a}']=m[f'idle{i}_{b}']
         b=io.BytesIO();Image.fromarray(at).save(b,'WEBP',quality=88,method=6);fc='data:image/webp;base64,'+base64.b64encode(cv2.imencode('.webp',port(k)[...,::-1],[cv2.IMWRITE_WEBP_QUALITY,101])[1]).decode()
         out+="bossSet('%s',%s,'data:image/webp;base64,%s','%s');\n"%(k,json.dumps(m,separators=(',',':')),base64.b64encode(b.getvalue()).decode(),fc)
-    if only:o=open(HERE+'/../../boss/friends.js').read();out=''.join(l+'\n' for l in o.splitlines() if not any(l.startswith("bossSet('%s'"%k) for k in only))+out
+    if only:# портрети старі, їх обрав Даня: перемальовується лише постать
+        o=open(HERE+'/../../boss/friends.js').read();fc={l.split("'")[1]:l.split("','")[-1] for l in o.splitlines()};out=''.join((l if l.split("'")[1] not in fc else l[:-len(l.split("','")[-1])]+fc[l.split("'")[1]])+'\n' for l in out.splitlines())
+        out=''.join(l+'\n' for l in o.splitlines() if not any(l.startswith("bossSet('%s'"%k) for k in only))+out
     open(HERE+'/../../boss/friends.js','w').write(out);print(len(out)//1024,'КБ')

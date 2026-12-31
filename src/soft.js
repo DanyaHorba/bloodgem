@@ -6,7 +6,7 @@ function fdOff(){fdOn=0;clearTimeout(fdT);FD.style.transition='none';FD.style.op
 const enSf=enter;enter=function(){const r=enSf.apply(this,arguments);if(!DEMO){fdIn(650);document.body.classList.add('pt');clearTimeout(fdP);fdP=setTimeout(()=>document.body.classList.remove('pt'),900)}return r};
 const shSf=show;show=function(m){const r=shSf.apply(this,arguments);if(fdOn&&m!='play'&&m!='pan')fdIn(500);return r};
 const slSf=slide;slide=function(){const r=slSf.apply(this,arguments);if(CN&&CN.id=='fzk')fdIn(900);return r};
-const stSf=step;step=function(dt){stSf(dt);if(DEMO||fdOn||mode!='play')return;if(JG&&JG.st>1&&JG.t>JT[3]+(JG.ice?JL_:2.3)-.36||PK&&PK.t>PE[5]-.36)fdOut(330)};
+const stSf=step;step=function(dt){stSf(dt);if(DEMO||fdOn||mode!='play')return;if(JG&&JG.st>1&&JG.t>JT[3]+(JG.ice?JL_:JF)-.36||PK&&PK.t>PE[5]-.36)fdOut(330)};
 /* щойно перейшов в інше місце: друге натискання тієї ж кнопки не кидає назад */
 let NVT=-1;const nvOk=()=>self.BOT||DEMO||T>=NVT||NVT-T>2;
 {const e0=enter;enter=function(){const r=e0.apply(this,arguments);NVT=T+.8;

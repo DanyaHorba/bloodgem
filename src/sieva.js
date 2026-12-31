@@ -76,14 +76,14 @@ function svPull(){const f=svF,D=SVL.fish,o=svC,h=svQ;if(!f||f.m=='sp')return;xAn
  f.n++;SN.drop();SN.ice();puff(h.x,h.y,'#cfe8ff',14,2.4,40);ring(h.x,h.y,1.6,'#a8dcff',.4);f.m='sp';
  if(f.n==1){dzCut(o,[D.boot]);vox('frsev',4);note('Ти витягуєш старий чобіт.','#a8dcff');later(2.4,()=>{if(svF==f){f.m='wait';f.t=rnd(1.6,2.8)}});return}
  if(f.n==2){dzCut(o,[D.foe]);vox('frsev',5);note('Щось виплигнуло з ополонки!','#ff8a7a');for(const s of[-1,1])a2Rise(h.x+s*1.1,h.y+1.4,'sgol');later(1.2,()=>{if(svF==f){f.m='wait';f.t=rnd(1.6,2.8)}});return}
- f.got=1;svSet('fish',2);dzCut(o,[D.got]);vox('frsev',6);SN.lvl();flash=.25;o.m='up';o.a=0;o.t=.8;later(1.5,()=>{if(svF!=f||mode!='play')return;svF=null;svEnd(D.end)})}
+ f.got=1;svSet('fish',2);dzCut(o,[D.got]);vox('frsev',6);SN.lvl();flash=.25;o.m='up';o.a=0;o.t=1.6;later(1.7,()=>{if(svF!=f||mode!='play')return;svF=null;svEnd(D.end)})}
 function svFish(dt){const f=svF,h=svQ;if(!f){if(svG('fish')==1&&Math.hypot(P.x-h.x,P.y-h.y)<2.6)svRod();return}if(f.got)return;
  if(Math.hypot(P.x-h.x,P.y-h.y)>4){svF={n:f.n,m:'wait',t:2};return}if(f.m=='sp'||!calmNear())return;
  if((f.t-=dt)>0)return;if(f.m=='wait'){f.m='dip';f.t=1.35;SN.drop();ring(h.x,h.y,1.1,'#ffe070',.4)}else{f.m='wait';f.t=rnd(1.6,3);dzCut(svC,[dzBag('svl',SVL.fish.late)]);vox('frsev',3)}}
 /* --- крок --- */
 // що робить сам: у кожній сцені свій набір, без походів, щоб не заважав
 const SVM={fish:['idle','idle','drink'],ice:['sway','drink','fall','idle'],still:['sway','drink','idle','drink'],lusya:['lie'],mir:['sway','idle','fall'],sarc:['lie'],sea5:['sway','sway','drink'],two:['sway','drink','fall'],guard:['idle','idle','drink']};
-function svLive(o,dt){o.t-=dt;o.a=(o.a||0)+dt;if(o.t>0)return;if(o.m=='fall'){o.m='lie';o.t=rnd(2,3.6)}else if(o.m=='lie'&&!SVM[o.r].includes('lie')){o.m='up';o.t=.8}else{const m=pick(SVM[o.r]);o.m=m;o.t={idle:rnd(1.4,3),sway:rnd(1.8,3.4),drink:1.9,fall:.6,lie:4}[m]}o.a=0}
+function svLive(o,dt){o.t-=dt;o.a=(o.a||0)+dt;if(o.t>0)return;if(o.m=='fall'){o.m='lie';o.t=rnd(2,3.6)}else if(o.m=='lie'&&!SVM[o.r].includes('lie')){o.m='up';o.t=1.6}else{const m=pick(SVM[o.r]);o.m=m;o.t={idle:rnd(1.4,3),sway:rnd(1.8,3.4),drink:1.9,fall:.6,lie:4}[m]}o.a=0}
 const svLock=()=>svC.r=='ice'&&svG('ice')<9&&!svC.op||svC.r=='sarc'&&!svG('sarc')&&!svQ.op;
 const spSv=step;step=function(dt){const o=svC;spSv(dt);if(!P||DEMO||mode!='play'||P.hp<=0)return;
  if(svDz>T&&P.roll<=0&&!P.leap&&calmNear()){move(P,Math.sin(T*2.1)*.9*dt,Math.cos(T*1.7)*.9*dt,.27);if(!calm&&Math.random()<dt*3)fx.push({k:'p',x:P.x,y:P.y,z:54,vx:rnd(-.3,.3),vy:rnd(-.3,.3),vz:50,c:pick(['#e8f8c0','#ffd0e0','#c8e890']),t:.8,b:3})}

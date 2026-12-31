@@ -1,5 +1,5 @@
 // Дорога між місцями: дух відкриває портал, герой сам у нього стрибає. А між актами портал ламається.
-let JG=null;QNR.jgt=2.4;const JT=[.35,1.05,1.75,2.2];// присів, розбіг, стрибок, портал зачинився
+let JG=null;QNR.jgt=2.4;const JT=[.5,1.15,2.15,2.55],JF=3.1;// упирається, відриває від землі, тримається за край, портал зачинився; JF політ
 const qnW=qNear;qNear=function(o){return o.k=='jgt'?JG&&JG.st==1:qnW(o)};
 // ice: портал на північ; f: що далі, коли герой уже в порталі
 function jgOpen(sp,ice,f){if(!P||!M)return;if(JG){if(M.obj.includes(JG.o))return;JG=null}
@@ -10,20 +10,20 @@ const jOnce=(k,t,f)=>{if(JG&&JG.t>=t&&!JG[k]){JG[k]=1;f()}},jC=()=>JG&&JG.o&&JG.
 function jgJump(){if(!JG||JG.st!=1)return;JG.st=2;JG.t=0;JG.x=P.x;JG.y=P.y;P.goal=null;P.mv=0;P.spin=0;P.leap=null;P.roll=0;banner=null;document.body.classList.add('kd');SN.ui()}
 const stJ=step;step=function(dt){stJ(dt);if(!JG||!P||DEMO||mode!='play')return;const O=JG,X=O.o.x,Y=O.o.y,c=jC();O.t+=dt;const t=O.t;
  if(!calm&&O.st<2&&fx.length<240)for(let i=0;i<2;i++){const a=rnd(0,TAU),r=rnd(2.4,5);fx.push({k:'kw',x:X+Math.cos(a)*r,y:Y+Math.sin(a)*r,X,Y,z:rnd(0,40),t:.7,m:.7,c:pick([c[1],c[2],c[3]]),w:rnd(2,5)})}
+ if(O.st<2)airWarmP(O.tin);
  if(O.st==0){jOnce('a',1.15,()=>{SN.zap();shake=.35;ring(X,Y,2.6,c[2],.6)});if(t>2){O.st=1;O.t=0;flash=.5;shake=.6;SN.boom();ring(X,Y,4.6,c[2],.8);shards(X,Y,[c[1],c[2],c[3]],calm?5:20,4,5);note('Портал відкрито. Стрибай!',c[2])}return}
  if(O.st==1){if(Math.hypot(P.x-X,P.y-Y)<1.05&&P.hp>0)jgJump();return}
  P.inv=1;P.goal=null;P.mv=0;const dx=X-O.x,dy=Y-O.y,l=Math.hypot(dx,dy)||1;P.dir=dirOf(dx,dy);
- if(t<JT[0]){P.xa={a:'pick',t:.6-t,m:.6};P.jz=0}
- else if(t<JT[1]){// відступає на крок і розганяється
-  const u=(t-JT[0])/(JT[1]-JT[0]),v=u<.35?-u/.35*.7:mix(-.7,Math.max(0,l-1.9),(u-.35)/.65);P.x=O.x+dx/l*v;P.y=O.y+dy/l*v;P.fr+=dt*(u<.35?6:15);P.xa={a:'walk',t:.5-(P.fr%8)/16,m:.5};if(u>.35&&Math.random()<.6)puff(P.x,P.y,O.ice?'#cfe2f4':'#6a6280',1,1.4,8);if(sol(P.x,P.y)){P.x=O.x;P.y=O.y}O.jx=P.x;O.jy=P.y}
- else if(t<JT[2]){jOnce('j',JT[1],()=>{SN.atk();kdSnd(300,2600,.8,.26);puff(P.x,P.y,'#8a84a0',10,3,16)});const u=(t-JT[1])/(JT[2]-JT[1]),e=u*u*(3-2*u);P.x=mix(O.jx,X,e);P.y=mix(O.jy,Y,e);P.jz=Math.sin(Math.min(1,u*1.05)*PI*.78)*58;P.xa={a:'slam',t:.6*(1-u*.55),m:.6};O.u=u;if(u>.62){P.hid=1}if(!calm&&Math.random()<.7)fx.push({k:'p',x:P.x,y:P.y,z:P.jz+20,vx:0,vy:0,vz:rnd(-10,20),c:pick([c[2],c[3]]),t:.5,b:3})}
+ if(t<JT[0]){// упирається: біжить геть, а його однаково тягне назад
+  const u=t/JT[0],v=(-.25*Math.sin(Math.min(1,u*2)*PI)+u*u*.9)*Math.min(1,l*.6);P.dir=dirOf(-dx,-dy);P.x=O.x+dx/l*v;P.y=O.y+dy/l*v;if(sol(P.x,P.y)){P.x=O.x;P.y=O.y}P.fr+=dt*17;P.xa={a:'walk',t:.5-(P.fr%8)/16,m:.5};P.jz=0;if(!calm&&Math.random()<.7)puff(P.x,P.y,O.ice?'#cfe2f4':'#6a6280',1,1.4,6)}
+ else if(t<JT[2]){P.hid=1;jOnce('j',JT[0],()=>{SN.atk();kdSnd(300,2600,1.3,.26);puff(P.x,P.y,'#8a84a0',10,3,16)});jOnce('g',JT[1],()=>{SN.hit();SN.hurt&&SN.hurt()});jOnce('h',JT[2]-.3,()=>{SN.atk();kdSnd(1800,300,.4,.2)});if(!calm&&Math.random()<.7)fx.push({k:'p',x:X+rnd(-.6,.6),y:Y+rnd(-.6,.6),z:rnd(6,70),vx:0,vy:0,vz:rnd(-10,20),c:pick([c[2],c[3]]),t:.5,b:3})}
  else{P.hid=1;jOnce('z',JT[2],()=>{flash=1;shake=.8;SN.boom();SN.zap();ring(X,Y,5,c[2],.7)});if(t>JT[3]&&!O.tn){O.tn=1;document.body.classList.remove('kd');document.body.classList.add('kt');kdDrone(38,O.ice?5:2.8,.26);kdSnd(200,900,2.2,.2)}
   if(O.ice){jOnce('i1',JT[3]+1.3,()=>{shake=1;kdSnd(2600,200,.6,.3);SN.ice()});jOnce('i2',JT[3]+2.2,()=>{SN.boom();SN.ice();kdSnd(3200,90,1.6,.36)})}
-  if(t>JT[3]+(O.ice?JL_:2.3))jgEnd()}};
+  if(t>JT[3]+(O.ice?JL_:JF))jgEnd()}};
 const JL_=5.6;function jgEnd(){const f=JG.f;JG=null;KTC=KTT=null;document.body.classList.remove('kd','kt');if(M)M.obj=M.obj.filter(o=>o.k!='jgt');P.hid=0;P.jz=0;f()}
 // політ: до лісу короткий; на північ довгий, з розривом зв'язку й назвою акту
-const drJ=draw;draw=function(){if(JG&&JG.tn&&!DEMO){const u=JG.t-JT[3],ice=JG.ice;if(!ice){KTC=null;KTT=()=>{};kdTunnel(Math.min(2.45,u+.1));KTT=null;return}
-  const br=clamp((u-1.3)/.9,0,1);KTC=br>.3?'#5ab0f0':null;KTT=()=>jgText(u);kdTunnel(u<2.6?u%1.7:1+(u-2.6)*.05);KTC=KTT=null;return}drJ()};
+const drJ=draw;draw=function(){if(JG&&JG.tn&&!DEMO){const u=JG.t-JT[3],ice=JG.ice;if(!ice){KTC=null;KTT=()=>{};kdTunnel(Math.min(2.45,(u+.1)*2.45/JF));KTT=null;return}
+  const br=clamp((u-1.3)/.9,0,1);KTC=br>.3?'#5ab0f0':null;KTT=()=>jgText(u);KTM=u<2.2?u*.78:1.716+(u-2.2)*.22;kdTunnel(u<2.6?u%1.7:1+(u-2.6)*.05);KTC=KTT=KTM=null;return}drJ()};
 function jgText(u){const W=tx.width,H=tx.height,k=tx.k;q.textAlign='center';const line=(s,y,F,c,a,sh)=>{if(a<=0)return;q.globalAlpha=Math.min(1,a);q.font=`${F}px ${FNT}`;const x=W/2+(sh?rnd(-sh,sh)*k:0);q.lineWidth=F*.2;q.strokeStyle='#000';q.strokeText(tr(s),x,y);q.fillStyle=c;q.fillText(tr(s),x,y)};
  const win=(a,b)=>Math.min((u-a)*5,(b-u)*5);
  line('Тримайся мого голосу. Я поруч.',H*.2,24*k,'#d8c8ff',win(.15,1.25));line('Щось не так... я тебе не...',H*.2,24*k,'#c8b8ff',win(1.35,2.1),3);line('Не відпус',H*.2,24*k,'#a8c8ff',win(2.15,2.5),7);
@@ -38,6 +38,8 @@ const acJ=act;act=function(){if(near&&near.k=='jgt'){jgJump();return}return acJ(
 const glJ=goal_;goal_=function(){if(JG)return JG.st==1?JG.o:null;if(S.tw==7)return M.obj.find(o=>o.k=='went');return glJ()};
 const ptJ=portal;portal=function(){if(JG){need1('Портал уже перед тобою');return}return ptJ()};
 /* --- малюнок порталу: крізь нього видно, куди веде --- */
+// хто в цю мить у порталі; дух стрибає з героєм лише наприкінці гри
+function jgMen(a,cy,rm){const O=JG,t=O.t;if(O.tin&&O.sp!=P){if(!O.sq)O.sq=[O.sp.x,O.sp.y];if(t>.3){O.sp.ap=0;airSpir(...iso(...O.sq),a,cy,t)}}if(t>=JT[0]&&t<JT[2]+.02)airSuck(airK(),...iso(P.x,P.y),a,cy,rm,t)}
 const JV={};function jView(ice){if(JV[ice])return JV[ice];const c=cnv(120,150),x=c.getContext('2d'),G=x.createLinearGradient(0,0,0,150);for(const[p,q]of ice==2?[[0,'#2a0a0a'],[.45,'#8a2a14'],[.75,'#e8782a'],[1,'#5a1a0c']]:ice?[[0,'#0a1a3c'],[.5,'#3a78b8'],[.75,'#a8d0ec'],[1,'#e8f4ff']]:[[0,'#0c0a1c'],[.45,'#2a3a40'],[.72,'#5a7a4a'],[1,'#2a3a20']])G.addColorStop(p,q);x.fillStyle=G;x.fillRect(0,0,120,150);const r=rng(ice?5:9);for(let L=0;L<3;L++)for(let i=0;i<9;i++){const X=r()*130-5,Y=96+L*16+r()*6,h=34+r()*26-L*4;x.fillStyle=ice==2?['#8a2c18','#5a1a10','#2c0c08'][L]:ice?['#5a8ab4','#35628c','#1c3c5c'][L]:['#33483a','#1f3024','#101a12'][L];x.beginPath();x.moveTo(X-9,Y);x.lineTo(X,Y-h);x.lineTo(X+9,Y);x.fill();if(ice==1){x.fillStyle='#e8f6ff';x.beginPath();x.moveTo(X-4,Y-h*.55);x.lineTo(X,Y-h);x.lineTo(X+3,Y-h*.6);x.fill()}}x.fillStyle=ice==2?'#3a120a':ice?'#dcecf8':'#1a2614';x.fillRect(0,132,120,18);return JV[ice]=c}
 function jgPort(a,b,w,h,ice,al){if(w<.6)return;const c=ice==2?['#4a1206','#e8541a','#ffb060','#fff0d0']:ice?['#0a2a5a','#2a80e0','#8ad8ff','#e8faff']:['#1c0a44','#6a38d8','#b890ff','#f4ecff'],cy=b-h*.55,E=(rw,rh,j)=>{g.beginPath();for(let i=0;i<=44;i++){const v=i/44*TAU,r=1+Math.sin(v*5+T*4)*.025*j+Math.sin(v*9-T*6)*.018*j;g.lineTo(a+Math.cos(v)*rw*r,cy+Math.sin(v)*rh*r)}g.closePath()};
  g.save();g.globalAlpha=al;g.globalCompositeOperation='lighter';for(let i=4;i;i--){g.globalAlpha=al*.13;g.fillStyle=c[1];E(w*.5+i*5,h*.5+i*6,2);g.fill()}g.globalCompositeOperation='source-over';g.globalAlpha=al;
@@ -56,8 +58,7 @@ const qdJ=qDraw;qDraw=function(e,a,b,put,lit){
  else{w=66+Math.sin(T*3)*2;h=120+Math.cos(T*2.3)*2;if(O.st==2&&t>JT[2]){const v=clamp((t-JT[2])/.42,0,1);w*=1-v;h*=1+v*.25;if(v>=1){lit(a,b-60,200*clamp(1-(t-JT[2]-.42)*4,0,1),c[2]);return 1}}lit(a,b-60,240+Math.sin(T*7)*14,c[1]);lit(a,b-20,150,c[2])}
  jgPort(a,b,w,h,e.ice,k);
  if(O.st==1){const[p,q]=iso(e.x,e.y);labels.push({x:a,y:b-134,s:'Стрибай у портал',c:e.ice?'#d8f4ff':'#e8dcff',o:e})}
- // героя затягує: меншає й тане у світлі
- if(O.st==2&&O.u>.62&&t<JT[2]+.05){const v=clamp((O.u-.62)/.38,0,1),im=frame(P.form||S.p.cls,'slam',4,P.dir),z=1-v*.72;g.save();g.globalAlpha=1-v*.5;g.translate(mix(iso(P.x,P.y)[0],a,v),b-P.jz*(1-v)-62*v+Math.sin(v*PI)*-6);g.rotate(v*.5);g.drawImage(im,-im.width*z/2,-im.oy*z*(1-v*.4),im.width*z,im.height*z);g.restore()}
+ if(O.st==2)jgMen(a,b-66,b-7);
  return 1};QNR.jsky=.01;
 /* --- приземлення --- */
 // після боса портал відкривається в кінці розмови; далі політ, глушина й дорога до табору пішки
