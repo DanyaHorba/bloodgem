@@ -193,7 +193,7 @@ h1{font-size:clamp(90px,13vw,170px);line-height:1;letter-spacing:0;background:li
 #menu button,#sel button,#msg button{font-size:26px}#bna{font-size:54px;line-height:1.1}
 #tkp{position:absolute;left:max(3vw,50% - 560px);bottom:34px;width:180px;background:#0c0a08;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #2a2218,0 0 0 9px #000;text-align:center;animation:tkI .22s ease-out}
 #tkf{display:block;width:180px;height:180px;image-rendering:pixelated;filter:brightness(1.2)}#tkn{display:block;font-size:22px;line-height:1.05;padding:7px 4px 8px;color:#8ad8ff;border-top:3px solid #7a6c4e}#tkn.b{color:#ff9a7a}
-#tkp.bb #tkf{animation:tkB .24s steps(3) infinite}@keyframes tkB{50%{transform:translateY(2px)}}@keyframes tkI{from{transform:translateY(24px);opacity:0}}
+#tkw{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;image-rendering:pixelated;filter:brightness(1.2);pointer-events:none}#tkp.bb #tkf,#tkp.bb #tkw{animation:tkB .24s steps(3) infinite}@keyframes tkB{50%{transform:translateY(2px)}}@keyframes tkI{from{transform:translateY(24px);opacity:0}}
 #tkx{animation:tkI .26s ease-out}#tkb button{animation:tkI .2s ease-out both}#tkb button:nth-child(2){animation-delay:.06s}#tkb button:nth-child(3){animation-delay:.12s}
 /* вікна й речі оживають */
 .pan{animation:pnL .17s cubic-bezier(.2,1.2,.4,1)}.pan.pl{animation-name:pnR}@keyframes pnL{from{transform:translateX(40px);opacity:0}}@keyframes pnR{from{transform:translateX(-40px);opacity:0}}
@@ -4754,6 +4754,8 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Запускай феєрверк!|Set off the fireworks!
 З Новим роком!|Happy New Year!
 Подарунок відкрито|Gift opened
+Дід Завірюха|Old Man Blizzard
+Сніговик|Snowman
 Подарунок|A gift
 Порожня коробка|An empty box
 Порожньо. Новий подарунок буде наступної зими.|Empty. A new gift will be here next winter.
@@ -4932,6 +4934,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 перенестись|travel
 увімкнути звук|turn the sound on
 Говорити|Talk
+Кинути|Throw
 Відчинити|Open
 Читати|Read
 Підняти|Pick up
@@ -10655,8 +10658,80 @@ const DZL={
     ['b','Тоді клич Сєву. Дихне, і стане вільніше.','Then call Sieva. One breath and you’ll have more room.']]]]],
   more:[['b','Слухаю.','I’m listening.']],
   chat:[['Готуйтеся до дикого пінга.','Get ready for wild ping.'],['Ахахах, оце м’ясо буде.','Ahahah, this is gonna be a massacre.'],['Я все бачу.','I see everything.'],['Сєва, ліворуч дерево. Друге ліворуч.','Sieva, tree on your left. Your other left.',2]]}, // (с) перші дві
- frden:{ // Денис. Його фрази скаже Даня, поки порожньо й нічого не вигадувати. Записувати так само, як у frdan: before, any, after, ask, more, chat
-  before:[],any:[],after:[],ask:[],more:[],chat:[]},
+ frden:{ // Денис: перевіряє, оріг чи паль, вічно сонний і вічно «через 5 хвилин». (с) його власні слова, їх дав Даня
+  before:[
+   [['b','Ну крч, Сєва взяв кубок.','So basically, Sieva took the goblet.'], // (с) ну крч
+    ['b','Єдина не паль на весь табір, і ту пропили.','The only thing in this camp that wasn’t fake, and it got drunk away.']]],
+  any:[
+   [['b','Шо випало?','What dropped?'], // (с)
+    ['h','Сокира.','An axe.'],
+    ['b','Покажи. Так. Ага. Це паль.','Show me. Right. Yeah. It’s a fake.'], // (с)
+    ['h','Вона щойно зарубала боса.','It just chopped down a boss.'],
+    ['b','Верхня паль.','A top-tier fake.']], // (с)
+   [['b','Вийду через 2 хв.','Coming out in 2 min.'], // (с)
+    ['h','Ти вже стоїш надворі.','You’re already standing outside.'],
+    ['b','Це я ще не вийшов.','That’s me not having come out yet.']],
+   [['b','Розбуди мене по обіді. А краще ввечері. А краще не буди.','Wake me up after lunch. Better in the evening. Better yet, don’t.'], // (с)
+    ['h','Ти ж зараз не спиш.','You’re not even asleep.'],
+    ['b','Неізвесно.','Unknown.']], // (с)
+   [['b','Мені впадлу.','Can’t be bothered.'], // (с)
+    ['h','Я ж мовчу.','I didn’t say anything.'],
+    ['b','Ну крч, це наперед.','Well, that’s in advance.']],
+   [['b','Сорок дві скрині й сім босів.','Forty-two chests and seven bosses.'], // (с) його рахунок
+    ['h','І що випало?','And what dropped?'],
+    ['b','Сорок дев’ять палок. Жиза.','Forty-nine sticks. Story of my life.']], // (с) жиза
+   [['b','Красава.','Legend.'], // (с)
+    ['h','За що?','What for?'],
+    ['b','Та байдуже. Просто красава.','Whatever. Just a legend.']]], // (с) та байдуже
+  after:[
+   [['b','Кубок повернувся? Дай гляну.','The goblet’s back? Let me see.'],
+    ['b','Подряпина та сама. Пляма та сама. Оріг, бро.','Same scratch. Same stain. It’s the original, bro.']],
+   [['b','Сєва каже, що він такий один.','Sieva says he’s one of a kind.'],
+    ['b','Я перевірив. Реально оріг. Таких більше не роблять.','I checked. He really is original. They don’t make them anymore.']]],
+  ask:[
+   ['Глянеш мою зброю?','Will you check my weapon?',[[
+    ['b','Давай. Ага. Ага. Ппц.','Hand it over. Uh-huh. Uh-huh. Oh man.'], // (с) ппц
+    ['h','Що таке?','What is it?'],
+    ['b','Він виглядає як пальоний.','It looks fake.'], // (с)
+    ['h','Його кував коваль. При мені.','The smith forged it. Right in front of me.'],
+    ['b','То й коваль пальоний.','Then the smith’s fake too.']],[
+    ['b','Знову? Ну і що, це круто?','Again? So what, is that cool?'], // (с)
+    ['h','Він палає.','It’s on fire.'],
+    ['b','Оріг не палає. Оріг гріє.','The original doesn’t burn. The original keeps you warm.']]]],
+   ['Як відрізнити добру річ?','How do I spot a good item?',[[
+    ['b','Подивись, щоб вона не була засрана.','Make sure it isn’t covered in crap.'], // (с)
+    ['h','І це все?','That’s all?'],
+    ['b','І щоб бос плакав, коли віддавав.','And that the boss cried when he gave it up.']]]],
+   ['Скільки б ти дав за мій плащ?','How much would you give for my cloak?',[[
+    ['b','А скільки просиш?','How much do you want?'],
+    ['h','Чотириста.','Four hundred.'],
+    ['b','Дорого за 400.','400’s too much.'], // (с)
+    ['h','А за триста?','And three hundred?'],
+    ['b','Не мій тіпаж речей.','Not my type of thing.']]]], // (с)
+   ['Підеш зі мною в ліс?','Will you come to the woods with me?',[[
+    ['b','Йду до тебе.','On my way to you.'], // (с)
+    ['h','Ти не рухаєшся.','You’re not moving.'],
+    ['b','В мене діла, я помогаю.','I’m busy, I’m helping.'], // (с)
+    ['h','Кому?','Who?'],
+    ['b','Вогню. Дивлюся, щоб горів.','The fire. I watch it burn.']]]],
+   ['Навіщо тобі темні окуляри вночі?','Why the dark glasses at night?',[[
+    ['b','Щоб не бачити, скільки навколо палі.','So I don’t see how many fakes there are around.'],
+    ['h','Допомагає?','Does it help?'],
+    ['b','Ні. Я її чую.','No. I can smell them.']]]],
+   ['Позичиш золота?','Can you lend me some gold?',[[
+    ['b','А де гроші візьмеш віддавати?','And where will you get the money to pay me back?'], // (с) а де гроші візьмеш
+    ['h','З боса випадуть.','A boss will drop it.'],
+    ['b','Окей бро. От випадуть, тоді й позичу.','Okay bro. When it drops, I’ll lend it to you.']]]], // (с) окей бро
+   ['Ти коли-небудь висипаєшся?','Do you ever get enough sleep?',[[
+    ['b','Через 5 хвилин.','In 5 minutes.'],
+    ['h','Ти це вчора казав.','You said that yesterday.'],
+    ['b','Так 5 хвилин іще не минуло. Точно тобі кажу.','Well, the 5 minutes aren’t up yet. I’m sure of it.']]]],
+   ['Що думаєш про Сєву?','What do you think of Sieva?',[[
+    ['b','Крутий чел.','Cool dude.'], // (с)
+    ['h','Він тебе вчора назвав деревом.','He called you a tree yesterday.'],
+    ['b','Сам такий. Але крутий.','Look who’s talking. Still cool, though.']]]]], // (с) сам такий
+  more:[['b','Шо хотів? Кажи.','What did you want? Speak.']], // (с)
+  chat:[['Це паль.','That’s a fake.'],['Ше не спиш? Не спи хоч до дванадцятої.','Still up? Stay up till twelve at least.'],['Через 5 хвилин, бро.','In 5 minutes, bro.'],['По фасту.','Make it fast.'],['Чіназес.','Chinazes.'],['Фігня крч.','It’s junk, basically.'],['Вона така собі.','It’s so-so.'],['Хахахха, жиза.','Hahaha, so true.']]},
  frsev:{ // Сєва: завжди напідпитку, лише алкоголь
   found:[
    ['b','Бля, я потерялся.'], // (с)
@@ -10837,7 +10912,7 @@ DZA=[[0,0,11.4],[-21,3,10],[-14,-12,9],[5,-20,9],[17.5,-8,7.4],[11,18,9.6],[-4,2
 dzOn=()=>!!(S&&S.vs&&S.vs.fr),dzVis=()=>!!(S&&S.vs&&!S.vs.fr);
 for(const k in DZN){LOOK[k]=LOOK.eld;BSC[k]=40;NPC[k]={n:DZN[k],t:''}}
 Object.assign(VX,{frdan:[122,.2,.3,.085,.05],frdim:[96,.14,.36,.1,.12],frvov:[88,.1,.36,.12,.08],frsev:[134,.5,.32,.13,.3],frden:[112,.4,.36,.07,.2]});
-(function dzGet(n){const go=()=>{const s=document.createElement('script');s.src='boss/friends.js?r=2';s.onerror=()=>n<6&&setTimeout(()=>dzGet(n+1),2500);document.head.append(s)};if(!self.BOT)setTimeout(go,n?0:1500)})(0);
+(function dzGet(n){const go=()=>{const s=document.createElement('script');s.src='boss/friends.js?r=3';s.onerror=()=>n<6&&setTimeout(()=>dzGet(n+1),2500);document.head.append(s)};if(!self.BOT)setTimeout(go,n?0:1500)})(0);
 const dzFr=frame;frame=function(k,an,i,dir,tint,hit){if(DZN[k]&&(!BS[k]||k!='frsev'))return BS[k]?dzFr(k,'idle',(T*5+k.charCodeAt(3)|0)%8,dir,tint,hit):dzFr(k,'idle',(i|0)%4,dir,tint,hit);return dzFr(k,an,i,dir,tint,hit)};
 Object.defineProperty(WLT[0],0,{get:()=>dzOn()?'Табір друзів':'Лісова глушина'});
 const dzP=()=>S.p.fr||(S.p.fr={q:0,b:[0,0,0],ch:[]}),dzQ=()=>S.p.fr?S.p.fr.q:0;
@@ -15342,6 +15417,10 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":182,"t":"2026-12-31T12:04:55Z","g":[["новорічний квест і шапки друзів", "a New Year quest and hats for the friends"]],"l":[
+ ["Новий рік запізнився! У таборі друзів є новорічний квест: чужий сніговик, мішок подарунків без підписів, бій сніжками й опівніч під ялинкою. Нагорода легендарна, і її вид обираєш ти. Почни з Данила, коли Сєва й кубок уже вдома", "New Year is running late! There is a New Year quest in the friends' camp: a strange snowman, a sack of presents with no name tags, a snowball fight and midnight by the fir tree. The reward is legendary, and you choose its kind. Start with Danylo once Sieva and the goblet are home"],
+ ["Друзі в таборі вдягли новорічні шапки", "The friends in the camp have put on New Year hats"],
+ ["Друг із бенгальським вогнем заговорив: перевірить, чи твоя зброя не підробка", "The friend with the sparkler talks now: he will check whether your weapon is a fake"]]},
 {"n":181,"t":"2026-12-31T11:22:34Z","g":[["новорічний табір друзів", "the friends' camp at New Year"]],"l":[
  ["З Новим роком! У таборі друзів і в першому таборі падає сніг, хати в снігу, на них гірлянди, біля вогню стоїть велика ялинка", "Happy New Year! Snow falls in the friends' camp and in the first camp, the huts are covered with snow and garlands, and a big fir tree stands by the fire"],
  ["Під ялинкою в таборі друзів лежить подарунок: кожен герой може відкрити його раз за зиму", "A gift lies under the fir in the friends' camp: each hero can open it once a winter"],
@@ -17032,7 +17111,7 @@ function nyMake(m){const r=rng(2027),{g:G,wl,obj,flt}=m,[X0,Y0]=DZC,A=(k,x,y,o)=
  const S_=[];for(let y=20;y<158;y++)for(let x=34;x<182;x++){const i=y*N+x;if(!G[i]&&!wl[i]||r()>.12)continue;const a=x-X0+r()-.5,b=y-Y0+r()-.5;if(Math.hypot(a,b)<3.6||!off(a,b,1.9)||wet.some(w=>w[2]>1&&Math.hypot(w[0]-a,w[1]-b)<w[2]*.8))continue;S_.push({im:nyDrift(r()*5|0),x:X0+a+.5,y:Y0+b+.5})}flt.unshift(...S_);
  // велика ялинка стоїть одразу за вогнем; колодязь на цей час переїжджає, смолоскип відсувається
  const w=obj.find(o=>o.im=='well');if(w){wall(-6.6,-6.2,0);w.x=X0+8.7;w.y=Y0-.9;wall(8.2,-1.4,1)}const t=obj.find(o=>o.k=='torch'&&Math.abs(o.x-X0+7.1)<.2);if(t){t.x-=1.6;t.y+=1}
- A('prop',-3.8,-5.4,{im:'ny_tree',kp:1,ht:1});for(const[x,y]of[[-4,-6],[-3,-6],[-4,-5],[-3,-5],[-5,-5]])wall(x,y,1);A('prop',-2.1,-7,{im:'ny_gifts',kp:1});wall(-2.1,-7,1);A('svy',-1.4,-5.4,{t:'ny',s:'Подарунок'});wall(-1.4,-5.4,1);A('prop',-5.8,15.2,{im:'ny_man',kp:1});wall(-5.8,15.2,1);
+ A('prop',-3.8,-5.4,{im:'ny_tree',kp:1,ht:1});for(const[x,y]of[[-4,-6],[-3,-6],[-4,-5],[-3,-5],[-5,-5]])wall(x,y,1);A('prop',-2.1,-7,{im:'ny_gifts',kp:1});wall(-2.1,-7,1);A('svy',-1.4,-5.4,{t:'ny',s:'Подарунок'});wall(-1.4,-5.4,1);A('svy',-5.8,15.2,{t:'nyd',s:'Сніговик'});
  // малі ялинки довкола галявин: не на стежках, не біля речей і не в смузі праворуч від вогню
  const L=[];for(const[a,b,R]of DZA)for(let k=0;k<9;k++){const q=k/9*TAU+a,x=a+Math.cos(q)*(R-1.7),y=b+Math.sin(q)*(R-1.7);if(x>6&&y>-2&&y<9||!off(x,y,2.4)||VBS.some(v=>Math.hypot(v[0]-x,v[1]-y)<2.6)||L.some(p=>Math.hypot(p[0]-x,p[1]-y)<5)||obj.some(o=>o.k!='svy'||o.t!='hen'?Math.hypot(o.x-X0-.5-x,o.y-Y0-.5-y)<2.5:0))continue;let ok=1;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)if(!G[(Y0+Math.round(y)+v)*N+X0+Math.round(x)+u])ok=0;if(!ok)continue;L.push([x,y]);A('prop',x,y,{im:'ny_fir'+(L.length&1),kp:1,ht:1});wall(x,y,1)}}
 const gfNy=genFr;genFr=function(){const m=gfNy();m.obj.push({k:'frn',n:'frden',s:DZN.frden,x:DZC[0]+7.7,y:DZC[1]+.9});if(NYO)nyMake(m);return m};
@@ -17067,8 +17146,8 @@ GYA.ny=o=>{const p=S.p,Y=nyYear();if(p.ny>=Y){note('Порожньо. Новий
  xAn('shout',.6);SN.lvl();ring(o.x,o.y,2.4,'#ffd860',.8);puff(o.x,o.y,'#ffe8a0',calm?6:22,2.4,40);nyShow(o.x,o.y);gain('#ffd060',`<i class="ry"></i><h3>З Новим роком!</h3><h2>Подарунок відкрито</h2><div class="bx"><b>${esc(tr(i.n))}</b><br>Золото: ${z}</div>`,4.4);if(at)note('Сумка повна, річ лежить біля тебе')};
 GYD.ny=(e,a,b,put,lit,lb)=>{const on=!(S.p.ny>=nyYear());put(ob(on?'ny_gift':'ny_open'));if(on){lit(a,b-14,74,'#ffd070');if(!calm&&Math.random()<.06)fx.push({k:'p',x:e.x+rnd(-.5,.5),y:e.y+rnd(-.5,.5),z:8,vx:0,vy:0,vz:34,c:'#fff0b0',t:.8,b:2});lb(44+Math.sin(T*3)*2,e.s,'#ffd95e')}else lb(36,'Порожня коробка')};
 const dgNy=dzGoCamp;dzGoCamp=function(){dgNy.apply(this,arguments);if(NYO)banner.b='З Новим роком!'};
-/* --- Денис: фрази скаже Даня (DZL.frden у friends_lines.js). Поки їх немає, у розмові мовчанка й феєрверк --- */
-const tkNy=talk;talk=function(k){if(k!='frden')return tkNy(k);SN.ui();dzLt.q=null;const D=DZL[k];dzSay(k,dzBag(k,[...(dzQ()>3?D.after:D.before),...D.any]),[['Запускай феєрверк!',()=>{dzByeF();const o=M.obj.find(o=>o.n==k);if(o){vox(k,3);nyShow(o.x-1,o.y-1)}}]])};
+/* --- Денис: до звичайної розмови додається феєрверк --- */
+const dsNy=dzSay;dzSay=function(k,l,mn){return dsNy(k,l,k=='frden'&&!mn?[['Запускай феєрверк!',()=>{dzByeF();const o=M.obj.find(o=>o.n==k);if(o){vox(k,3);nyShow(o.x-1,o.y-1)}}]]:mn)};
 // кінчик бенгальського вогню в кожному з восьми кадрів (tools/art/friends.py, frden)
 const NYT=[[-14,-70],[-21,-69],[-24,-68],[-21,-67],[-14,-67],[-7,-67],[-5,-68],[-7,-69]];
 const qdNy=qDraw;qDraw=function(e,a,b,put,lit){const r=qdNy.apply(this,arguments);if(e.k=='frn'&&e.n=='frden'&&BS.frden){const[u,v]=NYT[(T*5+e.n.charCodeAt(3)|0)%8],x=a+u|0,y=b+v|0;g.fillStyle='#fff8dc';g.fillRect(x-1,y-1,3,3);if(!calm)for(let i=0;i<(GF.l>1?5:11);i++){const w=hash(i,T*18|0)*TAU,d=2+hash(i+9,T*18|0)*8;g.fillStyle=i&1?'#ffd870':'#fff4c8';g.fillRect(x+Math.cos(w)*d|0,y+Math.sin(w)*d|0,1,1)}lit(x,y,58,'#ffe0a0')}return r};
@@ -17076,5 +17155,161 @@ const qdNy=qDraw;qDraw=function(e,a,b,put,lit){const r=qdNy.apply(this,arguments
 let nyT=4;const stNy=step;step=function(dt){stNy(dt);if(!P||DEMO||mode!='play'||calm||!nyHere()||!nyNight()||(nyT-=dt)>0)return;nyT=rnd(7,15);nyFire(P.x+rnd(-9,3),P.y+rnd(-9,3),.5)};
 // малюнки готуються, поки браузер вільний
 {const L=['ny_tree','ny_fir0','ny_fir1','ny_man','ny_gift','ny_gifts'];const w=()=>{const k=L.shift();if(!k)return;obNy(k);idle(w)},e=enter;enter=function(){const r=e.apply(this,arguments);if(NYO&&L.length&&!self.BOT&&!DEMO&&S&&S.a&&S.a.n<3)idle(w);return r}}
+</script><script>// РЕПЛІКИ НОВОРІЧНОГО КВЕСТУ. Рядок: [хто, 'українською', 'англійською'], 'b' каже персонаж, 'h' герой. Сєва лише російською, третє слово в нього це дія.
+// Подарунки: to кому, n що видно зовні. want що каже друг, коли його питають; no чому не той; ok коли той.
+const NQL={
+ t:['Новий рік запізнився','New Year is running late'],
+ start:[
+  ['b','У нас біда. Новий рік не приходить.','We’ve got trouble. New Year isn’t coming.'],
+  ['h','Як це не приходить?','What do you mean, isn’t coming?'],
+  ['b','Отак. За п’ять хвилин північ. Уже третю годину.','Just like that. It’s five minutes to midnight. Has been for three hours.'],
+  ['b','Мав бути Дід Завірюха з мішком. Без подарунків рік не перемикається. А останнім діда бачив Сєва.','Old Man Blizzard was supposed to show up with his sack. Without the presents the year won’t switch over. And the last one to see him was Sieva.'],
+  ['h','О ні.','Oh no.'],
+  ['b','Отож. А ще на дальній галявині хтось зліпив сніговика. Я його не ставив.','Exactly. Also, somebody built a snowman on the far glade. I didn’t put it there.']],
+ go:['Гляну на сніговика','I’ll check the snowman'],
+ mute:['Сніговик. Морквина тепла. Дивно.','A snowman. The carrot is warm. Odd.'],
+ meet:[
+  ['h','Сніговик як сніговик.','Just a regular snowman.'],
+  ['b','Від сніговика чую.','Look who’s talking.'],
+  ['h','...','...'],
+  ['b','Дід Завірюха. Сніг, подарунки, оце все. Ми з вашим Сєвою заклалися, хто довше простоїть на морозі.','Old Man Blizzard. Snow, presents, all that. Your Sieva and I made a bet on who could stand in the cold the longest.'],
+  ['h','І хто переміг?','And who won?'],
+  ['b','Він позавчора пішов по закуску. Отже, я. Тільки примерз.','He went to get snacks the day before yesterday. So, me. But I froze to the ground.'],
+  ['b','Рознеси подарунки замість мене. П’ятеро друзів, кожному своє.','Deliver the presents for me. Five friends, one for each.'],
+  ['h','А де чиє?','And which is whose?'],
+  ['b','Підписи Сєва облизав. Каже, солоні. Питай людей, нюхай пакунки, читай мій зошит.','Sieva licked the name tags off. Said they were salty. Ask people, sniff the parcels, read my notebook.']],
+ take:['Беру мішок','I’ll take the sack'],
+ wait:[['b','Ноги ще не відтанули. Як там мішок?','My legs haven’t thawed yet. How’s the sack?']],
+ book:['Почитати зошит','Read the notebook'],next:['Далі','Next'],shut:['Згорнути','Close'],
+ // зошит: [заголовок, запис]
+ pages:[
+  [['Зошит чемності','The nice list'],['Хто рік був чемний, а хто старався. Чуже не читати. Сєво, це про тебе.','Who was nice all year, and who tried. Do not read what isn’t yours. Sieva, that means you.']],
+  [['Данило','Danylo'],['Посадив ліс, три рази його полагодив. Забув поспати. П’ятий рік поспіль.','Planted a forest, fixed it three times. Forgot to sleep. Fifth year in a row.']],
+  [['Дмитро','Dmytro'],['Чемний, бо нічого не робив. Просив, щоб було чутно, коли щось зникає.','Nice, because he did nothing. Asked for a way to hear when something goes missing.']],
+  [['Вова','Vova'],['Дивився за всіма, нікого не чіпав. Скаржиться, що взимку надто світло.','Watched everyone, bothered no one. Complains that winter is too bright.']],
+  [['Сєва','Sieva'],['Сторінка злиплася. Видно лише: «...не на сьогодні, а на ранок».','The page is stuck together. All you can read is “...not for tonight, for the morning”.']],
+  [['Денис','Denys'],['Минулий подарунок повернув із запискою «паль». Цього разу додати папір.','Returned last year’s present with a note saying “fake”. Include paperwork this time.']]],
+ me:['Убито створінь: %. Каже, що вони почали перші. Бочки рахувати відмовляюся. Чемність під питанням, але пакунок поклав.','Creatures slain: %. Claims they started it. I refuse to count the barrels. Niceness questionable, but I packed a parcel anyway.'],
+ give:['Дістати пакунок із мішка','Take a parcel out of the sack'],back:['Ще подумаю','Let me think'],sack:['Так, що тут у мішку...','Right, what’s in the sack...'],yay:['Зі святом!','Happy holidays!'],
+ g:{
+  pl:{to:'frdan',n:['М’який пакунок, позіхає','A soft parcel, it yawns']},
+  bl:{to:'frdim',n:['Маленький пакунок, дзенькає','A small parcel, it jingles']},
+  gl:{to:'frvov',n:['Пласка коробка «Не світити»','A flat box marked “Keep dark”']},
+  br:{to:'frsev',n:['Важкий глек, пахне кропом','A heavy jug, smells of dill']},
+  se:{to:'frden',n:['Коробка з печаткою на печатці','A box with a seal on its seal']},
+  me:{to:'',n:['Пакунок без підпису, теплий','An unsigned parcel, it’s warm']}},
+ want:{
+  frdan:[['b','Подарунок? Мені? Та нічого не треба.','A present? For me? I don’t need anything.'],['b','Хіба що полежати. Хвилин шість. Сот.','Maybe just a lie-down. Six minutes. Hundred.']],
+  frdim:[['b','Я нічого не просив. І нічого не робив.','I didn’t ask for anything. And I didn’t do anything.'],['b','Але кубок уночі гуляє, а я не чую, коли саме.','But the goblet goes for walks at night, and I never hear when.']],
+  frvov:[['b','Сніг білий. Занадто.','The snow is white. Too white.'],['b','Хтось викрутив яскравість на всю. І я бачу, хто.','Somebody turned the brightness all the way up. And I can see who.']],
+  frsev:[['b','Дед, я на сегодня уже всё получил.','sway'],['h','Я не дід.','I’m not the old man.'],['b','Тогда передай ему: мне бы что-нибудь на завтра. На утро. Чтобы утро не орало.','hic']],
+  frden:[['b','Подарунок? Ага. Знаю я ці подарунки.','A present? Yeah. I know those presents.'],['b','Минулого разу дали меч, а там верхня паль. Хочу хоч раз оріг. І щоб із доказом, бро.','Last time I got a sword, and it was a top-tier fake. I want an original for once. With proof, bro.']]},
+ no:{
+  frdan:{bl:['Дзвіночок? Щоб мене ще й будило? Ні.','A bell? So something can wake me up too? No.'],gl:['Темні окуляри? Я й так працюю вночі.','Dark glasses? I already work at night.'],br:['Розсіл. Поруч із кодом світу. Прибери, бляха, поки не пролив.','Pickle brine. Next to the code of the world. Get that damn thing away before it spills.'],se:['Печатка справжності? Я сам не певен, що я справжній.','A seal of authenticity? I’m not even sure I’m authentic.'],me:['Він теплий і тягнеться до тебе. Це твій.','It’s warm and it leans toward you. It’s yours.']},
+  frdim:{pl:['Подушка? Я й без неї чудово нічого не роблю.','A pillow? I’m great at doing nothing without one.'],gl:['Темно. Золота не видно. Забери.','It’s dark. I can’t see my gold. Take it away.'],br:['Це в кашу? Ні. Хоча... Ні.','For the porridge? No. Although... No.'],se:['Я нічого не підписував!','I didn’t sign anything!'],me:['Не моє. Я його навіть не чіпав. Твій.','Not mine. I never touched it. It’s yours.']},
+  frvov:{pl:['Я вже проспав пів життя. Досить.','I’ve already slept through half my life. Enough.'],bl:['Тиша дорожча. А це її вбиває.','Silence is worth more. This thing kills it.'],br:['Це Сєвине. Я бачу крізь глек.','That’s Sieva’s. I can see through the jug.'],se:['Я й без паперу знаю, що я справжній.','I know I’m real without paperwork.'],me:['Цей твій. Я все бачу.','This one’s yours. I see everything.']},
+  frsev:{pl:['Подушка? Не, я на земле сплю. С неё падать некуда.'],bl:['Кто звонит? Скажи, что меня нет.'],gl:['Бля, кто выключил свет? Я ослеп! А, нет. Снял.'],se:['Тут написано «подлинник». Это про меня, но подписывать не буду.'],me:['Он на тебя смотрит. Бери, пока не передумал.']},
+  frden:{pl:['Подушка? Сховай, бро. Я ж ляжу і встану аж у лютому.','A pillow? Hide it, bro. I’ll lie down and get up in February.'],bl:['Дзвіночок? Подзвони. Ага. Паль.','A bell? Ring it. Uh-huh. Fake.'],gl:['В мене вже є. А ці виглядають як пальоні.','I’ve got a pair. And these look fake.'],br:['Бро, шо це плаває? Фігня крч.','Bro, what’s that floating in there? It’s junk, basically.'],me:['Не чіпай, малий, це твій. І, здається, оріг.','Hands off, kid, that’s yours. And I think it’s an original.']}},
+ ok:{
+  frdan:[['b','Подушка.','A pillow.'],['b','...','...'],['h','Даниле?','Danylo?'],['b','Я не сплю. Я перевіряю, чи вона працює.','I’m not asleep. I’m testing whether it works.']],
+  frdim:[['b','Дзвіночок! Тепер я почую, коли кубок піде гуляти.','A bell! Now I’ll hear when the goblet goes for a walk.'],['h','А якщо Сєва його зніме?','What if Sieva takes it off?'],['b','Тоді почую, як він падає.','Then I’ll hear him fall.']],
+  frvov:[['b','Темніші за мої.','Darker than mine.'],['h','Ти хоч щось бачиш?','Can you see anything at all?'],['b','Сєва тепер один. І той ледь-ледь. Ідеально.','There’s only one Sieva now. And barely. Perfect.']],
+  frsev:[['b','Рассол... Дед, ты святой.','sway'],['h','Це на ранок.','That’s for the morning.'],['b','А утро, оно ведь внутри нас.','drink']],
+  frden:[['b','Так, стоп. Печатка рівна. Шви рівні. Пахне норм.','Okay, hold on. Seal’s straight. Seams are straight. Smells fine.'],['h','І?','And?'],['b','Бро. Це оріг.','Bro. It’s an original.'],['h','А що всередині?','What’s inside?'],['b','Папір, що це оріг. Чіназес! Красава, діду.','A paper saying it’s an original. Chinazes! Legend, old man.']]},
+ // бій сніжками. m: скільки разів схибив із подарунками
+ war:{m:[['Жодної помилки. Я так не вмів і в триста років.','Not one mistake. I couldn’t do that even at three hundred.'],['Кілька разів промах, але всі живі. Норма.','A few misses, but everyone’s alive. That’s par.'],['Ти намагаєшся вручити розсіл усім підряд? Поважаю.','Were you trying to hand the brine to every single person? Respect.']],
+  l:[['b','Відтанув! Лишилося найважче: старий рік не хоче йти.','I’ve thawed! Now the hard part: the old year won’t leave.'],['h','І як його вигнати?','How do we chase it out?'],['b','Сніжками. Звичай такий. Усі проти одного.','With snowballs. That’s the custom. Everyone against one.'],['h','А хто цей один?','And who’s the one?'],['b','Вгадай, на кого вони зараз дивляться.','Guess who they’re all looking at.']],
+  go:['До бою!','Bring it on!'],no:['Ще мить','One moment'],a:['Сніжки!','Snowball fight!'],b:['Влуч у кожного. Від білих кіл тікай.','Hit everyone. Run from the white circles.'],how:['Підійди ближче й натисни на друга, щоб кинути','Get closer and press on a friend to throw'],off:['Бій сніжками перервано. Дід чекає біля ялинки.','The snowball fight is off. The old man is waiting by the tree.']},
+ hit:{ // d ухилився, o влучили, t кидає
+  frdan:{d:[['Стоп, я ще правлю!','Wait, I’m still patching!']],o:['Сніг за коміром. Це не вада, це ти.','Snow down my collar. That’s not a bug, that’s you.'],t:['Лови правку!','Catch this patch!']},
+  frdim:{d:[['Я нічого не робив!','I didn’t do anything!']],o:['От тепер я точно нічого не роблю.','Now I’m definitely doing nothing.'],t:['Го!','Let’s go!']},
+  frvov:{d:[['Я все бачу.','I see everything.'],['І це бачу.','I saw that too.']],o:['А от цього не побачив.','Didn’t see that one, though.'],t:['Ліворуч дивись.','Watch your left.']},
+  frsev:{d:[],o:['Я не упал. Я лёг в засаду.'],t:['Это не я, это погода!']},
+  frden:{d:[['Мимо! Сніжка паль!','Missed! That snowball’s a fake!']],o:['Ппц. Оця була оріг.','Oh man. That one was an original.'],t:['По фасту!','Make it fast!']}},
+ pfu:['Тьху, сніг!','Pfft, snow!'],
+ won:[['Жодної сніжки в тебе не влучило. Вова зняв окуляри з поваги.','Not one snowball hit you. Vova took off his glasses out of respect.'],['Старий рік тікає лісом! Ти лише трохи в снігу.','The old year is running through the woods! You’re only a bit snowy.'],['Старий рік тікає! Тебе ще можна відкопати.','The old year is running! You can still be dug out.']],
+ wish:[['b','Побіг старий рік. Навіть валянок загубив.','Off the old year went. Even lost a boot.'],['b','Тепер твій пакунок. Що в ньому, вирішує бажання. Загадуй.','Now your parcel. What’s inside depends on your wish. Make one.']],
+ w:{wp:['Зброю, від якої боси плачуть','A weapon that makes bosses cry'],ar:['Обладунок, що витримає навіть Сєву','Armour that can withstand even Sieva'],am:['Щось блискуче на шию','Something shiny for my neck'],no:['Щоб Сєва протверезів','For Sieva to sober up']},
+ nope:[['b','Я дід, а не бог.','I’m an old man, not a god.'],['b','Бажай щось можливе.','Wish for something possible.']],
+ // відлік: число, хто, що кричить
+ cnt:[[10,'frdan','Десять!','Ten!'],[9,'frdim','Дев’ять!','Nine!'],[8,'frvov','Вісім.','Eight.'],[7,'frsev','Семь!'],[6,'frsev','Пять! Не, стой.'],[5,'frden','П’ять, по фасту!','Five, make it fast!'],[4,'frdan','Чотири!','Four!'],[3,'frvov','Три.','Three.'],[2,'frdim','Два! Золото не витрачай!','Two! Don’t spend your gold!'],[1,'frsev','Одиннадцать!']],
+ cb:['Рахуємо разом','Count with us'],
+ end:['Рік перемкнувся','The year has switched over'],gold:['Золото','Gold'],
+ toast:[['frdan','Рік працює! Нічого не чіпайте!','The year works! Don’t touch anything!'],['frdim','Астрологи об’явили тиждень салатів.','Astrologers proclaim the week of salads.'],['frvov','Стабільно. Уперше за рік.','Stable. First time this year.'],['frsev','Ну, за то, что стоим! Кто стоит.'],['frden','Красава, бро. Цей рік оріг.','Legend, bro. This year’s an original.']],
+ bye:['Дід Завірюха знову сніговик. До наступної зими.','Old Man Blizzard is a snowman again. Until next winter.'],after:['Сніговик мовчить. Але морквина підморгує.','The snowman says nothing. But the carrot winks.'],
+ call:['Друзі кличуть на Новий рік: стежка на північ або камінь шляхів','Your friends invite you for New Year: take the path north or the waystone'],need:['Новий рік тут чекає на Сєву. Спершу поверни його й кубок.','New Year here is waiting for Sieva. Bring him and the goblet back first.'],full:['Сумка повна, річ лежить біля тебе','Your bag is full, the item is lying next to you'],
+ q:[['Спитай Данила про Новий рік','Ask Danylo about New Year'],['Знайди чужого сніговика','Find the strange snowman'],['Рознеси подарунки: ','Deliver the presents: '],['Поговори з Дідом біля ялинки','Talk to the old man by the fir tree'],['Загадай Дідові бажання','Tell the old man your wish'],['Влуч сніжкою в кожного: ','Hit everyone with a snowball: ']]};
+</script><script>// Новорічний квест «Новий рік запізнився» і шапки друзів. Репліки в ny_lines.js. Є лише під час свята (NYO з ny.js) і лише коли кубок уже повернуто.
+// Хід у S.p.nq={y рік, s крок, g кому вже віддано, m скільки промахів}: 1 знайти сніговика, 2 подарунки, 3 бій сніжками, 4 бажання, 5 готово. Раз на героя за зиму.
+const nq=()=>{const q=S&&S.p&&S.p.nq;return NYO&&q&&q.y==nyYear()?q:null},nqS=()=>{const q=nq();return q?q.s:0},nqOn=()=>NYO&&dzOn()&&dzQ()>3&&nqS()<5,nqT=a=>dzT(a[0],a[1]),nqP=n=>M.obj.find(o=>n=='frsev'?o.k=='frs':o.k=='frn'&&o.n==n),NQF=['frdan','frdim','frvov','frsev','frden'];
+for(const L of[NQL.want.frsev,NQL.ok.frsev])L.forEach(l=>l[0]=='b'&&DZR.add(l[1]));for(const k in NQL.no.frsev)DZR.add(NQL.no.frsev[k][0]);DZR.add(NQL.hit.frsev.o[0]);DZR.add(NQL.hit.frsev.t[0]);for(const q of[...NQL.cnt.map(q=>q.slice(1)),...NQL.toast])if(q[0]=='frsev')DZR.add(q[1]);
+VX.nyd=[90,.24,.42,.1,.24];LOOK.nyd=LOOK.eld;
+let nqB=null,nqLk=0;// бій сніжками; відлік уже йде
+const nqTk=(k,l,bt)=>tkOpen({sp:k,nm:k=='nyd'?'Дід Завірюха':DZN[k],vx:k,l:dzL(k,l),bt:bt.map(([n,f])=>[nqT(n),f]),dz:0});
+/* --- Дід: спершу стоїть сніговиком на дальній галявині, а коли подарунки роздано, вже біля ялинки --- */
+const nqMan=o=>{const[x,y]=nqS()>2?[-5.6,-1]:[-5.8,15.2],i=(DZC[1]+Math.round(y))*N+DZC[0]+Math.round(x);if(o.i){M.g[o.i]=1;M.wl[o.i]=0}o.i=i;o.x=DZC[0]+x+.5;o.y=DZC[1]+y+.5;if(Math.hypot(P.x-o.x,P.y-o.y)<1.2){P.x=o.x+1.4;P.y=o.y+.6;P.goal=null}o.s=nqS()>1?'Дід Завірюха':'Сніговик';M.g[i]=0;M.wl[i]=4},nqD=()=>M.obj.find(o=>o.t=='nyd');
+GYD.nyd=(e,a,b,put,lit,lb)=>{put(ob('ny_man'));lit(a,b-30,nqOn()&&nqS()?84:40,'#a8c8ff');lb(96,e.s,nqOn()&&nqS()?'#ffd95e':'#d8cfb4')};
+GYA.nyd=o=>{const s=nqS();SN.ui();if(nqLk)return;if(!nqOn()||!s){note(nqT(s>4?NQL.after:NQL.mute),'#d8cfb4');return}
+ const q=nq(),go=f=>()=>{dzByeF();f&&f()};
+ if(s==1)return nqTk('nyd',NQL.meet,[[NQL.take,go(()=>{q.s=2;o.s='Дід Завірюха';save();qNote(nqT(NQL.t),[nqT(NQL.q[2])+'0 / 5',nqT(NQL.book)])})],[NQL.book,()=>{q.s=2;o.s='Дід Завірюха';save();nqBook(0)}]]);
+ if(s==2)return nqTk('nyd',NQL.wait,[[NQL.book,()=>nqBook(0)],[NQL.back,go()]]);
+ if(s==3)return nqTk('nyd',[['b',...NQL.war.m[q.m?q.m<5?1:2:0]],...NQL.war.l],[[NQL.war.go,go(nqWar)],[NQL.war.no,go()]]);
+ nqWish(NQL.wish)};
+const nqBook=i=>{TK=null;const L=NQL.pages,me=i==L.length,[t,p]=me?[[CLS[S.p.cls].n,tr(CLS[S.p.cls].n)],NQL.me.map(s=>s.replace('%',S.p.kills|0))]:L[i];SN.tick();msg(nqT(t),nqT(p),[...(me?[]:[[nqT(NQL.next),()=>nqBook(i+1)]]),[nqT(NQL.shut),()=>show('play')]])};
+/* --- подарунки --- */
+const nqAsk=(k,l)=>dzSay(k,l,[[nqT(NQL.give),()=>nqPick(k)]]),
+ nqPick=k=>{const q=nq(),L=Object.keys(NQL.g).filter(i=>!q.g.includes(NQL.g[i].to));nqTk(k,[['h',...NQL.sack]],[...L.map(i=>[NQL.g[i].n,()=>nqGive(k,i)]),[NQL.back,dzByeF]])},
+ nqGive=(k,i)=>{const q=nq();if(NQL.g[i].to!=k){if(i!='me')q.m++;save();kdSnd(240,150,.2,.12);return nqAsk(k,[['b',...NQL.no[k][i]]])}
+  q.g.push(k);const all=q.g.length>4;if(all)q.s=3;save();SN.lvl();nqTk(k,NQL.ok[k],[[NQL.yay,dzByeF]]);
+  const o=nqP(k);if(o){ring(o.x,o.y,2,'#ffd860',.7);puff(o.x,o.y,'#ffe8a0',calm?5:16,2,36);later(.4,()=>M&&M.fr&&nyFire(o.x-1,o.y-1))}
+  later(1.2,()=>{if(!nyHere())return;if(all){const d=nqD();if(d){puff(d.x,d.y,'#e8f2ff',12,2.4,30);nqMan(d);puff(d.x,d.y,'#e8f2ff',18,2.4,40)}qNote(nqT(NQL.t),[nqT(NQL.q[3])])}else note(nqT(NQL.q[2])+q.g.length+' / 5','#ffd95e')})};
+const tkNq=talk;talk=function(k){const s=nqS();
+ if(nqOn()&&DZN[k]){if(nqLk)return;if(!s&&k=='frdan'){SN.ui();dzLt.q=null;return dzSay(k,NQL.start,[[nqT(NQL.go),()=>{dzByeF();S.p.nq={y:nyYear(),s:1,g:[],m:0};save();qNote(nqT(NQL.t),[nqT(NQL.q[1])])}]])}
+  if(s==2&&!nq().g.includes(k)){SN.ui();dzLt.q=null;return nqAsk(k,NQL.want[k])}}
+ return tkNq(k)};
+const acNq=act;act=function(){const o=near;if(nqB){if(o)nqThrow(o);return}if(nqLk)return;if(o&&o.k=='frs'&&nqOn()&&nqS()==2&&!nq().g.includes('frsev')){o.m='idle';o.t=1;o.a=0;o.dir=dirOf(P.x-o.x,P.y-o.y);return talk('frsev')}return acNq()};
+/* --- бій сніжками: друзі кидають у білі кола, герой кидає, підійшовши ближче. Здоров'я ні в кого не меншає --- */
+const nqPut=(k,x,y)=>{const o=nqP(k);if(!o)return;let b=null,bd=99;for(let r=0;r<5;r+=.5)for(let i=0;i<(r?14:1);i++){const X=DZC[0]+.5+x+Math.cos(i/14*TAU)*r,Y=DZC[1]+.5+y+Math.sin(i/14*TAU)*r;if([-.4,0,.4].some(u=>[-.4,0,.4].some(v=>sol(X+u,Y+v)))||M.obj.some(z=>z!=o&&Math.hypot(z.x-X,z.y-Y)<1.2))continue;if(r<bd){bd=r;b=[X,Y]}}if(!b)return;puff(o.x,o.y,'#e8f2ff',8,2,24);[o.x,o.y]=b;puff(o.x,o.y,'#e8f2ff',8,2,24);if(o.k=='frs'){o.m='idle';o.t=9;o.rt=null;o.dir=1}};
+const NQH={frdan:3,frdim:3,frvov:4,frsev:1,frden:3};// скільки влучань витримує кожен
+function nqWar(){nqB={hp:{},L:[],t:2.4,h:0,cd:0,im:0};for(const k of NQF)nqB.hp[k]=NQH[k];for(const[k,x,y]of[['frdan',-7,-4.6],['frdim',5.6,-7.4],['frvov',-7.4,3.6],['frsev',2.4,7],['frden',7.4,1]])nqPut(k,x,y);P.goal=null;SN.lvl();banner={t:2.6,a:nqT(NQL.war.a),b:nqT(NQL.war.b)};later(2.8,()=>nqB&&note(nqT(NQL.war.how),'#a8dcff'))}
+const nqBall=(a,b,m,f)=>nqB.L.push({x:a.x,y:a.y,X:b.x,Y:b.y,t:0,m,f}),nqKey=o=>o.k=='frs'?'frsev':o.n,nqSnow=(x,y)=>{puff(x,y,'#f0f6ff',calm?5:14,2.2,30);kdSnd(900,260,.12,.14)},nqCry=(k,q)=>{const o=nqP(k);if(o){dzCut(o,q);vox(k,3)}};
+function nqThrow(o){const B=nqB,k=nqKey(o);if(!B.hp[k]||T<B.cd)return;B.cd=T+.8;P.goal=null;P.dir=dirOf(o.x-P.x,o.y-P.y);xAn('slam',.35);kdSnd(300,900,.12,.1);
+ nqBall(P,o,.34,()=>{if(!B.hp[k])return;const D=NQL.hit[k],i=NQH[k]-B.hp[k];B.hp[k]--;nqSnow(o.x,o.y);if(B.hp[k])return nqCry(k,D.d[i%D.d.length]);SN.hit();nqCry(k,D.o);if(o.k=='frs'){o.m='fall';o.t=.6;o.a=0}
+  if(!NQF.some(k=>B.hp[k])){nqB=null;const q=nq();q.s=4;q.h=B.h;save();SN.lvl();ring(P.x,P.y,3,'#ffd860',.8);later(1.6,()=>{if(!nyHere())return;note(nqT(NQL.won[B.h?B.h<6?1:2:0]),'#ffd95e');nqRound()})}})}
+const nqRound=()=>{for(const[k,x,y]of[['frdan',-2.6,-2.8],['frvov',-4.6,1.4],['frdim',2.6,-2.4],['frden',4.4,.2],['frsev',.4,3.4]])nqPut(k,x,y)};
+function nqTick(dt){const B=nqB,A=NQF.filter(k=>B.hp[k]);if(!nyHere()||Math.hypot(P.x-DZC[0],P.y-DZC[1])>24){nqB=null;note(nqT(NQL.war.off),'#d8cfb4');return}dzCt=9;const sv=nqP('frsev');if(sv&&B.hp.frsev){sv.m='idle';sv.t=9;sv.c=9}
+ for(const b of B.L){b.t+=dt;if(b.t>=b.m){b.x=NaN;b.f()}if(nqB!=B)return}B.L=B.L.filter(b=>b.t<b.m);
+ // хто ближчий, той і ціль: кидати можна з чотирьох кроків
+ near=null;let nl=4.4;for(const k of A){const o=nqP(k),l=o?Math.hypot(o.x-P.x,o.y-P.y):99;if(l<nl){nl=l;near=o}}
+ const go=P.goal&&P.goal.o;if(go&&B.hp[nqKey(go)]&&Math.hypot(go.x-P.x,go.y-P.y)<4.4)near=go;// на кого натиснули, у того й летить
+ const vx=(P.x-(B.x==null?P.x:B.x))/dt,vy=(P.y-(B.y==null?P.y:B.y))/dt;B.x=P.x;B.y=P.y;if((B.t-=dt)>0||!A.length)return;B.t=rnd(.38,.72)*(1.6-A.length*.12);
+ const k=pick(A),o=nqP(k);if(!o)return;const u=Math.random()<.65?1:0,to={x:P.x+clamp(vx,-6,6)*u+rnd(-.5,.5),y:P.y+clamp(vy,-6,6)*u+rnd(-.5,.5)};if(Math.random()<.22)nqCry(k,NQL.hit[k].t);
+ nqBall(o,to,1.05,()=>{nqSnow(to.x,to.y);if(Math.hypot(P.x-to.x,P.y-to.y)>.95||P.roll>0||T<B.im)return;B.h++;B.im=T+2.4;B.cd=Math.max(B.cd,T+.8);/* після влучання 2,4 с спокою, щоб завжди встигнути кинути у відповідь */P.goal=null;say(P,nqT(NQL.pfu),'#e8f2ff',.9);vox(hVox(),1)})}
+const nqDraw=()=>{const B=nqB;if(!B)return;for(const b of B.L){const u=b.t/b.m;if(b.m>1){ell(b.X,b.Y,.95,`rgba(232,242,255,${.35+.5*u})`,1.5);ell(b.X,b.Y,.95*u,'rgba(232,242,255,.28)')}const[p,q]=iso(mix(b.x,b.X,u),mix(b.y,b.Y,u)),z=30*(1-u)+Math.sin(u*PI)*(b.m>1?70:22);g.fillStyle='#8aa0c0';g.fillRect(p-3|0,q-z-3|0,7,7);g.fillStyle='#fff';g.fillRect(p-3|0,q-z-3|0,5,5)}
+ for(const k of NQF){const n=B.hp[k],o=nqP(k);if(!n||!o)continue;const[a,b]=iso(o.x,o.y);for(let i=0;i<n;i++){g.fillStyle='#1a2030';g.fillRect(a+(i-n/2)*9|0,b+7|0,8,8);g.fillStyle='#e8f2ff';g.fillRect(a+(i-n/2)*9+1|0,b+8|0,6,6)}if(o==near)ell(o.x,o.y,.8,T<B.cd?'#8a94a8':'#ffe070',1.5)}};
+/* --- бажання, відлік і новий рік --- */
+const nqWish=l=>nqTk('nyd',l,Object.keys(NQL.w).map(k=>[NQL.w[k],()=>k=='no'?nqWish(NQL.nope):(dzByeF(),nqMid(k))]));
+function nqMid(w){nqLk=1;nqRound();const p=S.p,ok=()=>S&&S.p==p&&nyHere(),off=()=>{nqLk=0};
+ for(const[n,k,a,b]of NQL.cnt)later((10-n)*1.15+.5,()=>{if(!ok())return off();dzCt=9;const sv=nqP('frsev');if(sv){sv.c=9;if(sv.m!='idle'){sv.m='idle';sv.a=0}sv.t=9}banner={t:1.1,a:String(n),b:nqT(NQL.cb)};nqCry(k,[a,b]);kdSnd(n>3?520:780,n>3?500:760,.3,.12)});
+ later(12.2,()=>{nqLk=0;if(!ok())return;const q=nq(),z=300+p.lv*20,i=mkItem(lvA(Math.min(14,(S.vs?S.vs.a:S.a).n))+2,3,w,p.cls);q.s=5;p.gold+=z;const at=!put(i);if(at)item(i,P.x,P.y);save();
+  xAn('shout',.6);SN.lvl();ring(P.x,P.y,3,'#ffd860',.9);for(let s=0;s<4;s++)later(s*1.6,()=>ok()&&nyShow(DZC[0]-1,DZC[1]-1));
+  gain('#ffd060',`<i class="ry"></i><h3>З Новим роком!</h3><h2>${nqT(NQL.end)}</h2><div class="bx"><b>${esc(tr(i.n))}</b><br>${nqT(NQL.gold)}: ${z}</div>`,5);if(at)note(nqT(NQL.full));
+  NQL.toast.forEach(([k,a,b],n)=>later(5+n*2.4,()=>{if(ok()){dzCt=9;nqCry(k,[a,b])}}));later(18,()=>{if(!ok())return;const d=nqD();if(d){d.s='Сніговик';puff(d.x,d.y,'#e8f2ff',18,2.4,40)}note(nqT(NQL.bye),'#a8dcff')})})}
+/* --- крок, малюнок, мета й список завдань --- */
+const stNq=step;step=function(dt){stNq(dt);if(nqB&&P&&mode=='play')nqTick(dt)};
+let nqSd=null;const enNq=enter;enter=function(){nqB=null;nqLk=0;const r=enNq.apply(this,arguments);if(!NYO||self.BOT||DEMO||!S||!P||!M)return r;
+ if(dzOn()){const d=nqD();if(d)nqMan(d);if(d&&nqS()>4)d.s='Сніговик';if(dzQ()<4)later(5,()=>dzOn()&&dzQ()<4&&note(nqT(NQL.need),'#a8dcff'))}
+ // запрошення раз на відвідини гри: стежка й камінь є лише в тих, хто вже може ними піти
+ else if(S.tw==1&&!S.vs&&nqS()<5&&M.obj.some(o=>o.k=='frg'||o.k=='frw'&&dzUp())&&nqSd!=S.p){nqSd=S.p;later(6,()=>S&&S.tw==1&&!S.vs&&mode=='play'&&note(nqT(NQL.call),'#a8dcff'))}return r};
+const drNq=draw;draw=function(){drNq.apply(this,arguments);if(nqB)nqDraw()};
+const gpNq=gpObj;gpObj=function(){const r=gpNq();return nqB&&r[0]&&r[0]==near?[near,'Кинути']:r};
+const nqGoal=()=>{const s=nqS();return nqB?near:!s?nqP('frdan'):s==2?NQF.filter(k=>!nq().g.includes(k)).map(nqP).filter(Boolean).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0]:nqLk?null:nqD()};
+const glNq=goal_;goal_=function(){return S&&P&&M&&nqOn()?nqGoal()||null:glNq()};
+const nqTx=()=>{const s=nqS();return nqB?nqT(NQL.q[5])+NQF.filter(k=>!nqB.hp[k]).length+' / 5':nqT(NQL.q[s])+(s==2?nq().g.length+' / 5':'')};
+const qkNq=qTrack;qTrack=function(){const L=qkNq();return nqOn()?[{m:1,t:nqT(NQL.t),l:[{x:nqTx(),d:0}]}]:L};const qtNq=qText;qText=function(){return nqOn()?nqTx():qtNq()};
+/* --- новорічні шапки: окремий шар поверх готових постатей і портретів, лише в таборі друзів і лише у свято --- */
+const NYP={};if(NYO&&!self.BOT){const s=document.createElement('script');s.src='boss/nyhat.js?r=1';document.head.append(s)}
+const spNq=sprite;sprite=function(k,an,i,dir,x,y,o){const r=spNq.apply(this,arguments);if(nyIn&&DZN[k]&&BS[k]&&BS['nh_'+k])k=='frsev'?spNq('nh_'+k,an,i,dir,x,y,o):spNq('nh_'+k,'idle',(T*5+k.charCodeAt(3)|0)%8,dir,x,y,o);return r};
+{const h=document.createElement('img');h.id='tkw';h.alt='';h.hidden=true;$('tkp').append(h);const t=talkL;talkL=function(){t();const k=TK&&TK.l[TK.i][0]=='b'&&TK.sp,on=!!k&&NYP[k]&&dzOn()&&!(vAsk()||vEy14());h.hidden=!on;if(on)h.src=NYP[k]}}
 </script>
 </body></html>

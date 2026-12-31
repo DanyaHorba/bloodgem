@@ -205,8 +205,80 @@ const DZL={
     ['b','Тоді клич Сєву. Дихне, і стане вільніше.','Then call Sieva. One breath and you’ll have more room.']]]]],
   more:[['b','Слухаю.','I’m listening.']],
   chat:[['Готуйтеся до дикого пінга.','Get ready for wild ping.'],['Ахахах, оце м’ясо буде.','Ahahah, this is gonna be a massacre.'],['Я все бачу.','I see everything.'],['Сєва, ліворуч дерево. Друге ліворуч.','Sieva, tree on your left. Your other left.',2]]}, // (с) перші дві
- frden:{ // Денис. Його фрази скаже Даня, поки порожньо й нічого не вигадувати. Записувати так само, як у frdan: before, any, after, ask, more, chat
-  before:[],any:[],after:[],ask:[],more:[],chat:[]},
+ frden:{ // Денис: перевіряє, оріг чи паль, вічно сонний і вічно «через 5 хвилин». (с) його власні слова, їх дав Даня
+  before:[
+   [['b','Ну крч, Сєва взяв кубок.','So basically, Sieva took the goblet.'], // (с) ну крч
+    ['b','Єдина не паль на весь табір, і ту пропили.','The only thing in this camp that wasn’t fake, and it got drunk away.']]],
+  any:[
+   [['b','Шо випало?','What dropped?'], // (с)
+    ['h','Сокира.','An axe.'],
+    ['b','Покажи. Так. Ага. Це паль.','Show me. Right. Yeah. It’s a fake.'], // (с)
+    ['h','Вона щойно зарубала боса.','It just chopped down a boss.'],
+    ['b','Верхня паль.','A top-tier fake.']], // (с)
+   [['b','Вийду через 2 хв.','Coming out in 2 min.'], // (с)
+    ['h','Ти вже стоїш надворі.','You’re already standing outside.'],
+    ['b','Це я ще не вийшов.','That’s me not having come out yet.']],
+   [['b','Розбуди мене по обіді. А краще ввечері. А краще не буди.','Wake me up after lunch. Better in the evening. Better yet, don’t.'], // (с)
+    ['h','Ти ж зараз не спиш.','You’re not even asleep.'],
+    ['b','Неізвесно.','Unknown.']], // (с)
+   [['b','Мені впадлу.','Can’t be bothered.'], // (с)
+    ['h','Я ж мовчу.','I didn’t say anything.'],
+    ['b','Ну крч, це наперед.','Well, that’s in advance.']],
+   [['b','Сорок дві скрині й сім босів.','Forty-two chests and seven bosses.'], // (с) його рахунок
+    ['h','І що випало?','And what dropped?'],
+    ['b','Сорок дев’ять палок. Жиза.','Forty-nine sticks. Story of my life.']], // (с) жиза
+   [['b','Красава.','Legend.'], // (с)
+    ['h','За що?','What for?'],
+    ['b','Та байдуже. Просто красава.','Whatever. Just a legend.']]], // (с) та байдуже
+  after:[
+   [['b','Кубок повернувся? Дай гляну.','The goblet’s back? Let me see.'],
+    ['b','Подряпина та сама. Пляма та сама. Оріг, бро.','Same scratch. Same stain. It’s the original, bro.']],
+   [['b','Сєва каже, що він такий один.','Sieva says he’s one of a kind.'],
+    ['b','Я перевірив. Реально оріг. Таких більше не роблять.','I checked. He really is original. They don’t make them anymore.']]],
+  ask:[
+   ['Глянеш мою зброю?','Will you check my weapon?',[[
+    ['b','Давай. Ага. Ага. Ппц.','Hand it over. Uh-huh. Uh-huh. Oh man.'], // (с) ппц
+    ['h','Що таке?','What is it?'],
+    ['b','Він виглядає як пальоний.','It looks fake.'], // (с)
+    ['h','Його кував коваль. При мені.','The smith forged it. Right in front of me.'],
+    ['b','То й коваль пальоний.','Then the smith’s fake too.']],[
+    ['b','Знову? Ну і що, це круто?','Again? So what, is that cool?'], // (с)
+    ['h','Він палає.','It’s on fire.'],
+    ['b','Оріг не палає. Оріг гріє.','The original doesn’t burn. The original keeps you warm.']]]],
+   ['Як відрізнити добру річ?','How do I spot a good item?',[[
+    ['b','Подивись, щоб вона не була засрана.','Make sure it isn’t covered in crap.'], // (с)
+    ['h','І це все?','That’s all?'],
+    ['b','І щоб бос плакав, коли віддавав.','And that the boss cried when he gave it up.']]]],
+   ['Скільки б ти дав за мій плащ?','How much would you give for my cloak?',[[
+    ['b','А скільки просиш?','How much do you want?'],
+    ['h','Чотириста.','Four hundred.'],
+    ['b','Дорого за 400.','400’s too much.'], // (с)
+    ['h','А за триста?','And three hundred?'],
+    ['b','Не мій тіпаж речей.','Not my type of thing.']]]], // (с)
+   ['Підеш зі мною в ліс?','Will you come to the woods with me?',[[
+    ['b','Йду до тебе.','On my way to you.'], // (с)
+    ['h','Ти не рухаєшся.','You’re not moving.'],
+    ['b','В мене діла, я помогаю.','I’m busy, I’m helping.'], // (с)
+    ['h','Кому?','Who?'],
+    ['b','Вогню. Дивлюся, щоб горів.','The fire. I watch it burn.']]]],
+   ['Навіщо тобі темні окуляри вночі?','Why the dark glasses at night?',[[
+    ['b','Щоб не бачити, скільки навколо палі.','So I don’t see how many fakes there are around.'],
+    ['h','Допомагає?','Does it help?'],
+    ['b','Ні. Я її чую.','No. I can smell them.']]]],
+   ['Позичиш золота?','Can you lend me some gold?',[[
+    ['b','А де гроші візьмеш віддавати?','And where will you get the money to pay me back?'], // (с) а де гроші візьмеш
+    ['h','З боса випадуть.','A boss will drop it.'],
+    ['b','Окей бро. От випадуть, тоді й позичу.','Okay bro. When it drops, I’ll lend it to you.']]]], // (с) окей бро
+   ['Ти коли-небудь висипаєшся?','Do you ever get enough sleep?',[[
+    ['b','Через 5 хвилин.','In 5 minutes.'],
+    ['h','Ти це вчора казав.','You said that yesterday.'],
+    ['b','Так 5 хвилин іще не минуло. Точно тобі кажу.','Well, the 5 minutes aren’t up yet. I’m sure of it.']]]],
+   ['Що думаєш про Сєву?','What do you think of Sieva?',[[
+    ['b','Крутий чел.','Cool dude.'], // (с)
+    ['h','Він тебе вчора назвав деревом.','He called you a tree yesterday.'],
+    ['b','Сам такий. Але крутий.','Look who’s talking. Still cool, though.']]]]], // (с) сам такий
+  more:[['b','Шо хотів? Кажи.','What did you want? Speak.']], // (с)
+  chat:[['Це паль.','That’s a fake.'],['Ше не спиш? Не спи хоч до дванадцятої.','Still up? Stay up till twelve at least.'],['Через 5 хвилин, бро.','In 5 minutes, bro.'],['По фасту.','Make it fast.'],['Чіназес.','Chinazes.'],['Фігня крч.','It’s junk, basically.'],['Вона така собі.','It’s so-so.'],['Хахахха, жиза.','Hahaha, so true.']]},
  frsev:{ // Сєва: завжди напідпитку, лише алкоголь
   found:[
    ['b','Бля, я потерялся.'], // (с)

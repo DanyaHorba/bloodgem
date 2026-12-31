@@ -95,6 +95,10 @@ def guy(c,an='idle',u=0,tilt=0):
     if hr=='messy':
         s.grp();s.c(hd(0,-.028,.080),hd(0,-.045,-.01),.108,.100,'hai',.03)
         for i in range(34):a=i*2.4;t=i/34;r=.045+.075*t;s.chain([hd(sin(a)*r*.8,cos(a)*r*.8-.01,.16-.05*t),hd(sin(a)*r*1.35,cos(a)*r*1.25+.008,.175-.07*t+.03*noise(i)),hd(sin(a)*r*1.65,cos(a)*r*1.35+.015,.135-.10*t+.045*noise(i,2))],.026,.007,'hai',.012)
+    if c.get('hat'):# новорічна шапка: окремий шар, у грі лягає поверх готової постаті (python3 friends.py hats)
+        f,z,y=c['hat'];M('red','#b01c20',.7,bt=6,ba=.006,k=.55);M('fur','#eef0f2',.9,0,.10,8,.012,k=.8);P=lambda x,b,h:hd(x*f,(b-.012)*f+y,z+h*f)
+        s.grp();s.chain(spl([P(0,0,.055),P(-.006,-.006,.105),P(-.040,-.02,.150),P(-.098,-.030,.150),P(-.140,-.020,.105)],4),.098*f,.026*f,'red',.03)
+        s.grp();s.t(P(0,.0,-.004),nr(hd.d(0,-.16,1)),.100*f,.031*f,'fur',.012);s.grp();s.e(P(-.156,-.010,.062),.046*f,'fur')
     if c.get('pack'):
         s.grp();s.c(cu(0,-.215,.05),pel(0,-.21,.12),.125,.135,'dark',.05,.8);[(s.grp(),s.chain(spl([cu(g*.115,-.12,.17),cu(g*.120,.02,.185),cu(g*.118,.125,.10),cu(g*.125,.135,-.06),cu(g*.16,.03,-.16)],4),.020,.020,'dark',.01)) for g in(-1,1)]
     Hn=j.arm[1][2];ax=nr(d['ax'])
@@ -114,6 +118,8 @@ F_=dict(
  frvov=dict(top='#eceef2',leg='#1d1d22',cargo=1,hai='#33241e',hair='wavy',skn='#dba68a',H=1.25,b=1.10,hr=(-.13,.235,1.02),hl=(.15,.275,.98),beard='chin',mix=.42,glasses=1,pack=1,crew=1,shoe='#1a1a1e',baggy=1),
  frsev=dict(top='#2b2f3e',leg='#202228',shorts=1,stripe=1,trim='#a8c020',hai='#c9a664',hair='messy',skn='#dca78c',H=1.16,b=.98,hr=(.36,.24,.86),hl=(-.40,.16,.74),glasses=1,rim='#8a8e98',hood=1,it='bottle',drunk=1,baggy=1,beard='chin',mix=.35,shoe='#d8d8d4'))
 F_['frden']=dict(top='#1f2846',leg='#17181f',shorts=1,hai='#241a16',hair='',cap=1,shades=1,hood=1,skn='#dcab92',H=1.15,b=1.0,hr=(.30,.16,1.60),hl=(-.44,.16,.84),it='spark',wild=1,shoe='#dcdcd8')
+# шапка: [розмір, висота, зсув уперед]
+HT=dict(frdan=(1.52,.150,-.012),frdim=(1.12,.115,-.004),frvov=(1.20,.125,-.004),frsev=(1.26,.120,-.008),frden=(1.16,.165,-.012))
 SC=32
 def one(rr,k,an,u,d,sc=SC):W=int(sc*6.4);oy=int(W*.78);im=finish(rr.go(guy(F_[k],an,u).text(W,W,W/2,oy,sc,d*pi/4),W,W));y,x=np.where(im[...,3]>0);x0,x1,y0,y1=x.min(),x.max()+1,y.min(),y.max()+1;return im[y0:y1,x0:x1].copy(),int(x0-W//2),int(y0-oy)
 def job(a):
@@ -121,6 +127,15 @@ def job(a):
     try:RR
     except NameError:RR=Rr(3)
     k,an,i,m,d=a;return (k,an,i,d)+one(RR,k,an,i/m if an in('idle','walk') else i/(m-1),d)
+def hj(a):# лише шапка: різниця між постаттю в шапці й без неї, тож усе, що її затуляє, лишається попереду
+    global RR
+    try:RR
+    except NameError:RR=Rr(3)
+    k,an,i,m,d=a;u=i/m if an in('idle','walk') else i/(m-1);W=int(SC*6.4);oy=int(W*.78);r=lambda c:finish(RR.go(guy(c,an,u).text(W,W,W/2,oy,SC,d*pi/4),W,W)).astype(int)
+    A_,B_=r(F_[k]),r(dict(F_[k],hat=HT[k]));m=(B_[...,3]>0)&((np.abs(B_[...,:3]-A_[...,:3]).max(-1)>26)|(A_[...,3]==0));m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((2,2),np.uint8))>0
+    n,l,st,_=cv2.connectedComponentsWithStats(m.astype(np.uint8),connectivity=8);m&=np.isin(l,[j for j in range(1,n) if st[j,4]>5]);im=np.where(m[...,None],B_,0).astype(np.uint8);y,x=np.where(m)
+    if not len(y):return (k,an,i,d,np.zeros((1,1,4),np.uint8),0,0)
+    x0,x1,y0,y1=x.min(),x.max()+1,y.min(),y.max()+1;return (k,an,i,d,im[y0:y1,x0:x1].copy(),int(x0-W//2),int(y0-oy))
 def port(k):# портрет для розмови малюється окремо, пласко
     import ports;return ports.fin(ports.ALL[k]())
 def jobs(k):
@@ -150,6 +165,23 @@ if __name__=='__main__':
         C=np.zeros((110,820,3),np.uint8)+np.uint8([70,60,56]);x=6
         for f in o:q=f[4];a,b=q.shape[:2];t=C[100-a:100,x:x+b];t[q[...,3]>0]=q[...,:3][q[...,3]>0];x+=b+8
         C=cv2.resize(C,None,fx=2,fy=2,interpolation=0);Q=np.hstack(P);Z=np.zeros((90,1640,3),np.uint8);Z[:,:Q.shape[1]]=Q;Image.fromarray(np.vstack([C,Z])).save('/tmp/fr.png');sys.exit()
+    if sys.argv[1:2]==['hats']:# python3 friends.py hats : шапки для постатей (bossSet 'nh_...') і портретів (NYP), boss/nyhat.js
+        import ports;out='';Rr(3).p.kill()
+        for k in HT:
+            with Pool(4) as p:o=p.map(hj,jobs(k),chunksize=4)
+            o.sort(key=lambda f:-f[4].shape[0]);AW=420;x=y=h=0;pl=[]
+            for f in o:
+                a,b=f[4].shape[:2]
+                if x+b+1>AW:x=0;y+=h+1;h=0
+                pl.append((f,x,y));x+=b+1;h=max(h,a)
+            at=np.zeros((y+h+1,AW,4),np.uint8);m={}
+            for f,x,y in pl:a,b=f[4].shape[:2];at[y:y+a,x:x+b]=f[4];m[f'{f[1]}{f[2]}_{f[3]}']=[x,y,b,a,f[5],f[6]]
+            if k!='frsev':
+                for i in range(8):
+                    for a,b in((0,1),(6,1),(7,1)):m[f'idle{i}_{a}']=m[f'idle{i}_{b}']
+            w=lambda im,**q:(lambda b:(Image.fromarray(im).save(b,'WEBP',method=6,**q),base64.b64encode(b.getvalue()).decode())[1])(io.BytesIO())
+            out+="bossSet('nh_%s',%s,'data:image/webp;base64,%s');\nNYP.%s='data:image/webp;base64,%s';\n"%(k,json.dumps(m,separators=(',',':')),w(at,quality=90),k,w(ports.hat(k),lossless=True))
+        open(HERE+'/../../boss/nyhat.js','w').write(out);print(len(out)//1024,'КБ');sys.exit()
     out=''
     only=sys.argv[2:] if sys.argv[1:2]==['add'] else None# python3 friends.py add frden : лише один друг, решту не чіпати
     for k in only or F_:

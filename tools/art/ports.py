@@ -232,6 +232,60 @@ def denys():
     p.glow(line([(24.6,37.0),(33,33.8),(45,32.6),(57,33.8)],.55),'#9a9eac',.40)
     for g,l in((-1,.44),(1,.34)):strands(p,[([(45+g*18.4,40.6),(45+g*18.8,45),(45+g*17.8,49.6)],l),([(45+g*17.0,41),(45+g*17.6,44.6),(45+g*17.2,48)],l+.12)],H,1.5,.5)
     rim(p,top,'#ffb060',.40);p.c=cv2.warpAffine(p.c,cv2.getRotationMatrix2D((45*Q,86*Q),5,1.),(N,N),borderMode=cv2.BORDER_REPLICATE);return p# голова трохи набік
+# ---------- новорічні шапки: окремий шар поверх портрета, самих портретів не чіпають ----------
+HATS=dict(frsev=(45.4,26,24.6,.0),frvov=(45,25.5,22.4,-.02),frdim=(45,25.5,21.6,.02),frdan=(45.6,30.5,29.5,.0),frden=(44.6,29.6,25.4,.05))
+def hat(k):
+    """повертає шар RGBA 90x90: шапка й м'яка тінь від неї"""
+    cx,y,w,tl=HATS[k];p=ALL[k]();src=p.c.copy();p.pal=[];RD=['#2c0508','#5a0a10','#8e141a','#bc2226','#dc4038','#f07a62'];FR=['#4a5262','#8a94a4','#bcc6d2','#e2e8ee','#ffffff'];rn=np.random.RandomState(8);U=w/22.
+    q=lambda x,z:(cx+x*w+z*tl,y+z*U)
+    c=area([q(-.93,3),q(-.97,-4),q(-.80,-13),q(-.38,-20.5),q(.16,-22.5),q(.68,-19.4),q(1.02,-12.5),q(1.26,-3.6),q(1.34,4.2),q(1.16,4.6),q(1.04,-1.0),q(.94,-2.5),q(.93,3)])
+    L=.56+vol(c,4.6,1.7)-.010*(XX-cx+4)
+    for P in([q(.70,-17),q(.80,-9),q(.72,-2)],[q(.34,-20),q(.52,-12),q(.40,-4)],[q(-.10,-20),q(.10,-13),q(-.05,-5)]):L=L-.20*blur(line(P,1.6,.6),1.0)+.12*np.roll(blur(line(P,1.4,.5),1.0),int(-2.0*Q),1)
+    band=np.zeros((N,N),np.float32);H=np.zeros((N,N),np.float32)
+    for i in range(34):
+        t=i/33*2-1;x,z=q(t*1.02,1.2-3.0*(1-t*t)*.0+2.0*(1-t*t)+rn.rand()*1.4-.7);r=(3.5+rn.rand()*.9)*U**.5;b=np.clip((1-np.hypot(XX-x,(YY-z)*1.02)/r)*3.2,0,1).astype(np.float32);band=np.maximum(band,b)
+    px,pz=q(1.27,7.2);pr=5.4*U**.5;pom=np.zeros((N,N),np.float32)
+    for i in range(20):a=i*2.4;b=np.clip((1-np.hypot(XX-px-np.cos(a)*pr*.42,YY-pz-np.sin(a)*pr*.42)/(pr*.68))*3.2,0,1).astype(np.float32);pom=np.maximum(pom,b)
+    sh=np.clip(blur(np.roll(np.maximum(band,pom),int(2.6*Q),0),1.6)*.62,0,1);n=cv2.resize(rn.rand(46,46).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC);n2=cv2.resize(rn.rand(90,90).astype(np.float32),(N,N),interpolation=cv2.INTER_LINEAR)
+    p.put(c,L+(n2-.5)*.07,RD);p.dark(np.clip(blur(np.roll(band,int(-1.6*Q),0),1.2),0,1)*c*(1-band),.42)
+    for m in(band,pom):p.put(m,.62+vol(m,2.6,1.25)+(n-.5)*.34-.007*(XX-cx),FR)
+    rim(p,np.maximum(c,pom),'#ffb060',.30);M_=np.maximum(np.maximum(c,band),pom)
+    if k=='frdan':# котячі вушка стирчать крізь шапку
+        for g in(-1,1):E=[(45+g*10.5,20.5),(45+g*21.5,6.0),(45+g*26,24.6)];e=area([E[0],((E[0][0]+E[1][0])/2-g*.9,(E[0][1]+E[1][1])/2-1.0),E[1],((E[2][0]+E[1][0])/2+g*1.2,(E[2][1]+E[1][1])/2),E[2],((E[0][0]+E[2][0])/2,(E[0][1]+E[2][1])/2+1.6)]);M_=M_*(1-e);sh=sh*(1-e)
+    f=fin(p);m=cv2.resize(M_,(W,W),interpolation=cv2.INTER_AREA)>.5;s=cv2.resize(sh*(1-M_),(W,W),interpolation=cv2.INTER_AREA)
+    if k=='frdan':s=s*(1-(np.arange(W)[:,None]>99))
+    return np.dstack([np.where(m[...,None],f,0),np.where(m,255,(s*255//24*24)).astype(np.uint8)]).astype(np.uint8)
+def zavir():
+    """Дід Завірюха: сніговик, який виявився дідом. Кучма зі снігу, біла борода, морквина на мотузці, червоні щоки"""
+    p=Pic(47);back(p,'#060a14','#16243c','#3a5878',28,30);cx,ey=45,42;SN=['#18222e','#3a4c62','#6a8098','#9db2c6','#cbd9e6','#f2f8fd'];B=['#2a3644','#5a6a7c','#8c9cac','#bccad6','#e0e9f0','#ffffff']
+    neck(p,cx,72,9);tr=torso(p,['#1a2430','#3e5064','#6e8498','#a4b8ca','#d6e2ec'],70,41,.55)
+    for x,y in((44,88),):p.put(G(x,y,2.2)*1.6>1,.4,['#050507','#17161b','#3a3a44'])
+    m,L,_=head(p,(18.4,19.4,15.6,ey,74,8),red=1,base=.56);p.put(m,L,SK)
+    for g in(-1,1):p.glow(G(cx+g*12,54,5.4,4)*m,'#d8383a',.62)
+    for g in(-1,1):# примружені веселі очі з променями зморщок
+        p.put(area([(cx+g*4.6,ey+2.2),(cx+g*9,ey-.8),(cx+g*14,ey+2.0),(cx+g*9.2,ey+3.4)]),.5,['#1a1210','#3a2c28','#6a5a50']);p.flat(G(cx+g*9.2-.6,ey+.9,.8)>.5,'#ffffff')
+        p.flat(line([(cx+g*4.2,ey+2.4),(cx+g*9,ey-1.2),(cx+g*14.6,ey+2.2)],.7,.7,1.3),'#1c0e0c')
+        for k in(-1.6,.4,2.4):p.dark(line([(cx+g*15.4,ey+1.6+k*.4),(cx+g*18.2,ey+1+k*1.1)],.6),.45)
+        strands(p,[([(cx+g*3.6,ey-4.6+j*.7),(cx+g*9,ey-8.2+j*.8),(cx+g*(15.8+j*.5),ey-4.0+j)],.62+.1*j) for j in(1,0)],B,2.0,1.1)
+    # борода й вуса пасмами
+    bd=area([(25.4,47),(24.6,60),(28,76),(36,88),(45,93),(55,88),(62.4,76),(65.4,60),(64.6,47),(60,54),(54,60),(45,61.4),(36,60),(30,54)]);p.dark(np.roll(bd,int(1.4*Q),0)*(1-bd),.5);p.put(bd,.52+vol(bd,3.2,1.2)-.01*(XX-40)-.004*(YY-60),B)
+    rn=np.random.RandomState(4)
+    for i in range(46):
+        t=rn.rand()*2-1;x=cx+t*18;y=52+8*(1-t*t)+rn.rand()*14;strands(p,[([(x,y),(x+t*1.6+rn.rand()*2-1,y+7),(x-t*2.6+rn.rand()*2-1,y+15)],.5-.16*t+rn.rand()*.34)],B,1.5,.4)
+    p.flat(area([(39.4,64.8),(45,63.8),(50.6,64.8),(48,68.2),(45,69),(42,68.2)]),'#4a1416');p.put(area([(41,64.9),(45,64.5),(49,64.9),(45,66.2)]),.75,['#8a7a6c','#d8ccba','#f8f2e4'])
+    for g in(-1,1):strands(p,[([(cx+g*.8,59.6+j*.9),(cx+g*8,61.4+j*1.3),(cx+g*(16.6-j),66.6+j*1.6)],.86-.12*j-.10*(g>0)) for j in(3,2,1,0)],B,2.3,.7)
+    # морквина замість носа і мотузка, на якій вона тримається
+    for g in(-1,1):p.flat(line([(cx+g*3.4,52.4),(cx+g*12,49.4),(cx+g*20,46)],.55),'#6a4c2c')
+    c=area([(40.6,51),(43.4,47.6),(47.6,47.8),(50,51.2),(48.6,55.4),(41.6,64.6),(33.6,70.6),(38,61.2)]);p.dark(np.roll(c,(int(1.6*Q),int(1.2*Q)),(0,1)),.45);p.put(c,.56+vol(c,2.2,1.5)-.012*(XX-42),['#4a1808','#9a3c10','#d8661a','#f49034','#ffc070'])
+    for a,b in(((41.4,53.6),(45.6,55.6)),((39.4,58.2),(43.4,60.2)),((37.2,63.2),(39.8,64.8))):p.dark(line([a,((a[0]+b[0])/2,(a[1]+b[1])/2+.6),b],.55),.42)
+    # кучма зі снігу, зверху гілка замість пір'їни
+    p.put(line([(62,20),(70,11),(76,4)],1.5,.8),.5,['#1a100a','#3a2416','#6a4628']);p.put(line([(69,12.4),(74.6,12.6)],1.0,.6),.5,['#1a100a','#3a2416','#6a4628'])
+    top=area([(23,36),(21.4,25),(25.6,14.6),(35,8),(46,6.4),(57,8.8),(65.4,16),(68.8,26),(67,36.4),(56,34),(45,33.2),(34,34)]);p.dark(np.roll(top,int(2.2*Q),0)*m,.55);n=cv2.resize(rn.rand(24,24).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC)
+    p.put(top,.50+vol(top,4.4,1.5)-.012*(XX-38)+(n-.5)*.20,SN)
+    for x,y,r in((26,36,4.2),(33,34.4,4.4),(41,33.4,4.6),(49,33.4,4.6),(57,34.4,4.4),(64.4,36,4)):q=np.clip(G(x,y,r,r*.8)*2.2-.7,0,1).astype(np.float32);p.put(q,.66+.03*(x<45)+vol(q,1.4,1.0)-.008*(x-40),SN)
+    rim(p,top,'#ffb060',.40);rim(p,bd,'#ffb060',.30)
+    for i in range(26):p.flat(np.clip(G(rn.rand()*90,rn.rand()*90,.55+rn.rand()*.35)*1.5,0,1),'#e8f2fc')
+    return p
 def danya2():
     """Даня без окулярів: сірий худі, кучері на чолі, ліниве півусміх, позаду завіса з візерунком і подушка"""
     p=Pic(21);cx,ey=45,46;H=['#070506','#150e0f','#281b1a','#3e2b28','#5a4139','#7e6153'];J=['#17191e','#2a2e36','#434852','#626874','#868c98','#aeb4be']
@@ -294,10 +348,14 @@ def fin(p):
                 if b=='1':im[y+i//k,x+i%k]=(18,58,30)
             x+=k+1
     return im
-ALL=dict(frdan=danya,frdim=dima,frvov=vova,frsev=seva,frden=denys);EXTRA=dict(dan2=danya2)# EXTRA: портрети для вікна автора, рядком FCE.ім'я у boss/friends.js
+ALL=dict(frdan=danya,frdim=dima,frvov=vova,frsev=seva,frden=denys);EXTRA=dict(dan2=danya2,nyd=zavir)# EXTRA: портрети для вікна автора, рядком FCE.ім'я у boss/friends.js
 if __name__=='__main__':
     if sys.argv[1:2]==['one']:os.makedirs('/tmp/s',exist_ok=True);Image.fromarray(cv2.resize(fin({**ALL,**EXTRA}[sys.argv[2]]()),None,fx=8,fy=8,interpolation=0)).save('/tmp/s/one.png');sys.exit()
     P={k:fin(f()) for k,f in ALL.items()};E_={k:fin(f()) for k,f in EXTRA.items()}
+    if sys.argv[1:2]==['hats']:# python3 ports.py hats : перегляд у /tmp/s/hats.png; у гру їх пише friends.py hats
+        o=[]
+        for k in HATS:f=fin(ALL[k]()).astype(float);h=hat(k);a=h[...,3:]/255;o.append(cv2.resize((f*(1-a)+h[...,:3]*a).astype(np.uint8),None,fx=5,fy=5,interpolation=0))
+        os.makedirs('/tmp/s',exist_ok=True);Image.fromarray(np.hstack(o)).save('/tmp/s/hats.png');sys.exit()
     if sys.argv[1:2]==['pv']:os.makedirs('/tmp/s',exist_ok=True);Image.fromarray(np.hstack([cv2.resize(P[k],None,fx=5,fy=5,interpolation=0) for k in('frsev','frvov','frdim','frdan','frden')]+[cv2.resize(E_[k],None,fx=5,fy=5,interpolation=0) for k in E_])).save('/tmp/s/ports.png');sys.exit()
     R_=os.path.dirname(os.path.abspath(__file__))+'/../../';webp=lambda a:(lambda b:(Image.fromarray(a).save(b,'WEBP',lossless=True,method=6),b.getvalue())[1])(io.BytesIO());o=open(R_+'boss/friends.js').read()
     for k in P:o,n=re.subn(r"(bossSet\('%s',.*,')data:image/webp;base64,[A-Za-z0-9+/=]+('\);)"%k,lambda m:m[1]+'data:image/webp;base64,'+base64.b64encode(webp(P[k])).decode()+m[2],o);assert n==1

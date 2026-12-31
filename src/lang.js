@@ -4110,6 +4110,8 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 Запускай феєрверк!|Set off the fireworks!
 З Новим роком!|Happy New Year!
 Подарунок відкрито|Gift opened
+Дід Завірюха|Old Man Blizzard
+Сніговик|Snowman
 Подарунок|A gift
 Порожня коробка|An empty box
 Порожньо. Новий подарунок буде наступної зими.|Empty. A new gift will be here next winter.
@@ -4288,6 +4290,7 @@ WASD: ходити. Ліва кнопка: завжди бити в бік ку�
 перенестись|travel
 увімкнути звук|turn the sound on
 Говорити|Talk
+Кинути|Throw
 Відчинити|Open
 Читати|Read
 Підняти|Pick up

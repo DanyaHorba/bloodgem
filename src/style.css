@@ -169,7 +169,7 @@ h1{font-size:clamp(90px,13vw,170px);line-height:1;letter-spacing:0;background:li
 #menu button,#sel button,#msg button{font-size:26px}#bna{font-size:54px;line-height:1.1}
 #tkp{position:absolute;left:max(3vw,50% - 560px);bottom:34px;width:180px;background:#0c0a08;box-shadow:0 0 0 2px #000,0 0 0 5px #7a6c4e,0 0 0 7px #2a2218,0 0 0 9px #000;text-align:center;animation:tkI .22s ease-out}
 #tkf{display:block;width:180px;height:180px;image-rendering:pixelated;filter:brightness(1.2)}#tkn{display:block;font-size:22px;line-height:1.05;padding:7px 4px 8px;color:#8ad8ff;border-top:3px solid #7a6c4e}#tkn.b{color:#ff9a7a}
-#tkp.bb #tkf{animation:tkB .24s steps(3) infinite}@keyframes tkB{50%{transform:translateY(2px)}}@keyframes tkI{from{transform:translateY(24px);opacity:0}}
+#tkw{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;image-rendering:pixelated;filter:brightness(1.2);pointer-events:none}#tkp.bb #tkf,#tkp.bb #tkw{animation:tkB .24s steps(3) infinite}@keyframes tkB{50%{transform:translateY(2px)}}@keyframes tkI{from{transform:translateY(24px);opacity:0}}
 #tkx{animation:tkI .26s ease-out}#tkb button{animation:tkI .2s ease-out both}#tkb button:nth-child(2){animation-delay:.06s}#tkb button:nth-child(3){animation-delay:.12s}
 /* вікна й речі оживають */
 .pan{animation:pnL .17s cubic-bezier(.2,1.2,.4,1)}.pan.pl{animation-name:pnR}@keyframes pnL{from{transform:translateX(40px);opacity:0}}@keyframes pnR{from{transform:translateX(-40px);opacity:0}}

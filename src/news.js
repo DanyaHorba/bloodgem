@@ -3,6 +3,10 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":182,"t":"2026-12-31T12:04:55Z","g":[["новорічний квест і шапки друзів", "a New Year quest and hats for the friends"]],"l":[
+ ["Новий рік запізнився! У таборі друзів є новорічний квест: чужий сніговик, мішок подарунків без підписів, бій сніжками й опівніч під ялинкою. Нагорода легендарна, і її вид обираєш ти. Почни з Данила, коли Сєва й кубок уже вдома", "New Year is running late! There is a New Year quest in the friends' camp: a strange snowman, a sack of presents with no name tags, a snowball fight and midnight by the fir tree. The reward is legendary, and you choose its kind. Start with Danylo once Sieva and the goblet are home"],
+ ["Друзі в таборі вдягли новорічні шапки", "The friends in the camp have put on New Year hats"],
+ ["Друг із бенгальським вогнем заговорив: перевірить, чи твоя зброя не підробка", "The friend with the sparkler talks now: he will check whether your weapon is a fake"]]},
 {"n":181,"t":"2026-12-31T11:22:34Z","g":[["новорічний табір друзів", "the friends' camp at New Year"]],"l":[
  ["З Новим роком! У таборі друзів і в першому таборі падає сніг, хати в снігу, на них гірлянди, біля вогню стоїть велика ялинка", "Happy New Year! Snow falls in the friends' camp and in the first camp, the huts are covered with snow and garlands, and a big fir tree stands by the fire"],
  ["Під ялинкою в таборі друзів лежить подарунок: кожен герой може відкрити його раз за зиму", "A gift lies under the fir in the friends' camp: each hero can open it once a winter"],
