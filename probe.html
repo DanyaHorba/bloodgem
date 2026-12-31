@@ -15416,7 +15416,7 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
-{"n":182,"t":"2026-12-31T11:58:07Z","g":[["новорічний квест і шапки друзів", "a New Year quest and hats for the friends"]],"l":[
+{"n":182,"t":"2026-12-31T12:02:22Z","g":[["новорічний квест і шапки друзів", "a New Year quest and hats for the friends"]],"l":[
  ["Новий рік запізнився! У таборі друзів є новорічний квест: чужий сніговик, мішок подарунків без підписів, бій сніжками й опівніч під ялинкою. Нагорода легендарна, і її вид обираєш ти. Почни з Данила, коли Сєва й кубок уже вдома", "New Year is running late! There is a New Year quest in the friends' camp: a strange snowman, a sack of presents with no name tags, a snowball fight and midnight by the fir tree. The reward is legendary, and you choose its kind. Start with Danylo once Sieva and the goblet are home"],
  ["Друзі в таборі вдягли новорічні шапки", "The friends in the camp have put on New Year hats"],
  ["Друг із бенгальським вогнем заговорив: перевірить, чи твоя зброя не підробка", "The friend with the sparkler talks now: he will check whether your weapon is a fake"]]},
@@ -17218,7 +17218,7 @@ const NQL={
  // бій сніжками. m: скільки разів схибив із подарунками
  war:{m:[['Жодної помилки. Я так не вмів і в триста років.','Not one mistake. I couldn’t do that even at three hundred.'],['Кілька разів промах, але всі живі. Норма.','A few misses, but everyone’s alive. That’s par.'],['Ти намагаєшся вручити розсіл усім підряд? Поважаю.','Were you trying to hand the brine to every single person? Respect.']],
   l:[['b','Відтанув! Лишилося найважче: старий рік не хоче йти.','I’ve thawed! Now the hard part: the old year won’t leave.'],['h','І як його вигнати?','How do we chase it out?'],['b','Сніжками. Звичай такий. Усі проти одного.','With snowballs. That’s the custom. Everyone against one.'],['h','А хто цей один?','And who’s the one?'],['b','Вгадай, на кого вони зараз дивляться.','Guess who they’re all looking at.']],
-  go:['До бою!','Bring it on!'],no:['Ще мить','One moment'],a:['Сніжки!','Snowball fight!'],b:['Влуч у кожного. Від білих кіл тікай.','Hit everyone. Run from the white circles.'],how:['Підійди ближче й кидай тією ж дією, що й говориш','Get closer and throw with the same action you use to talk'],off:['Бій сніжками перервано. Дід чекає біля ялинки.','The snowball fight is off. The old man is waiting by the tree.']},
+  go:['До бою!','Bring it on!'],no:['Ще мить','One moment'],a:['Сніжки!','Snowball fight!'],b:['Влуч у кожного. Від білих кіл тікай.','Hit everyone. Run from the white circles.'],how:['Підійди ближче й натисни на друга, щоб кинути','Get closer and press on a friend to throw'],off:['Бій сніжками перервано. Дід чекає біля ялинки.','The snowball fight is off. The old man is waiting by the tree.']},
  hit:{ // d ухилився, o влучили, t кидає
   frdan:{d:[['Стоп, я ще правлю!','Wait, I’m still patching!']],o:['Сніг за коміром. Це не вада, це ти.','Snow down my collar. That’s not a bug, that’s you.'],t:['Лови правку!','Catch this patch!']},
   frdim:{d:[['Я нічого не робив!','I didn’t do anything!']],o:['От тепер я точно нічого не роблю.','Now I’m definitely doing nothing.'],t:['Го!','Let’s go!']},
@@ -17280,6 +17280,7 @@ function nqTick(dt){const B=nqB,A=NQF.filter(k=>B.hp[k]);if(!nyHere()||Math.hypo
  for(const b of B.L){b.t+=dt;if(b.t>=b.m){b.x=NaN;b.f()}if(nqB!=B)return}B.L=B.L.filter(b=>b.t<b.m);
  // хто ближчий, той і ціль: кидати можна з чотирьох кроків
  near=null;let nl=4.4;for(const k of A){const o=nqP(k),l=o?Math.hypot(o.x-P.x,o.y-P.y):99;if(l<nl){nl=l;near=o}}
+ const go=P.goal&&P.goal.o;if(go&&B.hp[nqKey(go)]&&Math.hypot(go.x-P.x,go.y-P.y)<4.4)near=go;// на кого натиснули, у того й летить
  const vx=(P.x-(B.x==null?P.x:B.x))/dt,vy=(P.y-(B.y==null?P.y:B.y))/dt;B.x=P.x;B.y=P.y;if((B.t-=dt)>0||!A.length)return;B.t=rnd(.38,.72)*(1.6-A.length*.12);
  const k=pick(A),o=nqP(k);if(!o)return;const u=Math.random()<.65?1:0,to={x:P.x+clamp(vx,-6,6)*u+rnd(-.5,.5),y:P.y+clamp(vy,-6,6)*u+rnd(-.5,.5)};if(Math.random()<.22)nqCry(k,NQL.hit[k].t);
  nqBall(o,to,1.05,()=>{nqSnow(to.x,to.y);if(Math.hypot(P.x-to.x,P.y-to.y)>.95||P.roll>0||T<B.im)return;B.h++;B.im=T+2.4;B.cd=Math.max(B.cd,T+.8);/* після влучання 2,4 с спокою, щоб завжди встигнути кинути у відповідь */P.goal=null;say(P,nqT(NQL.pfu),'#e8f2ff',.9);vox(hVox(),1)})}
