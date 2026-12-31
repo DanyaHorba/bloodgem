@@ -3,6 +3,11 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":183,"t":"2026-12-31T12:34:35Z","l":[
+ ["Люди підводяться по-справжньому: спершу на руки, тоді на коліно й на ноги. І герой після падіння, і Сєва, коли прокидається", "People get up for real: hands first, then a knee, then their feet. Both the hero after a fall and Sieva when he wakes"],
+ ["Портал тягне, а герой упирається: ноги шкребуть землю, він хапається за край, висить і зривається", "The portal pulls and the hero fights it: feet drag on the ground, he grabs the rim, hangs on and slips"],
+ ["У польоті крізь портал герой б'ється об брили, відлітає від них і чіпляється за край", "While flying through the portal the hero hits slabs of rock, bounces off them and grabs their edge"],
+ ["У фіналі всі падають по одному: кожен до останнього тримається за свій край", "In the finale everyone falls one by one: each holds on to their edge until the very end"]]},
 {"n":182,"t":"2026-12-31T12:04:55Z","g":[["новорічний квест і шапки друзів", "a New Year quest and hats for the friends"]],"l":[
  ["Новий рік запізнився! У таборі друзів є новорічний квест: чужий сніговик, мішок подарунків без підписів, бій сніжками й опівніч під ялинкою. Нагорода легендарна, і її вид обираєш ти. Почни з Данила, коли Сєва й кубок уже вдома", "New Year is running late! There is a New Year quest in the friends' camp: a strange snowman, a sack of presents with no name tags, a snowball fight and midnight by the fir tree. The reward is legendary, and you choose its kind. Start with Danylo once Sieva and the goblet are home"],
  ["Друзі в таборі вдягли новорічні шапки", "The friends in the camp have put on New Year hats"],
