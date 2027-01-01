@@ -6,6 +6,16 @@ function airSet(m,u){const i=new Image();i.onload=()=>{AIRS={m,i}};i.src=u}
 function airF(k,i,y,an){an=an||'fall';const n=an=='fall'?AIRN:FR[an],sv=k=='frsev'&&AIRS;i=((i%n)+n)%n|0;const id=k+an+i+'|'+y;if(AIR[id])return AIR[id];
  if(sv&&(an=='fall'||AIRS.m[AIRN])){const[x,Y,w,h,ox,oy,hx_,hy]=AIRS.m[an=='fall'?i:AIRN+i%8],c=cnv(110,110);c.getContext('2d').drawImage(AIRS.i,x,Y,w,h,55+ox,55+oy,w,h);c.h=[hx_||0,hy||0];return AIR[id]=c}
  const L=LOOK[k]||LOOK.tin;if(L[0]!='human')return null;const s=L[1],W=Math.ceil(s*4.1),P_=human(L[2],an,i/n),c=render(P_,y,W,W,W/2,W/2+s*.95*.86|0,s,{}),q=P_.hd2;if(q){const C=Math.cos(y),S_=Math.sin(y);c.h=[(-q[0]*S_+q[1]*C)*s,((q[0]*C+q[1]*S_)*.5-q[2]*.87)*s+s*.95*.86]}return AIR[id]=c}
+/* --- вороги: людина в бою падає так само живо, як герой (рухи down і back з art.js), лицарі в латах мають свої кадри в аркуші --- */
+// хто так падає: намальований кістяком і не з самих кісток; на найнижчій графіці лишається старе коротке падіння
+function faK(k){const L=LOOK[k];return GF.l<2&&L&&L[0]=='human'&&!L[2].bone&&!BS[k]}
+const faH=i=>GF.l||TCH?i|1:i;// на телефоні й на нижчій графіці кадрів удвічі менше: легше для пам'яті
+// удар спереду кидає навзнак або ставить на коліна, удар ззаду валить долілиць
+function faOf(e){const d=e.d;if(d.boss||!P||DEMO)return 0;if(BS[e.k])return GF.l<2&&BS[e.k].m.down0_1?'down':0;if(!faK(e.k))return 0;const w=(dirOf(P.x-e.x,P.y-e.y)-(e.dir||0)+8)%8;return(w<2||w>6)&&Math.random()<.68?'back':'down'}
+const faI=c=>BS[c.k]?Math.min(11,c.age*13|0):faH(Math.min(19,c.age*(c.fa=='back'?23:21)|0));
+// поки летить навзнак, тіло трохи відкидає від удару; коли гепається, глухий стук і пил
+function faT(c,dt){if(c.fa=='back'&&c.age<.5){const l=Math.hypot(c.x-P.x,c.y-P.y)||1,v=dt*(1-c.age*2)*1.5,x=c.x+(c.x-P.x)/l*v,y=c.y+(c.y-P.y)/l*v;if(!sol(x,y)){c.x=x;c.y=y}}
+ if(c.age<(BS[c.k]?.7:c.fa=='back'?.5:.72))return;c.fz=1;noise('fal',240,.13,.13,70);puff(c.x,c.y,'#4e443a',GF.l?2:5,1.6,10)}
 // хто падає в кінці гри; напрям погляду й куди перекидається
 const airL=()=>[[S.p.cls,1.35],['tin',2.0],['frsev',0]];
 let AIRQ=null;function airWarm(){if(!AIRQ){AIRQ=[];for(const[k,y]of airL())if(k!='frsev'||AIRS)for(let i=0;i<AIRN;i++)AIRQ.push([k,i,y])}if(AIRQ.length)airF(...AIRQ.shift())}
