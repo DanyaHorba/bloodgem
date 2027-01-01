@@ -3,7 +3,7 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
-{"n":189,"t":"2027-01-01T08:21:02Z","l":[
+{"n":189,"t":"2027-01-01T08:23:55Z","l":[
  ["Вороги падають по-справжньому: когось удар кидає на спину, хтось осідає на коліна й валиться долілиць, а зброя випадає з рук", "Enemies now fall for real: some are thrown onto their backs, some sink to their knees and topple face down, and weapons drop from their hands"],
  ["Лицарі в латах, крижані й дзеркальні, багряні ангели й вартові кореня теж падають і лежать, а не стискаються в клубок", "Armoured knights, ice and mirror ones, crimson angels and root wardens also fall and lie there instead of curling into a ball"],
  ["Глиняний вартовий валиться, як статуя, і розколюється", "The clay guard topples like a statue and breaks apart"],
