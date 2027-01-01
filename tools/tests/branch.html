@@ -5,7 +5,7 @@
 <script>(async()=>{const q=new URLSearchParams(location.search),b=q.get('b')||'',R='DanyaHorba/bloodgem',f=document.getElementById('f');if(!/^day\w{0,12}$/.test(b))return document.title='?b=day1';
 const s=(await(await fetch(`https://api.github.com/repos/${R}/git/ref/heads/${b}`,{cache:'no-store'})).json()).object.sha,W=`https://raw.githubusercontent.com/${R}/${s}/`;let h=await(await fetch(W+'play.html')).text();
 if(q.get('new'))localStorage.removeItem('gc_seen');const D=q.get('s')&&await(await fetch(W+'tools/tests/day.js')).text();
-if(q.get('l'))localStorage.setItem('gc_lang',JSON.stringify(q.get('l')));
+if(q.get('l'))localStorage.setItem('bg_lang',JSON.stringify(q.get('l')));
 // raw віддає скрипти як простий текст, тому файли boss/ беруться текстом і вмикаються з пам'яті
 const P=`<script>{const d=Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,'src');Object.defineProperty(HTMLScriptElement.prototype,'src',{get:d.get,set(v){if(!/^boss\\//.test(v))return d.set.call(this,v);fetch('${W}'+v).then(r=>r.text()).then(t=>d.set.call(this,URL.createObjectURL(new Blob([t],{type:'text/javascript'}))),()=>this.onerror&&this.onerror())}})}<\/script>`;
 h=h.replace(/<head>|<meta charset="?utf-8"?>/i,m=>m+P);if(q.get('touch')){f.contentWindow.name='vsm';f.style.width=(q.get('w')||844)+'px';f.style.height=(q.get('h')||390)+'px'}
