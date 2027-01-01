@@ -1,6 +1,6 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Збірка з гілки</title>
 <!-- Гра зі збірки, якої ще немає на сайті: ?b=day1 бере play.html і boss/ з гілки day1 цього репозиторію. &touch=1&w=844&h=390 телефон боком (повні пропорції телефона: w=1168&h=540), &l=en мова, &s=назва сцена з tools/tests/day.js тієї ж гілки, &new=1 наче оновлення ще не бачили.
- Лише гілки day…: хеш чи чужий форк сюди не підставити. Після перевірки гілку стерти. -->
+ Лише гілки day…: хеш чи чужий форк сюди не підставити. Гілку `day1` переюзати щодня: стирати гілки звідси не можна. -->
 <style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}</style><iframe id="f"></iframe>
 <script>(async()=>{const q=new URLSearchParams(location.search),b=q.get('b')||'',R='DanyaHorba/bloodgem',f=document.getElementById('f');if(!/^day\w{0,12}$/.test(b))return document.title='?b=day1';
 const s=(await(await fetch(`https://api.github.com/repos/${R}/git/ref/heads/${b}?${Date.now()}`,{cache:'no-store'})).json()).object.sha,W=`https://raw.githubusercontent.com/${R}/${s}/`;let h=await(await fetch(W+'play.html')).text();
