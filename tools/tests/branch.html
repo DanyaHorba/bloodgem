@@ -3,7 +3,7 @@
  Лише гілки day…: хеш чи чужий форк сюди не підставити. Після перевірки гілку стерти. -->
 <style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}</style><iframe id="f"></iframe>
 <script>(async()=>{const q=new URLSearchParams(location.search),b=q.get('b')||'',R='DanyaHorba/bloodgem',f=document.getElementById('f');if(!/^day\w{0,12}$/.test(b))return document.title='?b=day1';
-const s=(await(await fetch(`https://api.github.com/repos/${R}/git/ref/heads/${b}`)).json()).object.sha,W=`https://raw.githubusercontent.com/${R}/${s}/`;let h=await(await fetch(W+'play.html')).text();
+const s=(await(await fetch(`https://api.github.com/repos/${R}/git/ref/heads/${b}`,{cache:'no-store'})).json()).object.sha,W=`https://raw.githubusercontent.com/${R}/${s}/`;let h=await(await fetch(W+'play.html')).text();
 if(q.get('new'))localStorage.removeItem('gc_seen');const D=q.get('s')&&await(await fetch(W+'tools/tests/day.js')).text();
 if(q.get('l'))localStorage.setItem('gc_lang',JSON.stringify(q.get('l')));
 // raw віддає скрипти як простий текст, тому файли boss/ беруться текстом і вмикаються з пам'яті
