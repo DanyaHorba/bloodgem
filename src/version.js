@@ -46,7 +46,7 @@ const tbVr=gpTab;gpTab=function(d){if(vrGp()){SN.ui();vrTab(VRS.i^1);return}retu
 const vnOn=()=>mode=='msg'&&$('vnl'),VNK='gc_seen';let vnT=0;// gc_seen: остання версія, про яку цей браузер уже розповів
 if(!self.BOT)try{if(load(VNK)==null&&!Object.keys(localStorage).some(k=>/^(bloodgem|gemcrown)/.test(k)))store(VNK,VER.n)}catch(e){}// уперше в грі: для нового гравця тут усе нове
 const vnNew=()=>{const s=load(VNK),L=NEWS.filter(b=>b.l.length);return(s==null?L.slice(0,1):L.filter(b=>b.n>s)).flatMap(b=>b.l)};
-const vnCalm=()=>mode=='play'&&[0,1,7].includes(S.tw)&&!S.a.fin&&!(KD||PK||WG||JG||VG||ARX||TK||FZC||boss)&&P.hp>0&&!P.hid&&!P.esc&&!P.xa&&P.fall==null&&!(win>0)&&!banner&&!es.some(e=>e.hp>0&&!e.sleep&&e.st!='idle'&&Math.hypot(e.x-P.x,e.y-P.y)<14);
+const vnCalm=()=>mode=='play'&&[0,1,7].includes(S.tw)&&!S.a.fin&&!(KD||PK||WG||JG||VG||ARX||TK||FZC||boss)&&P.hp>0&&!P.hid&&!P.esc&&!(P.xa&&P.xa.t>0)&&P.fall==null&&!(win>0)&&!banner&&!es.some(e=>e.hp>0&&!e.sleep&&e.st!='idle'&&Math.hypot(e.x-P.x,e.y-P.y)<14);
 let vnL=[];// що показано зараз: зміна мови малює те саме вікно наново
 function vnShow(L=vnNew()){const n=6,t=performance.now(),go=f=>()=>{if(performance.now()-t>450)f()},play=()=>show('play');vnL=L;store(VNK,VER.n);if(!L.length)return;
  msg(vrE('Що нового','What’s new'),'',[[vrE('Усі версії','All versions'),go(()=>vrOpen(play))],[vrE('Грати далі','Keep playing'),go(play)]]);
