@@ -16,3 +16,11 @@
 #vrl .on{color:#ffe9b0}#vrl .on b{color:#ff6a50}#vrl .on time{color:#c9a856}
 #msg #mb:has(#vrg){grid-template-columns:1fr 1fr;width:min(520px,94vw)}#vrg{color:#ffd95e}
 .tc #vrw{height:calc(100vh - 136px)}.tc #msg:has(#vrw) #mp{margin:0 0 8px}.tc #msg #vrt button{min-height:42px;min-width:130px}.tc #menu #ver button{min-height:44px}.tc #msg #vrp{min-height:40px}
+/* «Що нового» після оновлення */
+#msg:has(#vnw) #mp{width:min(720px,94vw);max-width:none;margin:0 0 14px}#msg:has(#vnw) #mb{grid-template-columns:1fr 1fr;width:min(520px,94vw)}
+#vnw{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:min(620px,calc(100vh - 170px));border:26px solid #2a2624;border-image:var(--lvf) 13 fill/26px round;image-rendering:pixelated;text-align:left;color:#ffe9b0}
+#vnh{padding:0 12px 10px;font-size:19px;line-height:1.2;color:#b8ab8c;border-bottom:2px solid #000;box-shadow:0 1px #5a5048}
+#vnl{overflow:auto;padding:4px 12px 2px;scrollbar-width:thin;scrollbar-color:#5a4a34 #0c0a09}#vnl ul{margin:0;padding:0;list-style:none}
+#vnl li{position:relative;padding:7px 0 7px 22px;font-size:21px;line-height:1.25}#vnl li+li{border-top:1px solid #000;box-shadow:inset 0 1px #38322b}#vnl li::before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;background:#b8402c;box-shadow:0 0 0 2px #000;rotate:45deg}
+#msg #vnl p{max-width:none;margin:4px 0 6px;font-size:18px;color:#a89a7c}
+.tc #vnw{max-height:calc(100vh - 128px)}.tc #msg:has(#vnw) #mp{margin:0 0 8px}.tc #msg:has(#vnw) h2{font-size:34px}.tc #vnl li{font-size:20px;padding:5px 0 5px 22px}.tc #vnl li::before{top:12px}

@@ -34,12 +34,23 @@ async function vrUp(){const back=VRS.on||menu,bad=t=>msg('Оновити гру'
 $('vrb').onclick=()=>{SN.ui();vrOpen(menu)};$('vru').onclick=()=>{SN.ui();VRS.on=null;vrUp()};
 const mnVr=menu;menu=function(){const r=mnVr.apply(this,arguments);VRS.on=null;if(mode=='menu'){vrShow();vrAsk(6e4)}return r};
 const psVr=pause;pause=function(){psVr.apply(this,arguments);if(mode!='msg'||msgK!='p')return;const b=document.createElement('button');b.id='vrp';b.onclick=()=>{SN.ui();vrOpen(()=>{show('play');pause()})};$('mp').append(b);vrShow();vrAsk(6e4)};
-const luVr=langUI;langUI=function(){luVr();if(VRS.on&&$('vrw')){vrTab(VRS.i);vrHead()}};
+const luVr=langUI;langUI=function(){luVr();if(vnOn())vnShow(vnL);if(VRS.on&&$('vrw')){vrTab(VRS.i);vrHead()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)vrAsk(3e4)});addEventListener('online',()=>vrAsk(0));
 setInterval(()=>{if(!document.hidden&&(mode=='menu'||mode=='msg'))vrAsk(18e4)},3e4);
-const vrRoll=d=>{const l=$('vrl'),y=l.scrollTop;l.scrollTop+=d;return l.scrollTop!=y};
-addEventListener('keydown',e=>{if(!VRS.on||mode!='msg'||!$('vrw'))return;const d={ArrowDown:70,ArrowUp:-70,PageDown:400,PageUp:-400,Home:-1e6,End:1e6}[e.code];if(d)vrRoll(d);else if(e.code=='ArrowLeft'||e.code=='ArrowRight'){SN.ui();vrTab(VRS.i^1)}else if(e.code=='Escape')$('mb').lastElementChild.click();else return;e.preventDefault();e.stopPropagation()},true);
+const vrLs=()=>$('vrl')||$('vnl'),vrRoll=d=>{const l=vrLs(),y=l.scrollTop;l.scrollTop+=d;return l.scrollTop!=y};
+addEventListener('keydown',e=>{const nw=vnOn();if(mode!='msg'||!nw&&!(VRS.on&&$('vrw')))return;const d={ArrowDown:70,ArrowUp:-70,PageDown:400,PageUp:-400,Home:-1e6,End:1e6}[e.code];if(d)vrRoll(d);else if(!nw&&(e.code=='ArrowLeft'||e.code=='ArrowRight')){SN.ui();vrTab(VRS.i^1)}else if(e.code=='Escape')$('mb').lastElementChild.click();else return;e.preventDefault();e.stopPropagation()},true);
 // геймпад: вгору й вниз гортають список, а на його краю рамка йде далі; бічні кнопки міняють список
-const vrGp=()=>VRS.on&&mode=='msg'&&$('vrw'),nvVr=gpNav;gpNav=function(x,y){if(vrGp()&&y&&(!GMP.f||!GMP.f.el||!GMP.f.el.closest('#vrt')||y>0)&&vrRoll(y*90))return;return nvVr(x,y)};
+const vrGp=()=>VRS.on&&mode=='msg'&&$('vrw'),nvVr=gpNav;gpNav=function(x,y){if((vrGp()||vnOn())&&y&&(!GMP.f||!GMP.f.el||!GMP.f.el.closest('#vrt')||y>0)&&vrRoll(y*90))return;return nvVr(x,y)};
 const tbVr=gpTab;gpTab=function(d){if(vrGp()){SN.ui();vrTab(VRS.i^1);return}return tbVr(d)};
+/* --- «Що нового»: раз після оновлення, коли герой уже в грі й довкола спокійно. Рядки ті самі, що у вікні версій (news.js) --- */
+const vnOn=()=>mode=='msg'&&$('vnl'),VNK='gc_seen';let vnT=0;// gc_seen: остання версія, про яку цей браузер уже розповів
+if(!self.BOT)try{if(load(VNK)==null&&!Object.keys(localStorage).some(k=>/^(bloodgem|gemcrown)/.test(k)))store(VNK,VER.n)}catch(e){}// уперше в грі: для нового гравця тут усе нове
+const vnNew=()=>{const s=load(VNK),L=NEWS.filter(b=>b.l.length);return(s==null?L.slice(0,1):L.filter(b=>b.n>s)).flatMap(b=>b.l)};
+const vnCalm=()=>mode=='play'&&[0,1,7].includes(S.tw)&&!S.a.fin&&!(KD||PK||WG||JG||VG||ARX||TK||FZC||boss)&&P.hp>0&&!P.hid&&!P.esc&&!(P.xa&&P.xa.t>0)&&P.fall==null&&!(win>0)&&!banner&&!es.some(e=>e.hp>0&&!e.sleep&&e.st!='idle'&&Math.hypot(e.x-P.x,e.y-P.y)<14);
+let vnL=[];// що показано зараз: зміна мови малює те саме вікно наново
+function vnShow(L=vnNew()){const n=6,t=performance.now(),go=f=>()=>{if(performance.now()-t>450)f()},play=()=>show('play');vnL=L;store(VNK,VER.n);if(!L.length)return;
+ msg(vrE('Що нового','What’s new'),'',[[vrE('Усі версії','All versions'),go(()=>vrOpen(play))],[vrE('Грати далі','Keep playing'),go(play)]]);
+ $('mp').innerHTML=`<div id="vnw"><div id="vnh">${esc(vrTxt())}</div><div id="vnl"><ul>${L.slice(0,n).map(l=>`<li>${esc(vrE(...l))}</li>`).join('')}</ul>${L.length>n?`<p>${vrE(`І ще змін: ${L.length-n}. Усі вони у вікні «Усі версії».`,`And ${L.length-n} more in “All versions”.`)}</p>`:''}</div></div>`;
+ if(!GMP.on&&!$('tcw'))setTimeout(()=>vnOn()&&$('mb').lastElementChild.focus({preventScroll:true}),450)}
+if(!self.BOT)setInterval(()=>{if(!S||!P||DEMO||AK.cur==TST||load(VNK)==VER.n||!vnCalm()){vnT=0;return}if(++vnT>3){vnT=0;vnShow()}},500);
 if(mode=='menu')menu();else vrShow();
