@@ -1,11 +1,12 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Збірка з гілки</title>
-<!-- Гра зі збірки, якої ще немає на сайті: ?b=day1 бере play.html і boss/ з гілки day1 цього репозиторію. &touch=1&w=844&h=390 телефон боком, &l=en мова.
+<!-- Гра зі збірки, якої ще немає на сайті: ?b=day1 бере play.html і boss/ з гілки day1 цього репозиторію. &touch=1&w=844&h=390 телефон боком, &l=en мова, &s=назва сцена з tools/tests/day.js тієї ж гілки, &new=1 наче оновлення ще не бачили.
  Лише гілки day…: хеш чи чужий форк сюди не підставити. Після перевірки гілку стерти. -->
 <style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}</style><iframe id="f"></iframe>
 <script>(async()=>{const q=new URLSearchParams(location.search),b=q.get('b')||'',R='DanyaHorba/bloodgem',f=document.getElementById('f');if(!/^day\w{0,12}$/.test(b))return document.title='?b=day1';
 const s=(await(await fetch(`https://api.github.com/repos/${R}/git/ref/heads/${b}`)).json()).object.sha,W=`https://raw.githubusercontent.com/${R}/${s}/`;let h=await(await fetch(W+'play.html')).text();
-if(q.get('l'))localStorage.setItem('bg_lang',JSON.stringify(q.get('l')));
+if(q.get('new'))localStorage.removeItem('gc_seen');const D=q.get('s')&&await(await fetch(W+'tools/tests/day.js')).text();
+if(q.get('l'))localStorage.setItem('gc_lang',JSON.stringify(q.get('l')));
 // raw віддає скрипти як простий текст, тому файли boss/ беруться текстом і вмикаються з пам'яті
 const P=`<script>{const d=Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,'src');Object.defineProperty(HTMLScriptElement.prototype,'src',{get:d.get,set(v){if(!/^boss\\//.test(v))return d.set.call(this,v);fetch('${W}'+v).then(r=>r.text()).then(t=>d.set.call(this,URL.createObjectURL(new Blob([t],{type:'text/javascript'}))),()=>this.onerror&&this.onerror())}})}<\/script>`;
 h=h.replace(/<head>|<meta charset="?utf-8"?>/i,m=>m+P);if(q.get('touch')){f.contentWindow.name='vsm';f.style.width=(q.get('w')||844)+'px';f.style.height=(q.get('h')||390)+'px'}
-f.src=URL.createObjectURL(new Blob([h],{type:'text/html'}))+(q.get('touch')?'#touch':'');document.title=b+' '+s.slice(0,7)})()</script>
+f.src=URL.createObjectURL(new Blob([h],{type:'text/html'}))+(q.get('touch')?'#touch':'');document.title=b+' '+s.slice(0,7);if(D)f.onload=()=>setTimeout(()=>{const w=f.contentWindow;w.eval(D+';window.DAY=DAY');w.DAY[q.get('s')](q)},3500)})()</script>
