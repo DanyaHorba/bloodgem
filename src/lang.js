@@ -923,7 +923,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Тримає портал униз, до катакомб. Після удару згори сокира застрягає в землі: бий. Кинута сокира вертається тією ж дорогою. На половині здоров’я біжить рогами вперед: стань перед каменем, і він зачепиться.|Holds the portal down to the catacombs. After an overhead blow his axe sticks in the ground: strike. A thrown axe comes back the same way. At half life he charges horns first: stand in front of a stone and he gets caught.
 Зшиває арену нитками між стовпами. Червона смуга каже, де нитка розріже. Крізь натягнуту нитку перекочуйся. Коли смикне всі разом, падає на коліна: бий. Згодом у нього відпадають руки й повзуть самі.|Stitches the arena with threads between the pillars. A red strip shows where a thread will cut. Roll through a tight thread. When he pulls them all at once he drops to his knees: strike. Later his arms fall off and crawl on their own.
 Стань перед каменем: він зачепиться рогами|Stand in front of a stone: his horns will catch on it
-Червона смуга: тут розріже нитка. Крізь натягнуту нитку перекочуйся|Red strip: a thread will cut here. Roll through a tight thread
+Нитки ріжуть: перекочуйся крізь них|Threads cut: roll through them
 Руки відпадають|His arms fall off
 Рука Костоправа|The Bonesetter’s arm
 відкритий!|open!

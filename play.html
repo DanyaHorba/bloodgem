@@ -1575,7 +1575,7 @@ K: вивчити перше вміння.|K: learn your first skill.
 Тримає портал униз, до катакомб. Після удару згори сокира застрягає в землі: бий. Кинута сокира вертається тією ж дорогою. На половині здоров’я біжить рогами вперед: стань перед каменем, і він зачепиться.|Holds the portal down to the catacombs. After an overhead blow his axe sticks in the ground: strike. A thrown axe comes back the same way. At half life he charges horns first: stand in front of a stone and he gets caught.
 Зшиває арену нитками між стовпами. Червона смуга каже, де нитка розріже. Крізь натягнуту нитку перекочуйся. Коли смикне всі разом, падає на коліна: бий. Згодом у нього відпадають руки й повзуть самі.|Stitches the arena with threads between the pillars. A red strip shows where a thread will cut. Roll through a tight thread. When he pulls them all at once he drops to his knees: strike. Later his arms fall off and crawl on their own.
 Стань перед каменем: він зачепиться рогами|Stand in front of a stone: his horns will catch on it
-Червона смуга: тут розріже нитка. Крізь натягнуту нитку перекочуйся|Red strip: a thread will cut here. Roll through a tight thread
+Нитки ріжуть: перекочуйся крізь них|Threads cut: roll through them
 Руки відпадають|His arms fall off
 Рука Костоправа|The Bonesetter’s arm
 відкритий!|open!
@@ -15534,6 +15534,7 @@ const tsHs=testP;testP=function(){tsHs.apply(this,arguments);if(adT!='Сила')
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
+{"n":191,"t":"2027-01-02T08:34:46Z","l":[]},
 {"n":190,"t":"2027-01-02T08:34:09Z","l":[
  ["Лісник б'ється по-новому: три удари сокирою, і третій застрягає в землі. Ось тоді його й бий", "The Forester fights in a new way: three axe blows, and the third sticks in the ground. That is your moment to strike"],
  ["Він кидає сокиру через усю арену, і вона вертається назад. У другій половині бою біжить рогами вперед: стань перед каменем, і він застрягне", "He throws his axe across the arena and it flies back. In the second half he charges horns first: stand in front of a stone and he gets stuck"],
@@ -17320,7 +17321,7 @@ DU.mb2={ph:[.6],cd:[.25,.15],q:[['sew','saw','hands','pull','saw','cage'],['sew'
  tr:[function*(e){banner={t:2.4,a:'Руки відпадають',b:'',c:1};yield*duW(.7);kpArm(e);yield*duW(.6);kpArm(e);yield*duW(.9)}],
  mv:{
   // шов: нитка тягнеться від стовпа до стовпа, спалахує й ріже по всій довжині, а тоді висить
-  *sew(e){const N=e.ph?4:3,L=[];if(!e.hn_){e.hn_=1;note('Червона смуга: тут розріже нитка. Крізь натягнуту нитку перекочуйся','#a8ffe0')}duF(e,duA(e));vox(e.k,2);let c=0;const W=1.15/thRl();yield*duW(W+.42*(N-1),(k,dt)=>{c+=dt;duAn(e,'cast',Math.min(5,c*6));if(L.length<N&&c>=L.length*.42){const n=kpSeam(e);if(n){n.c=0;const s={x:n.x,y:n.y,a:n.a,L:n.L,w:.5,t:W,m:W,c:'255,80,70',id:duI++};duS.push(s);L.push(n)}else L.push(null)}for(const n of L)if(n&&!n.on){n.c+=dt;n.u=n.c/(W*.55);n.hot=n.c>W*.6;if(n.c>=W-.03){n.on=1;n.hot=0;kpSlice(e,n,1.1)}}});for(const n of L)if(n&&!n.on){n.on=1;n.hot=0;kpSlice(e,n,1.1)}duF(e,duA(e));for(let i=0;i<5;i++)bullet(e,e.fa+(i-2)*.26,6,{k:'bone',c:'#7affd0',d:e.dm*.6,r:.26});yield*duW(.35,k=>duAn(e,'cast',5+k*2.6))},
+  *sew(e){const N=e.ph?4:3,L=[];if(!e.hn_){e.hn_=1;note('Нитки ріжуть: перекочуйся крізь них','#a8ffe0')}duF(e,duA(e));vox(e.k,2);let c=0;const W=1.15/thRl();yield*duW(W+.42*(N-1),(k,dt)=>{c+=dt;duAn(e,'cast',Math.min(5,c*6));if(L.length<N&&c>=L.length*.42){const n=kpSeam(e);if(n){n.c=0;const s={x:n.x,y:n.y,a:n.a,L:n.L,w:.5,t:W,m:W,c:'255,80,70',id:duI++};duS.push(s);L.push(n)}else L.push(null)}for(const n of L)if(n&&!n.on){n.c+=dt;n.u=n.c/(W*.55);n.hot=n.c>W*.6;if(n.c>=W-.03){n.on=1;n.hot=0;kpSlice(e,n,1.1)}}});for(const n of L)if(n&&!n.on){n.on=1;n.hot=0;kpSlice(e,n,1.1)}duF(e,duA(e));for(let i=0;i<5;i++)bullet(e,e.fa+(i-2)*.26,6,{k:'bone',c:'#7affd0',d:e.dm*.6,r:.26});yield*duW(.35,k=>duAn(e,'cast',5+k*2.6))},
   // смикає всі нитки разом: вони ріжуть ще раз, рвуться, а він падає на коліна
   *pull(e){const L=duN.filter(n=>n.on);if(!L.length)return yield*DU.mb2.mv.hands(e);duF(e,duA(e));AS.soul();for(const n of L){n.hot=1;n.t=9;duS.push({x:n.x,y:n.y,a:n.a,L:n.L,w:.5,t:1.05/thRl(),m:1.05/thRl(),c:'255,80,70',id:duI++})}yield*duW(1.05/thRl(),k=>duAn(e,'cast',k*4.9));
    for(const n of L)if(duN.includes(n)){kpSlice(e,n,1.25);n.t=0}duRay(e,e.x,e.y,e.ph?16:11,4.6,'#7affd0');AS.crk();if(e.ph)kpArm(e);yield*duW(.2,()=>duAn(e,'cast',6));yield*duOpen(e,1.8,k=>duAn(e,'die',k<.12?1:k>.9?1:2))},
