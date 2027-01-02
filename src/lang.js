@@ -920,8 +920,13 @@ K: вивчити перше вміння.|K: learn your first skill.
 Фінальний бос: Даня|Final boss: Danya
 Книга короля|The King’s Book
 Безкоронний король Ратмор|Ratmor, the Crownless King
-Тримає портал униз, до катакомб. Б’є корінням з-під землі, кидається ривком. На половині здоров’я кличе вовків.|Holds the portal down to the catacombs. He strikes with roots from below and charges. At half life he calls wolves.
-Складає з мерців нову армію. Замикає в кістяну клітку. На половині здоров’я кличе трьох скелетів.|Builds a new army from the dead. Locks you in a cage of bone. At half life he calls three skeletons.
+Тримає портал униз, до катакомб. Після удару згори сокира застрягає в землі: бий. Кинута сокира вертається тією ж дорогою. На половині здоров’я біжить рогами вперед: стань перед каменем, і він зачепиться.|Holds the portal down to the catacombs. After an overhead blow his axe sticks in the ground: strike. A thrown axe comes back the same way. At half life he charges horns first: stand in front of a stone and he gets caught.
+Зшиває арену нитками між стовпами. Червона смуга каже, де нитка розріже. Крізь натягнуту нитку перекочуйся. Коли смикне всі разом, падає на коліна: бий. Згодом у нього відпадають руки й повзуть самі.|Stitches the arena with threads between the pillars. A red strip shows where a thread will cut. Roll through a tight thread. When he pulls them all at once he drops to his knees: strike. Later his arms fall off and crawl on their own.
+Стань перед каменем: він зачепиться рогами|Stand in front of a stone: his horns will catch on it
+Червона смуга: тут розріже нитка. Крізь натягнуту нитку перекочуйся|Red strip: a thread will cut here. Roll through a tight thread
+Руки відпадають|His arms fall off
+Рука Костоправа|The Bonesetter’s arm
+відкритий!|open!
 Спить на троні, доки не принесеш три осколки. Обрушує кривавий дощ, двічі кличе лицарів, а під кінець шаленіє.|Sleeps on the throne until you bring all three shards. He brings down a rain of blood, calls his knights twice and goes mad near the end.
 Акт I|Act I
 Акт II|Act II
