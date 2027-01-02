@@ -3,7 +3,7 @@
 // "l" потрапляє в «Недавні». Велика зміна (новий акт, нова система) має ще й "g":[["коротко","in short"]], це список «Глобальні».
 // Номер і час ставить tools/build.py, старих блоків не чіпати. Писати словами гравця, без спойлерів фіналу. Далі чистий JSON.
 const NEWS=[
-{"n":190,"t":"2027-01-02T08:30:27Z","l":[
+{"n":190,"t":"2027-01-02T08:34:09Z","l":[
  ["Лісник б'ється по-новому: три удари сокирою, і третій застрягає в землі. Ось тоді його й бий", "The Forester fights in a new way: three axe blows, and the third sticks in the ground. That is your moment to strike"],
  ["Він кидає сокиру через усю арену, і вона вертається назад. У другій половині бою біжить рогами вперед: стань перед каменем, і він застрягне", "He throws his axe across the arena and it flies back. In the second half he charges horns first: stand in front of a stone and he gets stuck"],
  ["Костоправ зшиває арену нитками, і вони ріжуть. Крізь натягнуту нитку можна перекотитися", "The Bonesetter stitches the arena with threads that cut. You can roll through a tight thread"],
